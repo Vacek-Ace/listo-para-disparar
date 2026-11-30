@@ -1,0 +1,7 @@
+# Copias de seguridad de la app: nunca al repositorio público
+listo-para-disparar-*.json
+equipo-r7-*.json
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini

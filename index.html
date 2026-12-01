@@ -739,7 +739,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.2.5";
+const APPV="1.2.6";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2189,7 +2189,7 @@ function vOuting(){
   const hintsHtml=ph.map(x=>hintHtml(x,x[2]?H.indexOf(x):null)).join("");
   if(P.k==="inicio"){
     h+=hoyBanner()+`<div class="ptitle">¿Desde dónde empiezas?</div><div class="tgrid">${q&&S.lastQuick&&(Object.keys(S.lastQuick.items).length||S.lastQuick.bag)?`<button class="tcard last" data-act="restorelast"><span class="be">↩️</span><span><b>La de la última vez</b><small>${esc((S.lastQuick.bag&&inv(S.lastQuick.bag)?inv(S.lastQuick.bag).name+" · ":"")+Object.keys(S.lastQuick.items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>x.short).join(", "))}</small></span></button>`:""}<button class="tcard${o.tpl==="empty"&&!Object.keys(o.items).length?" on":""}" data-act="empty"><span class="be">✨</span><b>Vacía</b><small>Empiezo de cero</small></button><button class="tcard addc" data-act="savetpl"><span class="be">＋</span><b>Guardar la actual</b><small>Como plantilla</small></button></div>
-    ${S.templates.length?`<div class="sec"><span class="sd">Mis plantillas</span><span class="n">${S.templates.length}</span></div>${S.templates.length>4?`<input class="search tplq" id="tplq" placeholder="Buscar plantilla…" autocomplete="off">`:""}<div class="tcar" id="tcar">${S.templates.map(v=>`<button class="tcard${o.tpl===v.id&&o.tplSig===sigOf(o)?" on":""}" data-tpl="${esc(v.id)}" data-lp="tpl" data-q="${esc((v.name+" "+(v.desc||"")).toLowerCase())}"><span class="be">${esc(v.ic)}</span><b>${esc(v.name.split(" /")[0])}</b><small>${esc(v.desc||"")}</small></button>`).join("")}<p class="tcar-0" hidden>Ninguna plantilla con ese nombre</p></div>`:""}
+    ${S.templates.length?`<div class="sec"><span class="sd">Mis plantillas</span></div>${S.templates.length>4?`<input class="search tplq" id="tplq" placeholder="Buscar plantilla…" autocomplete="off">`:""}<div class="tcar" id="tcar">${S.templates.map(v=>`<button class="tcard${o.tpl===v.id&&o.tplSig===sigOf(o)?" on":""}" data-tpl="${esc(v.id)}" data-lp="tpl" data-q="${esc((v.name+" "+(v.desc||"")).toLowerCase())}"><span class="be">${esc(v.ic)}</span><b>${esc(v.name.split(" /")[0])}</b><small>${esc(v.desc||"")}</small></button>`).join("")}<p class="tcar-0" hidden>Ninguna plantilla con ese nombre</p></div>`:""}
     <button class="lnk" style="margin-top:12px" data-act="tpls">Editar plantillas</button>`;
     setTimeout(()=>{ const c=document.getElementById("tcar"), on=c&&c.querySelector(".tcard.on"); if(on) c.scrollLeft=Math.max(0,on.offsetLeft-16); },0);
   }

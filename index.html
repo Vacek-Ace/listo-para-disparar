@@ -462,6 +462,7 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .dir-c{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.dir-h{font-size:10.5px;color:var(--muted);font-family:var(--mono)}.dir-c.on .dir-h{color:var(--accent)}.dir-c.on .ring{stroke:var(--accent)}.dir .lz-h .chip svg{width:13px;height:13px;margin-right:3px;vertical-align:-2px}
 .dirc .now{stroke:var(--card);stroke-width:2}.dirc .now.su{fill:var(--lz-gold)}.dirc .now.mo{fill:color-mix(in srgb,var(--ink) 55%,var(--card))}
 .dir-now{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px}.dir-now span{display:flex;align-items:center;gap:6px}.dir-now i{width:9px;height:9px;border-radius:50%}.dir-now .su i{background:var(--lz-gold)}.dir-now .mo i{background:color-mix(in srgb,var(--ink) 55%,var(--card))}
+.hoy-pl{margin:0 0 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hoy-pl .chip{flex:none}.hoy-pl .chip svg{width:12px;height:12px;margin-right:3px;vertical-align:-1px}
 .td-now,.ngt-now{font-size:13px;font-weight:600;margin:2px 0 6px}
 .td-r{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;padding:7px 0;border-top:1px dashed var(--line);font-size:12.5px}.tides .lz-h+.td-r{border-top:0}.td-r>span{color:var(--muted)}.td-v{display:flex;gap:18px;flex-wrap:wrap}.td-v>div{display:flex;flex-direction:column;line-height:1.2}.td-r b{font-family:var(--mono);font-size:14px}.td-r small{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
 .ngt{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.ngt-r{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:baseline;padding:4px 0;font-size:12.5px}.ngt-r>span{color:var(--muted)}.ngt-r>b{font-family:var(--mono);font-size:13px}
@@ -737,7 +738,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.2.1";
+const APPV="1.2.2";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1800,12 +1801,15 @@ function hoyHero(pl,date,t,d){ const L=dayLight(date,pl), tz=pl.tz, now=Date.now
   if(w&&w.tot!=null||(w&&w.low)){ const pm=!isToday||now>L.m0+13*36e5; const v=pm?skyVerdict(w,hourOf(L.goldPmS,tz),hourOf(L.bluePmE,tz)):skyVerdict(w,hourOf(L.blueAm,tz),hourOf(L.goldAmE,tz)); if(v) sky=`<span class="hoy-sky ${v[0]}" data-tip="${pm?"Atardecer":"Amanecer"} · ${esc(v[1])}|${esc(v[2])}">${svg("rain",1.8)}<b>${pm?"Atardecer":"Amanecer"}:</b> ${esc(v[1].toLowerCase())}</span>`; }
   const moon=`<span class="hoy-moon" data-tip="${esc(mo.name)}|${Math.round(mo.ill*100)} % iluminada.">${moonIcon(mo,"hoy-mi")}${Math.round(mo.ill*100)} %</span>`;
   return `<div class="card hoyhero"><div class="hh-top"><div><div class="hh-pl">${esc(pl.name)}</div><div class="hh-big">${esc(big)}</div><div class="meta">${esc(small)}</div></div></div>${g}<div class="hh-line">${sky||`<span class="meta">${w&&w.st==="far"?"Nubes: se ven a 16 días o menos":w&&w.st==="err"?"Sin previsión de nubes":""}</span>`}${moon}</div></div>`; }
-function vHoy(){ const t=findTrip(view.trip)||activeTrip(); if(!t) return vHome(); const d=hoyDay(t); const pl=placeOf(t.place);
+function vHoy(){ const t=findTrip(view.trip)||activeTrip(); if(!t) return vHome(); const d=hoyDay(t);
+  t.plan=t.plan||{}; const oid=t.plan[d.date]; const o=t.outings.find(x=>x.id===oid);
+  // lugar: el que elijas aquí, si no el de la salida de hoy, si no el principal del viaje
+  const pids=tripPlaces(t), pid=view.hoyPl&&pids.includes(view.hoyPl)?view.hoyPl:(o?outPlace(t,o):t.place), pl=placeOf(pid);
   let h=bar("Hoy",`${t.name} · día ${d.n} de ${t.days}`,back("home"),`<button class="ib${nightOn()?" on":""}" data-act="nighttog" aria-label="Alto contraste">${svg("contrast",2)}</button>`);
   h+=`<div class="pad">`;
+  if(pids.length>1) h+=`<div class="chips hoy-pl">${pids.map(id=>`<button class="chip sm${id===pid?" on":""}" data-act="hoypl" data-id="${esc(id)}">${svg("pin",1.8)}${esc(placeOf(id).name)}</button>`).join("")}</div>`;
   if(pl) h+=hoyHero(pl,d.date,t,d);
   else h+=`<button class="lnk" data-act="tripset" style="margin:4px 0 6px">${svg("sun",1.8)} Añade lugar y fecha para ver la luz y el tiempo</button>`;
-  t.plan=t.plan||{}; const oid=t.plan[d.date]; const o=t.outings.find(x=>x.id===oid);
   h+=`<div class="ptitle" style="margin-top:18px">¿Qué salida toca?</div><div class="chips">${t.outings.map(x=>`<button class="chip${x.id===oid?" on":""}" data-act="hoyout" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join("")}</div>`;
   if(o){ const c=outingContent(o), keys=Object.keys(c), done=keys.filter(k=>o.loaded[k]).length, bag=o.bag&&inv(o.bag), m=mountedOf(o);
     const lenses=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>x.short);
@@ -2698,7 +2702,7 @@ app.addEventListener("click",e=>{
   if(d.we){ wiz.edit=d.we; return render(); }
   const a=d.act;
   if(a==="hoy"){ return go("hoy",{trip:d.id}); }
-  if(a==="hoyout"){ const t=findTrip(view.trip)||activeTrip(); t.plan=t.plan||{}; delete t.plan.undefined; t.plan[hoyDay(t).date]=d.id; view.keepScroll=true; return commit(); }
+  if(a==="hoyout"){ const t=findTrip(view.trip)||activeTrip(); t.plan=t.plan||{}; delete t.plan.undefined; t.plan[hoyDay(t).date]=d.id; view.hoyPl=null; view.keepScroll=true; return commit(); }
   if(a==="hoyopen"||a==="hoyprep"){ const t=findTrip(view.trip)||activeTrip(); return go(a==="hoyopen"?"outing":"prep",{trip:t.id,out:d.id,quick:0,step:a==="hoyopen"?10:view.step,from:"hoy",prepFrom:a==="hoyprep"?"hoy":null}); }
   if(a==="hoywet"){ const t=findTrip(view.trip)||activeTrip(); const o=t.outings.find(x=>x.id===d.id); if(o){ const cd=condOf(t,o); o.cond={...(o.cond||{}),wet:true}; } view.keepScroll=true; return commit(); }
   if(a==="doflens"){ view.optFx=1; view.cmp=null; luz.dof={...(luz.dof||{}),lens:d.id,f:null,n:null}; const sc=document.getElementById("doflens"); luz.dofScroll=sc?sc.scrollLeft:0; view.keepScroll=true; render(); return; }
@@ -2721,6 +2725,7 @@ app.addEventListener("click",e=>{
   if(a==="lztrip"){ const t=findTrip(d.id); if(t){ luz.place=t.place; if(t.start) luz.date=t.start; } return render(); }
   if(a==="dofh"){ const D=luz.dof, L=inv(D.lens)||optSel(), sn=sensorFor(SX(L)); D.d=Math.ceil(dofOf(D.f,D.n,1,sn.coc).H*10)/10; view.keepScroll=true; return render(); }
   if(a==="compass"){ if(S.ui.compass){ S.ui.compass=false; view.keepScroll=true; return render(); } const go2=()=>{ S.ui.compass=true; compassStart(); view.keepScroll=true; render(); }; if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){ DeviceOrientationEvent.requestPermission().then(r=>r==="granted"?go2():toast("Sin permiso para la brújula")).catch(()=>toast("Sin permiso para la brújula")); } else if(typeof DeviceOrientationEvent!=="undefined") go2(); else toast("Este móvil no tiene brújula"); return; }
+  if(a==="hoypl"){ view.hoyPl=d.id; view.keepScroll=true; return render(); }
   if(a==="lzout"){ const t=tripNow(), o=outNow(); if(t){ luz.place=outPlace(t,o); if(t.start) luz.date=t.start; } return go("luz",{luzFrom:t?{trip:t.id,tab:view.tab}:null}); }
   if(a==="lzluz"){ const t=tripNow(); if(t&&t.place){ luz.place=t.place; if(t.start) luz.date=t.start; } return go("luz",{luzFrom:t?{trip:t.id,tab:view.tab}:null}); }
   if(a==="lzgps"){ if(!navigator.geolocation) return toast("Sin acceso a la ubicación"); toast("Buscando tu ubicación…"); navigator.geolocation.getCurrentPosition(pos=>{ luz.gps={id:"gps",name:"Mi ubicación",lat:pos.coords.latitude,lon:pos.coords.longitude,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Madrid"}; luz.place="gps"; render(); },()=>toast("No he podido obtener la ubicación"),{timeout:10000,maximumAge:600000}); return; }

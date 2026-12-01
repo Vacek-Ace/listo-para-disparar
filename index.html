@@ -1186,14 +1186,14 @@ const RANK_LONG={1:"De lo más nítido que hay: detalle de sobra, incluso para r
 /* por objetivo: [detalle corto de nitidez, dónde se ha evaluado, qué aporta saberlo] */
 const LNOTE={
  s1740:["El más nítido de tus zooms.","Medido en R7","Prueba directa en la R7: el dato más fiable."],
- rf50:["Tu fijo más nítido.","Canon R5 y usuarios de R7","No hay prueba de laboratorio en la R7 ni versión Fuji: se combina la prueba en la R5 con lo que cuentan usuarios de R7."],
- s50120:["El más regular de tus zooms.","Fuji X-T5 (40 MP)","No hay prueba en la R7. La X-T5 tiene más resolución: lo que rinde ahí, en la R7 rinde igual o mejor."],
+ rf50:["Tu fijo más nítido.","Canon R5 y usuarios de R7","No hay prueba de nitidez en la R7 ni versión Fuji: se combina la prueba en la R5 con lo que cuentan usuarios de R7, que también confirman su desplazamiento de foco al cerrar."],
+ s50120:["El más regular de tus zooms.","Fuji X-T5 (40 MP)","La medida es en la X-T5, más exigente que la R7: lo que rinde ahí, en la R7 rinde igual o mejor. En la R7 solo hay primeras impresiones (Phototrend), sin medidas."],
  t1770:["Mucho rango sin perder nitidez.","Canon R7 (Phototrend) y Fuji 40 MP","Hay prueba en la R7; la de Fuji, con más resolución, la confirma."],
  rf100500:["Rinde como un fijo casi todo el recorrido.","Pruebas con cartas en R7 y usuarios","No hay laboratorio en la R7. Sí pruebas con cartas en R7 y R5 de un aficionado experto (AlanF, Canon Rumors): en la R7 saca más detalle que en la R5, y lo confirman usuarios de ambas."],
- s1018:["Muy angular sin perder el centro.","Fuji X-H2 (40 MP)","No hay prueba en la R7. La X-H2 tiene más resolución: lo que rinde ahí, en la R7 rinde igual o mejor."],
- s1850:["Buen todoterreno; no destaca.","Fuji X-H2 (40 MP)","No hay prueba en la R7. La X-H2 tiene más resolución: lo que rinde ahí, en la R7 rinde igual o mejor."],
+ s1018:["Muy angular sin perder el centro.","Fuji X-H2 (40 MP) y carta en R7","La medida completa es en la X-H2, más exigente. The-Digital-Picture publicó además crops de carta en la R7 que coinciden: centro excelente; a 14-18 mm las esquinas piden cerrar."],
+ s1850:["Buen todoterreno; no destaca.","Fuji X-H2 (40 MP) y pruebas en R7","La medida es en la X-H2, más exigente. En la R7 hay pruebas de campo (CameraLabs y un usuario con banco de pruebas) que no muestran sorpresas."],
  s30:["Pequeño y luminoso; a tope, algo blando.","Canon M6 II (32,5 MP)","Mismo sensor que la R7: el resultado vale tal cual."],
- rf100400:["Ligero y asequible: no busques detalle extremo.","Full frame y usuarios de R7","Sin prueba en APS-C ni versión Fuji: prueba en full frame y lo que cuentan usuarios de R7."],
+ rf100400:["Ligero y asequible: no busques detalle extremo.","R7 frente a R5 y usuarios","Sin laboratorio en APS-C. Un aficionado experto (AlanF, Canon Rumors) comprobó que a 400 mm en la R7 resuelve como el 100-500 a 500 mm en la R5: en la R7 aguanta bien."],
  tt35:["Su gracia es el basculado, no la nitidez.","Nikon Zfc (20 MP)","Única prueba disponible, con menos resolución que la R7: en la R7 se notarán más sus defectos."],
  a60:["Macro económico: correcto, sin más.","Fuji X-T2 (24 MP)","Única prueba disponible, con menos resolución que la R7: tómalo con margen."]};
 const rankTip=x=>{ const n=!x._ap&&x._sh!=="ff"&&LNOTE[x.id]; return `Nitidez ${RANK_TXT[x.rank].toLowerCase()}|${RANK_LONG[x.rank]}${x._ap?" Aproximado a partir de la prueba en full frame.":n?" "+n[0]:""}`; };

@@ -739,7 +739,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.2.6";
+const APPV="1.2.7";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1953,14 +1953,17 @@ function dirCard(pl,L){ const tz=pl.tz, a=L.m0, b=L.m0+864e5;
   const list=it(sr,"su","Sale el sol")+it(ss,"su2","Se pone el sol")+it(mr,"mo","Sale la luna")+it(ms,"mo","Se pone la luna");
   return `<div class="card lz-card dir"><div class="lz-h"><b>Dirección</b></div><div class="dir-b"><button class="dir-c${S.ui.compass?" on":""}" data-act="compass" aria-label="${S.ui.compass?"Dejar de orientar":"Orientar con la brújula del móvil"}">${g}<span class="dir-h" id="dirhd">${S.ui.compass?(compassHd!=null?"Apuntas al "+AZN(compassHd)+" · "+Math.round(compassHd)+"°":"Buscando el norte…"):"Toca para orientar"}</span></button><div class="dir-l">${list}</div></div>${nowIt}</div>`; }
 let compassOn=false, compassHd=null;
-function compassStart(){ const h=e=>{ let hd=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null); if(hd==null) return; compassHd=hd; const g=document.getElementById("dirrot"); if(g) g.style.transform=`rotate(${-hd}deg)`; const t=document.getElementById("dirhd"); if(t) t.textContent="Apuntas al "+AZN(hd)+" · "+Math.round(hd)+"°"; };
+function compassStart(){ const h=e=>{ let hd=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null); if(hd==null) return; if(compassHd!=null){ const df=((hd-compassHd+540)%360)-180; if(Math.abs(df)<1.5) return; hd=(compassHd+df*0.25+360)%360; } compassHd=hd; const g=document.getElementById("dirrot"); if(g) g.style.transform=`rotate(${-hd}deg)`; const t=document.getElementById("dirhd"); if(t) t.textContent="Apuntas al "+AZN(hd)+" · "+Math.round(hd)+"°"; };
   if(compassOn) return; compassOn=true; window.addEventListener("deviceorientationabsolute",h,true); window.addEventListener("deviceorientation",h,true); }
 /* ===== Mareas (Open-Meteo Marine, nivel del mar con marea) ===== */
 const tid={};
 function tideData(pl,date){ if(!pl) return null; const k=`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${date}`; if(tid[k]) return tid[k]; tid[k]={st:"loading"};
   const end=addDays(date,1);
-  fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${pl.lat}&longitude=${pl.lon}&hourly=sea_level_height_msl&cell_selection=sea&timezone=auto&start_date=${date}&end_date=${end}`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
-      if(j.latitude!=null&&kmBetween(pl,{lat:j.latitude,lon:j.longitude})>12) return tid[k]={st:"none"};
+  const J=u=>fetch(u).then(r=>{ if(!r.ok) throw 0; return r.json(); });
+  Promise.all([J(`https://marine-api.open-meteo.com/v1/marine?latitude=${pl.lat}&longitude=${pl.lon}&hourly=sea_level_height_msl&cell_selection=sea&timezone=auto&start_date=${date}&end_date=${end}`),J(`https://api.open-meteo.com/v1/elevation?latitude=${pl.lat}&longitude=${pl.lon}`).catch(()=>null)]).then(([j,el])=>{
+      const alt=el&&el.elevation?el.elevation[0]:null;
+      if(j.latitude!=null&&kmBetween(pl,{lat:j.latitude,lon:j.longitude})>30) return tid[k]={st:"none"};
+      if(alt!=null&&alt>40) return tid[k]={st:"none"};
       const T=j.hourly.time, V=j.hourly.sea_level_height_msl; if(!V||V.filter(v=>v!=null).length<12) return tid[k]={st:"none"};
       const vs=V.filter(v=>v!=null); if(Math.max(...vs)-Math.min(...vs)<0.4) return tid[k]={st:"none"};
       const ex=[]; for(let i=1;i<V.length-1;i++){ const a=V[i-1],b=V[i],c=V[i+1]; if(a==null||b==null||c==null) continue; if((b>=a&&b>c)||(b<=a&&b<c)){ const den=a-2*b+c, off=den?0.5*(a-c)/den:0, hv=b-0.25*(a-c)*off; ex.push({t:T[i],off,v:hv,hi:b>=a&&b>c}); } }

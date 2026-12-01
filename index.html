@@ -459,6 +459,7 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .dirc circle.su{fill:var(--lz-gold)}.dirc circle.su2{fill:#d0703a}.dirc circle.mo{fill:var(--card);stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-width:1.5}
 .dir-l{display:flex;flex-direction:column;gap:7px}.dir-i{display:grid;grid-template-columns:10px 1fr auto;column-gap:6px;align-items:baseline;font-size:12px}.dir-i i{width:8px;height:8px;border-radius:50%;align-self:center}.dir-i.su i{background:var(--lz-gold)}.dir-i.su2 i{background:#d0703a}.dir-i.mo i{border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent)}
 .dir-i span{color:var(--muted)}.dir-i b{font-family:var(--mono);font-size:12.5px}.dir-i small{grid-column:2/4;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.dirc .lub{fill:var(--accent)}.dirc .lubl{stroke:var(--accent);stroke-width:2}.dir-g{font-size:12px;color:var(--muted);line-height:1.4;margin:8px 0 0}
 .dir-c{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.dir-h{font-size:10.5px;color:var(--muted);font-family:var(--mono)}.dir-c.on .dir-h{color:var(--accent)}.dir-c.on .ring{stroke:var(--accent)}.dir .lz-h .chip svg{width:13px;height:13px;margin-right:3px;vertical-align:-2px}
 .dirc .now{stroke:var(--card);stroke-width:2}.dirc .now.su{fill:var(--lz-gold)}.dirc .now.mo{fill:color-mix(in srgb,var(--ink) 55%,var(--card))}
 .dir-now{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px}.dir-now span{display:flex;align-items:center;gap:6px}.dir-now i{width:9px;height:9px;border-radius:50%}.dir-now .su i{background:var(--lz-gold)}.dir-now .mo i{background:color-mix(in srgb,var(--ink) 55%,var(--card))}
@@ -738,7 +739,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.2.2";
+const APPV="1.2.5";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1919,7 +1920,7 @@ function vLuz(){
   g+=`</svg>`;
   const tz=pl.tz, row=(lab,a,b,c)=>`<div class="lz-row"><i style="background:${c}"></i><span>${lab}</span><b>${a}${b?` – ${b}`:""}</b></div>`;
   const polar=L.rise==null&&L.set==null;
-  h+=`<div class="card lz-card"><div class="lz-h"><b>Sol<button class="nfo" data-tip="Cómo se calcula|Horas en ${esc(tz.replace("_"," "))}, calculadas en el móvil con la posición del sol. En valles y montaña el sol se esconde antes tras las cumbres.">i</button></b>${polar?`<span class="meta">${L.max>0?"No se pone":"No sale"}</span>`:`<span class="meta">${hhmm(L.rise,tz)} ↑ · ${hhmm(L.set,tz)} ↓</span>`}</div>${g}
+  h+=`<div class="card lz-card"><div class="lz-h"><b>Sol</b>${polar?`<span class="meta">${L.max>0?"No se pone":"No sale"}</span>`:`<span class="meta">${hhmm(L.rise,tz)} ↑ · ${hhmm(L.set,tz)} ↓</span>`}</div>${g}
     ${row("Hora azul",hhmm(L.blueAm,tz),hhmm(L.goldAmS,tz),"var(--lz-blue)")}${row("Hora dorada",hhmm(L.goldAmS,tz),hhmm(L.goldAmE,tz),"var(--lz-gold)")}${row("Hora dorada",hhmm(L.goldPmS,tz),hhmm(L.bluePmS,tz),"var(--lz-gold)")}${row("Hora azul",hhmm(L.bluePmS,tz),hhmm(L.bluePmE,tz),"var(--lz-blue)")}
     </div>`;
   h+=dirCard(pl,L);
@@ -1946,13 +1947,13 @@ function dirCard(pl,L){ const tz=pl.tz, a=L.m0, b=L.m0+864e5;
   [["N",0],["E",90],["S",180],["O",270]].forEach(([l,az])=>{ const [x,y]=P(az,R0-20); g+=`<text x="${x}" y="${y+4}" text-anchor="middle" class="card${l==="N"?" n":""}">${l}</text>`; });
   const today=luz.date===todayIn(tz), nw=Date.now(), sN=today?sunPos(nw,pl.lat,pl.lon):null, mN=today?moonPos(nw,pl.lat,pl.lon):null;
   const nowDot=(p,cls)=>{ if(!p||p.alt<=0) return ""; const [x,y]=P(p.az,R0*(1-p.alt/90)); return `<circle cx="${x}" cy="${y}" r="6.5" class="now ${cls}"/>`; };
-  g+=ray(mr,"mo","")+ray(ms,"mo","")+ray(sr,"su","")+ray(ss,"su2","")+nowDot(mN,"mo")+nowDot(sN,"su")+`<circle cx="${C}" cy="${C}" r="3" class="ctr"/></g></svg>`;
+  g+=ray(mr,"mo","")+ray(ms,"mo","")+ray(sr,"su","")+ray(ss,"su2","")+nowDot(mN,"mo")+nowDot(sN,"su")+`<circle cx="${C}" cy="${C}" r="3" class="ctr"/></g><path d="M${C-6} ${C-R0-13}L${C+6} ${C-R0-13}L${C} ${C-R0-2}Z" class="lub"/></svg>`;
   const it=(o,cls,lab)=>o?`<div class="dir-i ${cls}"><i></i><span>${lab}</span><b>${hhmm(o.t,tz)}</b><small>${AZN(o.az)} · ${Math.round(o.az)}°</small></div>`:"";
   const nowIt=today?`<div class="dir-now">${[["Sol",sN,"su"],["Luna",mN,"mo"]].map(([n,p,c])=>`<span class="${c}"><i></i>${n}: ${p.alt>0?`${AZN(p.az)} · ${Math.round(p.alt)}° de altura`:"bajo el horizonte"}</span>`).join("")}</div>`:"";
   const list=it(sr,"su","Sale el sol")+it(ss,"su2","Se pone el sol")+it(mr,"mo","Sale la luna")+it(ms,"mo","Se pone la luna");
-  return `<div class="card lz-card dir"><div class="lz-h"><b>Dirección</b></div><div class="dir-b"><button class="dir-c${S.ui.compass?" on":""}" data-act="compass" aria-label="${S.ui.compass?"Dejar de orientar":"Orientar con la brújula del móvil"}">${g}<span class="dir-h">${S.ui.compass?"Orientado":"Toca para orientar"}</span></button><div class="dir-l">${list}</div></div>${nowIt}</div>`; }
+  return `<div class="card lz-card dir"><div class="lz-h"><b>Dirección</b></div><div class="dir-b"><button class="dir-c${S.ui.compass?" on":""}" data-act="compass" aria-label="${S.ui.compass?"Dejar de orientar":"Orientar con la brújula del móvil"}">${g}<span class="dir-h" id="dirhd">${S.ui.compass?(compassHd!=null?"Apuntas al "+AZN(compassHd)+" · "+Math.round(compassHd)+"°":"Buscando el norte…"):"Toca para orientar"}</span></button><div class="dir-l">${list}</div></div>${nowIt}</div>`; }
 let compassOn=false, compassHd=null;
-function compassStart(){ const h=e=>{ let hd=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null); if(hd==null) return; compassHd=hd; const g=document.getElementById("dirrot"); if(g) g.style.transform=`rotate(${-hd}deg)`; };
+function compassStart(){ const h=e=>{ let hd=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null); if(hd==null) return; compassHd=hd; const g=document.getElementById("dirrot"); if(g) g.style.transform=`rotate(${-hd}deg)`; const t=document.getElementById("dirhd"); if(t) t.textContent="Apuntas al "+AZN(hd)+" · "+Math.round(hd)+"°"; };
   if(compassOn) return; compassOn=true; window.addEventListener("deviceorientationabsolute",h,true); window.addEventListener("deviceorientation",h,true); }
 /* ===== Mareas (Open-Meteo Marine, nivel del mar con marea) ===== */
 const tid={};
@@ -2543,7 +2544,7 @@ function renderSheet(){
   if(s.kind==="about"){
     h=`<h3>De dónde salen los datos</h3><div class="about">
     <p><b>Tiempo.</b> Open-Meteo: previsión hasta 16 días vista y, para viajes más lejanos, la media de esas mismas fechas en los tres últimos años. El buscador de lugares también es de Open-Meteo.</p>
-    <p><b>Luz.</b> Salida y puesta de sol, horas doradas y azules, y fases de la luna se calculan en el propio móvil a partir de la fecha y la posición. No necesitan internet.</p>
+    <p><b>Luz.</b> Salida y puesta de sol, horas doradas y azules, y fases de la luna se calculan en el propio móvil a partir de la fecha y la posición, en la hora local del lugar. No necesitan internet. En valles y montaña el sol se esconde antes tras las cumbres.</p>
     <p><b>Nitidez.</b> Pruebas publicadas de cada objetivo: en la R7 cuando existen y, si no, en sensores igual o más exigentes. Cada objetivo dice de dónde salen sus datos; tócalo en Óptica para verlo.</p>
     <p><b>Profundidad de campo y difracción.</b> Cálculo óptico estándar con el tamaño del sensor de la cámara elegida.</p>
     <p><b>Precios.</b> Los que apuntas tú en el radar.</p></div><button class="big" style="margin-top:12px" data-act="close">Listo</button>`;

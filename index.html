@@ -592,7 +592,7 @@ const CATS=["Bolsas","Cámara","Objetivos","Filtros","Soportes","Energía","Alma
 const INV0=[
  {id:"r7",cat:"Cámara",mount:"RF",fmt:"APS-C",crop:1.6,name:"Canon EOS R7",short:"R7",vol:1.5,btype:"LP-E6",ctype:"SD",w:612,cable:1,inside:{lpe6nh:1,sd_armor:2},note:"Se carga por USB-C"},
  {id:"t1770",cat:"Objetivos",mount:"RF",fmt:"APS-C",name:"Tamron 17-70mm F/2.8 Di III-A VC RXD",short:"17-70",sub:"f/2.8",w:530,thread:67,ap:2.8,vol:1.5,seal:2,radar:1,best:"24 a 35 mm",weak:"70 mm (abierto)",apC:"f/2.8 a f/8",apE:"f/4 a f/8",rank:2,tip:"Muy bien de 17 a 35 mm ya a f/2.8. A 70 mm abierto se ablanda: cierra a f/4.",src:"Canon R7 32,5 MP (Phototrend) y Fuji 40 MP"},
- {id:"rf100500",cat:"Objetivos",mount:"RF",fmt:"FF",name:"Canon RF 100-500mm F4.5-7.1 L IS USM",short:"100-500",sub:"f/4.5-7.1",w:1370,thread:77,ap:4.5,vol:3,seal:3,radar:1,note:"1.530 g con el collarín de trípode",best:"100 a 300 mm",weak:"500 mm (difracción)",apC:"f/4.5 a f/8",apE:"f/5.6 a f/8",rank:2,tip:"Hasta 300 mm rinde como un fijo ya abierto. A 500 mm, f/7.1 ya es su límite: no cierres más.",src:"Canon R5 45 MP y EOS R (full frame): sin prueba en R7"},
+ {id:"rf100500",cat:"Objetivos",mount:"RF",fmt:"FF",name:"Canon RF 100-500mm F4.5-7.1 L IS USM",short:"100-500",sub:"f/4.5-7.1",w:1370,thread:77,ap:4.5,vol:3,seal:3,radar:1,note:"1.530 g con el collarín de trípode",best:"100 a 300 mm",weak:"500 mm (difracción)",apC:"f/4.5 a f/8",apE:"f/5.6 a f/8",rank:2,tip:"Hasta 300 mm rinde como un fijo ya abierto. A 500 mm, f/7.1 ya es su límite: no cierres más.",src:"Pruebas con cartas en R7 y usuarios"},
  {id:"s1018",cat:"Objetivos",mount:"RF",fmt:"APS-C",name:"Sigma 10-18mm F2.8 DC DN | Contemporary",short:"10-18",sub:"f/2.8",w:270,thread:67,ap:2.8,vol:1,seal:1,radar:1,best:"10 a 14 mm",weak:"18 mm (abierto)",apC:"f/2.8 a f/5.6",apE:"f/4 a f/5.6",rank:3,tip:"Centro excelente a f/2.8. A 18 mm abierto flojean las esquinas: cierra a f/4–f/5.6.",src:"Fuji 40 MP (X-H2)"},
  {id:"s1850",cat:"Objetivos",mount:"RF",fmt:"APS-C",name:"Sigma 18-50mm F2.8 DC DN | Contemporary",short:"18-50",sub:"f/2.8",w:300,approx:1,thread:55,ap:2.8,vol:1,best:"24 a 30 mm",weak:"18 mm",apC:"f/2.8 a f/5.6",apE:"f/5.6",rank:3,tip:"A 35 mm baja un poco de contraste; a 50 mm se recupera.",src:"Fuji 40 MP (X-H2)"},
  {id:"s50120",cat:"Objetivos",mount:"RF",fmt:"APS-C",name:"Sigma 50-120mm F2.8 DC OS | Contemporary",short:"50-120",sub:"f/2.8",w:390,thread:55,ap:2.8,vol:1,best:"50 a 120 mm",apC:"f/4 a f/5.6",apE:"f/5.6 a f/8",rank:2,tip:"Muy parejo en todo el recorrido. Abierto ya es muy bueno en el centro y a f/4 da un salto.",src:"Fuji 40 MP (X-T5)"},
@@ -1189,7 +1189,7 @@ const LNOTE={
  rf50:["Tu fijo más nítido.","Canon R5 y usuarios de R7","No hay prueba de laboratorio en la R7 ni versión Fuji: se combina la prueba en la R5 con lo que cuentan usuarios de R7."],
  s50120:["El más regular de tus zooms.","Fuji X-T5 (40 MP)","No hay prueba en la R7. La X-T5 tiene más resolución: lo que rinde ahí, en la R7 rinde igual o mejor."],
  t1770:["Mucho rango sin perder nitidez.","Canon R7 (Phototrend) y Fuji 40 MP","Hay prueba en la R7; la de Fuji, con más resolución, la confirma."],
- rf100500:["Rinde como un fijo casi todo el recorrido.","Canon R5 y EOS R (full frame)","No hay prueba en la R7. Es full frame: en la R7 solo usas su zona central, así que es orientativo."],
+ rf100500:["Rinde como un fijo casi todo el recorrido.","Pruebas con cartas en R7 y usuarios","No hay laboratorio en la R7. Sí pruebas con cartas en R7 y R5 de un aficionado experto (AlanF, Canon Rumors): en la R7 saca más detalle que en la R5, y lo confirman usuarios de ambas."],
  s1018:["Muy angular sin perder el centro.","Fuji X-H2 (40 MP)","No hay prueba en la R7. La X-H2 tiene más resolución: lo que rinde ahí, en la R7 rinde igual o mejor."],
  s1850:["Buen todoterreno; no destaca.","Fuji X-H2 (40 MP)","No hay prueba en la R7. La X-H2 tiene más resolución: lo que rinde ahí, en la R7 rinde igual o mejor."],
  s30:["Pequeño y luminoso; a tope, algo blando.","Canon M6 II (32,5 MP)","Mismo sensor que la R7: el resultado vale tal cual."],
@@ -1197,7 +1197,7 @@ const LNOTE={
  tt35:["Su gracia es el basculado, no la nitidez.","Nikon Zfc (20 MP)","Única prueba disponible, con menos resolución que la R7: en la R7 se notarán más sus defectos."],
  a60:["Macro económico: correcto, sin más.","Fuji X-T2 (24 MP)","Única prueba disponible, con menos resolución que la R7: tómalo con margen."]};
 const rankTip=x=>{ const n=!x._ap&&x._sh!=="ff"&&LNOTE[x.id]; return `Nitidez ${RANK_TXT[x.rank].toLowerCase()}|${RANK_LONG[x.rank]}${x._ap?" Aproximado a partir de la prueba en full frame.":n?" "+n[0]:""}`; };
-const srcS=x=>(LNOTE[x.id]&&LNOTE[x.id][1])||x.src||"";
+const srcS=x=>x._srcS||(LNOTE[x.id]&&LNOTE[x.id][1])||x.src||"";
 const SRC_AP={ff2aps:"Prueba en full frame. En APS-C solo usas la zona central del objetivo (unos dos tercios de la diagonal): tu centro es su centro y tus esquinas son su zona media, que rinde mejor que sus esquinas.",aps2ff:"Los datos guardados son para APS-C. En full frame valen para el centro del encuadre; las esquinas usan una zona del objetivo que aquí no está medida y suelen ser peores."};
 const srcN=x=>x._ap==="aps2ff"?SRC_AP.aps2ff:x._sh==="ff"?"Prueba directa en full frame: vale tal cual.":(LNOTE[x.id]&&LNOTE[x.id][2])||(x._ap?SRC_AP[x._ap]:"");
 /* Nitidez según la cámara elegida.
@@ -1205,7 +1205,7 @@ const srcN=x=>x._ap==="aps2ff"?SRC_AP.aps2ff:x._sh==="ff"?"Prueba directa en ful
    válida para el tipo de sensor indicado en SHFOR (por defecto "apsc": medida en un APS-C tan exigente
    como la R7 o más, y válida para cualquier APS-C de esa densidad o menos). Evaluaciones adicionales
    por tipo de sensor van en SHX[id] = {apsc:{...}, ff:{...}}. */
-const SHFOR={rf100500:"ff"}, SHX={};
+const SHFOR={}, SHX={rf100500:{ff:{rank:1,apC:"f/4.5 a f/11",apE:"f/5.6 a f/11",weak:"500 mm (esquinas)",_srcS:"Canon EOS R y R5 (full frame)"}}};
 function shCtx(x){ const c=CAM(); return c&&c.fmt==="FF"&&x.fmt!=="APS-C"?"ff":"apsc"; }
 function SX(x){ if(!x||x.cat!=="Objetivos") return x; const ctx=shCtx(x), base=SHFOR[x.id]||"apsc", ex=SHX[x.id]||{};
   if(ctx===base) return {...x,_sh:ctx};

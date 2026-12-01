@@ -454,6 +454,9 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .field .plbtn{margin-top:6px;padding:13px 12px}.wxs{margin-top:10px;padding:10px 12px;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:10px;font-size:13.5px;line-height:1.35}.wxs-s{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:8px;font-weight:600;color:var(--accent)}.wxs-s.ok{color:inherit;opacity:.75;font-weight:500}.wxs-n{font-size:12px;opacity:.65;margin:6px 0 0}
 .big .cnt{display:block;font-family:var(--mono);font-size:11px;font-weight:600;opacity:.75;margin-top:2px}
 .radtog{margin:0 0 10px}.radtog svg{width:15px;height:15px}.rgain{padding:4px 14px}.rg{padding:10px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.35}.rg:first-child{border-top:0}.rg b{display:block;font-size:14px;margin-bottom:2px}.rg.ok b{color:#3f7a4a}.rg.warn b{color:var(--accent)}@media (prefers-color-scheme:dark){.rg.ok b{color:#7fbf8a}}
+.rc-head{font-family:var(--serif);font-weight:700;font-size:17px;margin:10px 0 6px}.rcmp{width:100%;display:block;color:var(--ink)}.rcmp .rc-me{fill:var(--accent)}.rcmp .rc-own{fill:color-mix(in srgb,var(--ink) 16%,transparent)}.rcmp .rc-rep{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 3}.rcmp .rc-new{fill:#3f7a4a;opacity:.14}@media (prefers-color-scheme:dark){.rcmp .rc-new{fill:#7fbf8a;opacity:.18}.rc-leg i.rc-new{background:#7fbf8a!important;opacity:.45!important}}.rcmp .rc-grid{stroke:currentColor;opacity:.12;pointer-events:none}.rcmp g{cursor:pointer}.rcmp .rc-tw{fill:#fff}
+.rc-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;opacity:.8;margin:4px 0 10px}.rc-leg span{display:flex;align-items:center;gap:5px}.rc-leg i{width:14px;height:8px;border-radius:4px;display:inline-block}.rc-leg i.rc-me{background:var(--accent)}.rc-leg i.rc-own{background:color-mix(in srgb,var(--ink) 16%,transparent)}.rc-leg i.rc-rep{border:1.4px dashed var(--ink)}.rc-leg i.rc-new{background:#3f7a4a;opacity:.3}
+.rc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 10px}.rc-stats>div{border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px;min-width:0}.rc-stats small{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}.rc-stats b{font-size:15px}.rc-stats b.warn{color:var(--accent)}.rc-stats em{font-style:normal;font-size:11px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc-stats .seal i{width:8px;height:11px}
 .plbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:var(--r);border:var(--bd);background:var(--card);color:var(--ink);font-size:14px;width:100%}.plbtn svg{width:18px;height:18px;flex:none;color:var(--accent)}.plbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lz-card{margin-top:12px}.lz-h{display:flex;align-items:center;gap:10px;justify-content:space-between}.lz-h b{font-family:var(--serif);font-size:18px}.lz-h .meta{font-family:var(--mono);font-size:11.5px}
 .lz-bar{margin:10px 0 4px}.lz-row{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}.lz-row:last-of-type{border-bottom:0}.lz-row i{width:10px;height:10px;border-radius:2px}.lz-row span{flex:1;color:var(--muted)}.lz-row b{font-family:var(--mono);font-weight:600}
@@ -559,7 +562,7 @@ const CATS=["Bolsas","Cámara","Objetivos","Filtros","Soportes","Energía","Alma
 const INV0=[
  {id:"r7",cat:"Cámara",name:"Canon EOS R7",short:"R7",vol:1.5,btype:"LP-E6",ctype:"SD",w:612,cable:1,inside:{lpe6nh:1,sd_armor:2},note:"Se carga por USB-C"},
  {id:"t1770",cat:"Objetivos",name:"Tamron 17-70mm F/2.8 Di III-A VC RXD",short:"17-70",sub:"f/2.8",w:530,thread:67,ap:2.8,vol:1.5,seal:2,radar:1,best:"24 a 35 mm",weak:"70 mm (abierto)",apC:"f/2.8 a f/5.6",apE:"f/4 a f/5.6",rank:2,tip:"De 17 a 50 mm va muy parejo ya a f/2.8. A 70 mm abierto se ablanda: cierra a f/4–f/5.6. A 17 mm oscurece bastante las esquinas.",src:"Fuji 40 MP (X-H2)"},
- {id:"rf100500",cat:"Objetivos",name:"Canon RF 100-500mm F4.5-7.1 L IS USM",short:"100-500",sub:"f/4.5-7.1",w:1370,thread:77,ap:4.5,vol:3,seal:3,radar:1,note:"1.530 g con el collarín de trípode",nosharp:"Solo hay pruebas en full frame (R5, EOS R), que no sirven para la R7. Todas coinciden en que es muy nítido de borde a borde, incluso abierto."},
+ {id:"rf100500",cat:"Objetivos",name:"Canon RF 100-500mm F4.5-7.1 L IS USM",short:"100-500",sub:"f/4.5-7.1",w:1370,thread:77,ap:4.5,vol:3,seal:3,radar:1,note:"1.530 g con el collarín de trípode",best:"100 a 300 mm",weak:"500 mm (difracción)",apC:"f/4.5 a f/8",apE:"f/5.6 a f/8",rank:2,tip:"De 100 a 300 mm, nivel de objetivo fijo ya abierto. Desde 350 mm baja un poco y a 500 mm f/7.1 ya lo limita la difracción: no cierres más. En la R7 usas solo la zona central, la mejor, pero su píxel denso hace que la difracción se note antes.",src:"Full frame (EOS R 30 MP y R5): orientativo, sin prueba en R7"},
  {id:"s1018",cat:"Objetivos",name:"Sigma 10-18mm F2.8 DC DN | Contemporary",short:"10-18",sub:"f/2.8",w:270,thread:67,ap:2.8,vol:1,seal:1,radar:1},
  {id:"s1850",cat:"Objetivos",name:"Sigma 18-50mm F2.8 DC DN | Contemporary",short:"18-50",sub:"f/2.8",w:300,approx:1,thread:55,ap:2.8,vol:1,best:"24 a 30 mm",weak:"18 mm",apC:"f/2.8 a f/5.6",apE:"f/5.6",rank:3,tip:"En sensores de mucha resolución, 35 mm baja un poco de contraste; a 50 mm se recupera.",src:"Fuji 40 MP (X-H2)"},
  {id:"s50120",cat:"Objetivos",name:"Sigma 50-120mm F2.8 DC OS | Contemporary",short:"50-120",sub:"f/2.8",w:390,thread:55,ap:2.8,vol:1,best:"50 a 120 mm",apC:"f/4 a f/5.6",apE:"f/5.6 a f/8",rank:2,tip:"Muy parejo en todo el recorrido. Abierto ya es muy bueno en el centro y a f/4 da un salto.",src:"Fuji 40 MP (X-T5)"},
@@ -786,6 +789,7 @@ function normalize(){
   if(!S.bagMig3){ S.bagMig3=1; [["ul22","Modelo BP09 · mismo tejido y cremalleras que la PB008"],["ul9","Modelo AB02 TAI Outdoor · mismo tejido y cremalleras que la PB008"]].forEach(([k,n])=>{ const x=inv(k); if(x){ x.wp=2; x.note=n; } }); }
   if(!S.coverMig){ S.coverMig=1; const rc=inv("rain_pgy"); if(rc){ rc.name="Funda impermeable Salzmann"; rc.fits=["pgy16","ul22"]; rc.note="Hasta 28 L · reflectante 3M"; } }
   if(!S.bagwpMig){ S.bagwpMig=1; for(const k in BAGWP0){ const x=inv(k); if(x&&x.wp==null) x.wp=BAGWP0[k]; } const rc=inv("rain_pgy"); if(rc&&!rc.fits) rc.fits=["pgy16","ul22"]; }
+  if(!S.sharpMig6){ S.sharpMig6=1; const x=inv("rf100500"), d=INV0.find(i=>i.id==="rf100500"); if(x&&d){ delete x.nosharp; ["best","weak","apC","apE","rank","tip","src"].forEach(k=>{ if(x[k]==null) x[k]=d[k]; }); } }
   if(!S.radarMig2){ S.radarMig2=1; ["t1770","rf100500"].forEach(id=>{ if(!inv(id)){ const x=INV0.find(i=>i.id===id); S.inv.push(JSON.parse(JSON.stringify(x))); } }); }
   if(!S.radarMig){ S.radarMig=1; if(!inv("s1018")){ const x=INV0.find(i=>i.id==="s1018"); const at=S.inv.findIndex(i=>i.id==="s1850"); S.inv.splice(at<0?S.inv.length:at,0,JSON.parse(JSON.stringify(x))); } }
   if(!S.sealMig){ S.sealMig=1; for(const k in SEAL0){ const x=inv(k); if(x&&x.seal==null) x.seal=SEAL0[k]; } }
@@ -1317,6 +1321,48 @@ function radarGain(x){ const out=[]; const own=S.inv.filter(o=>o.cat===x.cat&&!o
     const ndOk=nds.filter(o=>fitVia(x.thread,o.size)!==null);
     out.push([nds.length&&!ndOk.length?"warn":"",`Filtros (rosca ${x.thread} mm)`,ok.length?`Te valen: ${ok.map(o=>o.name).join(", ")}.${nds.length&&!ndOk.length?` Ninguno de tus ND: necesitarías ND de ${x.thread} mm.`:""}`:`Ninguno de tus filtros le vale: necesitarías filtros de ${x.thread} mm.`]); }
   return out; }
+/* Comparación visual: regla de focales + tres datos */
+function radarCompare(x){
+  const apr=o=>{ const m=/f\/([\d.]+)(?:-([\d.]+))?/.exec(o.sub||""); return m?[+m[1],+(m[2]||m[1])]:o.ap?[o.ap,o.ap]:null; };
+  const fz=r=>r?(r[0]===r[1]?"f/"+String(r[0]).replace(".",","):"f/"+String(r[0]).replace(".",",")+"–"+String(r[1]).replace(".",",")):"";
+  const f=focalOf(x); let h="", head="";
+  if(x.cat==="Objetivos"&&f){
+    const own=S.inv.filter(o=>o.cat==="Objetivos"&&!o.radar&&lensGroup(o)!==2).map(o=>({o,f:focalOf(o),a:apr(o)})).filter(z=>z.f);
+    const ov=own.filter(z=>z.f[1]>=f[0]&&z.f[0]<=f[1]).sort((p,q)=>p.f[0]-q.f[0]||q.f[1]-p.f[1]);
+    const isZ=f[0]!==f[1], inside=ov.filter(z=>isZ&&z.f[0]!==z.f[1]&&z.f[0]>=f[0]&&z.f[1]<=f[1]);
+    // tramos nuevos
+    const nw=[]; for(let mm=f[0];mm<=f[1];mm++){ const c=own.some(z=>mm>=z.f[0]&&mm<=z.f[1]); const L=nw[nw.length-1]; if(!c){ if(L&&L.b===mm-1) L.b=mm; else nw.push({a:mm,b:mm}); } }
+    const lo=Math.min(f[0],...ov.map(z=>z.f[0])), hi=Math.max(f[1],...ov.map(z=>z.f[1]));
+    const A=Math.log(lo/1.08), B=Math.log(hi*1.08), L0=4, W=292, X=v=>L0+(Math.log(v)-A)/(B-A)*W;
+    const rowH=24, rows=[{z:{o:x,f,a:apr(x)},me:1},...ov.map(z=>({z}))], H=rows.length*rowH+30;
+    const xa=apr(x);
+    let g=`<svg viewBox="0 0 300 ${H}" class="rcmp" font-family="JetBrains Mono,monospace">`;
+    nw.forEach(n=>{ g+=`<rect x="${X(n.a)}" y="0" width="${Math.max(3,X(n.b)-X(n.a))}" height="${rows.length*rowH}" class="rc-new" data-tip="Focal nueva · ${n.a===n.b?n.a:n.a+"–"+n.b} mm|${Math.round(n.a*1.6)}${n.a===n.b?"":"–"+Math.round(n.b*1.6)} mm equivalentes: ahora no tienes nada ahí."/>`; });
+    rows.forEach((r,i)=>{ const z=r.z, y=i*rowH+4, x1=X(z.f[0]), x2=z.f[0]===z.f[1]?x1+6:X(z.f[1]), w=Math.max(6,x2-x1);
+      const rep=inside.includes(z);
+      let tip; if(r.me) tip=`${x.short} · ${fz(z.a)}|El que te planteas.`;
+      else { const sS=xa&&z.a?2*Math.log2(z.a[0]/xa[0]):0; const d=Math.abs(sS)<0.3?"Misma luminosidad":sS>0?`El ${x.short} es ${String(Math.round(sS*10)/10).replace(".",",")} pasos más luminoso`:`Este es ${String(Math.round(-sS*10)/10).replace(".",",")} pasos más luminoso`; tip=`${z.o.short} · ${fz(z.a)}|${d}.${rep?" Su recorrido queda dentro del "+x.short+": podrías dejarlo en casa.":""}`; }
+      g+=`<g data-tip="${esc(tip)}"><rect x="${x1}" y="${y}" width="${w}" height="16" rx="8" class="${r.me?"rc-me":rep?"rc-rep":"rc-own"}"/>`;
+      const lab=`${z.o.short}  ${fz(z.a)}`, tw=lab.length*5.6+10, inside_=w>tw;
+      g+=`<text x="${inside_?x1+8:Math.min(x2+5,296-tw)}" y="${y+11.5}" font-size="9.5" font-weight="700" class="${inside_&&r.me?"rc-tw":""}" fill="currentColor">${esc(lab)}</text></g>`; });
+    const ticks=[10,14,17,24,35,50,70,100,135,200,300,400,500].filter(v=>v>=lo&&v<=hi), yT=rows.length*rowH+18; let lastX=-99;
+    ticks.forEach(v=>{ const tx=X(v); if(tx-lastX<22) return; lastX=tx; g+=`<line x1="${tx}" x2="${tx}" y1="0" y2="${rows.length*rowH}" class="rc-grid"/><text x="${tx}" y="${yT}" font-size="8.5" text-anchor="middle" fill="currentColor" opacity=".55">${v}</text>`; });
+    g+=`</svg>`;
+    const net=(x.w||0)-inside.reduce((t,z)=>t+(z.o.w||0),0);
+    head=nw.length?`Añade ${nw.map(n=>n.a===n.b?n.a:n.a+"–"+n.b).join(" y ")} mm`:inside.length?`Sustituye al ${inside.map(z=>z.o.short).join(" y al ")}`:`No añade focales`;
+    h+=`<div class="rc-head">${esc(head)}</div>${g}<div class="rc-leg"><span><i class="rc-me"></i>${esc(x.short)}</span><span><i class="rc-own"></i>Tuyos</span>${inside.length?`<span><i class="rc-rep"></i>Podrías dejarlo</span>`:""}${nw.length?`<span><i class="rc-new"></i>Focal nueva</span>`:""}</div>`;
+    // tres datos
+    const best=S.inv.filter(o=>o.cat==="Objetivos"&&!o.radar&&o.seal!=null).sort((a,b)=>b.seal-a.seal)[0];
+    const fs=S.inv.filter(o=>o.cat==="Filtros"&&!o.radar&&o.size&&!o.ring&&!o.mbase), ok=x.thread?fs.filter(o=>fitVia(x.thread,o.size)!==null):[], nds=fs.filter(o=>ndStops(o)>0), ndOk=ok.filter(o=>ndStops(o)>0);
+    const short=n=>n.replace(/\s*\d+$/,"").replace(/Black Mist.*/,"BM");
+    h+=`<div class="rc-stats">
+      <div data-tip="Sellado|${esc(x.seal!=null?SEAL_TXT[x.seal]:"Sin datos")}.${best?` Lo más sellado que tienes: ${esc(best.short||best.name)} (${esc(SEAL_TXT[best.seal].toLowerCase())}).`:""}"><small>Sellado</small><b><span class="seal s${x.seal||0}">${sealDrops(x.seal||0)}</span></b><em>${best?`tu mejor <span class="seal s${best.seal}">${sealDrops(best.seal)}</span>`:""}</em></div>
+      <div data-tip="Peso|${esc(kg(x.w||0))}${x.note?" ("+esc(x.note)+")":""}.${inside.length?` Si dejas en casa el ${esc(inside.map(z=>z.o.short).join(" y el "))}, la bolsa pesa ${esc(kg(Math.abs(net)))} ${net<=0?"menos":"más"}.`:""}"><small>Peso</small><b>+${kg(x.w||0)}</b><em>${inside.length?`${net<=0?"−":"+"}${kg(Math.abs(net))} neto`:`${fmtN(x.vol||1)} hueco${(x.vol||1)>1?"s":""}`}</em></div>
+      <div data-tip="Filtros · rosca ${x.thread||"?"} mm|${ok.length?"Te valen: "+esc(ok.map(o=>o.name).join(", "))+".":"Ninguno de tus filtros le vale."}${nds.length&&!ndOk.length?` Para larga exposición necesitarías ND de ${x.thread} mm.`:""}"><small>Filtros ${x.thread||""}</small><b class="${ok.length?"":"warn"}">${ok.length?ok.length+" te valen":"Ninguno"}</b><em>${ok.length?(ndOk.length?"con ND":"sin ND"):`los tuyos: ${[...new Set(fs.map(o=>o.size))].sort((p,q)=>p-q).join(" y ")}`}</em></div></div>`;
+  } else {
+    h+=radarGain(x).map(([k,t,d])=>`<div class="rg ${k}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("");
+  }
+  return h; }
 function luzPlace(){ if(luz.place==="gps"&&luz.gps) return luz.gps; return placeOf(luz.place)||placeOf("madrid"); }
 function todayIn(tz){ return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }
 const SPEEDS=[1/8000,1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2,1,2,4,8,15,30];
@@ -2000,8 +2046,8 @@ function renderSheet(){
     const x=inv(s.id); if(!x){ closeSheet(); return; } const G=radarGain(x);
     h=`<h3>${esc(x.name)}</h3><p class="note" style="margin-top:-6px">En el radar: aún no lo tienes</p>
     <div class="two"><label class="field">Precio aprox. (€)<input id="r_price" inputmode="numeric" value="${esc(x.price||"")}"></label><label class="field">Nota<input id="r_note" placeholder="Dónde, oferta…" value="${esc(x.rnote||"")}"></label></div>
-    <div class="sec" style="margin-top:14px"><span class="sd">¿Qué gano si lo compro?</span></div>
-    <div class="card rgain">${G.map(([k,t,d])=>`<div class="rg ${k}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")||`<p class="note">Sin datos para comparar.</p>`}</div>
+    <div class="sec" style="margin-top:14px"><span class="sd">Frente a tu equipo</span></div>
+    <div class="card rgain">${radarCompare(x)}</div>
     <div style="display:grid;gap:10px;margin-top:14px">${x.cat==="Objetivos"?`<button class="big sec2" data-act="sharpall">Ver en Óptica</button>`:""}<button class="big sec2" data-act="radaredit">Editar ficha</button><button class="big sec2" data-act="radarown">Ya lo tengo</button><button class="big" data-act="close">Listo</button></div>`;
   }
   if(s.kind==="outmenu"){

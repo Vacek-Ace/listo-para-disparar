@@ -1196,8 +1196,24 @@ const LNOTE={
  rf100400:["Ligero y asequible: no busques detalle extremo.","Full frame y usuarios de R7","Sin prueba en APS-C ni versión Fuji: prueba en full frame y lo que cuentan usuarios de R7."],
  tt35:["Su gracia es el basculado, no la nitidez.","Nikon Zfc (20 MP)","Única prueba disponible, con menos resolución que la R7: en la R7 se notarán más sus defectos."],
  a60:["Macro económico: correcto, sin más.","Fuji X-T2 (24 MP)","Única prueba disponible, con menos resolución que la R7: tómalo con margen."]};
-const rankTip=x=>{ const n=LNOTE[x.id]; return `Nitidez ${RANK_TXT[x.rank].toLowerCase()}|${RANK_LONG[x.rank]}${n?" "+n[0]:""}`; };
-const srcS=x=>(LNOTE[x.id]&&LNOTE[x.id][1])||x.src||"", srcN=x=>(LNOTE[x.id]&&LNOTE[x.id][2])||""; const RANK_COL={1:"#3f7a4f",2:"#6f9a5a",3:"#9a8f35",4:"#b07a2c"};
+const rankTip=x=>{ const n=!x._ap&&x._sh!=="ff"&&LNOTE[x.id]; return `Nitidez ${RANK_TXT[x.rank].toLowerCase()}|${RANK_LONG[x.rank]}${x._ap?" Aproximado a partir de la prueba en full frame.":n?" "+n[0]:""}`; };
+const srcS=x=>(LNOTE[x.id]&&LNOTE[x.id][1])||x.src||"";
+const SRC_AP={ff2aps:"Prueba en full frame. En APS-C solo usas la zona central del objetivo (unos dos tercios de la diagonal): tu centro es su centro y tus esquinas son su zona media, que rinde mejor que sus esquinas.",aps2ff:"Los datos guardados son para APS-C. En full frame valen para el centro del encuadre; las esquinas usan una zona del objetivo que aquí no está medida y suelen ser peores."};
+const srcN=x=>x._ap==="aps2ff"?SRC_AP.aps2ff:x._sh==="ff"?"Prueba directa en full frame: vale tal cual.":(LNOTE[x.id]&&LNOTE[x.id][2])||(x._ap?SRC_AP[x._ap]:"");
+/* Nitidez según la cámara elegida.
+   Los campos de nitidez de cada objetivo (rank, apC, apE, best, weak, tip) son UNA evaluación,
+   válida para el tipo de sensor indicado en SHFOR (por defecto "apsc": medida en un APS-C tan exigente
+   como la R7 o más, y válida para cualquier APS-C de esa densidad o menos). Evaluaciones adicionales
+   por tipo de sensor van en SHX[id] = {apsc:{...}, ff:{...}}. */
+const SHFOR={rf100500:"ff"}, SHX={};
+function shCtx(x){ const c=CAM(); return c&&c.fmt==="FF"&&x.fmt!=="APS-C"?"ff":"apsc"; }
+function SX(x){ if(!x||x.cat!=="Objetivos") return x; const ctx=shCtx(x), base=SHFOR[x.id]||"apsc", ex=SHX[x.id]||{};
+  if(ctx===base) return {...x,_sh:ctx};
+  if(ex[ctx]) return {...x,...ex[ctx],_sh:ctx};
+  if(!x.rank&&!hasSharp(x)) return {...x,_sh:ctx};
+  // no hay prueba para este sensor: la mejor aproximación con lo que hay
+  if(ctx==="apsc") return {...x,_sh:ctx,_ap:"ff2aps"};
+  return {...x,_sh:ctx,_ap:"aps2ff",rank:0,apE:null,weak:null}; } const RANK_COL={1:"#3f7a4f",2:"#6f9a5a",3:"#9a8f35",4:"#b07a2c"};
 const eur=v=>{ const n=Number(String(v).replace(/\./g,"").replace(",",".")); return isFinite(n)&&n>0?String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €":String(v)+" €"; };
 const hasSharp=x=>x&&(x.best||x.weak||x.apC||x.apE||x.tip);
 const rngOf=t=>{ if(!t) return null; const n=(String(t).match(/\d+(?:[.,]\d+)?/g)||[]).map(v=>+v.replace(",",".")); return n.length?[n[0],n[1]??n[0]]:null; };
@@ -1440,7 +1456,7 @@ function lcData(x){ const f=focalOf(x), apr=(()=>{ const m=/f\/([\d.]+)(?:-([\d.
   const pulse=spOf(f[1]*CROP()*2/Math.pow(2,st[st.length-1])); const dm=x.dim||LDIM[x.id];
   const fs=S.inv.filter(o=>o.cat==="Filtros"&&!o.radar&&o.size&&!o.ring&&!o.mbase), ok=x.thread?fs.filter(o=>fitVia(x.thread,o.size)!==null):[];
   return {f,apr,lensIS,st,pulse,len:dm?dm[1]:null,ok,nd:ok.filter(o=>ndStops(o)>0).length,ctl:(CTL[x.id]||[]).filter(c=>c[0]!=="no").length,mf:/manual/i.test(x.sub||"")}; }
-function vLcmp(emb){ const ids=(emb||view.lc||[]).filter(id=>inv(id)); if(!emb) view.lc=ids; const L=ids.map(inv), D=L.map(lcData);
+function vLcmp(emb){ const ids=(emb||view.lc||[]).filter(id=>inv(id)); if(!emb) view.lc=ids; const L=ids.map(id=>SX(inv(id))), D=L.map(lcData);
   const nmH=x=>esc(nm(x)).split(" ").map(w=>`<span class="nb">${w}</span>`).join(" ");
   const nm=x=>{ const br=(x.name||"").split(/\s/)[0]; return br&&!(x.short||"").includes(br)?br+" "+x.short:(x.short||x.name); };
   const fz=v=>"f/"+String(v).replace(".",","), apT=r=>r?(r[0]===r[1]?fz(r[0]):fz(r[0])+"–"+String(r[1]).replace(".",",")):"—";
@@ -1466,7 +1482,7 @@ function vLcmp(emb){ const ids=(emb||view.lc||[]).filter(id=>inv(id)); if(!emb) 
     const lens=(i,up)=>{ const x=L[i];
       return lensFig(x,{k,W,x0:30,up,cota:1,hot:hot[i],c:LCCOL[i]}); };
     const name=i=>{ const x=L[i], d=D[i]; return `<div class="lc-vn"><b style="color:${LCCOL[i]}">${esc(nm(x))}</b><span>${apT(d.apr)}</span></div>`; };
-    const facts=i=>{ const x=L[i]; return `<div class="op-facts lc-facts"><div><b>${kg(x.w||0)}</b><small>Peso</small></div><div${x.seal!=null?` data-tip="${esc(SEAL_TXT[x.seal||0])}|${esc(SEAL_LONG[x.seal||0])}"`:""}><span class="seal s${x.seal||0}">${sealDrops(x.seal||0)}</span><small>${esc(SEAL_SHORT[x.seal||0])}</small></div>${x.rank?`<div data-tip="${esc(rankTip(x))}"><span class="sw-rk op-rk" style="--c:${RANK_COL[x.rank]}"><i class="bars">${[4,3,2,1].map(n=>`<i class="${x.rank<=n?"on":""}"></i>`).join("")}</i></span><small>Nitidez ${esc(RANK_TXT[x.rank].toLowerCase())}</small></div>`:`<div><span>—</span><small>Sin pruebas</small></div>`}</div>`; };
+    const facts=i=>{ const x=L[i]; return `<div class="op-facts lc-facts"><div><b>${kg(x.w||0)}</b><small>Peso</small></div><div${x.seal!=null?` data-tip="${esc(SEAL_TXT[x.seal||0])}|${esc(SEAL_LONG[x.seal||0])}"`:""}><span class="seal s${x.seal||0}">${sealDrops(x.seal||0)}</span><small>${esc(SEAL_SHORT[x.seal||0])}</small></div>${x.rank?`<div data-tip="${esc(rankTip(x))}"><span class="sw-rk op-rk" style="--c:${RANK_COL[x.rank]}"><i class="bars">${[4,3,2,1].map(n=>`<i class="${x.rank<=n?"on":""}"></i>`).join("")}</i></span><small>Nitidez ${esc(RANK_TXT[x.rank].toLowerCase())}</small></div>`:`<div${x._ap==="aps2ff"?` data-tip="Sin nota en full frame|${esc(SRC_AP.aps2ff)}"`:""}><span>—</span><small>${x._ap==="aps2ff"?"Solo centro":"Sin pruebas"}</small></div>`}</div>`; };
     const bar=(i,yy)=>{ const d=D[i], f1=FX(d.f[0]), f2=d.f[0]===d.f[1]?f1+6:FX(d.f[1]), w=Math.max(6,f2-f1), lab=fT(d)+" mm", tw=lab.length*5.6+8, inn=w>tw+4;
       return `<rect x="${x0}" y="${yy+3}" width="${W-x0-6}" height="4" rx="2" class="ax"/><rect x="${f1}" y="${yy}" width="${w}" height="10" rx="5" style="fill:${LCCOL[i]}"${tip(nm(L[i]),`${lab} · ${apT(d.apr)} · equivale a ${d.f[0]===d.f[1]?Math.round(d.f[0]*CROP()):Math.round(d.f[0]*CROP())+"–"+Math.round(d.f[1]*CROP())} mm`)}/><text x="${inn?f1+w/2:(f2+4+tw<W?f2+4:f1-4)}" y="${yy+8}" text-anchor="${inn?"middle":(f2+4+tw<W?"start":"end")}" class="fl" style="fill:${inn?"#fff":LCCOL[i]}">${lab}</text>`; };
     // centro: barra del primero, eje, barras del resto
@@ -2163,7 +2179,7 @@ function physCard(x,head,o){ o=o||{}; const d=x.dim||LDIM[x.id], W=300, k=o.k||0
     fb=`<svg viewBox="0 0 ${W} 26" class="lc-fb op-fb${un?" un":""}" style="--fc:${o.c||"var(--accent)"}"${fac>1?` data-act="univ" role="button" aria-label="Ver ${un?"focal real":"paso universal"}"`:""}><rect x="12" y="5" width="${W-18}" height="4" rx="2" class="ax"/><rect x="${f1}" y="2" width="${w}" height="10" rx="5" class="fbar"/><text x="${inn?f1+w/2:(f2+4+tw<W?f2+4:f1-4)}" y="10" text-anchor="${inn?"middle":(f2+4+tw<W?"start":"end")}" class="fl ${inn?"in":""}">${lab}</text>`;
     (o.fr?[10,12,14,16,18,20,24,28,35,40,50,60,70,85,100,120,135,150,200,250,300,400,500,600,800].filter(v=>v>=Math.exp(A)*1.02&&v<=Math.exp(B)/1.02):[10,16,24,35,50,85,135,200,300,500].concat(S.ui.univ?[800]:[])).reduce((last,v)=>{ const tx=FX(v); if(tx-last<20) return last; fb+=`<text x="${tx}" y="23" text-anchor="middle" class="tk">${v}</text>`; return tx; },-99);
     fb+=`</svg>`; }
-  const facts=`<div class="op-facts${mir?" mir":""}"><div><b>${kg(x.w||0)}</b><small>Peso</small></div>${x.seal!=null?`<div data-tip="${esc(SEAL_TXT[x.seal])}|${esc(SEAL_LONG[x.seal])}"><span class="seal s${x.seal}">${sealDrops(x.seal)}</span><small>${esc(SEAL_SHORT[x.seal])}</small></div>`:""}${x.rank?`<div data-tip="${esc(rankTip(x))}"><span class="sw-rk op-rk" style="--c:${RANK_COL[x.rank]}"><i class="bars">${[4,3,2,1].map(n=>`<i class="${x.rank<=n?"on":""}"></i>`).join("")}</i></span><small>Nitidez ${esc(RANK_TXT[x.rank].toLowerCase())}</small></div>`:`<div><span>—</span><small>Sin pruebas</small></div>`}</div>`;
+  const facts=`<div class="op-facts${mir?" mir":""}"><div><b>${kg(x.w||0)}</b><small>Peso</small></div>${x.seal!=null?`<div data-tip="${esc(SEAL_TXT[x.seal])}|${esc(SEAL_LONG[x.seal])}"><span class="seal s${x.seal}">${sealDrops(x.seal)}</span><small>${esc(SEAL_SHORT[x.seal])}</small></div>`:""}${x.rank?`<div data-tip="${esc(rankTip(x))}"><span class="sw-rk op-rk" style="--c:${RANK_COL[x.rank]}"><i class="bars">${[4,3,2,1].map(n=>`<i class="${x.rank<=n?"on":""}"></i>`).join("")}</i></span><small>Nitidez ${esc(RANK_TXT[x.rank].toLowerCase())}</small></div>`:`<div${x._ap==="aps2ff"?` data-tip="Sin nota en full frame|${esc(SRC_AP.aps2ff)}"`:""}><span>—</span><small>${x._ap==="aps2ff"?"Solo centro":"Sin pruebas"}</small></div>`}</div>`;
   const body=mir?facts+fb+row+hd:hd+row+fb+facts;
   return o.bare?`<div class="op-phys${mir?" mir":""}">${body}</div>`:`<div class="card lz-card op-phys">${body}</div>`; }
 function ctlIco(k){
@@ -2182,7 +2198,7 @@ function ctlCard(L){ const xs=CTL[L.id]; if(!xs) return "";
   const yes=xs.filter(c=>c[0]!=="no"), no=xs.filter(c=>c[0]==="no");
   const b=(c,i,arr)=>`<button class="${c[0]==="no"?"no":""}${arr.length%2&&i===arr.length-1?" wide":""}" data-tip="${esc(c[1])}|${esc(c[2])}">${ctlIco(c[0])}<span>${esc(c[1])}</span></button>`;
   return `<div class="card lz-card"><div class="lz-h"><b>Mandos</b><span class="meta">${yes.length} en el objetivo</span></div><div class="ctl">${yes.map(b).join("")}</div>${no.length?`<div class="ctl">${no.map(b).join("")}</div>`:""}</div>`; }
-function vOpt(){ const lenses=optLenses(); const L=optSel();
+function vOpt(){ const lenses=optLenses(); const L=SX(optSel());
   setTimeout(()=>{ const sc=document.getElementById("doflens"); if(!sc) return; if(luz.dofScroll!=null){ sc.scrollLeft=luz.dofScroll; } else { const on=sc.querySelector(".on"); if(on) sc.scrollLeft=Math.max(0,on.offsetLeft-sc.clientWidth/2+on.clientWidth/2); } sc.onscroll=()=>{ luz.dofScroll=sc.scrollLeft; }; },0);
   const cam=CAM(); let h=bar("Óptica","",view.optFrom?`<button class="ib" data-act="optback" aria-label="Volver a la mochila">${svg("back",2.4)}</button>`:"");
   const cmp=view.cmp&&view.cmp.length>1?view.cmp:null;

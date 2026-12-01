@@ -739,7 +739,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.2.7";
+const APPV="1.2.8";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1729,7 +1729,7 @@ function whlBind(){ document.querySelectorAll("[data-wheel]").forEach(sc=>{ cons
   sc.onscroll=()=>{ const i=Math.max(0,Math.min(W.vals.length-1,Math.round(sc.scrollLeft/iw))); if(i!==cur){ cur=i; const el=document.getElementById("whv-"+key); if(el) el.textContent=W.fmt(W.vals[i]); try{ navigator.vibrate&&navigator.vibrate(4); }catch(e){} }
     clearTimeout(t); t=setTimeout(()=>{ if(i===+sc.dataset.i) return; W.set(W.vals[cur]); view.keepScroll=true; render(); },160); }; }); }
 function dofCard(noCar){ const lenses=S.inv.filter(x=>x.cat==="Objetivos"&&focalOf(x)).sort((a,b)=>lensGroup(a)-lensGroup(b)||focalOf(a)[0]-focalOf(b)[0]||focalOf(a)[1]-focalOf(b)[1]); if(!lenses.length) return "";
-  setTimeout(whlBind,0); setTimeout(()=>{ const sc=document.getElementById("doflens"); if(!sc) return; if(luz.dofScroll!=null){ sc.scrollLeft=luz.dofScroll; } else { const on=sc.querySelector(".on"); if(on) sc.scrollLeft=Math.max(0,on.offsetLeft-sc.clientWidth/2+on.clientWidth/2); } sc.onscroll=()=>{ luz.dofScroll=sc.scrollLeft; }; },0);
+  requestAnimationFrame(whlBind); requestAnimationFrame(()=>{ const sc=document.getElementById("doflens"); if(!sc) return; if(luz.dofScroll!=null){ sc.scrollLeft=luz.dofScroll; } else { const on=sc.querySelector(".on"); if(on) sc.scrollLeft=Math.max(0,on.offsetLeft-sc.clientWidth/2+on.clientWidth/2); } sc.onscroll=()=>{ luz.dofScroll=sc.scrollLeft; }; },0);
   const D=luz.dof||(luz.dof={}); let L=lenses.find(x=>x.id===D.lens)||lenses.find(x=>x.id==="s1850")||lenses[0]; D.lens=L.id; const fr=focalOf(L);
   if(D.f==null||D.f<fr[0]||D.f>fr[1]) D.f=fr[0];
   // apertura máxima y mínima según la focal (zooms de apertura variable), y distancia mínima de enfoque según la focal

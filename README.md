@@ -6,7 +6,7 @@ App web instalable (PWA) para preparar el equipo fotográfico de cada viaje con 
 
 1. Sube el contenido de esta carpeta a la raíz de un repositorio público (por ejemplo, `listo-para-disparar`).
 2. En el repositorio: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, rama `main`, carpeta `/ (root)`. Guarda.
-3. En un par de minutos estará en `https://<tu-usuario>.github.io/listo-para-disparar/`.
+3. En un par de minutos estará en `https://vacek-ace.github.io/listo-para-disparar/`.
 
 ## Instalar en el móvil
 
@@ -21,4 +21,4 @@ Sustituye los archivos por la versión nueva y sube los cambios. La app se actua
 
 ## Licencia
 
-© 2026 Víctor Aceña Gil. Todos los derechos reservados. Consulta [LICENSE](LICENSE). Las tipografías tienen su propia licencia libre (SIL OFL 1.1, en `fonts/OFL.txt`).
+© 2026 Víctor Aceña Gil ([@Vacek-Ace](https://github.com/Vacek-Ace)). Todos los derechos reservados. Consulta [LICENSE](LICENSE). Las tipografías tienen su propia licencia libre (SIL OFL 1.1, en `fonts/OFL.txt`).

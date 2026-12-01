@@ -734,7 +734,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.1.4";
+const APPV="1.1.6";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1948,14 +1948,15 @@ function compassStart(){ const h=e=>{ let hd=e.webkitCompassHeading!=null?e.webk
 const tid={};
 function tideData(pl,date){ if(!pl) return null; const k=`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${date}`; if(tid[k]) return tid[k]; tid[k]={st:"loading"};
   const end=addDays(date,1);
-  fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${pl.lat}&longitude=${pl.lon}&hourly=sea_level_height_msl&timezone=auto&start_date=${date}&end_date=${end}`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
+  fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${pl.lat}&longitude=${pl.lon}&hourly=sea_level_height_msl&cell_selection=sea&timezone=auto&start_date=${date}&end_date=${end}`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
+      if(j.latitude!=null&&kmBetween(pl,{lat:j.latitude,lon:j.longitude})>12) return tid[k]={st:"none"};
       const T=j.hourly.time, V=j.hourly.sea_level_height_msl; if(!V||V.filter(v=>v!=null).length<12) return tid[k]={st:"none"};
       const vs=V.filter(v=>v!=null); if(Math.max(...vs)-Math.min(...vs)<0.4) return tid[k]={st:"none"};
       const ex=[]; for(let i=1;i<V.length-1;i++){ const a=V[i-1],b=V[i],c=V[i+1]; if(a==null||b==null||c==null) continue; if((b>=a&&b>c)||(b<=a&&b<c)){ const den=a-2*b+c, off=den?0.5*(a-c)/den:0, hv=b-0.25*(a-c)*off; ex.push({t:T[i],off,v:hv,hi:b>=a&&b>c}); } }
       tid[k]={st:"ok",ex,utc:j.utc_offset_seconds||0}; }).catch(()=>{ tid[k]={st:"err"}; }).then(()=>{ clearTimeout(tideData.t); tideData.t=setTimeout(()=>{ if(["luz","trip"].includes(view.screen)){ view.keepScroll=true; render(); } },150); });
   return tid[k]; }
 function tideList(pl,date){ const D=tideData(pl,date); if(!D||D.st!=="ok") return D; const items=D.ex.filter(e=>e.t.slice(0,10)===date).map(e=>{ const [hh,mm]=e.t.slice(11,16).split(":").map(Number); let mins=hh*60+mm+Math.round(e.off*60); mins=(mins+1440)%1440; return {hi:e.hi,hm:String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0"),v:e.v}; }); return {st:"ok",items}; }
-function tideCard(pl,date){ const D=tideList(pl,date); if(!D||D.st!=="ok"||!D.items.length) return "";
+function tideCard(pl,date){ const D=tideList(pl,date); if(D&&D.st==="err") return `<div class="card lz-card tides"><div class="lz-h"><b>Mareas</b></div><p class="wxs-n" style="margin-top:0">No he podido consultar las mareas. Hace falta conexión; vuelve a intentarlo en un rato.</p></div>`; if(!D||D.st!=="ok"||!D.items.length) return "";
   const hi=D.items.filter(x=>x.hi), lo=D.items.filter(x=>!x.hi), f=x=>`<b>${x.hm}</b>`;
   return `<div class="card lz-card tides"><div class="lz-h"><b>Mareas<button class="nfo" data-tip="Mareas|Modelo de Open-Meteo para ese punto de la costa. Puede diferir unos minutos de las tablas del puerto; para algo crítico, confírmalo allí.">i</button></b></div><div class="td-r"><span>Pleamar</span><div class="td-v">${hi.map(x=>`<div>${f(x)}</div>`).join("")}</div></div><div class="td-r"><span>Bajamar</span><div class="td-v">${lo.map(x=>`<div>${f(x)}</div>`).join("")}</div></div></div>`; }
 /* ===== Noche y estrellas ===== */

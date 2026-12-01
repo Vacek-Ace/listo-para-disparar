@@ -734,7 +734,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.1.6";
+const APPV="1.1.7";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1895,7 +1895,7 @@ function autonomyCard(c,days,cold){ const A=autonomy(c,days,cold); if(!A.gb&&!A.
 function vLuz(){
   const pl=luzPlace(); if(!luz.date) luz.date=todayIn(pl.tz);
   const L=dayLight(luz.date,pl), mo=moonOf(L.m0+12*36e5);
-  let h=bar("Luz",`${pl.name} · ${new Date(luz.date+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}`,view.luzFrom?`<button class="ib" data-act="luzback" aria-label="Volver al viaje">${svg("back",2.4)}</button>`:"");
+  let h=bar("Escena",`${pl.name} · ${new Date(luz.date+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}`,view.luzFrom?`<button class="ib" data-act="luzback" aria-label="Volver al viaje">${svg("back",2.4)}</button>`:"");
   /* accesos rápidos: viajes en curso o próximos (y sus otros lugares), luego los últimos lugares buscados; máximo 8, en una fila */
   const qk=[], seen=new Set([pl.id]), addQ=(id,lab,date,tid)=>{ if(!id||seen.has(id)||!placeOf(id)||qk.length>=8) return; seen.add(id); qk.push({id,lab,date,tid}); };
   S.trips.filter(t=>t.place&&placeOf(t.place)&&t.start&&addDays(t.start,(t.days||1)-1)>=todayIn(placeOf(t.place).tz)).sort((a,b)=>a.start<b.start?-1:1)
@@ -2418,7 +2418,7 @@ function vInv(){
 }
 
 function navTabs(active){
-  return `<div class="tabs">${[["bag","nav_bag","Mochila"],["home","nav_trips","Viajes"],["luz","sun","Luz"],["sweet","target","Óptica"],["inv","nav_gear","Equipo"]].map(([k,i,n])=>`<button class="${active===k?"on":""}" data-nav="${k}">${svg(i,2)}${n}</button>`).join("")}</div>`;
+  return `<div class="tabs">${[["bag","nav_bag","Mochila"],["home","nav_trips","Viajes"],["luz","sun","Escena"],["sweet","target","Óptica"],["inv","nav_gear","Equipo"]].map(([k,i,n])=>`<button class="${active===k?"on":""}" data-nav="${k}">${svg(i,2)}${n}</button>`).join("")}</div>`;
 }
 /* ================= Hojas ================= */
 const sheetEl=document.getElementById("sheet");

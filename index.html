@@ -817,7 +817,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.56";
+const APPV="1.3.57";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -3433,11 +3433,11 @@ let stickCmp=false, dockHide=false, miniHide=false, miniLock=0, lastY=0, upAcc=0
 window.addEventListener("scroll",()=>{ const y=Math.max(0,window.scrollY), now=performance.now(), dy=y-lastY; lastY=y;
   const atEnd=y+window.innerHeight>=document.documentElement.scrollHeight-20;
   const st=document.querySelector(".stick"), canMini=!!(st&&view.screen==="outing"&&!mw&&view.step>0&&PAGES[view.step]&&PAGES[view.step].k!=="res");
-  if(y<30){ dockHide=false; upAcc=0; downAcc=0; }
-  else if(dy>0){ downAcc+=dy; upAcc=0; if(downAcc>30) dockHide=true;
-    if(canMini&&!miniHide&&y>80&&downAcc>30&&document.documentElement.scrollHeight-window.innerHeight>140){ miniHide=true; miniLock=now+260; } }
-  else if(dy<0&&!atEnd){ upAcc+=-dy; downAcc=0; if(upAcc>220) dockHide=false; }
-  if(canMini&&miniHide&&now>miniLock&&(y<=8||(dy<0&&!atEnd&&upAcc>260))) miniHide=false;
+  if(y<=12){ dockHide=false; upAcc=0; downAcc=0; }
+  else if(dy>0){ downAcc+=dy; upAcc=0; if(downAcc>25) dockHide=true;
+    if(canMini&&!miniHide&&y>80&&downAcc>25&&document.documentElement.scrollHeight-window.innerHeight>140){ miniHide=true; miniLock=now+260; } }
+  else if(dy<0&&!atEnd){ upAcc+=-dy; downAcc=0; if(upAcc>520) dockHide=false; }
+  if(canMini&&miniHide&&now>miniLock&&(y<=8||(dy<0&&!atEnd&&upAcc>520))) miniHide=false;
   if(!canMini) miniHide=false;
   if(st) st.classList.toggle("hide-mini",miniHide);
   const dk=document.querySelector(".dock"); if(dk) dk.classList.toggle("hide",dockHide); },{passive:true});

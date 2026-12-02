@@ -1,7 +1,8 @@
 import json, base64
 from playwright.sync_api import sync_playwright
 import os, pathlib, tempfile
-APP = pathlib.Path(os.environ.get("LPD_APP", pathlib.Path(__file__).resolve().parent.parent / "index.html")).resolve().as_uri()
+APP_PATH = pathlib.Path(os.environ.get("LPD_APP", pathlib.Path(__file__).resolve().parent.parent / "index.html")).resolve()
+APP = APP_PATH.as_uri()
 OUT = os.environ.get("LPD_OUT", tempfile.gettempdir())
 R=[]
 def ok(n,c,x=""): R.append(("OK " if c else "FAIL")+" "+n+(" · "+str(x) if not c else ""))
@@ -59,6 +60,24 @@ with sync_playwright() as p:
      dlySave('43.20,-4.85',{[t]:{lo:3,hi:9,pp:60}}); const D=placeDaily('gx',t,1);
      const k='43.20,-4.85|'+t; tidSave(k,{st:'ok',ex:[],T:[],V:[],utc:0}); const M=tideData(pl,t); return [D&&D.st, M&&M.st]; })()""")
   ok("lo guardado sale al momento", r==["ok","ok"], r)
+  # ayuda: Atrás y Escape la cierran
+  pg.goto(APP); pg.wait_for_timeout(600); pg.evaluate("go('home')"); W()
+  pg.evaluate("openHelp()"); W(); scr=pg.evaluate("view.screen"); pg.go_back(); W()
+  ok("Atrás cierra la ayuda", not pg.evaluate("document.getElementById('help').classList.contains('open')") and pg.evaluate("view.screen")==scr)
+  pg.evaluate("openHelp()"); W(); pg.keyboard.press("Escape"); W(); ok("Escape cierra la ayuda", not pg.evaluate("document.getElementById('help').classList.contains('open')"))
+  pg.evaluate("openSheet({kind:'exptxt'})"); W(); pg.keyboard.press("Escape"); W(); ok("Escape cierra la hoja", not pg.evaluate("!!sheetState"))
+  # la mochila reciente se mantiene al recargar; la vieja empieza vacía
+  pg.evaluate("go('outing',{quick:1,step:1}); S.quick.items={r7:1,s30:1}; S.quick.loaded={r7:1}; persist()"); pg.reload(); pg.wait_for_timeout(700)
+  ok("mochila reciente se mantiene", pg.evaluate("!!S.quick.items.s30 && !!S.quick.loaded.r7"), pg.evaluate("JSON.stringify(S.quick.items)"))
+  pg.evaluate("S.quick.mt=Date.now()-13*3600e3; localStorage.setItem('equipoR7v2',JSON.stringify(S))"); pg.reload(); pg.wait_for_timeout(700)
+  ok("mochila vieja empieza vacía", pg.evaluate("!Object.keys(S.quick.items).length && !!S.lastQuick && !!S.lastQuick.items.s30"))
+  # deslizar el carrusel de plantillas no cambia de pestaña
+  pg.evaluate("go('outing',{quick:1,step:0})"); W()
+  st0=pg.evaluate("view.step"); has=pg.evaluate("!!document.querySelector('.tcar')")
+  if has:
+    pg.evaluate("""(()=>{ const el=document.querySelector('.tcar .tcard')||document.querySelector('.tcar'); const r=el.getBoundingClientRect(); const mk=(t,x)=>new TouchEvent(t,{bubbles:true,touches:t==='touchend'?[]:[new Touch({identifier:1,target:el,clientX:x,clientY:r.top+10})],changedTouches:[new Touch({identifier:1,target:el,clientX:x,clientY:r.top+10})]}); el.dispatchEvent(mk('touchstart',r.left+250)); el.dispatchEvent(mk('touchmove',r.left+40)); el.dispatchEvent(mk('touchend',r.left+40)); })()"""); W()
+    ok("deslizar plantillas no cambia de pestaña", pg.evaluate("view.step")==st0, pg.evaluate("view.step"))
+  ok("refresco de Hoy usa .tipop.on", 'querySelector(".tipop.on")' in APP_PATH.read_text(encoding="utf-8"))
   ok("sin errores", not errs, errs)
   print("\n".join(R))
   import sys; sys.exit(1 if any(r.startswith('FAIL') for r in R) else 0)

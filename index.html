@@ -29,7 +29,7 @@
   --warn:#fb923c; --warn-soft:#3a2416; --ok:#4ade80; --ok-soft:#14301f; --danger:#fb7185; --sh:none; --sh2:none;}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Plus Jakarta Sans",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;transition:transform .12s ease,box-shadow .2s,background .2s,border-color .2s}
 button:active{transform:scale(.97)}
@@ -810,7 +810,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.50";
+const APPV="1.3.51";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1000,6 +1000,7 @@ function normalize(){
 /* ================= Guardado ================= */
 let booted=false; let docRef=null, saving=false, dirty=false, timer=null, syncMode="local";
 function persist(){
+  if(S&&S.quick){ const sg=JSON.stringify([S.quick.items,S.quick.bag,S.quick.loaded]); if(sg!==S.quick._sg){ S.quick._sg=sg; S.quick.mt=Date.now(); } }
   try{ localStorage.setItem("equipoR7v2",JSON.stringify(S)); }catch(e){}
   if(!docRef) return; dirty=true; clearTimeout(timer); timer=setTimeout(flush,700);
 }
@@ -2759,11 +2760,6 @@ function vOuting(){
       if(mb.length) h+=sub("Anillos base magnéticos","ring","#14b8a6")+chipsFor(mb,o.items);
       if(rg.length) h+=sub("Aros adaptadores","ring","#0f766e")+chipsFor(rg,o.items);
       if(cases.length) h+=sub("Estuches","caseI",CATCOL["Varios"])+chipsFor(cases,o.items);
-    } else if(P.k==="ene"){
-      const xs=S.inv.filter(x=>(x.cat==="Energía"||x.cat==="Almacenamiento")&&!x.bat&&!x.card&&x.id!=="lector"&&!(x.holds&&x.holds.sd));
-      const en=xs.filter(x=>x.cat==="Energía"), al=xs.filter(x=>x.cat==="Almacenamiento");
-      if(en.length) h+=`<div class="sec"><span class="sd"><span class="dotc" style="--c:${CATCOL["Energía"]}">${svg("plug",2.1)}</span>Carga</span></div>`+chipsFor(en,o.items);
-      if(al.length) h+=`<div class="sec"><span class="sd"><span class="dotc" style="--c:${CATCOL["Almacenamiento"]}">${svg("drive",2.1)}</span>Copias</span></div>`+chipsFor(al,o.items);
     } else
     h+=chipEditor(o.items,["Objetivos"],"pg",mounted&&mounted.id).replace(/^<div class="sec"[^>]*>.*?<\/div>/,"");
     if(P.k==="obj") h+=covCard(o.items)+`<button class="sweetbtn" data-act="sharp"><span class="e">🎯</span><span><b>Óptica</b><small>Nitidez, enfoque y ND de cada objetivo</small></span><span class="ch">›</span></button>`;
@@ -2835,18 +2831,6 @@ function vCmp(){
   return h+`</div>`;
 }
 let sweetMine=false;
-function vSweet(){
-  const all=S.inv.filter(x=>x.cat==="Objetivos"&&hasSharp(x)).sort((a,b)=>((focalOf(a)||[999])[0])-((focalOf(b)||[999])[0]));
-  const mine=new Set(Object.keys(S.quick.items||{}));
-  const ls=sweetMine?all.filter(x=>mine.has(x.id)):all;
-  let h=bar("Punto dulce","Dónde rinde cada objetivo en la R7");
-  h+=`<div class="pad">
-  <div class="seg" style="margin-top:14px"><button class="${sweetMine?"":"on"}" data-act="swall">Todos</button><button class="${sweetMine?"on":""}" data-act="swmine">En mi mochila</button></div><p class="note" style="margin:10px 2px 0">Toca cualquier barra para ver qué significa.</p>
-  <div class="jump">${ls.map(x=>`<button data-jump="${esc(x.id)}">${esc(x.short)}</button>`).join("")}</div>`;
-  h+=ls.length?ls.map(x=>`<div id="sw-${esc(x.id)}">${sweetCard(x)}</div>`).join(""):`<p class="note">No llevas objetivos en la mochila.</p>`;
-  h+=`<div class="sec"><span class="sd">Reglas de oro</span></div><div class="rgrid">${RULE_CARDS.map(([e,t,d],i)=>`<div style="--h:${[150,95,55,0,30,210,265,45][i%8]}"><span>${e}</span><b>${esc(t)}</b><small>${esc(d)}</small></div>`).join("")}</div></div>`;
-  return h+`<div class="dock"><div class="in">${navTabs("sweet")}</div></div>`;
-}
 /* Mandos físicos de cada objetivo (versión Canon RF) */
 const CTL={
  s1740:[["zoom","Anillo de zoom","Gira en el mismo sentido que los Canon."],["focus","Anillo de enfoque","Electrónico. Con el selector en AF puedes retocar a mano tras enfocar (AF+MF)."],["ctrl","Anillo de control","En la versión RF sustituye al anillo de diafragmas. Asígnale apertura, ISO o compensación en «Personalizar diales» de la R7."],["sw","Selector AF / MF","Cambia el modo de enfoque sin entrar en el menú."],["btn","2 botones AFL","Uno arriba y otro a un lado. Configurables desde la R7: bloqueo de AF, AF ojo o lo que quieras."]],
@@ -2985,7 +2969,7 @@ function navTabs(active){
 }
 /* ================= Hojas ================= */
 const sheetEl=document.getElementById("sheet");
-let navStack=[], popSkip=0, sheetH=false, drawerH=false, spareH=false;
+let navStack=[], popSkip=0, sheetH=false, drawerH=false, helpH=false, spareH=false;
 function navPush(){ if(spareH){ spareH=false; return; } try{ history.pushState({lpd:Date.now()},""); }catch(e){} }
 function dropH(){ spareH=true; setTimeout(()=>{ if(spareH){ spareH=false; popSkip++; try{ history.back(); }catch(e){ popSkip--; } } },0); }
 function openSheet(s){ if(!sheetH){ navPush(); sheetH=true; } sheetState=s; renderSheet(); }
@@ -3150,6 +3134,7 @@ function lpdUpd(loud){ if(APPV==="dev"||!navigator.onLine){ if(loud) toast(navig
   fetch("./?upd="+Date.now(),{cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.text(); }).then(t=>{ const m=t.match(/const APPV="([^"]+)"/); if(!m) throw 0;
     if(m[1]===APPV){ if(loud) toast("Ya tienes la última versión"); return; }
     let tried=""; try{ tried=sessionStorage.getItem("lpdUpd")||""; sessionStorage.setItem("lpdUpd",m[1]); }catch(e){} if(!loud&&tried===m[1]) return;
+    const ae=document.activeElement; if(!loud&&(sheetState||(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))||(document.getElementById("help")||{}).classList?.contains("open"))){ try{ sessionStorage.removeItem("lpdUpd"); }catch(e){} return; }
     toast("Actualizando a la "+m[1]+"…"); const fin=()=>location.reload();
     const clr=()=>window.caches?caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))):Promise.resolve();
     const reg=navigator.serviceWorker?navigator.serviceWorker.getRegistration():Promise.resolve(null);
@@ -3201,8 +3186,9 @@ function helpHtml(){ const H=HELP[helpKey()]||HELP.home;
   return `<div class="dw-bg" data-hp="close"></div><nav class="dw-p hp-p" role="dialog" aria-label="Cómo funciona"><div class="dw-h"><span><small class="hp-k">Cómo funciona</small><b>${H.t}</b></span><button class="ib" data-hp="close" aria-label="Cerrar">${svg("x",2.4)}</button></div>
   <p class="hp-i">${H.i}</p>${H.c.map(([a,b])=>`<div class="hp-c"><b>${a}</b><p>${b}</p></div>`).join("")}
   <div class="dw-l">De dónde salen los datos</div>${H.d.map(([a,b])=>`<p class="hp-d"><b>${a}.</b> ${b}</p>`).join("")}</nav>`; }
-function openHelp(){ let d=document.getElementById("help"); if(!d){ d=document.createElement("div"); d.id="help"; document.body.appendChild(d); d.addEventListener("click",e=>{ if(e.target.closest('[data-hp="close"]')) d.classList.remove("open"); }); }
-  d.innerHTML=helpHtml(); requestAnimationFrame(()=>d.classList.add("open")); }
+function openHelp(){ let d=document.getElementById("help"); if(!d){ d=document.createElement("div"); d.id="help"; document.body.appendChild(d); d.addEventListener("click",e=>{ if(e.target.closest('[data-hp="close"]')) closeHelp(); }); }
+  if(!helpH){ navPush(); helpH=true; } d.innerHTML=helpHtml(); requestAnimationFrame(()=>d.classList.add("open")); }
+function closeHelp(fromPop){ const d=document.getElementById("help"); if(d) d.classList.remove("open"); if(helpH){ helpH=false; if(!fromPop) dropH(); } }
 function openDrawer(){ if(!drawerH){ navPush(); drawerH=true; } let d=document.getElementById("drawer"); if(!d){ d=document.createElement("div"); d.id="drawer"; document.body.appendChild(d);
     d.addEventListener("click",e=>{ const b=e.target.closest("[data-dw]"); if(!b) return; const k=b.dataset.dw;
       if(k==="close") return closeDrawer();
@@ -3216,13 +3202,14 @@ function openDrawer(){ if(!drawerH){ navPush(); drawerH=true; } let d=document.g
     d.addEventListener("change",e=>{ if(e.target.id==="impfile"){ const f=e.target.files&&e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ closeDrawer(); importText(String(r.result)); }; r.onerror=()=>toast("No he podido leer el archivo"); r.readAsText(f); } }); }
   d.innerHTML=drawerHtml(); requestAnimationFrame(()=>d.classList.add("open")); }
 window.addEventListener("popstate",()=>{ if(popSkip>0){ popSkip--; return; }
+  const hp=document.getElementById("help"); if(hp&&hp.classList.contains("open")){ closeHelp(true); return; }
   const d=document.getElementById("drawer"); if(d&&d.classList.contains("open")){ closeDrawer(true); return; }
   if(sheetState){ closeSheet(true); return; }
   if(view.screen==="wiz"&&wiz&&wiz.step>0){ wiz.step--; navPush(); return render(); }
   if(view.screen==="outing"&&view.quick&&mw&&mw.step>0){ mw.step--; navPush(); window.scrollTo(0,0); return render(); }
   if(navStack.length){ const v=navStack.pop(); view={...v,keepScroll:false}; window.scrollTo(0,0); render(); } });
 function closeDrawer(fromPop){ const d=document.getElementById("drawer"); if(d) d.classList.remove("open"); if(drawerH){ drawerH=false; if(!fromPop) dropH(); } }
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDrawer(); });
+document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; const hp=document.getElementById("help"), dr=document.getElementById("drawer"); if(hp&&hp.classList.contains("open")) return closeHelp(); if(dr&&dr.classList.contains("open")) return closeDrawer(); if(sheetState) closeSheet(); });
 /* ================= Render y eventos ================= */
 /* ===== Alto contraste rojo (manual): conserva la visión nocturna ===== */
 function nightOn(){ return S.ui.night==="on"; }
@@ -3254,7 +3241,7 @@ let swX=null, swY=null;
   const end=()=>{ if(!sh) return; const s0=sh; s0.style.transition="transform .2s ease"; if(ok&&dy>90){ s0.style.transform="translateY(100%)"; setTimeout(()=>{ const bg=s0.parentElement; if(bg) bg.click(); if(sheetState) closeSheet(); },180); } else { s0.style.transform=""; const bg=s0.parentElement; if(bg) bg.style.background=""; } sh=null; y0=null; dy=0; };
   sheetEl.addEventListener("touchend",end); sheetEl.addEventListener("touchcancel",end);
 })();
-document.addEventListener("touchstart",e=>{ if(view.screen!=="outing"||e.target.closest(".steps,.bags,.pick,.sheet")) { swX=null; return; } swX=e.touches[0].clientX; swY=e.touches[0].clientY; },{passive:true});
+document.addEventListener("touchstart",e=>{ if(view.screen!=="outing"||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa")) { swX=null; return; } swX=e.touches[0].clientX; swY=e.touches[0].clientY; },{passive:true});
 document.addEventListener("touchend",e=>{ if(swX==null) return; const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; swX=null; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){ lpFired=false; clearTimeout(lpTimer); gotoStep(view.step+(dx<0?1:-1)); } },{passive:true});
 function cycle(map,id){ const ci=(view.screen==="outing")?camInside(map)[id]:null; const max=Math.max(0,(inv(id).qty||1)-(ci?ci.q:0)); if(!max){ delete map[id]; return; } const q=map[id]||0; if(q>=max) delete map[id]; else map[id]=q+1; }
 
@@ -3529,7 +3516,7 @@ app.addEventListener("pointerdown",e=>{ lpFired=false; const b=e.target.closest(
 ["pointerup","pointercancel","pointerleave"].forEach(ev=>app.addEventListener(ev,()=>{ clearTimeout(lpTimer); if(lpFired&&ev!=="pointerleave") lpSwallow=Date.now()+700; }));
 let lpSwallow=0;
 document.addEventListener("toggle",e=>{ if(e.target.classList&&e.target.classList.contains("chu")) S.ui.chu=e.target.open; },true);
-setInterval(()=>{ if(view.screen==="hoy"&&!sheetState&&document.visibilityState==="visible"&&!document.querySelector(".tipop")){ view.keepScroll=true; render(); } },60000);
+setInterval(()=>{ if(view.screen==="hoy"&&!sheetState&&document.visibilityState==="visible"&&!document.querySelector(".tipop.on")){ view.keepScroll=true; render(); } },60000);
 /* Tras una pulsación larga, el navegador lanza un "click" al soltar: se lo traga para que no cierre el menú ni abra la tarjeta */
 document.addEventListener("click",e=>{ const np=e.target.closest&&e.target.closest("#nightpill"); if(np){ S.ui.night="off"; toast("Alto contraste desactivado"); view.keepScroll=true; commit(); return; } },false);
 document.addEventListener("click",e=>{ if(lpSwallow>Date.now()){ lpSwallow=0; lpFired=false; e.preventDefault(); e.stopPropagation(); } },true);
@@ -3537,7 +3524,7 @@ app.addEventListener("pointermove",e=>{ if(lpStart&&Math.hypot(e.clientX-lpStart
 app.addEventListener("contextmenu",e=>{ if(e.target.closest("[data-lp]")) e.preventDefault(); });
 /* ================= Arranque ================= */
 try{ const x=localStorage.getItem("equipoR7v2"); if(x) S=JSON.parse(x); }catch(e){}
-function freshStart(){ if(S.quick&&(Object.keys(S.quick.items).length||S.quick.bag)){ S.lastQuick=JSON.parse(JSON.stringify(S.quick)); } S.quick={id:nid(),name:"Mi mochila",type:null,bag:null,items:{},loaded:{},tpl:"empty"}; view.step=0; }
+function freshStart(){ if(S.quick&&S.quick.mt&&Date.now()-S.quick.mt<12*3600e3&&(Object.keys(S.quick.items).length||S.quick.bag)) return; if(S.quick&&(Object.keys(S.quick.items).length||S.quick.bag)){ S.lastQuick=JSON.parse(JSON.stringify(S.quick)); } S.quick={id:nid(),name:"Mi mochila",type:null,bag:null,items:{},loaded:{},tpl:"empty"}; view.step=0; }
 normalize(); freshStart(); render(); initCloud();
 </script>
 <script>if("serviceWorker" in navigator&&window.isSecureContext) navigator.serviceWorker.register("sw.js").catch(()=>{});</script>

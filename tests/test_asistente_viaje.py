@@ -26,11 +26,11 @@ with sync_playwright() as p:
     # edit montana
     pg.locator('.osum [data-act="wedit"]').first.click(); W(500)
     ok("editar abre salida", pg.evaluate("view.screen")=="outing" and pg.evaluate("view.trip")=="__wiz")
-    ok("Resumen fijo visible", pg.locator('.stpin').count()==1); shot("outing")
+    ok("Resumen en el dial", pg.locator('#steps button', has_text='Resumen').count()==1); shot("outing")
     n0=pg.evaluate("Object.keys(outNow().items).length")
     pg.evaluate("gotoStep(3)"); W(400); pg.locator('.tile[data-tog].on').first.click(); W(300)
     n1=pg.evaluate("Object.keys(outNow().items).length"); ok("edición cambia salida", n1!=n0)
-    pg.click('.stpin'); W(300); ok("pin lleva a resumen", pg.evaluate("PAGES[view.step].k")=="res")
+    pg.locator('#steps button', has_text='Resumen').click(); W(300); ok("Resumen en el dial lleva a resumen", pg.evaluate("PAGES[view.step].k")=="res")
     pg.click('.bar [data-go="wiz"]'); W(400)
     ok("vuelve al mismo paso", pg.evaluate("view.screen")=="wiz" and pg.evaluate("WSTEPS[wiz.step]")=="types")
     ok("marca editada", pg.locator('.osum-e').count()==1)

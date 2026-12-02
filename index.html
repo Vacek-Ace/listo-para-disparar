@@ -739,7 +739,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.22";
+const APPV="1.3.26";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1102,6 +1102,50 @@ function checkRows(m,done,attr){ // filas agrupadas por categoría con contenido
 /* ================= Iconos e ilustraciones ================= */
 const CATCOL={"Cámara":"#c2562f","Objetivos":"#3f6a8a","Filtros":"#4d7a5a","Soportes":"#7a5c8a","Bolsas":"#b07a2c","Energía":"#b08a1e","Almacenamiento":"#4a6f9a","Electrónica":"#6b6f75","Limpieza":"#3f8585","Sujeción":"#a24d6a","Iluminación":"#c08a2a","Varios":"#7d7466"};
 const P={
+ i1:'<path d="M3 8a1 1 0 0 1 1-1h4l1.5-2.5h5L16 7h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M17 7v12" stroke-opacity=".45"/><circle cx="10.5" cy="13" r="4.2"/><circle cx="10.5" cy="13" r="2.3" stroke-opacity=".5"/><path d="M18 5.2h2.5"/>',
+ i2:'<rect x="8" y="2" width="8" height="1.7" rx=".4"/><path d="M16 2.85h1.6"/><circle cx="12" cy="6.3" r="2.2"/><path d="M9.8 6.3H8.3"/><rect x="9" y="8.7" width="6" height="1.5" rx=".5"/><path d="M12 10.2v7.3" stroke-opacity=".5"/><path d="M10.5 10.2L5.3 20M13.5 10.2l5.2 9.8"/><path d="M9.4 12.4l-2.2 4.2M14.6 12.4l2.2 4.2" stroke-width="3" stroke-opacity=".75"/><path d="M5.6 19.4l-.9 1.8M18.4 19.4l.9 1.8" stroke-width="3"/>',
+ i3:'<rect x="9" y="1.3" width="6" height="1.4" rx=".4"/><path d="M15 2h1.3"/><circle cx="12" cy="4.6" r="1.7"/><path d="M10.3 4.6H9.1"/><path d="M12 6.3v2.8"/><rect x="10.3" y="9.1" width="3.4" height="1.5" rx=".5"/><path d="M11 10.6L5.2 21.6M13 10.6l5.8 11M12 10.6v10.6"/><path d="M10.2 12.2l-1.5 2.9M13.8 12.2l1.5 2.9M12 12.2v3" stroke-width="2.4" stroke-opacity=".75"/><path d="M7.6 16.5l.9.5M16.4 16.5l-.9.5" stroke-opacity=".55"/><path d="M5.4 21.2l-.5 1M18.6 21.2l.5 1M12 21.2v1.2" stroke-width="2.6"/>',
+ i4:'<path d="M6.5 8.5C6.5 5.5 9 4 12 4s5.5 1.5 5.5 4.5V19a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 19z"/><path d="M10 4.3a2 2 0 0 1 4 0"/><path d="M6.5 11h-1.5v4h1.5"/><path d="M8.5 13.5h1.5" stroke-width="2.2" stroke-opacity=".7"/><path d="M9 7.5c2-1 4-1 6 0" stroke-opacity=".45"/>',
+ i5:'<path d="M5 7.5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20z"/><path d="M10.5 3.5h3"/><path d="M7.5 7.5h9v11.5h-9z" stroke-opacity=".6"/><path d="M10.5 7.5V19" stroke-opacity=".8"/><path d="M5 9.5H3.5M19 9.5h1.5"/><path d="M5 14c-1 .5-1.5 2-1 4.5M19 14c1 .5 1.5 2 1 4.5" stroke-opacity=".5"/>',
+ i6:'<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M5 9.5h14" stroke-opacity=".55"/><rect x="8" y="11" width="8" height="6" rx="1"/><path d="M9.5 13h2M12.5 13h2M9.5 15h2M12.5 15h2" stroke-opacity=".6"/><path d="M9 18v2.5M15 18v2.5"/>',
+ i7:'<path d="M4.5 9.5h15l-1 9.5a1.5 1.5 0 0 1-1.5 1.3H7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M4.5 9.5c0-1.2.9-2 2-2h11c1.1 0 2 .8 2 2"/><path d="M5 12.5c3 1 11 1 14 0" stroke-opacity=".55"/><path d="M4.5 9.5L3 3.5M19.5 9.5l1.5-6" stroke-width="2.4" stroke-opacity=".7"/><circle cx="8" cy="14.5" r="1"/>',
+ i8:'<path d="M6 9a6 6 0 0 1 12 0v11H6z" stroke-dasharray="2.5 2"/><path d="M12 11.5c1.5 2 2 3 2 4a2 2 0 0 1-4 0c0-1 .5-2 2-4z"/>',
+ i9:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M8 4V2.5h3V4M13 4V2.5h3V4"/><path d="M12.6 9l-2.4 4h3.6l-2.4 4" stroke-width="1.6"/>',
+ i10:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M8 4V2.5h3V4M13 4V2.5h3V4"/><rect x="9.5" y="17" width="5" height="2" rx="1" stroke-opacity=".6"/><path d="M12.6 7.5l-2.4 3.7h3.6l-2.4 3.7" stroke-width="1.6"/>',
+ i11:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M8 4V2.5h3V4M13 4V2.5h3V4"/><path d="M12.6 9l-2.4 4h3.6l-2.4 4" stroke-width="1.6"/>',
+ i12:'<rect x="6" y="7.5" width="12" height="9" rx="3"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="17.5" y="9" width="5" height="6" rx="1"/><path d="M12.8 9.3l-1.8 2.7h2.1l-1.8 2.7" stroke-width="1.5"/>',
+ i13:'<rect x="7" y="10.5" width="10" height="10" rx="2.4"/><path d="M10 10.5V7M14 10.5V7"/><path d="M9.3 14.2h.8M11.6 14.2h.8M13.9 14.2h.8"/><path d="M10 17.4h1.2M12.8 17.4h1.2"/>',
+ i14:'<rect x="4.5" y="6" width="15" height="16.5" rx="3"/><path d="M9 6V2.2M15 6V2.2"/><path d="M11 10.5h2M11 14h2M10.7 17.5h2.6"/>',
+ i15:'<rect x="2.5" y="5.5" width="14" height="17" rx="3"/><rect x="5.8" y="8.8" width="7.4" height="10.4" rx="1.5" stroke-opacity=".5"/><path d="M10.2 10.4l-1.9 3h2.5l-1.9 3" stroke-width="1.5"/><path d="M7.5 5.5V4C7.5 2.3 8.6 1.5 10.5 1.5h7.1c1.2 0 1.6.6 1.6 1.6V8M10.5 5.5V4.6c0-1 .6-1.4 1.8-1.4h8.1c.9 0 1.4.5 1.4 1.4V8" stroke-width="1.6" stroke-opacity=".75"/><rect x="18.4" y="8" width="1.6" height="3" rx=".5"/><rect x="21" y="8" width="1.6" height="3" rx=".5"/>',
+ i16:'<rect x="5.5" y="6" width="9" height="14" rx="2"/><rect x="6.8" y="7.3" width="6.4" height="5.4" rx="1" stroke-opacity=".55"/><path d="M10.5 8.3l-1.2 1.8h1.6l-1.2 1.8" stroke-width="1.4"/><path d="M8 6V4.8M12 6V4.8" stroke-opacity=".6"/><path d="M14.5 8.5c2.3 0 3.2 1.4 3.2 4v5.5c0 2.2-2.6 2.2-2.6 0v-2.2" stroke-width="1.6" stroke-opacity=".75"/><rect x="14.3" y="12.6" width="1.6" height="3.2" rx=".5"/>',
+ i17:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 3v4M11.5 3v4M14 3v4" stroke-opacity=".55"/><path d="M8.5 12h7" stroke-opacity=".35"/>',
+ i18:'<rect x="6" y="7" width="13" height="10" rx="3"/><path d="M9 15l5-6M12 15.5l5-6M8 11.5l3-3.5" stroke-opacity=".5"/><ellipse cx="4" cy="14.5" rx="2.3" ry="3.2"/><path d="M19 10c2.5 0 3-2 2.2-4.2"/><rect x="20" y="3" width="2.4" height="3" rx=".6"/>',
+ i19:'<rect x="4" y="2.5" width="11" height="19" rx="3"/><path d="M7.5 11.5h4" stroke-opacity=".45"/><rect x="8" y="19" width="3" height="1.1" rx=".5"/><rect x="15.6" y="3" width="3.6" height="4.4" rx="1"/><path d="M16.4 7.4v8.8c0 2.6 2 2.6 2 0V7.4" stroke-width="1.7" stroke-opacity=".75"/>',
+ i20:'<rect x="4" y="8" width="16" height="8" rx="3"/><path d="M8 12h1M11.5 12h1M15 12h1"/><path d="M4 12H1.5"/>',
+ i21:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ i22:'<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M11 17.5h2"/>',
+ i23:'<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 18.5h19l-1.5-3.5H4z"/>',
+ i24:'<path d="M12 2v3"/><path d="M11 5h2l.4 1.8h-2.8z"/><path d="M10.6 6.8c-2 1.2-2.9 3.8-2.9 6.6 0 3.6 1.8 6.1 4.3 6.1s4.3-2.5 4.3-6.1c0-2.8-.9-5.4-2.9-6.6z"/><path d="M10 10.5c-.5 1-.7 2-.7 3" stroke-opacity=".5"/>',
+ i25:'<path d="M12 1v4.5"/><path d="M10.8 5.5h2.4l.6 2.2h-3.6z"/><path d="M10.2 7.7c-2.6 1.4-3.7 4.4-3.7 7.6 0 2.4.9 4.1 2.2 5.2h6.6c1.3-1.1 2.2-2.8 2.2-5.2 0-3.2-1.1-6.2-3.7-7.6z"/><path d="M7 17.5l-2.5 4.2h4.2M17 17.5l2.5 4.2h-4.2M12 20.5v2"/><path d="M9.5 11.5c-.6 1.2-.8 2.4-.8 3.6" stroke-opacity=".5"/>',
+ i26:'<path d="M10.6 1.4l.5 2.4M12 1.1v2.7M13.4 1.4l-.5 2.4" stroke-width="1.2"/><rect x="10" y="4" width="4" height="1.3" rx=".4"/><path d="M10 5.3h4v11.2l-1 2h-2l-1-2z"/><path d="M10 7.4h4M10 8.9h4" stroke-opacity=".45"/><path d="M10 10.6v2.6" stroke-width="2.4" stroke-opacity=".7"/><path d="M14 9.6h.8v6" stroke-opacity=".6"/><path d="M11.4 18.5v2.1M12.6 18.5v2.1"/><path d="M10.4 22.6l.9-2h1.4l.9 2z"/>',
+ i27:'<path d="M4 4h16v11l-5 5H4z"/><path d="M15 20v-5h5"/>',
+ i28:'<ellipse cx="12" cy="12.5" rx="9" ry="6.5"/><path d="M3.5 11c5-2 12-2 17 0" stroke-dasharray="1.4 1.4"/><path d="M18 10.5l2-2"/>',
+ i29:'<path d="M8.5 7.8V6a3.5 3.5 0 0 1 7 0v1.8" stroke-width="3" stroke-opacity=".75"/><path d="M8.5 8.3v11M15.5 8.3v11"/><rect x="7.7" y="10" width="1.6" height="1.8" rx=".4"/><rect x="14.7" y="10" width="1.6" height="1.8" rx=".4"/><circle cx="8.5" cy="13.6" r=".55"/><circle cx="15.5" cy="13.6" r=".55"/><rect x="7.7" y="15.2" width="1.6" height="1.8" rx=".4"/><rect x="14.7" y="15.2" width="1.6" height="1.8" rx=".4"/><rect x="7.7" y="19.4" width="1.6" height="3.4" rx=".5"/><rect x="14.7" y="19.4" width="1.6" height="3.4" rx=".5"/>',
+ i30:'<path d="M5 19.5V9a7 7 0 0 1 14 0v10.5"/><path d="M8 19.5V9a4 4 0 0 1 8 0v10.5"/><path d="M5.3 5.5a7 7 0 0 1 13.4 0" stroke-width="2.6" stroke-opacity=".6"/><rect x="4" y="13" width="5" height="2.6" rx=".8"/><rect x="15" y="13" width="5" height="2.6" rx=".8"/><path d="M5.5 19.5l1 2.5 1-2.5M16.5 19.5l1 2.5 1-2.5"/>',
+ i31:'<path d="M11.1 10.6C9.2 8 9 2.8 12 2.8s2.8 5.2.9 7.8" stroke-width="2.6" stroke-opacity=".75"/><rect x="9.9" y="10.4" width="4.2" height="1.8" rx=".5"/><path d="M12 12.4v4.8" stroke-width="2.6" stroke-opacity=".75"/><path d="M12 17.3c1.2 0 1.8.8 1.8 1.8 0 1.3-.8 2.3-1.8 2.3s-1.8-1-1.8-2.3c0-1 .6-1.8 1.8-1.8z"/><path d="M11.6 21.6c-.6.8-.3 1.8.4 1.8s1-1 .4-1.8"/>',
+ i32:'<path d="M8.5 1.5v3.5M15.5 1.5v3.5M8.5 19v3.5M15.5 19v3.5" stroke-opacity=".55"/><rect x="5" y="5" width="14" height="14" rx="3.5"/><rect x="9.5" y="10" width="5" height="4" rx="1" stroke-opacity=".6"/><path d="M5 10.5v3M19 10.5v3" stroke-width="2.6"/>',
+ i33:'<path d="M8 7h8l3.5 3.5v5.5L16 19.5H8L4.5 16v-5.5z"/><rect x="9.5" y="11" width="5" height="4" rx="1" stroke-opacity=".6"/><path d="M10.5 8.5h3" stroke-opacity=".6"/><path d="M4.5 12v3M19.5 12v3" stroke-width="2.6"/><path d="M8 7L5.5 2.5M16 7l2.5-4.5" stroke-opacity=".6"/>',
+ i34:'<rect x="7" y="3" width="10" height="5" rx="1"/><path d="M7 4.2h10" stroke-opacity=".4"/><rect x="8" y="8.5" width="8" height="4" rx="1"/><rect x="6.5" y="13" width="11" height="8.5" rx="1.5"/><rect x="9" y="15" width="6" height="2" rx=".8" stroke-opacity=".6"/>',
+ i35:'<path d="M7 3h10l-2 6v10a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V9z"/><path d="M11 13h2"/>',
+ i36:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 4l16 16" stroke-opacity=".35"/><path d="M12 4v16" stroke-opacity=".2"/>',
+ i37:'<rect x="3" y="7" width="18" height="12" rx="3"/><path d="M9 7V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/><path d="M3 12h18" stroke-opacity=".45"/>',
+ i38:'<path d="M4 7h16v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 7l1.5-3h13L20 7"/><path d="M4 10h16" stroke-dasharray="1.5 1.5"/>',
+ i39:'<rect x="3" y="10" width="16" height="6" rx="3"/><path d="M8 10L18 4.5l1.5 1.5L12 10"/><path d="M10 13h2M11 12v2" stroke-opacity=".6"/>',
+ i40:'<rect x="2.5" y="8" width="19" height="8" rx="4"/><circle cx="6" cy="12" r="1.8"/><circle cx="10" cy="12" r="1.8"/><circle cx="14" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/>',
+ i41:'<rect x="2" y="6.5" width="20" height="11" rx="3.5"/><circle cx="4.90" cy="9.6" r="1.45"/><circle cx="8.45" cy="9.6" r="1.45"/><circle cx="12.00" cy="9.6" r="1.45"/><circle cx="15.55" cy="9.6" r="1.45"/><circle cx="19.10" cy="9.6" r="1.45"/><circle cx="4.90" cy="14.4" r="1.45"/><circle cx="8.45" cy="14.4" r="1.45"/><circle cx="12.00" cy="14.4" r="1.45"/><circle cx="15.55" cy="14.4" r="1.45"/><circle cx="19.10" cy="14.4" r="1.45"/>',
+ i42:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6.5"/><path d="M9 9.5a4 4 0 0 1 3.5-1.8" stroke-opacity=".5"/>',
+ i43:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3" stroke-width="2.4" stroke-opacity=".7"/>',
+ i44:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2" stroke-opacity=".4"/>',
  blowerL:'<path d="M12 1v4.5"/><path d="M10.8 5.5h2.4l.6 2.2h-3.6z"/><path d="M10.2 7.7c-2.6 1.4-3.7 4.4-3.7 7.6 0 2.4.9 4.1 2.2 5.2h6.6c1.3-1.1 2.2-2.8 2.2-5.2 0-3.2-1.1-6.2-3.7-7.6z"/><path d="M7 17.5l-2.5 4.2h4.2M17 17.5l2.5 4.2h-4.2M12 20.5v2"/><path d="M9.5 11.5c-.6 1.2-.8 2.4-.8 3.6" stroke-opacity=".5"/>',
  blowerS:'<path d="M12 2v3"/><path d="M11 5h2l.4 1.8h-2.8z"/><path d="M10.6 6.8c-2 1.2-2.9 3.8-2.9 6.6 0 3.6 1.8 6.1 4.3 6.1s4.3-2.5 4.3-6.1c0-2.8-.9-5.4-2.9-6.6z"/><path d="M10 10.5c-.5 1-.7 2-.7 3" stroke-opacity=".5"/>',
  pin:`<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>`,
@@ -1143,7 +1187,7 @@ const P={
  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
  cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'
 };
-const svg=(k,sw)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||1.9}" stroke-linecap="round" stroke-linejoin="round">${P[k]||P.clip}</svg>`;
+const svg=(k,sw)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||(/^i\d/.test(k)?1.6:1.9)}" stroke-linecap="round" stroke-linejoin="round">${P[k]||P.clip}</svg>`;
 
 Object.assign(P,{
 refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 4v7h-7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/>',
@@ -1181,7 +1225,13 @@ const EMOCOL={"⛰":"#4d7a5a","🏔":"#4d7a5a","🏙":"#3f6a8a","🌙":"#5b5aa0"
 const EMO_RE=new RegExp("("+Object.keys(EMO).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\uFE0F?","gu");
 const EMO_SEL=".be,.emo,.outing .ic,.opt>span,.rgrid span,.shero b,.sweetbtn .e,.mnt,.mountbar,.sw-s,.sw-src,.pcard .ph span,.ptitle,.sec";
 function deEmoji(root){ if(!root) return; root.querySelectorAll(EMO_SEL).forEach(el=>{ if(el.dataset.de) return; el.dataset.de=1; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const ns=[]; while(w.nextNode()) ns.push(w.currentNode); ns.forEach(n=>{ EMO_RE.lastIndex=0; if(!EMO_RE.test(n.nodeValue)) return; EMO_RE.lastIndex=0; const span=document.createElement("span"); span.innerHTML=esc(n.nodeValue).replace(EMO_RE,(m,k)=>P[EMO[k]]?`<i class="lic"${EMOCOL[k]?` style="--c:${EMOCOL[k]}"`:""}>${svg(EMO[k],1.7)}</i>`:m); n.replaceWith(...span.childNodes); }); }); }
+const ICI={vt20:2,ko234:3,pgy16:4,ul22:5,ul9:6,ul6:7,rain_pgy:8,lpe6nh:9,sr_bat:10,kf_bat:11,sr_chg:12,gan45:13,gan100:14,anker:15,ugreen:16,lector:18,ssd:19,hub:20,oneplus:21,tablet:22,laptop:23,perilla_s:24,perilla_g:25,lenspen:26,gamuzas:27,sensor:28,correa_air:29,correa_negra:30,muneca:31,falcam_clip:32,falcam_base:33,godox:34,rf05b:35,wrap:36,estuche:37,zip:38,navaja:39,est_peq:40,est_grande:41};
 function iconKey(x){
+  const n=ICI[x.id]; if(n) return "i"+n;
+  if(x.id){ if(x.cat==="Cámara") return "i1"; if(x.cat==="Almacenamiento"&&x.card) return "i17"; if(x.cat==="Filtros") return x.mbase?"i43":x.ring?"i44":"i42"; }
+  return baseKey(x);
+}
+function baseKey(x){
   const id=x.id, c=x.cat;
   if(c==="Cámara") return "camera"; if(c==="Objetivos") return "lens"; if(c==="Soportes") return "tripod";
   if(c==="Filtros") return x.ring||x.mbase?"ring":"filter";
@@ -1839,7 +1889,7 @@ function bagTop(o,c){ const bag=o.bag&&inv(o.bag); if(!bag) return ""; const cap
   let capLeft=cap; rows.forEach((r,i)=>{ r.cap=Math.min(rowW,capLeft); capLeft-=r.cap; });
   const K=Object.keys(c).filter(k=>inv(k)), cnt=f=>K.filter(k=>f(inv(k))).reduce((a,k)=>a+c[k],0);
   const nBat=cnt(x=>x.bat), nSd=cnt(x=>x.card), nFil=cnt(x=>x.cat==="Filtros"&&!x.ring&&!x.mbase);
-  const banks=K.filter(k=>{ const x=inv(k); return x.cat==="Energía"&&!x.bat&&iconKey(x)==="bank"; }).map(inv);
+  const banks=K.filter(k=>{ const x=inv(k); return x.cat==="Energía"&&!x.bat&&baseKey(x)==="bank"; }).map(inv);
   const cases=K.filter(k=>inv(k).holds&&inv(k).holds.filters).map(inv);
   const trips=K.filter(k=>inv(k).cat==="Soportes").map(inv);
   // piezas del bolsillo: [ancho, alto, dibujo(x,y)]
@@ -1863,7 +1913,7 @@ function bagTop(o,c){ const bag=o.bag&&inv(o.bag); if(!bag) return ""; const cap
   if(filLeft) PK.push([46,24,(x,y)=>`<g${A(filIds)} data-tip="Filtros|${filLeft} fuera del estuche." transform="translate(${x},${y+3})"><rect x="-2" y="-2" width="44" height="22" fill="transparent" stroke="none"/><g transform="scale(.75)" stroke-width="2">${P.filter}</g><text x="22" y="13" font-size="11" ${mono} font-weight="600">×${filLeft}</text></g>`]);
   const inW=rowW*U-12; let px=0, py=0, lineH=0; const placed=[]; PK.forEach(([w,h,fn])=>{ if(px+w>inW&&px>0){ px=0; py+=lineH+4; lineH=0; } placed.push([px,py,fn]); px+=w+8; lineH=Math.max(lineH,h); });
   const pocketH=Math.max(30,py+lineH+16);
-  const drawn=x=>x.cat==="Cámara"||x.cat==="Objetivos"||x.cat==="Bolsas"||x.cat==="Soportes"||x.bat||x.card||(x.cat==="Filtros"&&!x.ring&&!x.mbase)||(x.mbase&&cases.length)||(x.holds&&x.holds.filters)||(x.cat==="Energía"&&iconKey(x)==="bank");
+  const drawn=x=>x.cat==="Cámara"||x.cat==="Objetivos"||x.cat==="Bolsas"||x.cat==="Soportes"||x.bat||x.card||(x.cat==="Filtros"&&!x.ring&&!x.mbase)||(x.mbase&&cases.length)||(x.holds&&x.holds.filters)||(x.cat==="Energía"&&baseKey(x)==="bank");
   const LS=K.filter(k=>!drawn(inv(k))).map(k=>[inv(k),c[k]]); const LIW=50; const perRow=Math.max(1,Math.floor((rowW*U-12)/LIW)), LH=LS.length?Math.ceil(LS.length/perRow)*24+18:0;
   const tW=trips.length?trips.length*22+14:0, BW=rowW*U+pad*2, W=BW+tW, looseY=pad+pocketH+nRows*U+(LS.length?4:0), bagH=looseY+LH+pad-(LS.length?4:0), H=Math.max(bagH,trips.some(t=>!/mini/i.test(t.name))?bagH+28:bagH+4)+(over.length?U+10:0);
   let g=`<svg viewBox="0 0 ${W} ${H}" class="bagtop" fill="none" stroke="currentColor" stroke-width="1.6">`;
@@ -1873,7 +1923,7 @@ function bagTop(o,c){ const bag=o.bag&&inv(o.bag); if(!bag) return ""; const cap
   g+=zl(pad+8,pad,"BOLSILLO");
   placed.forEach(([x,y,fn])=>{ g+=fn(pad+8+x,pad+7+y); });
   if(LS.length){ g+=`<rect x="${pad}" y="${looseY}" width="${BW-pad*2}" height="${LH-6}" rx="6" stroke-dasharray="4 3" stroke-opacity=".5"/>`+zl(pad+8,looseY,"SUELTOS");
-    LS.forEach(([x,q],i)=>{ const cx=pad+8+(i%perRow)*LIW, cy=looseY+9+Math.floor(i/perRow)*24; g+=`<g${A([x.id])} data-tip="${esc(x.name)}|${q>1?q+" unidades.":"Una unidad."}" transform="translate(${cx},${cy})"><rect x="-2" y="-2" width="${LIW-4}" height="22" fill="transparent" stroke="none"/><g transform="scale(.7)" stroke-width="2">${P[iconKey(x)]||P.clip}</g><text x="20" y="13" font-size="10" ${mono} font-weight="600">×${q}</text></g>`; }); }
+    LS.forEach(([x,q],i)=>{ const cx=pad+8+(i%perRow)*LIW, cy=looseY+9+Math.floor(i/perRow)*24; g+=`<g${A([x.id])} data-tip="${esc(x.name)}|${q>1?q+" unidades.":"Una unidad."}" transform="translate(${cx},${cy})"><rect x="-2" y="-2" width="${LIW-4}" height="22" fill="transparent" stroke="none"/><g transform="scale(.7)" stroke-width="${/^i\d/.test(iconKey(x))?1.7:2}">${P[iconKey(x)]||P.clip}</g><text x="20" y="13" font-size="10" ${mono} font-weight="600">×${q}</text></g>`; }); }
   trips.forEach((t,i)=>{ const mini=/mini/i.test(t.name), x=BW+8+i*22, hh=mini?Math.round(bagH*.42):bagH+10, y0=mini?bagH-hh-10:6;
     g+=`<g${A([t.id])} data-tip="${esc(t.name)}|Va por fuera, atado al lateral."><circle cx="${x+8}" cy="${y0+7}" r="6.5" style="fill:var(--card)" stroke-width="1.8"/><rect x="${x+5}" y="${y0+13}" width="6" height="5" style="fill:var(--card)" stroke-width="1.5"/><rect x="${x+1}" y="${y0+18}" width="14" height="${hh-18}" rx="7" style="fill:var(--card)" stroke-width="1.8"/>`;
     const segs=mini?1:2; for(let k=1;k<=segs;k++) g+=`<path d="M${x+1} ${y0+18+(hh-18)*k/(segs+1)}h14" stroke-opacity=".5"/>`; g+=`</g>`;

@@ -642,6 +642,9 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .plr .pnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plr small{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted)}.plr button{all:unset;cursor:pointer;color:var(--muted);font-size:18px;padding:0 4px}
 .pladd,.dlink{all:unset;cursor:pointer;color:var(--accent);font-weight:600;font-size:14.5px;padding:6px 2px}.dlink{display:block;margin:8px auto 0;color:var(--muted);font-weight:500;text-decoration:underline;font-size:13.5px}
 .dres{text-align:center;margin:12px 0 0;color:var(--muted);font-size:14px;border:1.5px dashed var(--line);border-radius:12px;padding:10px}.dres b{display:block;font-family:"JetBrains Mono",monospace;font-size:24px;color:var(--ink);font-weight:500}
+.owx{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;color:var(--muted);vertical-align:2px}.owx svg{width:13px;height:13px}.owx.wet{color:#3d6a94}
+.dayh{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 2px 6px}
+.osg{margin:-6px 4px 12px;padding:8px 12px 6px;border:1.5px dashed var(--line);border-top:0;border-radius:0 0 12px 12px;font-size:13.5px}.osg-r{display:flex;align-items:center;gap:8px;padding:3px 0}.osg-r span{flex:1}.osg-r button{all:unset;cursor:pointer;color:var(--accent);font-weight:600;font-size:13.5px}.osg-r.rm span{color:var(--muted)}.osg-n{font-size:12px;color:var(--muted);padding:2px 0 2px}
 </style>
 </head>
 <body>
@@ -753,7 +756,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.37";
+const APPV="1.3.38";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1005,7 +1008,7 @@ function cableInfo(m){
 }
 function sealDrops(l){ const n=l>=3?3:l===2?2:l; return [1,2,3].map(i=>`<svg viewBox="0 0 10 13" class="${i<=n?"on":""}"><path d="M5 .6C5 .6 1.1 5.6 1.1 8.7a3.9 3.9 0 0 0 7.8 0C8.9 5.6 5 .6 5 .6z"/></svg>`).join(""); }
 function sealLine(x){ if(x.seal==null) return ""; return `<div class="sw-s sw-seal" data-tip="${esc(SEAL_TXT[x.seal])}|${esc(SEAL_LONG[x.seal])}"><span class="seal s${x.seal}">${sealDrops(x.seal)}</span> ${esc(SEAL_TXT[x.seal])}</div>`; }
-function condOf(t,o){ t=t||{}; const d={wet:!!t.rain||o.type==="costa",dust:!!t.dust||o.type==="costa"}; const c=o.cond||{}; return {wet:c.wet??d.wet,dust:c.dust??d.dust}; }
+function condOf(t,o){ t=t||{}; const w=t.start?outWx(t,o):null; const d={wet:!!t.rain||o.type==="costa"||!!(w&&w.st==="ok"&&w.rain),dust:!!t.dust||o.type==="costa"}; const c=o.cond||{}; return {wet:c.wet??d.wet,dust:c.dust??d.dust}; }
 function outingHints(t,o){
   t=t||{}; const H=[];
   if(!Object.keys(o.items).some(k=>inv(k)?.cat==="Cámara")){ const c=S.inv.find(x=>x.cat==="Cámara"); H.push(["warn","No llevas cámara.",c?"Añadir "+(c.short||c.name):null,()=>{o.items[c.id]=1;}]); } const it=o.items; const lenses=Object.keys(it).map(inv).filter(x=>x&&x.cat==="Objetivos");
@@ -1254,7 +1257,7 @@ function deEmoji(root){ if(!root) return; root.querySelectorAll(EMO_SEL).forEach
 
 /* iconos generados: objetivos a escala (de LDIM/EXT) y filtros según su tipo */
 const ICX=/^(i\d|L:|F:|C:)/;
-const ALIAS={camera:"i1",tripod:"i3",sd:"i17",battery:"i9",phone:"i21",tablet:"i22",laptop:"i23",flash:"i34",light:"i35",torch:"i35",knife:"i39",zip:"i38",drive:"i19",hub:"i20",reader:"i18",strap:"i30",lens:"C:Objetivos",filter:"C:Filtros",blower:"i24",cloth:"i27",pen:"i26",bank:"i15",dock:"i12",plug:"i14",caseI:"i37",rain:"i8"};
+const ALIAS={camera:"i1",tripod:"i3",sd:"i17",battery:"i9",phone:"i21",tablet:"i22",laptop:"i23",flash:"i34",light:"i35",torch:"i35",knife:"i39",zip:"i38",drive:"i19",hub:"i20",reader:"i18",strap:"i30",lens:"C:Objetivos",filter:"C:Filtros",blower:"i24",cloth:"i27",pen:"i26",bank:"i15",dock:"i12",plug:"i14",caseI:"i37"};
 
 const CATI={"Bolsas":"i5","Cámara":"i1","Soportes":"i3","Energía":"i9","Almacenamiento":"i17","Electrónica":"i21","Limpieza":"i24","Iluminación":"i34","Varios":"i39"}, CATP={"Objetivos":'<rect x="4.4" y="7.4" width="1.6" height="9.2" rx=".4"/><rect x="6" y="5.6" width="13" height="12.8" rx="1.5"/><rect x="7.6" y="5" width="4" height="14" rx=".8" fill="currentColor" fill-opacity=".25" stroke-width=".9"/><rect x="13.2" y="5" width="4.2" height="14" rx=".8" fill="currentColor" fill-opacity=".25" stroke-width=".9"/>',"Filtros":'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6" fill="currentColor" fill-opacity=".4" stroke-opacity=".7"/>',"Sujeción":'<path d="M9 1.5v5M15 1.5v5" stroke-width="3" stroke-opacity=".7"/><rect x="5.5" y="6.5" width="13" height="11" rx="3"/><rect x="9.5" y="10" width="5" height="4" rx="1" stroke-opacity=".6"/><path d="M5.5 10.5v3M18.5 10.5v3" stroke-width="2.6"/><path d="M9 17.5v5M15 17.5v5" stroke-width="3" stroke-opacity=".7"/>'};
 
@@ -1585,6 +1588,35 @@ function climBlock(w,where){ if(!w.place||!placeOf(w.place)) return `<p class="w
   const extra=A&&A.any?miss.map(k=>`${nm[k][0].toUpperCase()+nm[k].slice(1)} ${sugWhere(A[k],w)}.`).join(" "):"";
   const tip=c.kind==="prev"?"Previsión|Open-Meteo, para los días del viaje que caen en los próximos 16 días. Lluvia probable: 50 % o más.":"Lo normal|Media de esas mismas fechas en los 3 últimos años (Open-Meteo). Cuando falten 16 días o menos pasará a ser la previsión real.";
   return `<div class="wxs" data-tip="${esc(tip)}"><div>${esc(climText(c))}${(w.xplaces||[]).length?` <span class="meta">(${esc(placeOf(w.place).name)})</span>`:""}</div>${extra?`<div class="wxs-x">${esc(extra)}</div>`:""}${miss.length?`<div class="wxs-s">Sugiero marcar ${miss.map(k=>nm[k]).join(" y ")}<button class="chip sm" data-wxapply="${where}">Marcar</button></div>`:sg.cold||sg.rain?`<div class="wxs-s ok">✓ Ya lo tienes marcado</div>`:""}<div class="wxs-n">El polvo o la arena dependen del sitio: márcalo tú si toca.</div></div>`; }
+/* ===== tiempo de cada salida según su día y su lugar ===== */
+const dayLbl=(t,i,long)=>{ if(!t.start) return "Día "+(i+1); const d=new Date(addDays(t.start,i)+"T12:00:00"); return long?d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric"}):d.toLocaleDateString("es-ES",{weekday:"short"}).replace(".","")+" "+d.getDate(); };
+const oDay=(t,o)=>o.day!=null&&o.day<(t.days||1)?o.day:null;
+function outWx(t,o){ if(!t||!t.start||!o) return null; const pid=outPlace(t,o); if(!pid||!placeOf(pid)) return null; const dy=oDay(t,o), D=placeDaily(pid,t.start,t.days||1), P=v=>v.pp||0;
+  if(D&&D.st==="ok"){ if(dy!=null){ const v=D.m[addDays(t.start,dy)]; if(v) return {st:"ok",kind:"day",rain:P(v)>=50,cold:v.lo<=2,pp:P(v),lo:v.lo,hi:v.hi}; }
+    else { const vs=Object.values(D.m); if(vs.length){ const rd=vs.filter(v=>P(v)>=50).length; return {st:"ok",kind:"all",rain:rd>0,cold:vs.some(v=>v.lo<=2),rd,n:vs.length}; } } }
+  if(D&&D.st==="loading") return {st:"loading"};
+  const c=tripClimate({...t,place:pid}); if(!c) return null; if(c.st!=="ok") return {st:c.st}; const sg=climSug(c); if(!sg) return null;
+  return {st:"ok",kind:"clim",rain:sg.rain,cold:sg.cold,wd:c.kind==="clim"?Math.round(c.wetShare*5):null,rd:c.rainDays,n:c.n}; }
+function wxChip(w){ if(!w||w.st!=="ok") return ""; let ic,tx;
+  if(w.kind==="day"){ ic=w.pp>=50?"rain":"sun"; tx=`${w.pp} % · ${Math.round(w.lo)}°`; }
+  else if(w.kind==="all"){ ic=w.rd?"rain":"sun"; tx=w.rd?`${w.rd} de ${w.n} días`:"sin lluvia"; }
+  else { ic=w.rain?"rain":"sun"; tx=w.wd!=null?(w.wd?`llueve ${w.wd} de cada 5 días`:"casi seco"):(w.rd?`${w.rd} de ${w.n} días`:"sin lluvia"); }
+  return `<span class="owx${w.rain?" wet":""}">${svg(ic,2)}${esc(tx)}</span>`; }
+const outBatKey=o=>Object.keys(o.items).find(k=>inv(k)?.bat&&!inv(k).inside)||(inv("sr_bat")?"sr_bat":null);
+function wxPlan(t,o){ if(!o.bag) return []; const w=outWx(t,o), ok=w&&w.st==="ok", rain=!!t.rain||(ok&&w.rain), cold=!!t.cold||(ok&&w.cold), A=o.wxAdd||{}, P=[];
+  if(!ok&&!t.rain&&!t.cold&&!Object.keys(A).length) return P;
+  const why=k=>t[k]?(k==="rain"?"Marcaste lluvia para todo el viaje":"Marcaste frío para todo el viaje"):w.kind==="day"?(k==="rain"?"Llueve ese día":"Frío ese día"):w.kind==="all"?(k==="rain"?"Puede tocarte un día de lluvia":"Puede tocarte un día de frío"):(k==="rain"?"Suele llover esas fechas":"Suele hacer frío esas fechas");
+  const F=inv("rain_pgy"); if(F){ const fits=!F.fits||F.fits.includes(o.bag);
+    if(rain&&fits&&!o.items.rain_pgy) P.push({op:"add",k:"rain_pgy",txt:why("rain")+": funda de lluvia"});
+    if(!rain&&o.items.rain_pgy&&A.rain_pgy) P.push({op:"rm",k:"rain_pgy",txt:"Ya no hace falta: funda de lluvia"}); }
+  const bk=A.bat||outBatKey(o); if(bk){ const max=inv(bk).qty||1, have=o.items[bk]||0;
+    if(cold&&!A.bat&&have<max) P.push({op:"add",k:bk,bat:1,txt:why("cold")+": una batería más"});
+    if(!cold&&A.bat&&have>0) P.push({op:"rm",k:bk,bat:1,txt:"Ya no hace falta la batería extra"}); }
+  return P; }
+function wxDo(o,p){ o.wxAdd=o.wxAdd||{};
+  if(p.op==="add"){ o.items[p.k]=(o.items[p.k]||0)+1; if(p.bat) o.wxAdd.bat=p.k; else o.wxAdd[p.k]=1; }
+  else { const q=(o.items[p.k]||0)-1; if(q>0) o.items[p.k]=q; else delete o.items[p.k]; if(p.bat) delete o.wxAdd.bat; else delete o.wxAdd[p.k]; }
+  if(!Object.keys(o.wxAdd).length) delete o.wxAdd; }
 /* ===== Radar: qué ganas si lo compras ===== */
 function radarGain(x){ const out=[]; const own=S.inv.filter(o=>o.cat===x.cat&&!o.radar);
   if(x.cat==="Objetivos"){ const f=focalOf(x);
@@ -2234,10 +2266,19 @@ function vTrip(){
     if(t.place&&placeOf(t.place)){ const pl=placeOf(t.place), dt=t.start||todayIn(pl.tz), L=dayLight(dt,pl); h+=`<button class="card lz-mini" data-act="lzluz">${svg("sun",1.8)}<div><b>${esc(pl.name)}${t.start?" · "+new Date(dt+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"}):""}</b><div class="meta">Sale ${hhmm(L.rise,pl.tz)} · se pone ${hhmm(L.set,pl.tz)} · dorada desde ${hhmm(L.goldPmS,pl.tz)}</div></div><span class="chev">›</span></button>`; }
     else h+=`<button class="lnk" data-act="tripset" style="margin:4px 0 6px">${svg("sun",1.8)} Añade lugar y fecha para ver la luz y el tiempo</button>`;
     if(t.start) h+=wxPlacesCard(t);
-    { const A=t.place&&t.start?tripSugAll(t):null; if(A&&A.any){ const miss=["cold","rain"].filter(k=>A[k].length&&!t[k]); if(miss.length) h+=`<div class="hint"><span class="hi">✦</span><span class="t">${miss.map(k=>(k==="cold"?"Frío ":"Lluvia ")+sugWhere(A[k],t)).join(". ")}. No tienes marcado ${miss.map(k=>({cold:"frío",rain:"lluvia"})[k]).join(" ni ")}.</span><button data-wxapply="tripview">Marcar</button></div>`; } }
+    { const plans=t.outings.map(o=>[o,wxPlan(t,o)]).filter(([,p])=>p.length), nA=plans.reduce((s,[,p])=>s+p.filter(x=>x.op==="add").length,0), nR=plans.reduce((s,[,p])=>s+p.filter(x=>x.op==="rm").length,0);
+      if(plans.length) h+=`<div class="hint"><span class="hi">✦</span><span class="t">El tiempo pide cambios en ${plans.length} salida${plans.length>1?"s":""}: ${[nA?nA+" para añadir":"",nR?nR+" para quitar":""].filter(Boolean).join(" y ")}.</span><button data-act="wxfix">Ajustar al tiempo</button></div>`; }
     h+=`<div class="sec"><span class="sd">Salidas</span><span class="n">${t.outings.length}</span></div>`;
-    t.outings.forEach(o=>{ const c=outingContent(o); const ls=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>x.short).join(" · ");
-      h+=`<button class="card outing" data-out="${esc(o.id)}" data-lp="out"><div class="ic">${esc(o.ic||tIc(o.type))}</div><div class="main"><b>${esc(o.name)}</b><div class="meta">${esc(o.bag?inv(o.bag).name:"Sin bolsa")} · ${kg(weightOf(c))}</div><div class="meta">${esc(ls||"Sin objetivos")}</div>${o.place&&o.place!==t.place&&placeOf(o.place)?`<div class="meta o-pl">${svg("pin",1.8)} ${esc(placeOf(o.place).name)}</div>`:""}${o.prof?`<div class="meta" style="color:var(--accent);font-weight:600">${esc(profSummary(o.type,o.prof))}</div>`:""}</div><span class="chev">›</span></button>`; });
+    { const byDay=t.outings.some(o=>oDay(t,o)!=null), L=t.outings.map((o,i)=>({o,i,d:oDay(t,o)}));
+      if(byDay) L.sort((a,b)=>(a.d??99)-(b.d??99)||a.i-b.i);
+      let last;
+      L.forEach(({o,d})=>{
+        if(byDay&&d!==last){ last=d; h+=`<div class="dayh">${d==null?"Sin día":esc(dayLbl(t,d,true))}</div>`; }
+        const c=outingContent(o); const ls=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>x.short).join(" · ");
+      h+=`<button class="card outing" data-out="${esc(o.id)}" data-lp="out"><div class="ic">${esc(o.ic||tIc(o.type))}</div><div class="main"><b>${esc(o.name)}</b>${wxChip(outWx(t,o))}<div class="meta">${esc(o.bag?inv(o.bag).name:"Sin bolsa")} · ${kg(weightOf(c))}</div><div class="meta">${esc(ls||"Sin objetivos")}</div>${o.place&&o.place!==t.place&&placeOf(o.place)?`<div class="meta o-pl">${svg("pin",1.8)} ${esc(placeOf(o.place).name)}</div>`:""}${o.prof?`<div class="meta" style="color:var(--accent);font-weight:600">${esc(profSummary(o.type,o.prof))}</div>`:""}</div><span class="chev">›</span></button>`; 
+        const pl=wxPlan(t,o), w=outWx(t,o);
+        if(pl.length) h+=`<div class="osg">${pl.map((p,j)=>`<div class="osg-r${p.op==="rm"?" rm":""}"><span>${esc(p.txt)}</span><button data-act="owx" data-o="${esc(o.id)}" data-j="${j}">${p.op==="add"?"Añadir":"Quitar"}</button></div>`).join("")}${w&&w.kind==="all"&&pl.some(p=>p.op==="add")?`<div class="osg-n">Ponle día y lo afino.</div>`:""}</div>`; });
+    }
     h+=`<button class="add" data-act="addout">+ Añadir salida</button>`;
   }
   if(tab==="base"){
@@ -2783,6 +2824,7 @@ function renderSheet(){
     const o=outNow();
     const tt=view.quick?null:tripNow(), pids=tt?tripPlaces(tt):[];
     h=`<h3>Salida</h3><label class="field">Nombre<input id="o_name" value="${esc(o.name)}"></label>
+    ${tt?`<div class="sec" style="margin-top:6px"><span class="sd">Día</span></div><div class="chips"><button class="chip${oDay(tt,o)==null?" on":""}" data-act="oday" data-v="">Cualquiera</button>${Array.from({length:tt.days||1},(_,i)=>`<button class="chip${oDay(tt,o)===i?" on":""}" data-act="oday" data-v="${i}">${esc(dayLbl(tt,i))}</button>`).join("")}</div>`:""}
     ${tt&&pids.length?`<div class="sec" style="margin-top:6px"><span class="sd">Lugar</span></div><div class="chips">${pids.map((id,i)=>`<button class="chip${(o.place||pids[0])===id?" on":""}" data-act="oplace" data-id="${i===0?"":esc(id)}">${esc(placeOf(id).name)}</button>`).join("")}<button class="chip" data-act="pickplace" data-for="outx">+ Otro</button></div>`:""}
     ${TYPES[o.type]?`<div class="sec" style="margin-top:6px"><span class="sd">Afinar</span></div><div class="card pcard">${profEditor(o.type,s.prof||o.prof,"o")}</div><button class="big sec2" style="margin:10px 0 10px" data-act="reprof">Rehacer la salida con estos matices</button>`:""}
     <button class="big sec2" data-act="dupout">Duplicar salida</button><button class="big sec2" style="margin-top:10px" data-act="outtpl">Guardar como plantilla</button><button class="big sec2" style="margin-top:10px" data-act="cmp2">Comparar con otra mochila</button>
@@ -2984,6 +3026,8 @@ app.addEventListener("click",e=>{
   if(a==="wizback"){ if(wiz.step===0) return go("home"); wiz.step--; return render(); }
   if(a==="wrmpl"){ const nmEl=document.getElementById("wname"); if(nmEl) wiz.name=nmEl.value.trim(); if(d.id===wiz.place){ const xs=wiz.xplaces||[]; wiz.place=xs[0]; wiz.xplaces=xs.slice(1); } else wiz.xplaces=(wiz.xplaces||[]).filter(x=>x!==d.id); return render(); }
   if(a==="wnodates"){ wiz.nodates=d.v==="1"; return render(); }
+  if(a==="owx"){ const t=tripNow(), o=t&&t.outings.find(x=>x.id===d.o); if(o){ const p=wxPlan(t,o)[+d.j]; if(p){ wxDo(o,p); persist(); view.keepScroll=true; render(); } } return; }
+  if(a==="wxfix"){ const t=tripNow(); if(!t) return; snap(); const log=[]; t.outings.forEach(o=>{ wxPlan(t,o).forEach(p=>{ wxDo(o,p); log.push((p.op==="add"?"+ ":"− ")+(p.bat?"batería":"funda")+" en "+o.name); }); }); persist(); view.keepScroll=true; render(); toast(log.slice(0,3).join(" · ")+(log.length>3?` y ${log.length-3} más`:""),true); return; }
   if(a==="wiznext"){
     if(WSTEPS[wiz.step]==="name"){ wiz.name=val("wname").trim()||(placeOf(wiz.place)?.name||""); }
     if(wiz.step<WSTEPS.length-1){ wiz.step++; return render(); }
@@ -3044,6 +3088,7 @@ sheetEl.addEventListener("click",e=>{
   if(d.act==="pickplace"&&s&&s.kind==="out"){ const o0=outNow(); if(o0){ o0.name=val("o_name").trim()||o0.name; persist(); } return openSheet({kind:"place",for:d.for||"outx"}); }
   if(d.act==="trmpl"&&t){ t.name=val("t_name").trim()||t.name; if(d.id===t.place){ const xs=t.xplaces||[]; t.place=xs[0]; t.xplaces=xs.slice(1); } else { t.xplaces=(t.xplaces||[]).filter(x=>x!==d.id); } t.outings.forEach(o=>{ if(o.place===d.id) delete o.place; }); persist(); render(); return renderSheet(); }
   if(d.act==="tnodates"&&t){ t.name=val("t_name").trim()||t.name; t.nodates=d.v==="1"; if(t.nodates) delete t.start; persist(); render(); return renderSheet(); }
+  if(d.act==="oday"){ const o=outNow(); if(o){ const ne=document.getElementById("o_name"); if(ne) o.name=ne.value.trim()||o.name; if(d.v==="") delete o.day; else o.day=+d.v; persist(); render(); return renderSheet(); } return; }
   if(d.act&&["rmxpl","oplace","rmplace","clrplaces"].includes(d.act)){ placeActs(d.act,d); return; }
   if(d.lcpick&&s&&s.kind==="lcpick"){ view.lc=[...(view.lc||[]),d.lcpick].slice(0,3); closeSheet(); view.keepScroll=true; return render(); }
   if(d.pick!=null&&s&&s.kind==="place"){ const p=(s.cand||[])[+d.pick]; if(p) setPlace(s,p); return; }

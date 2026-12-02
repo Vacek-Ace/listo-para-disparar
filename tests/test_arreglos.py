@@ -88,12 +88,12 @@ with sync_playwright() as p:
   cielo_txt=pg.evaluate("document.body.innerText")
   ok("viento y rachas en Escena", "viento 22 (rachas 48) km/h" in cielo_txt)
   ok("antigüedad y botón de refresco en Escena", "guardada · hace 3 h" in cielo_txt and pg.evaluate("!!document.querySelector('.lz-foot [data-act=\"metref\"]')"))
-  # barra inferior se oculta al bajar y vuelve al subir arriba o con gesto amplio
+  # barra inferior se oculta al bajar y vuelve al subir arriba o con subida larga
   pg.evaluate("window.scrollTo(0,0)"); W(100)
-  pg.evaluate("window.scrollTo(0,260)"); W(150)
+  pg.evaluate("window.scrollTo(0,360)"); W(150)
   ok("dock se oculta al bajar", pg.evaluate("document.querySelector('.dock').classList.contains('hide')"))
-  pg.evaluate("lastT=performance.now()-500; window.scrollTo(0,235)"); W(150)
-  ok("dock sigue oculto con subida corta lenta", pg.evaluate("document.querySelector('.dock').classList.contains('hide')"))
+  pg.evaluate("window.scrollTo(0,240)"); W(150)
+  ok("dock sigue oculto con subida media", pg.evaluate("document.querySelector('.dock').classList.contains('hide')"))
   pg.evaluate("window.scrollTo(0,0)"); W(150)
   ok("dock vuelve al subir arriba", not pg.evaluate("document.querySelector('.dock').classList.contains('hide')"))
   ok("sin errores", not errs, errs)

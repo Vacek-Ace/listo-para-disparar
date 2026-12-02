@@ -301,6 +301,11 @@ button.mwr{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:fle
 .mww{font-size:12.5px;color:var(--accent);font-weight:600;margin:4px 2px}.mwn{font-size:12.5px;color:var(--muted);margin:6px 2px 4px}
 .mwd{font-size:13px;margin:12px 2px 0;color:var(--ink)}.mwd b{font-family:var(--mono);font-size:12px;color:var(--accent);white-space:nowrap}
 .mwrst{margin:4px 0 0}
+.mwchg{margin-top:14px;background:var(--chip);border-radius:16px;padding:12px}
+.mwc{display:flex;align-items:center;gap:9px;background:var(--card);border:var(--bd);border-radius:12px;padding:7px 9px;margin-bottom:6px;font-size:13.5px}
+.mwc .ic{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#888) 13%,transparent)}.mwc .ic svg{width:16px;height:16px}
+.mwc .t{flex:1;min-width:0;font-weight:600}.mwc s{color:var(--muted);font-weight:500}.mwc .d{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.mwc button{all:unset;cursor:pointer;font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap;padding:4px 2px}
 .mwseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-bottom:4px}.mwseg button{all:unset;cursor:pointer;text-align:center;background:var(--card);border:var(--bd);border-radius:12px;padding:8px 4px}.mwseg b{display:block;font-size:18px}.mwseg small{font-family:var(--mono);font-size:11px;color:var(--muted)}.mwseg button.on{border:2px solid var(--ink);padding:7px 3px}
 .mwfoot{display:flex;gap:10px;margin:20px 0 120px}.mwfoot .big{flex:1}
 .wed{display:grid;gap:6px;margin:6px 0 2px}.wer{display:flex;gap:6px;align-items:center}.wer select{flex:1;min-width:0;font:inherit;font-size:13.5px;padding:7px 8px;border-radius:10px;border:var(--bd);background:var(--card);color:var(--ink)}
@@ -805,7 +810,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.47";
+const APPV="1.3.48";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2390,6 +2395,7 @@ function mwBuild(A){ A=A||mw.A; const sel=mw.sel, o={id:"mw",items:{},bag:null},
   const strap=su.filter(x=>/correa/i.test(x.name)).sort((a,b)=>a.w-b.w)[0], wrist=su.find(x=>/muñeq/i.test(x.name));
   let sj=sel.suj||((A.peso==="ligero"&&lw<700&&!T.includes("fauna")&&wrist)?wrist.id:(lw>600||T.includes("fauna"))&&strap?strap.id:(wrist||strap||su[0]||{}).id);
   if(sj&&inv(sj)){ it[sj]=1; if(/clip/i.test(inv(sj).name)){ const b=S.inv.find(x=>x.cat==="Sujeción"&&/base/i.test(x.name)); if(b) it[b.id]=1; } }
+  Object.keys(sel.no||{}).forEach(k=>delete it[k]); Object.entries(sel.keep||{}).forEach(([k,q])=>{ if(inv(k)) it[k]=Math.max(it[k]||0,q); });
   // bolsa
   const need2=slotsUsed(o), tele=LL.set.some(k=>volOf(inv(k))>=2);
   const bags=S.inv.filter(x=>x.bag&&!x.radar&&x.slots>=need2-1e-9&&(!tele||!x.sling)).sort((a,b)=>a.slots-b.slots);
@@ -2431,15 +2437,31 @@ function mwDiff(k){ const A=mw.A; if(A[k]===MW_DEF[k]) return ""; const save=mw.
   if(!ad.length&&!rm.length) return ""; const lbl=[...MW_LUZ,...MW_DUR,...MW_NL,...MW_PESO].find(z=>z[0]===A[k]&&[MW_LUZ,MW_DUR,MW_NL,MW_PESO][["luz","dur","nl","peso"].indexOf(k)].includes(z))[1];
   const dw=weightOf(outingContent(b1))-weightOf(outingContent(b0));
   return `<p class="mwd">Con «${esc(lbl)}»: ${[ad.length?"añado "+esc(ad.join(", ")):"",rm.length?"quito "+esc(rm.join(", ")):""].filter(Boolean).join("; ")}. <b>${dW(dw,0)}</b></p>`; }
+function mwChanges(k,skip){ const A=mw.A; const b1=mw._o||mwBuild(); let ad=[],rm=[],bag=null;
+  if(A[k]!==MW_DEF[k]){ const b0=mwBuild({...A,[k]:MW_DEF[k]});
+    new Set([...Object.keys(b0.items),...Object.keys(b1.items)]).forEach(id=>{ const x=inv(id); if(!x||x.cat==="Limpieza"||(skip||[]).includes(x.cat)) return; const a=b0.items[id]||0, b=b1.items[id]||0; if(b>a) ad.push([x,b-a]); if(a>b) rm.push([x,a-b]); });
+    if(b0.bag!==b1.bag&&inv(b0.bag)&&inv(b1.bag)&&!(skip||[]).includes("Bolsas")) bag=[inv(b0.bag),inv(b1.bag)]; }
+  const nm=x=>x.cat==="Objetivos"?(x.short||x.name):x.name.replace(/^Anillo base magnético/,"base").replace(/ filtros.*$/,""), L=[];
+  const MAIN=["Objetivos","Soportes","Iluminación","Energía","Cámara"], dep=[...ad.filter(([x])=>!MAIN.includes(x.cat)).map(([x])=>"+ "+nm(x)),...rm.filter(([x])=>!MAIN.includes(x.cat)).map(([x])=>"− "+nm(x))];
+  ad=ad.filter(([x])=>MAIN.includes(x.cat)); rm=rm.filter(([x])=>MAIN.includes(x.cat));
+  const lA=ad.filter(([x])=>x.cat==="Objetivos"), lR=rm.filter(([x])=>x.cat==="Objetivos");
+  while(lA.length&&lR.length){ const [y]=lA.shift(), [x]=lR.shift(); ad=ad.filter(z=>z[0]!==y); rm=rm.filter(z=>z[0]!==x);
+    L.push(`<div class="mwc">${icBox(y)}<span class="t"><s>${esc(nm(x))}</s> → ${esc(nm(y))}</span><span class="d">${dW(y.w,x.w)}</span><button data-mwx="keepsw|${esc(y.id)}|${esc(x.id)}">Dejar el ${esc(x.short||x.name)}</button></div>`); }
+  ad.forEach(([x,q])=>L.push(`<div class="mwc">${icBox(x)}<span class="t">+ ${q>1?q+" × ":""}${esc(nm(x))}</span><span class="d">${dW(x.w*q,0)}</span><button data-mwx="no|${esc(x.id)}">No ${x.cat==="Objetivos"?"lo":"lo"} quiero</button></div>`));
+  rm.forEach(([x,q])=>L.push(`<div class="mwc">${icBox(x)}<span class="t">− ${q>1?q+" × ":""}${esc(nm(x))}</span><span class="d">${dW(0,x.w*q)}</span><button data-mwx="keep|${esc(x.id)}|${q}">Mantenerlo</button></div>`));
+  if(bag) L.push(`<div class="mwc">${icBox(bag[1])}<span class="t"><s>${esc(bag[0].name)}</s> → ${esc(bag[1].name)}</span><span class="d">${dW(bag[1].w,bag[0].w)}</span><button data-mwx="bag|${esc(bag[0].id)}">Dejar la otra</button></div>`);
+  const miss=b1._LL.miss.length?`<p class="mww">${esc(b1._LL.miss.map(t=>MW_TN[t]).join(" y "))}: ningún objetivo ${b1._LL.miss.length>1?"les":"le"} va bien así.</p>`:"";
+  const lbl=([...MW_LUZ,...MW_NL,...MW_PESO,...MW_DUR].find(z=>z[0]===A[k])||[0,""])[1];
+  return `<div class="mwchg"><div class="mwbh">${L.length||dep.length?`Con «${esc(lbl)}» cambio`:"Con esto no cambia nada"}</div>${L.join("")}${dep.length?`<p class="mwn">${L.length?"Y por eso":"Solo"}: ${esc(dep.join(", "))}.</p>`:""}${miss}</div>`; }
 function vMwPage(o){ const i=mw.step, k=MW_STEPS[i], A=mw.A, R=mw._o||mwBuild();
   const big=(arr,cur,key)=>`<div class="opts mwopts">${arr.map(([v,n,d])=>`<button class="opt${cur===v?" on":""}" data-mwa="${key}|${v}"><div>${n}<small>${d}</small></div></button>`).join("")}</div>`;
   let h=`<div class="pad page" id="page"><div class="mwtop"><span>Asistente · ${i+1} de ${MW_STEPS.length}</span><button class="dlink" data-act="mwexit">Salir y editar a mano</button></div>`;
   if(k==="temas"){ h+=`<div class="ptitle">¿Qué vas a fotografiar?</div><p class="mwn" style="margin-top:-4px">Marca todo lo que quieras.</p><div class="chips mwtops">${MW_TOP.map(([v,n,ic])=>`<button class="chip${A.temas.includes(v)?" on":""}" data-mwtop="${v}"><span class="ic" style="--c:#64748b">${svg(ic,2)}</span>${n}</button>`).join("")}</div>`;
     if(A.temas.length) h+=`<div class="mwdec">${mwLensBlock(R)}${mwFiltBlock(R)}${mwTriBlock(R)}${Object.keys(R.items).filter(k=>inv(k).cat==="Iluminación").map(k=>mwBlock("Luz",mwRow(inv(k),1,R._tag[k]))).join("")}</div>`; }
-  if(k==="luz") h+=`<div class="ptitle">¿Con qué luz?</div>`+big(MW_LUZ,A.luz,"luz")+mwDiff("luz")+`<div class="mwdec">${mwLensBlock(R)}</div>`;
+  if(k==="luz") h+=`<div class="ptitle">¿Con qué luz?</div>`+big(MW_LUZ,A.luz,"luz")+mwChanges("luz");
   if(k==="dur") h+=`<div class="ptitle">¿Cuánto tiempo fuera?</div>`+big(MW_DUR,A.dur,"dur")+`<div class="mwdec">${mwBatBlock(R)}</div>`;
-  if(k==="nl") h+=`<div class="ptitle">¿Cuántos objetivos quieres cambiar?</div>`+big(MW_NL,A.nl,"nl")+mwDiff("nl")+`<div class="mwdec">${mwLensBlock(R)}</div>`;
-  if(k==="peso") h+=`<div class="ptitle">¿Peso?</div>`+big(MW_PESO,A.peso,"peso")+mwDiff("peso")+`<div class="mwdec">${mwBagBlock(R)}${mwSujBlock(R)}</div>`;
+  if(k==="nl") h+=`<div class="ptitle">¿Cuántos objetivos quieres cambiar?</div>`+big(MW_NL,A.nl,"nl")+mwChanges("nl");
+  if(k==="peso") h+=`<div class="ptitle">¿Peso?</div>`+big(MW_PESO,A.peso,"peso")+(A.peso!==MW_DEF.peso?mwChanges("peso",["Bolsas","Sujeción"]):"")+`<div class="mwdec">${mwBagBlock(R)}${mwSujBlock(R)}</div>`;
   if(k==="donde") h+=`<div class="ptitle">¿Dónde y cuándo?</div>`+quickCtx(mw.qo)+`<div class="mwdec">${mwBlock("Por el tiempo",R._notes.length?R._notes.map(n=>`<p class="mwn">${esc(n)}</p>`).join(""):`<p class="mwn">Nada que añadir.</p>`)}</div>`;
   const last=i===MW_STEPS.length-1;
   h+=`<div class="mwfoot">${i?`<button class="big sec2" data-act="mwprev">Atrás</button>`:""}<button class="big" data-act="mwnext" ${k==="temas"&&!A.temas.length?"disabled":""}>${last?"Terminar":"Siguiente"}</button></div></div>`;
@@ -3259,10 +3281,13 @@ app.addEventListener("click",e=>{
   if(d.pack){ t.packed[d.pack]=!t.packed[d.pack]; view.keepScroll=true; return commit(); }
   if(d.load){ const o=outNow(); o.loaded[d.load]=!o.loaded[d.load]; view.keepScroll=true; return commit(); }
   if(d.edit) return openSheet({kind:"item",id:d.edit});
-  if(d.mwtop){ const T=mw.A.temas, i=T.indexOf(d.mwtop); i<0?T.push(d.mwtop):T.splice(i,1); mw.sel.swap={}; mwApply(); persist(); view.keepScroll=true; return render(); }
-  if(d.mwa){ const [k,v]=d.mwa.split("|"); mw.A[k]=v; if(k==="nl"||k==="luz"||k==="peso") mw.sel.swap={}; if(k==="dur") delete mw.sel.bat, delete mw.sel.bank; if(k==="peso") delete mw.sel.bag, delete mw.sel.suj; mwApply(); persist(); view.keepScroll=true; return render(); }
+  if(d.mwtop){ const T=mw.A.temas, i=T.indexOf(d.mwtop); i<0?T.push(d.mwtop):T.splice(i,1); mw.sel.swap={}; mw.sel.no={}; mw.sel.keep={}; mwApply(); persist(); view.keepScroll=true; return render(); }
+  if(d.mwa){ const [k,v]=d.mwa.split("|"); mw.A[k]=v; if(k==="nl"||k==="luz"||k==="peso"){ mw.sel.swap={}; mw.sel.no={}; mw.sel.keep={}; } if(k==="dur") delete mw.sel.bat, delete mw.sel.bank; if(k==="peso") delete mw.sel.bag, delete mw.sel.suj; mwApply(); persist(); view.keepScroll=true; return render(); }
   if(d.mwx){ const [k,a1,a2]=d.mwx.split("|"), sl=mw.sel;
     if(k==="swap"){ sl.swap=sl.swap||{}; const orig=Object.keys(sl.swap).find(z=>sl.swap[z]===a1)||a1; sl.swap[orig]=a2; if(orig===a2) delete sl.swap[orig]; }
+    if(k==="keepsw"){ sl.swap=sl.swap||{}; const orig=Object.keys(sl.swap).find(z=>sl.swap[z]===a1)||a1; sl.swap[orig]=a2; }
+    if(k==="no"){ sl.no={...(sl.no||{}),[a1]:1}; if(sl.keep) delete sl.keep[a1]; }
+    if(k==="keep"){ sl.keep={...(sl.keep||{}),[a1]:+a2||1}; if(sl.no) delete sl.no[a1]; }
     if(k==="unswap") sl.swap={}; if(k==="filt") sl.nofilt=a1==="1"; if(k==="tri") sl.tri=a1; if(k==="bat") sl.bat=+a1; if(k==="bank") sl.bank=a1==="1"; if(k==="bag") sl.bag=a1; if(k==="suj") sl.suj=a1;
     mwApply(); persist(); view.keepScroll=true; return render(); }
   if(d.wd){ wiz.days=Math.max(1,Math.min(60,wiz.days+ +d.wd)); return render(); }

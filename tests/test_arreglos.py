@@ -106,7 +106,7 @@ with sync_playwright() as p:
   ok("al cambiar de submenú sigue oculta", pg.evaluate("document.querySelector('.mini').getBoundingClientRect().bottom <= 80"))
   pg.evaluate("window.scrollTo(0,0)"); W(150); pg.evaluate("gotoStep(4)"); W(150)
   ok("al cambiar de submenú visible sigue visible", pg.evaluate("document.querySelector('.mini').getBoundingClientRect().bottom > 100"))
-  ok("Resumen vuelve al dial sin pin", pg.evaluate("!document.querySelector('.stpin') && !!document.querySelector('#steps [data-step=\"10\"]')"))
+  ok("rueda con Inicio y Resumen a los lados", pg.evaluate("!!document.querySelector('.dialbar [data-step=\"0\"]') && !!document.querySelector('.dialbar [data-step=\"10\"]') && !!document.querySelector('#steps')"))
   pg.evaluate("window.scrollTo(0,220)"); W(150); pg.evaluate("gotoStep(10)"); W(150)
   ok("Resumen conserva estado oculto y tiene .mini", pg.evaluate("!!document.querySelector('.mini') && document.querySelector('.mini').getBoundingClientRect().bottom <= 80"))
   ok("sin errores", not errs, errs)

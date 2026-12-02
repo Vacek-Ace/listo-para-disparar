@@ -818,7 +818,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.62";
+const APPV="1.3.63";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -3243,7 +3243,7 @@ function render(){
   if(view.screen==="trip"&&!tripNow()) view={screen:"home"};
   if(!["outing","prep","cmp"].includes(view.screen)) view.quick=0;
   const f={home:vHome,wiz:vWiz,trip:vTrip,outing:vOuting,prep:vPrep,inv:vInv,cmp:vCmp,sweet:vOpt,luz:vLuz,hoy:vHoy,lcmp:vLcmp}[view.screen]||vHome;
-  const y=window.scrollY; app.innerHTML=f(); deEmoji(app); app.classList.toggle("tall",view.screen==="trip"); app.classList.toggle("pg",view.screen==="outing"&&!!view.quick); if(view.keepScroll){ window.scrollTo(0,y); lastY=window.scrollY; } else { dockHide=false; upAcc=0; downAcc=0; lastY=0; } view.keepScroll=false;
+  const y=window.scrollY, _st0=document.getElementById("steps"), _sx=_st0?_st0.scrollLeft:null; app.innerHTML=f(); deEmoji(app); app.classList.toggle("tall",view.screen==="trip"); app.classList.toggle("pg",view.screen==="outing"&&!!view.quick); if(_sx!=null){ const _st1=document.getElementById("steps"); if(_st1) _st1.scrollLeft=_sx; } if(view.keepScroll){ window.scrollTo(0,y); lastY=window.scrollY; } else { dockHide=false; upAcc=0; downAcc=0; lastY=0; } view.keepScroll=false;
   { const dk=document.querySelector(".dock"); if(dk) dk.classList.toggle("hide",dockHide); }
   applyNight();
   if(view.optFx){ view.optFx=0; document.querySelectorAll('#app .pad > .card').forEach((c,i)=>{ c.style.animation=`optin .28s ease ${i*0.04}s both`; }); }
@@ -3260,7 +3260,7 @@ function gotoStep(n){ n=Math.max(0,Math.min(PAGES.length-1,n)); if(n===view.step
   view.dir=n>view.step?"r":"l"; view.step=n; render();
   if(wasHid){ const m1=document.querySelector(".mini"), b1=document.querySelector(".bar"), ty=m1&&b1?Math.max(0,m1.offsetTop+m1.offsetHeight-b1.offsetHeight+4):0; window.scrollTo(0,ty); dockHide=wasDock; lastY=window.scrollY; upAcc=0; downAcc=0; const dk=document.querySelector(".dock"); if(dk) dk.classList.toggle("hide",dockHide); }
   else { window.scrollTo(0,0); dockHide=false; lastY=0; upAcc=0; downAcc=0; const dk=document.querySelector(".dock"); if(dk) dk.classList.remove("hide"); }
-  const s=document.querySelector("#steps .on"); s&&s.scrollIntoView({inline:"center",block:"nearest"}); view.dir=""; }
+  const st1=document.getElementById("steps"), s=st1&&st1.querySelector(".on"); if(st1&&s) st1.scrollTo({left:Math.max(0,s.offsetLeft-st1.clientWidth/2+s.offsetWidth/2),behavior:"smooth"}); view.dir=""; }
 let swX=null, swY=null;
 /* Deslizar hacia abajo para cerrar hojas */
 (()=>{ let y0=null, dy=0, sh=null, ok=false;

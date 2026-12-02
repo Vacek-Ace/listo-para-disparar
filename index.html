@@ -276,6 +276,7 @@ button:active{transform:scale(.97)}
 .tcard.on{border-color:var(--accent);background:var(--soft)}
 .tcard.last{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:12px}.tcard.last>span:not(.be){display:flex;flex-direction:column}
 .page{animation:pin .22s ease}
+.page.subpg{min-height:calc(100dvh - 180px)}
 .page.l{animation:pinl .22s ease}.page.r{animation:pinr .22s ease}
 @keyframes pin{from{opacity:.4}to{opacity:1}}
 @keyframes pinr{from{opacity:.3;transform:translateX(28px)}to{opacity:1;transform:none}}
@@ -817,7 +818,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.58";
+const APPV="1.3.59";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2735,7 +2736,7 @@ function vOuting(){
   h+=`<div class="stick${P.k==="res"?" nores":""}">`;
   const pin=!!(Object.keys(o.items).length||o.bag), RI=PAGES.length-1;
   h+=`<div class="stepw"><div class="steps" id="steps">${PAGES.map((p,i)=>{ if(pin&&i===RI) return ""; const n=pageCount(o,p); const warn=(Object.keys(o.items).length||o.bag)&&H.some(x=>x[0]==="warn"&&hintPage(x[1])===p.k); return `<button class="${i===st?"on":""}${warn?" w":""}" data-step="${i}"><span>${p.e}</span>${p.n}${n?`<i>${n}</i>`:""}</button>`; }).join("")}</div>${pin?`<button class="stpin${st===RI?" on":""}" data-step="${RI}">${svg("check",2)}Resumen</button>`:""}</div></div>`;
-  h+=`<div class="pad page ${view.dir||""}" id="page">`;
+  h+=`<div class="pad page ${view.dir||""}${st>0&&P.k!=="res"?" subpg":""}" id="page">`;
   const ph=P.k==="res"?H:H.filter(x=>hintPage(x[1])===P.k&&!(P.k==="bolsa"&&/Elige una bolsa/.test(x[1])));
   const hintsHtml=ph.map(x=>hintHtml(x,x[2]?H.indexOf(x):null)).join("");
   if(P.k==="inicio"){

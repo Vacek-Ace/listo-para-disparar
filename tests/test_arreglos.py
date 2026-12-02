@@ -96,11 +96,11 @@ with sync_playwright() as p:
   ok("dock sigue oculto con subida media", pg.evaluate("document.querySelector('.dock').classList.contains('hide')"))
   pg.evaluate("window.scrollTo(0,0)"); W(150)
   ok("dock vuelve al subir arriba", not pg.evaluate("document.querySelector('.dock').classList.contains('hide')"))
-  # tarjeta superior de mochila hace scroll natural (fuera de .stick) y solo queda fijo el dial
-  pg.evaluate("go('outing',{quick:1,step:3})"); W(200)
+  # tarjeta superior de mochila hace scroll natural (fuera de .stick) incluso en submenús cortos
+  pg.evaluate("go('outing',{quick:1,step:6})"); W(200)
   ok("tarjeta superior fuera de .stick", pg.evaluate("!document.querySelector('.stick .mini') && !!document.querySelector('.mini')"))
-  pg.evaluate("window.scrollTo(0,260)"); W(150)
-  ok("tarjeta superior sale de pantalla al bajar", pg.evaluate("document.querySelector('.mini').getBoundingClientRect().bottom <= 80"))
+  pg.evaluate("window.scrollTo(0,220)"); W(150)
+  ok("tarjeta superior sale de pantalla en submenú corto", pg.evaluate("document.querySelector('.mini').getBoundingClientRect().bottom <= 80"))
   ok("dial sigue fijo al bajar", pg.evaluate("document.querySelector('.stick').getBoundingClientRect().top >= 50"))
   ok("sin errores", not errs, errs)
   print("\n".join(R))

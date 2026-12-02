@@ -739,7 +739,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.26";
+const APPV="1.3.27";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2737,7 +2737,7 @@ const numv=id=>{const v=val(id);return v===""?undefined:Number(v);};
 
 /* ===== Menú lateral: ajustes de la app ===== */
 function lpdUpd(loud){ if(APPV==="dev"||!navigator.onLine){ if(loud) toast(navigator.onLine?"Solo funciona con la app instalada":"Sin conexión"); return; }
-  fetch("./",{cache:"reload"}).then(r=>r.text()).then(t=>{ const m=t.match(/const APPV="([^"]+)"/); if(!m) throw 0;
+  fetch("./?upd="+Date.now(),{cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.text(); }).then(t=>{ const m=t.match(/const APPV="([^"]+)"/); if(!m) throw 0;
     if(m[1]===APPV){ if(loud) toast("Ya tienes la última versión"); return; }
     let tried=""; try{ tried=sessionStorage.getItem("lpdUpd")||""; sessionStorage.setItem("lpdUpd",m[1]); }catch(e){} if(!loud&&tried===m[1]) return;
     toast("Actualizando a la "+m[1]+"…"); const fin=()=>location.reload();

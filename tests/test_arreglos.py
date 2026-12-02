@@ -41,6 +41,24 @@ with sync_playwright() as p:
     with pg.expect_download(timeout=3000) as d: pg.click('.sheet [data-act="tagsave"]')
     ok("etiqueta se descarga", d.value.suggested_filename=="etiqueta-mochila.png")
   else: ok("botón guardar etiqueta", False, pg.locator('.sheet').inner_html()[:200])
+  # hojas y menú cerrados a mano no dejan entradas de más en el historial
+  pg.goto(APP); pg.wait_for_timeout(600)
+  pg.evaluate("go('home')"); W(); h0=pg.evaluate("history.length")
+  for _ in range(3):
+    pg.evaluate("openSheet({kind:'exptxt'})"); W(150); pg.evaluate("closeSheet()"); W(150)
+  pg.evaluate("openDrawer()"); W(150); pg.evaluate("closeDrawer()"); W(300)
+  ok("cerrar a mano no acumula historial", pg.evaluate("history.length")<=h0+1, (h0,pg.evaluate("history.length")))
+  pg.evaluate("openSheet({kind:'exptxt'})"); W(150); pg.go_back(); W(300)
+  ok("atrás tras cerrar a mano sigue cerrando la hoja", not pg.evaluate("!!sheetState") and pg.evaluate("view.screen")=="home", pg.evaluate("view.screen"))
+  # cambiar de hoja a pantalla (cerrar y navegar) no se come la navegación
+  tid2=pg.evaluate("S.trips[0].id"); pg.evaluate("openSheet({kind:'exptxt'})"); W(150); pg.evaluate(f"closeSheet(); go('trip',{{trip:'{tid2}',tab:'salidas'}})"); W(400)
+  ok("cerrar hoja y navegar mantiene la pantalla", pg.evaluate("view.screen")=="trip", pg.evaluate("view.screen"))
+  pg.go_back(); W(400); ok("atrás desde ahí vuelve a inicio", pg.evaluate("view.screen")=="home", pg.evaluate("view.screen"))
+  # previsión y mareas guardadas se enseñan antes de que responda la red
+  r=pg.evaluate("""(()=>{ const pl={id:'gx',name:'X',lat:43.2,lon:-4.85,tz:'Europe/Madrid'}; S.places=[pl,...S.places]; const t=todayIn('Europe/Madrid');
+     dlySave('43.20,-4.85',{[t]:{lo:3,hi:9,pp:60}}); const D=placeDaily('gx',t,1);
+     const k='43.20,-4.85|'+t; tidSave(k,{st:'ok',ex:[],T:[],V:[],utc:0}); const M=tideData(pl,t); return [D&&D.st, M&&M.st]; })()""")
+  ok("lo guardado sale al momento", r==["ok","ok"], r)
   ok("sin errores", not errs, errs)
   print("\n".join(R))
   import sys; sys.exit(1 if any(r.startswith('FAIL') for r in R) else 0)

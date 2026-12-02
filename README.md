@@ -13,7 +13,7 @@ App web instalable (PWA) para preparar el equipo fotográfico de cada viaje con 
 - **Android (Chrome):** abre la dirección, menú ⋮ → *Instalar aplicación* (o *Añadir a pantalla de inicio*).
 - **iPhone (Safari):** abre la dirección, botón Compartir → *Añadir a pantalla de inicio*.
 
-Se abre a pantalla completa, sin barra del navegador, y funciona sin conexión. Los datos se guardan en el propio móvil: usa **Equipo → Copia de seguridad** para exportarlos o pasarlos a otro dispositivo.
+Se abre a pantalla completa, sin barra del navegador, y funciona sin conexión. Los datos se guardan en el propio móvil: usa **Copia de seguridad** en el menú lateral (☰) para exportarlos o pasarlos a otro dispositivo.
 
 ## Actualizar
 

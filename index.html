@@ -810,7 +810,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.48";
+const APPV="1.3.49";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1640,11 +1640,13 @@ function tripSugAll(t){ const r={cold:[],rain:[],loading:false,any:false,c:null}
 const sugWhere=(names,t)=>names.length===tripPlaces(t).length&&names.length>1?"en todos los lugares":"en "+names.join(", ");
 /* previsión diaria por lugar (si faltan 15 días o menos) */
 const dly={};
+function dlyLoad(){ try{ return JSON.parse(localStorage.getItem("equipoR7dly")||"{}"); }catch(e){ return {}; } }
+function dlySave(pk,m){ try{ const a=dlyLoad(), cur=a[pk]&&a[pk].m||{}, today=new Date().toISOString().slice(0,10); const mm={...cur,...m}; Object.keys(mm).forEach(d=>{ if(d<addDays(today,-2)) delete mm[d]; }); a[pk]={t:Date.now(),m:mm}; const ks=Object.keys(a).sort((x,y)=>a[y].t-a[x].t); ks.slice(25).forEach(k=>delete a[k]); localStorage.setItem("equipoR7dly",JSON.stringify(a)); }catch(e){} }
 function placeDaily(id,start,days){ const pl=placeOf(id); if(!pl||!start) return null; const today=todayIn(pl.tz), end=addDays(start,days-1); if(end<today||dayDiff(start,today)>15) return null;
   const a=start<today?today:start, b=[end,addDays(today,15)].sort()[0], k=`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${a}|${b}|${today}`;
   if(dly[k]) return dly[k]; dly[k]={st:"loading"};
-  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&timezone=auto&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max&start_date=${a}&end_date=${b}`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ const D=j.daily, m={}; D.time.forEach((d,i)=>m[d]={lo:D.temperature_2m_min[i],hi:D.temperature_2m_max[i],pp:D.precipitation_probability_max[i]}); dly[k]={st:"ok",m}; })
-    .catch(()=>{ dly[k]={st:"err"}; }).then(()=>{ if(["trip","outing","wiz"].includes(view.screen)){ view.keepScroll=true; render(); } });
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&timezone=auto&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max&start_date=${a}&end_date=${b}`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ const D=j.daily, m={}; D.time.forEach((d,i)=>m[d]={lo:D.temperature_2m_min[i],hi:D.temperature_2m_max[i],pp:D.precipitation_probability_max[i]}); dly[k]={st:"ok",m}; dlySave(`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}`,m); })
+    .catch(()=>{ const sv=dlyLoad()[`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}`]; dly[k]=sv&&Object.keys(sv.m).some(d=>d>=a&&d<=b)?{st:"ok",m:sv.m,old:sv.t}:{st:"err"}; }).then(()=>{ if(["trip","outing","wiz"].includes(view.screen)){ view.keepScroll=true; render(); } });
   return dly[k]; }
 /* tarjeta con el tiempo de todos los lugares */
 function wxPlacesCard(t){ const ids=tripPlaces(t); if(!ids.length||!t.start) return ""; const main=placeOf(ids[0]);
@@ -1915,7 +1917,7 @@ function skyVerdict(w,h0,h1){ if(h0==null||h1==null) return null; const rng=[]; 
   return ["mix","Nubes variables",`${Math.round(tot)} % de cielo cubierto`]; }
 function wxCard(pl,date,L,compact,tm){ const w=wxGet(pl,date);
   if(w.st==="far") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Cielo</b></div><p class="sw-s">La previsión llega hasta 16 días vista. Vuelve más cerca de la fecha.</p></div>`;
-  if(w.st==="err") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Cielo</b></div><p class="sw-s">No he podido consultar la previsión. Necesita conexión y la app instalada: desde claude.ai no se puede.</p></div>`;
+  if(w.st==="err") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Cielo</b></div><p class="sw-s">No he podido consultar la previsión. Hace falta conexión; vuelve a intentarlo en un rato.</p></div>`;
   if(w.st==="loading"&&!w.tot) return `<div class="card lz-card"><div class="lz-h"><b>Cielo</b><span class="meta">consultando…</span></div></div>`;
   const tz=pl.tz, vA=skyVerdict(w,hourOf(L.blueAm,tz),hourOf(L.goldAmE,tz)), vP=skyVerdict(w,hourOf(L.goldPmS,tz),hourOf(L.bluePmE,tz));
   const vrow=(lab,v)=>v?`<div class="sky-v ${v[0]}"><span>${lab}</span><b>${esc(v[1])}</b><small>${esc(v[2])}</small></div>`:"";
@@ -2252,6 +2254,8 @@ function compassStart(){ const h=e=>{ if(!S.ui.compass) return; let hd=e.webkitC
   if(compassOn) return; compassOn=true; window.addEventListener("deviceorientationabsolute",h,true); window.addEventListener("deviceorientation",h,true); }
 /* ===== Mareas (Open-Meteo Marine, nivel del mar con marea) ===== */
 const tid={};
+function tidLoad(){ try{ return JSON.parse(localStorage.getItem("equipoR7tide")||"{}"); }catch(e){ return {}; } }
+function tidSave(k,v){ try{ const a=tidLoad(); a[k]={...v,t:Date.now()}; const ks=Object.keys(a).sort((x,y)=>a[y].t-a[x].t); ks.slice(30).forEach(z=>delete a[z]); localStorage.setItem("equipoR7tide",JSON.stringify(a)); }catch(e){} }
 function tideData(pl,date){ if(!pl) return null; const k=`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${date}`; if(tid[k]) return tid[k]; tid[k]={st:"loading"};
   const end=addDays(date,1);
   const J=u=>fetch(u).then(r=>{ if(!r.ok) throw 0; return r.json(); });
@@ -2262,7 +2266,7 @@ function tideData(pl,date){ if(!pl) return null; const k=`${pl.lat.toFixed(2)},$
       const T=j.hourly.time, V=j.hourly.sea_level_height_msl; if(!V||V.filter(v=>v!=null).length<12) return tid[k]={st:"none"};
       const vs=V.filter(v=>v!=null); if(Math.max(...vs)-Math.min(...vs)<0.4) return tid[k]={st:"none"};
       const ex=[]; for(let i=1;i<V.length-1;i++){ const a=V[i-1],b=V[i],c=V[i+1]; if(a==null||b==null||c==null) continue; if((b>=a&&b>c)||(b<=a&&b<c)){ const den=a-2*b+c, off=den?0.5*(a-c)/den:0, hv=b-0.25*(a-c)*off; ex.push({t:T[i],off,v:hv,hi:b>=a&&b>c}); } }
-      tid[k]={st:"ok",ex,T,V,utc:j.utc_offset_seconds||0}; }).catch(()=>{ tid[k]={st:"err"}; }).then(()=>{ clearTimeout(tideData.t); tideData.t=setTimeout(()=>{ if(["luz","trip"].includes(view.screen)){ view.keepScroll=true; render(); } },150); });
+      tid[k]={st:"ok",ex,T,V,utc:j.utc_offset_seconds||0}; tidSave(k,tid[k]); }).catch(()=>{ const sv=tidLoad()[k]; tid[k]=sv&&sv.st==="ok"?sv:{st:"err"}; }).then(()=>{ clearTimeout(tideData.t); tideData.t=setTimeout(()=>{ if(["luz","trip"].includes(view.screen)){ view.keepScroll=true; render(); } },150); });
   return tid[k]; }
 function tideList(pl,date){ const D=tideData(pl,date); if(!D||D.st!=="ok") return D; const items=D.ex.map(e=>{ const [hh,mm]=e.t.slice(11,16).split(":").map(Number); let mins=hh*60+mm+Math.round(e.off*60); const d0=e.t.slice(0,10), dd=mins<0?addDays(d0,-1):mins>=1440?addDays(d0,1):d0; mins=(mins+1440)%1440; return {hi:e.hi,d:dd,hm:String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0"),v:e.v}; }).filter(e=>e.d===date); return {st:"ok",items}; }
 function tideCard(pl,date,tm){ const D=tideList(pl,date); if(D&&D.st==="err") return `<div class="card lz-card tides"><div class="lz-h"><b>Mareas</b></div><p class="wxs-n" style="margin-top:0">No he podido consultar las mareas. Hace falta conexión; vuelve a intentarlo en un rato.</p></div>`; if(!D||D.st!=="ok"||!D.items.length) return "";
@@ -2981,7 +2985,9 @@ function navTabs(active){
 }
 /* ================= Hojas ================= */
 const sheetEl=document.getElementById("sheet");
-function openSheet(s){ sheetState=s; renderSheet(); }
+let navStack=[], popSkip=0;
+function navPush(){ try{ history.pushState({lpd:Date.now()},""); }catch(e){} }
+function openSheet(s){ if(!sheetState) navPush(); sheetState=s; renderSheet(); }
 function closeSheet(){ sheetState=null; sheetEl.innerHTML=""; }
 function renderSheet(){
   const s=sheetState; if(!s){ sheetEl.innerHTML=""; return; }
@@ -3196,7 +3202,7 @@ function helpHtml(){ const H=HELP[helpKey()]||HELP.home;
   <div class="dw-l">De dónde salen los datos</div>${H.d.map(([a,b])=>`<p class="hp-d"><b>${a}.</b> ${b}</p>`).join("")}</nav>`; }
 function openHelp(){ let d=document.getElementById("help"); if(!d){ d=document.createElement("div"); d.id="help"; document.body.appendChild(d); d.addEventListener("click",e=>{ if(e.target.closest('[data-hp="close"]')) d.classList.remove("open"); }); }
   d.innerHTML=helpHtml(); requestAnimationFrame(()=>d.classList.add("open")); }
-function openDrawer(){ let d=document.getElementById("drawer"); if(!d){ d=document.createElement("div"); d.id="drawer"; document.body.appendChild(d);
+function openDrawer(){ navPush(); let d=document.getElementById("drawer"); if(!d){ d=document.createElement("div"); d.id="drawer"; document.body.appendChild(d);
     d.addEventListener("click",e=>{ const b=e.target.closest("[data-dw]"); if(!b) return; const k=b.dataset.dw;
       if(k==="close") return closeDrawer();
       if(k==="hc"){ const on=nightOn(); S.ui.night=on?"off":"on"; view.keepScroll=true; commit(); d.innerHTML=drawerHtml(); d.classList.add("open"); return; }
@@ -3208,6 +3214,12 @@ function openDrawer(){ let d=document.getElementById("drawer"); if(!d){ d=docume
       if(k==="exptxt"||k==="imptxt"){ closeDrawer(); return openSheet({kind:k}); } });
     d.addEventListener("change",e=>{ if(e.target.id==="impfile"){ const f=e.target.files&&e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ closeDrawer(); importText(String(r.result)); }; r.onerror=()=>toast("No he podido leer el archivo"); r.readAsText(f); } }); }
   d.innerHTML=drawerHtml(); requestAnimationFrame(()=>d.classList.add("open")); }
+window.addEventListener("popstate",()=>{ if(popSkip>0){ popSkip--; return; }
+  const d=document.getElementById("drawer"); if(d&&d.classList.contains("open")){ closeDrawer(); return; }
+  if(sheetState){ closeSheet(); return; }
+  if(view.screen==="wiz"&&wiz&&wiz.step>0){ wiz.step--; navPush(); return render(); }
+  if(view.screen==="outing"&&view.quick&&mw&&mw.step>0){ mw.step--; navPush(); window.scrollTo(0,0); return render(); }
+  if(navStack.length){ const v=navStack.pop(); view={...v,keepScroll:false}; window.scrollTo(0,0); render(); } });
 function closeDrawer(){ const d=document.getElementById("drawer"); if(d) d.classList.remove("open"); }
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDrawer(); });
 /* ================= Render y eventos ================= */
@@ -3217,8 +3229,8 @@ function applyNight(){ const on=nightOn();
   if(on&&!document.getElementById("nr-defs")){ const d=document.createElement("div"); d.id="nr-defs"; d.style.cssText="position:absolute;width:0;height:0;overflow:hidden"; d.innerHTML=`<svg width="0" height="0"><filter id="nr-dark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.30 0.59 0.11 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter><filter id="nr-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.27 -0.53 -0.10 0 0.9  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>`; document.body.appendChild(d); } const r=document.documentElement; r.classList.toggle("nightred",on); r.classList.remove("nr-light");
   let pill=document.getElementById("nightpill"); if(on&&view.screen!=="hoy"){ if(!pill){ pill=document.createElement("button"); pill.id="nightpill"; pill.dataset.act="nighttog"; document.body.appendChild(pill); } pill.innerHTML=`${svg("contrast",2)} Alto contraste · salir`; } else if(pill) pill.remove(); document.body.classList.toggle("haspill",on&&view.screen!=="hoy"); }
 function render(){
-  if(view.screen==="trip"&&!tripNow()) view={screen:"home"};
   if((view.screen==="outing"||view.screen==="prep")&&!outNow()) view={screen:"trip",trip:view.trip};
+  if(view.screen==="trip"&&!tripNow()) view={screen:"home"};
   if(!["outing","prep","cmp"].includes(view.screen)) view.quick=0;
   const f={home:vHome,wiz:vWiz,trip:vTrip,outing:vOuting,prep:vPrep,inv:vInv,cmp:vCmp,sweet:vOpt,luz:vLuz,hoy:vHoy,lcmp:vLcmp}[view.screen]||vHome;
   const y=window.scrollY; app.innerHTML=f(); deEmoji(app); app.classList.toggle("tall",view.screen==="trip"); app.classList.toggle("pg",view.screen==="outing"&&!!view.quick); if(view.keepScroll) window.scrollTo(0,y); view.keepScroll=false;
@@ -3228,7 +3240,7 @@ function render(){
 }
 const NAVORD=["outing","home","trip","hoy","luz","sweet","lcmp","inv","wiz","prep","cmp"];
 function optSnap(){ return view.screen==="outing"?{trip:view.trip,out:view.out,quick:view.quick,step:view.step,from:view.from}:(view.screen==="sweet"||view.screen==="lcmp")?view.optFrom:null; }
-function go(screen,extra){ const ex=extra||{}; const prev=view.screen; const keep={from:["outing","prep"].includes(screen)?view.from:null,prepFrom:screen==="prep"?view.prepFrom:null,optFrom:["sweet","lcmp"].includes(screen)?view.optFrom:null,luzFrom:screen==="luz"?view.luzFrom:null};
+function go(screen,extra){ const ex=extra||{}; const prev=view.screen; if(prev!==screen){ const top=navStack[navStack.length-1]; if(top&&top.screen===screen&&(ex.trip==null||ex.trip===top.trip)){ navStack.pop(); popSkip++; try{ history.back(); }catch(e){ popSkip--; } } else { navStack.push({...view}); if(navStack.length>40) navStack.shift(); navPush(); } } const keep={from:["outing","prep"].includes(screen)?view.from:null,prepFrom:screen==="prep"?view.prepFrom:null,optFrom:["sweet","lcmp"].includes(screen)?view.optFrom:null,luzFrom:screen==="luz"?view.luzFrom:null};
   const doIt=()=>{ view={...view,...keep,screen,...ex}; window.scrollTo(0,0); render(); };
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(prev!==screen&&document.startViewTransition&&!reduce){ const back=NAVORD.indexOf(screen)<NAVORD.indexOf(prev); document.documentElement.dataset.vt=back?"back":"fwd"; try{ const vt=document.startViewTransition(doIt); [vt.ready,vt.finished,vt.updateCallbackDone].forEach(pr=>pr&&pr.catch(()=>{})); }catch(e){ doIt(); } } else doIt(); }
@@ -3447,7 +3459,7 @@ sheetEl.addEventListener("click",e=>{
   if(a==="tripdup"){ const t0=findTrip(s.id); const c=JSON.parse(JSON.stringify(t0)); c.id=nid(); c.name=t0.name+" (copia)"; c.packed={}; c.outings.forEach(o=>{o.id=nid();o.loaded={};}); if(c.eve) c.eve.forEach(x=>{x.id=nid();x.done=false;}); S.trips.splice(S.trips.indexOf(t0)+1,0,c); closeSheet(); toast("Viaje duplicado"); return commit(); }
   if(a==="bkcopy"){ const ta=document.getElementById("bk_txt"); const txt=ta?ta.value:backupJSON(); (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Copiado")).catch(()=>{ if(ta){ ta.select(); try{ document.execCommand("copy"); toast("Copiado"); }catch(e){ toast("Selecciónalo y cópialo a mano"); } } }); return; }
   if(a==="bkrestore"){ const v=(document.getElementById("bk_in")||{}).value||""; if(!v.trim()) return toast("Pega primero el texto"); importText(v); return; }
-  if(a==="tagsave"){ (async()=>{ try{ const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null; if(!dl) return toast("Mantén pulsada la imagen para guardarla"); const blob=await (await fetch(s.src)).blob(); await dl.save({filename:"etiqueta-mochila.png",data:blob}); }catch(e){ toast("No se ha guardado"); } })(); return; }
+  if(a==="tagsave"){ (async()=>{ try{ const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null; if(!dl){ const a=document.createElement("a"); a.href=s.src; a.download="etiqueta-mochila.png"; document.body.appendChild(a); a.click(); a.remove(); return toast("Etiqueta guardada"); } const blob=await (await fetch(s.src)).blob(); await dl.save({filename:"etiqueta-mochila.png",data:blob}); }catch(e){ toast("No se ha guardado"); } })(); return; }
   if(a==="tagshare"){ fetch(s.src).then(r=>r.blob()).then(b=>{ const f=new File([b],"etiqueta-mochila.png",{type:"image/png"}); const data={files:[f],title:"Mi mochila"}; if(navigator.canShare&&navigator.canShare(data)) return navigator.share(data); return navigator.share({title:"Mi mochila",text:"Etiqueta de la mochila"}); }).catch(()=>{}); return; }
   if(a==="close"){ if(s.kind==="lcpick"){ closeSheet(); return; } if(s.kind==="radar"){ const x=inv(s.id); if(x){ x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; } closeSheet(); view.keepScroll=true; return commit(); } if(["quick","tpls","tripmenu","outmenu","lens","sharp","tagimg","exptxt","imptxt","place"].includes(s.kind)){ closeSheet(); return; } if(s.kind==="trip"){ t.name=val("t_name").trim()||t.name; t.start=val("t_start")||undefined; } if(s.kind==="out"){ const o=outNow(); o.name=val("o_name").trim()||o.name; } closeSheet(); return commit(); }
   if(a==="savetpl2"||a==="savetpl3") return openSheet({kind:"tpl",src:"q"});
@@ -3469,7 +3481,7 @@ sheetEl.addEventListener("click",e=>{
   if(a==="lcfromradar"){ const id=s.id; const x=inv(id); x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; closeSheet(); return go("lcmp",{lc:[id],lcFrom:"inv"}); }
   if(a==="radarown"){ const x=inv(s.id); x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; delete x.radar; closeSheet(); toast((x.short||x.name)+" pasa a tu equipo"); view.keepScroll=true; return commit(); }
   if(a==="radaredit"){ const id=s.id, x=inv(id); x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; persist(); return openSheet({kind:"item",id}); }
-  if(a==="omopen"){ closeSheet(); return go("outing",{out:s.id,quick:0,step:10}); }
+  if(a==="omopen"){ closeSheet(); return go("outing",{out:s.id,quick:0,step:PAGES.length-1}); }
   if(a==="omset") return openSheet({kind:"out"});
   if(a==="dupout"&&s.kind==="outmenu"){ const o=outNow(); const c=JSON.parse(JSON.stringify(o)); c.id=nid(); c.name=o.name+" (copia)"; c.loaded={}; t.outings.splice(t.outings.indexOf(o)+1,0,c); closeSheet(); toast("Salida duplicada"); view.keepScroll=true; return commit(); }
   if(a==="delout"&&s.kind==="outmenu"){ snap(); const nm=outNow().name; t.outings=t.outings.filter(o=>o.id!==s.id); closeSheet(); toast(nm+" borrada",1); view.keepScroll=true; return commit(); }

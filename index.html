@@ -636,6 +636,7 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .drw.open .dwh{padding-bottom:4px}.drw .dl0{padding:0 14px 4px}
 .dadd{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 2px;color:var(--accent);font-weight:600;font-size:14px;cursor:pointer}
 .dadd.dnew{border:1.5px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--muted);margin-top:4px}
+.tile .camic svg{width:62px;height:62px}
 </style>
 </head>
 <body>
@@ -687,7 +688,7 @@ const INV0=[
  {id:"sr_chg",cat:"Energía",name:"Cargador doble SmallRig",bchg:"LP-E6",w:65,cable:1,cap:2,holds:{bats:1},note:"Lleva dentro 2 baterías"},
  {id:"gan45",cat:"Energía",name:"Cargador 45 W (4C+1A)",w:110,approx:1,portsC:4},
  {id:"gan100",cat:"Energía",name:"Cargador GaN 100 W (2C+1A)",w:200,approx:1,portsC:2},
- {id:"anker",cat:"Energía",name:"Power bank Anker Zolo 20.000 mAh 45 W",w:400,approx:1,note:"2 cables USB-C integrados"},
+ {id:"anker",cat:"Energía",name:"Power bank Anker Zolo 20.000 mAh 45 W",w:360,note:"2 cables USB-C integrados"},
  {id:"ugreen",cat:"Energía",name:"Power bank UGREEN 10.000 mAh 55 W",w:249,note:"Cable integrado + USB-C + USB-A"},
  {id:"sd_armor",cat:"Almacenamiento",name:"SD Lexar Armor Gold 128",w:2,qty:2,card:"SD"},
  {id:"sd_gold",cat:"Almacenamiento",name:"SD Lexar Gold 128",w:2,qty:2,card:"SD"},
@@ -747,7 +748,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.32";
+const APPV="1.3.35";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -899,6 +900,7 @@ function normalize(){
   if(!S.fmtMig1){ S.fmtMig1=1; INV0.forEach(d=>{ if(d.mount||d.fmt) S.inv.filter(x=>x.id===d.id).forEach(x=>{ if(!x.mount) x.mount=d.mount; if(!x.fmt) x.fmt=d.fmt; if(d.crop&&!x.crop) x.crop=d.crop; }); }); S.inv.filter(x=>x.cat==="Objetivos"&&!x.mount).forEach(x=>{ x.mount="RF"; }); }
   if(!S.tipMig1){ S.tipMig1=1; INV0.filter(d=>d.cat==="Objetivos"&&d.tip).forEach(d=>{ S.inv.filter(x=>x.id===d.id).forEach(x=>{ x.tip=d.tip; }); }); }
   if(!S.radarMig3){ S.radarMig3=1; const map={s1018:/10-18/,t1770:/17-70/,rf100500:/100-500/}; Object.keys(map).forEach(id=>{ const d=INV0.find(i=>i.id===id); if(!d) return; let xs=S.inv.filter(x=>x.cat==="Objetivos"&&(x.id===id||(x.radar&&map[id].test((x.short||"")+" "+(x.name||""))))); if(!xs.length&&d.radar){ S.inv.push(JSON.parse(JSON.stringify(d))); xs=[inv(id)]; } xs.forEach(x=>{ delete x.nosharp; ["best","weak","apC","apE","rank","tip","src","seal","thread","ap"].forEach(k=>{ if(d[k]!=null) x[k]=d[k]; }); const c=CLOSE0[id]; if(c){ x.mfd=c[0]; x.mfdT=c[1]; x.mag=c[2]; } const pr=PRICE0[id]; if(pr&&x.radar){ x.price=String(pr[0]); x.rnote=pr[1]; } }); }); }
+  if(!S.wMig3){ S.wMig3=1; const x=inv("anker"); if(x&&(x.w==null||x.w===400||x.w===350)){ x.w=360; delete x.approx; } }
   if(!S.wMig2){ S.wMig2=1; const x=inv("lector"); if(x&&(x.w==null||x.w===60)){ x.w=133; delete x.approx; } }
   if(!S.wMig1){ S.wMig1=1; const W={"ko234":[1500,1241],"vt20":[450,620],"pgy16":[1100,1160],"s1850":[300,300],"s30":[235,285],"ugreen":[200,249],"sr_bat":[80,83],"sr_chg":[110,65],"correa_air":[90,76],"muneca":[30,25],"falcam_clip":[40,86],"anker":[350,400]}; S.inv.forEach(x=>{ const w=W[x.id]; if(w&&(x.w==null||x.w===w[0])){ x.w=w[1]; if(x.id!=="anker") delete x.approx; } }); }
   if(!S.radarMig){ S.radarMig=1; if(!inv("s1018")){ const x=INV0.find(i=>i.id==="s1018"); const at=S.inv.findIndex(i=>i.id==="s1850"); S.inv.splice(at<0?S.inv.length:at,0,JSON.parse(JSON.stringify(x))); } }
@@ -1197,7 +1199,7 @@ const P={
  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
  cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'
 };
-const svg=(k,sw)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||(ICX.test(k)?1.6:1.9)}" stroke-linecap="round" stroke-linejoin="round">${icoP(k)}</svg>`;
+const svg=(k,sw)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||(ICX.test(ALIAS[k]||k)?1.6:1.9)}" stroke-linecap="round" stroke-linejoin="round">${icoP(k)}</svg>`;
 
 Object.assign(P,{
 refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 4v7h-7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/>',
@@ -1238,9 +1240,11 @@ function deEmoji(root){ if(!root) return; root.querySelectorAll(EMO_SEL).forEach
 
 /* iconos generados: objetivos a escala (de LDIM/EXT) y filtros según su tipo */
 const ICX=/^(i\d|L:|F:|C:)/;
+const ALIAS={camera:"i1",tripod:"i3",sd:"i17",battery:"i9",phone:"i21",tablet:"i22",laptop:"i23",flash:"i34",light:"i35",torch:"i35",knife:"i39",zip:"i38",drive:"i19",hub:"i20",reader:"i18",strap:"i30",lens:"C:Objetivos",filter:"C:Filtros",blower:"i24",cloth:"i27",pen:"i26",bank:"i15",dock:"i12",plug:"i14",caseI:"i37",rain:"i8"};
+
 const CATI={"Bolsas":"i5","Cámara":"i1","Soportes":"i3","Energía":"i9","Almacenamiento":"i17","Electrónica":"i21","Limpieza":"i24","Iluminación":"i34","Varios":"i39"}, CATP={"Objetivos":'<rect x="4.4" y="7.4" width="1.6" height="9.2" rx=".4"/><rect x="6" y="5.6" width="13" height="12.8" rx="1.5"/><rect x="7.6" y="5" width="4" height="14" rx=".8" fill="currentColor" fill-opacity=".25" stroke-width=".9"/><rect x="13.2" y="5" width="4.2" height="14" rx=".8" fill="currentColor" fill-opacity=".25" stroke-width=".9"/>',"Filtros":'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6" fill="currentColor" fill-opacity=".4" stroke-opacity=".7"/>',"Sujeción":'<path d="M9 1.5v5M15 1.5v5" stroke-width="3" stroke-opacity=".7"/><rect x="5.5" y="6.5" width="13" height="11" rx="3"/><rect x="9.5" y="10" width="5" height="4" rx="1" stroke-opacity=".6"/><path d="M5.5 10.5v3M18.5 10.5v3" stroke-width="2.6"/><path d="M9 17.5v5M15 17.5v5" stroke-width="3" stroke-opacity=".7"/>'};
 
-function icoP(k){ if(k&&k.startsWith("C:")){ const c=k.slice(2); return CATP[c]||P[CATI[c]]||P.clip; } if(k&&k.startsWith("L:")) return lensIco(inv(k.slice(2))); if(k&&k.startsWith("F:")) return filtIco(inv(k.slice(2))); return P[k]||P.clip; }
+function icoP(k){ if(ALIAS[k]) k=ALIAS[k]; if(k&&k.startsWith("C:")){ const c=k.slice(2); return CATP[c]||P[CATI[c]]||P.clip; } if(k&&k.startsWith("L:")) return lensIco(inv(k.slice(2))); if(k&&k.startsWith("F:")) return filtIco(inv(k.slice(2))); return P[k]||P.clip; }
 function lensIco(x){ if(!x) return P.lens; const dm=x.dim||LDIM[x.id]||[Math.max(55,Math.min(80,(x.thread||55)*1.1)),Math.max(45,Math.min(150,40+(x.w||250)/5)),[[.45,.85]]], f2=n=>n.toFixed(2);
   const d=dm[0], l=dm[1], rings=dm[2]||[], tilt=!!dm[3], ex=EXT[x.id]||0; let L=6+11*(l/208), E=ex?Math.max(3.2,15*ex/208):0; const tot=L+E+1.6; if(tot>22.6){ const f=22.6/tot; L*=f; E*=f; }
   const D=Math.min(16,7+9*(d/94)), x0=(24-L-E+1.6)/2, y=12-D/2;
@@ -1930,8 +1934,8 @@ function bagTop(o,c){ const bag=o.bag&&inv(o.bag); if(!bag) return ""; const cap
   const PK=[], mono='fill="currentColor" stroke="none" font-family="JetBrains Mono,monospace"';
   const LD=o.loaded||{}, A=ids=>{ ids=ids.filter(Boolean); const on=ids.length&&ids.every(i=>LD[i]); return ` class="bti${on?" ld":""}" data-lp="ld" data-ld="${ids.join(",")}"`; };
   const ofK=f=>K.filter(k=>f(inv(k))), batIds=ofK(x=>x.bat), sdIds=ofK(x=>x.card), filIds=ofK(x=>x.cat==="Filtros"&&!x.ring&&!x.mbase), mbIds=ofK(x=>x.mbase);
-  if(nBat) PK.push([46,24,(x,y)=>`<g${A(batIds)} data-tip="Baterías|${nBat} en total." transform="translate(${x},${y+3})"><rect x="-2" y="-2" width="44" height="22" fill="transparent" stroke="none"/><g transform="scale(.75)" stroke-width="2">${P.battery}</g><text x="22" y="13" font-size="11" ${mono} font-weight="600">×${nBat}</text></g>`]);
-  if(nSd) PK.push([46,24,(x,y)=>`<g${A(sdIds)} data-tip="Tarjetas|${nSd} en total." transform="translate(${x},${y+3})"><rect x="-2" y="-2" width="44" height="22" fill="transparent" stroke="none"/><g transform="scale(.75)" stroke-width="2">${P.sd}</g><text x="22" y="13" font-size="11" ${mono} font-weight="600">×${nSd}</text></g>`]);
+  if(nBat) PK.push([46,24,(x,y)=>`<g${A(batIds)} data-tip="Baterías|${nBat} en total." transform="translate(${x},${y+3})"><rect x="-2" y="-2" width="44" height="22" fill="transparent" stroke="none"/><g transform="scale(.75)" stroke-width="1.7">${icoP("battery")}</g><text x="22" y="13" font-size="11" ${mono} font-weight="600">×${nBat}</text></g>`]);
+  if(nSd) PK.push([46,24,(x,y)=>`<g${A(sdIds)} data-tip="Tarjetas|${nSd} en total." transform="translate(${x},${y+3})"><rect x="-2" y="-2" width="44" height="22" fill="transparent" stroke="none"/><g transform="scale(.75)" stroke-width="1.7">${icoP("sd")}</g><text x="22" y="13" font-size="11" ${mono} font-weight="600">×${nSd}</text></g>`]);
   banks.forEach(b=>{ const big=/20[.\s]?000/.test(b.name), w=big?50:38; PK.push([w+6,26,(x,y)=>`<g${A([b.id])} data-tip="${esc(b.name)}|Power bank."><rect x="${x}" y="${y+3}" width="${w}" height="20" rx="5" style="fill:var(--card)" stroke-width="1.8"/><rect x="${x+w}" y="${y+10}" width="3" height="6" rx="1"/><path d="M${x+w/2+1} ${y+7}l-3 5h5l-3 5" stroke-width="1.5"/><path d="M${x+5} ${y+19}h6" stroke-opacity=".5"/></g>`]); });
   // huecos del estuche: un filtro y un anillo base del mismo tamaño van juntos en un hueco
   const bySz={}; K.forEach(k=>{ const x=inv(k); if(x.cat!=="Filtros"||x.ring) return; const z=x.size||0; bySz[z]=bySz[z]||{f:0,r:0}; if(x.mbase) bySz[z].r+=c[k]; else bySz[z].f+=c[k]; });
@@ -2269,7 +2273,7 @@ function chipEditor(map,cats,scope,mountedId){
     h+=pg?`<div class="sec"${scope==="sum"?' style="margin-top:16px;font-size:16px"':""}><span class="sd"><span class="dotc" style="--c:${CATCOL[cat]||"#888"}">${svg(iconKey({cat,id:"",name:""}),1.8)}</span>${esc(cat)}</span><span class="n">${sel?sel+" de "+S.inv.filter(x=>x.cat===cat&&!(outLike&&(FIXED.includes(x.id)||x.bag))).length:""}</span></div>`:`<div class="sec col${closed?" closed":""}" data-col="${esc(scope+cat)}"><span class="sd"><span class="dotc" style="--c:${CATCOL[cat]||"#888"}">${svg(iconKey({cat,id:"",name:""}),1.8)}</span>${esc(cat)}<span class="chev2">▾</span></span><span class="n">${sel?sel+" de "+S.inv.filter(x=>x.cat===cat&&!(outLike&&(FIXED.includes(x.id)||x.bag))).length:""}</span></div>`;
     if(closed) return;
     if(cat==="Cámara"){
-      h+=`<div class="tiles">`+items.map(x=>`<button class="tile cam${map[x.id]?" on":""}" data-tog="${esc(x.id)}"><span class="ck">✓</span><span class="camic">${svg("camera",1.7)}</span><b>${esc(x.short||x.name)}${x.seal!=null?` <span class="seal s${x.seal}" aria-label="${esc(SEAL_TXT[x.seal])}">${sealDrops(x.seal)}</span>`:""}</b><small>${esc(x.inside?"Dentro: "+Object.entries(x.inside).filter(([k])=>inv(k)).map(([k,q])=>(q>1?q+"× ":"")+(inv(k).short||inv(k).name.replace(/^(SD |Batería )/,""))).join(", "):x.name)}</small><span class="wt">${x.w?kg(x.w):""}</span></button>`).join("")+`</div>`;
+      h+=`<div class="tiles">`+items.map(x=>`<button class="tile cam${map[x.id]?" on":""}" data-tog="${esc(x.id)}"><span class="ck">✓</span><span class="camic">${svg("camera",1.25)}</span><b>${esc(x.short||x.name)}${x.seal!=null?` <span class="seal s${x.seal}" aria-label="${esc(SEAL_TXT[x.seal])}">${sealDrops(x.seal)}</span>`:""}</b><small>${esc(x.inside?"Dentro: "+Object.entries(x.inside).filter(([k])=>inv(k)).map(([k,q])=>(q>1?q+"× ":"")+(inv(k).short||inv(k).name.replace(/^(SD |Batería )/,""))).join(", "):x.name)}</small><span class="wt">${x.w?kg(x.w):""}</span></button>`).join("")+`</div>`;
     } else if(cat==="Objetivos"){
       if(radN) h+=`<button class="chip sm radtog${S.ui.radar?" on":""}" data-act="radartog">${svg("radar",2)} ${S.ui.radar?"Ocultar lo del radar":"Probar lo del radar ("+radN+")"}</button>`;
       h+=`<div class="tiles">`+items.map(x=>`<button class="tile${map[x.id]?" on":""}${x.radar?" radar":""}" data-tog="${esc(x.id)}" data-lp="mount">${x.radar?`<span class="rdb">${svg("radar",2)} Radar</span>`:""}${/manual/i.test(x.sub||"")?`<span class="mfb${x.radar?" two":""}">MF</span>`:""}${mountedId===x.id?`<span class="mnt">📷 montado</span>`:""}<div class="ill">${tileFig(x)}</div><span class="ck">✓</span>${hasSharp(x)?`<span class="inf" data-info="${esc(x.id)}" role="button" aria-label="Ficha de nitidez">i</span>`:""}<b>${esc(x.short||x.name)}</b><small>${esc([(x.name||"").split(/\s/)[0],(x.sub||"").replace(/\s*·?\s*manual/i,"").replace(/\./g,",")].filter(Boolean).join(" · "))}</small>${(()=>{ const X=SX(x), is=/\s(IS|OS|VC)(\s|$)/.test(x.name); return `<div class="tm">${X.rank?`<span class="sw-rk tr" style="--c:${RANK_COL[X.rank]}" aria-label="Nitidez ${esc(RANK_TXT[X.rank].toLowerCase())}"><i class="bars">${[4,3,2,1].map(n=>`<i class="${X.rank<=n?"on":""}"></i>`).join("")}</i></span>`:""}${x.seal!=null?`<span class="seal s${x.seal}" aria-label="${esc(SEAL_TXT[x.seal])}">${sealDrops(x.seal)}</span>`:""}${is?`<em class="tis">${esc(x.name.match(/\s(IS|OS|VC)(\s|$)/)[1])}</em>`:""}<span class="wt2">${x.w?kg(x.w):""}</span></div>`; })()}</button>`).join("")+`</div>`;

@@ -534,7 +534,10 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .wxg-n{display:flex;flex-direction:column;min-width:0}.wxg-n b{font-size:13px;line-height:1.2;overflow-wrap:anywhere}.wxg-n small{font-family:var(--mono);font-size:10px;color:var(--muted)}
 .wxg-r i{font-style:normal;display:flex;flex-direction:column;align-items:center;line-height:1.15;font-family:var(--mono);border-radius:6px;padding:3px 0;background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .wxg-r i b{font-size:12.5px}.wxg-r i small{font-size:10.5px;color:var(--muted)}
-.wxg-r i em{font-style:normal;font-size:9.5px;font-weight:700;color:#4f7fae;min-height:12px}.wxg-r i em.hi{color:#2f5f9a}
+.wxg-r i em{font-style:normal;font-size:9.5px;font-weight:700;color:#4f7fae;min-height:12px}.wxg-r i em.hi{color:#2f5f9a}.wxg-r i em.wd{color:var(--warn)}
+.lz-meta{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.lz-ref{all:unset;cursor:pointer;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}.lz-ref:active{color:var(--ink)}.lz-ref svg{width:14px;height:14px}
+.lz-map{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);text-decoration:none;padding:3px 9px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:99px}.lz-map svg{width:13px;height:13px}
 .wxg-r i.cold small{color:#4f7fae;font-weight:700}
 .wxg-r i.na{background:none;color:var(--muted)}
 .wxt{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.wxt-h{font-size:12.5px;font-weight:700;margin-bottom:4px}.wxt-r{display:grid;grid-template-columns:42px 1fr 1fr;gap:6px;font-family:var(--mono);font-size:11.5px;padding:2px 0}.wxt-r span:first-child{color:var(--muted)}
@@ -810,7 +813,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.51";
+const APPV="1.3.52";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1640,13 +1643,14 @@ function tripSugAll(t){ const r={cold:[],rain:[],loading:false,any:false,c:null}
   return r; }
 const sugWhere=(names,t)=>names.length===tripPlaces(t).length&&names.length>1?"en todos los lugares":"en "+names.join(", ");
 /* previsión diaria por lugar (si faltan 15 días o menos) */
+function ageTxt(t){ if(!t) return ""; const m=Math.max(0,Math.round((Date.now()-t)/6e4)); if(m<2) return "ahora"; if(m<60) return `hace ${m} min`; const h=Math.round(m/60); if(h<24) return `hace ${h} h`; const d=Math.round(h/24); return `hace ${d} día${d>1?"s":""}`; }
 const dly={};
 function dlyLoad(){ try{ return JSON.parse(localStorage.getItem("equipoR7dly")||"{}"); }catch(e){ return {}; } }
 function dlySave(pk,m){ try{ const a=dlyLoad(), cur=a[pk]&&a[pk].m||{}, today=new Date().toISOString().slice(0,10); const mm={...cur,...m}; Object.keys(mm).forEach(d=>{ if(d<addDays(today,-2)) delete mm[d]; }); a[pk]={t:Date.now(),m:mm}; const ks=Object.keys(a).sort((x,y)=>a[y].t-a[x].t); ks.slice(25).forEach(k=>delete a[k]); localStorage.setItem("equipoR7dly",JSON.stringify(a)); }catch(e){} }
 function placeDaily(id,start,days){ const pl=placeOf(id); if(!pl||!start) return null; const today=todayIn(pl.tz), end=addDays(start,days-1); if(end<today||dayDiff(start,today)>15) return null;
   const a=start<today?today:start, b=[end,addDays(today,15)].sort()[0], k=`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${a}|${b}|${today}`;
   if(dly[k]) return dly[k]; { const sv=dlyLoad()[`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}`]; dly[k]=sv&&Object.keys(sv.m).some(d=>d>=a&&d<=b)?{st:"ok",m:sv.m,old:sv.t}:{st:"loading"}; }
-  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&timezone=auto&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max&start_date=${a}&end_date=${b}`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ const D=j.daily, m={}; D.time.forEach((d,i)=>m[d]={lo:D.temperature_2m_min[i],hi:D.temperature_2m_max[i],pp:D.precipitation_probability_max[i]}); dly[k]={st:"ok",m}; dlySave(`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}`,m); })
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&timezone=auto&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max,wind_gusts_10m_max&start_date=${a}&end_date=${b}`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ const D=j.daily, m={}; D.time.forEach((d,i)=>m[d]={lo:D.temperature_2m_min[i],hi:D.temperature_2m_max[i],pp:D.precipitation_probability_max[i],wg:D.wind_gusts_10m_max?D.wind_gusts_10m_max[i]:null}); dly[k]={st:"ok",m,t:Date.now()}; dlySave(`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}`,m); })
     .catch(()=>{ if(dly[k].st!=="ok") dly[k]={st:"err"}; }).then(()=>{ if(["trip","outing","wiz"].includes(view.screen)){ view.keepScroll=true; render(); } });
   return dly[k]; }
 /* tarjeta con el tiempo de todos los lugares */
@@ -1654,11 +1658,14 @@ function wxPlacesCard(t){ const ids=tripPlaces(t); if(!ids.length||!t.start) ret
   const today=todayIn(main.tz), end=addDays(t.start,(t.days||1)-1); if(end<today) return "";
   const fc=dayDiff(t.start,today)<=15, days=[]; for(let i=0;i<(t.days||1);i++) days.push(addDays(t.start,i));
   const dist=id=>{ if(id===ids[0]) return ""; const km=kmBetween(main,placeOf(id)); return km<15?"":`a ${Math.round(km/5)*5} km`; };
-  let h=`<div class="card wxp"><div class="lz-h"><b>Tiempo</b><span class="meta">${fc?"Previsión":"Lo normal esas fechas"}</span></div>`;
+  const ds=fc?ids.map(id=>placeDaily(id,t.start,t.days||1)):[];
+  const oldTs=ds.filter(d=>d&&d.old).map(d=>d.old), freshTs=ds.filter(d=>d&&d.t&&!d.old).map(d=>d.t);
+  const meta=fc?(oldTs.length?`guardada · ${ageTxt(Math.min(...oldTs))}`:freshTs.length?`Previsión · ${ageTxt(Math.min(...freshTs))}`:"Previsión"):"Lo normal esas fechas";
+  let h=`<div class="card wxp"><div class="lz-h"><b>Tiempo</b><span class="lz-meta">${meta}${fc?`<button class="lz-ref" data-act="dlyref" aria-label="Actualizar previsión">${svg("refresh",2)}</button>`:""}</span></div>`;
   if(fc){ const cols=days.map(d=>{ const x=new Date(d+"T12:00:00"); return `<b>${["D","L","M","X","J","V","S"][x.getDay()]}<small>${x.getDate()}</small></b>`; }).join("");
     h+=`<div class="wxg" style="--n:${days.length}"><div class="wxg-r hd"><span></span>${cols}</div>`;
-    ids.forEach(id=>{ const pl=placeOf(id), D=placeDaily(id,t.start,t.days||1);
-      h+=`<div class="wxg-r"><span class="wxg-n"><b>${esc(pl.name)}</b>${dist(id)?`<small>${dist(id)}</small>`:""}</span>${days.map(d=>{ const v=D&&D.st==="ok"&&D.m[d]; if(!v) return `<i class="na">${D&&D.st==="loading"?"·":"—"}</i>`; const pp=v.pp||0; return `<i class="${v.lo<=2?"cold":""}" data-tip="${esc(pl.name)} · ${new Date(d+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric"})}|Mínima ${Math.round(v.lo)} °C, máxima ${Math.round(v.hi)} °C. Probabilidad de lluvia: ${pp} %."><b>${Math.round(v.hi)}°</b><small>${Math.round(v.lo)}°</small>${pp>=30?`<em class="${pp>=60?"hi":""}">${pp}%</em>`:`<em class="no"></em>`}</i>`; }).join("")}</div>`; });
+    ids.forEach((id,idx)=>{ const pl=placeOf(id), D=ds[idx];
+      h+=`<div class="wxg-r"><span class="wxg-n"><b>${esc(pl.name)}</b>${dist(id)?`<small>${dist(id)}</small>`:""}</span>${days.map(d=>{ const v=D&&D.st==="ok"&&D.m[d]; if(!v) return `<i class="na">${D&&D.st==="loading"?"·":"—"}</i>`; const pp=v.pp||0, wg=v.wg!=null?Math.round(v.wg):null; return `<i class="${v.lo<=2?"cold":""}" data-tip="${esc(pl.name)} · ${new Date(d+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric"})}|Mínima ${Math.round(v.lo)} °C, máxima ${Math.round(v.hi)} °C. Probabilidad de lluvia: ${pp} %.${wg!=null?` Rachas de hasta ${wg} km/h.`:""}"><b>${Math.round(v.hi)}°</b><small>${Math.round(v.lo)}°</small>${pp>=30?`<em class="${pp>=60?"hi":""}">${pp}%</em>`:wg!=null&&wg>=45?`<em class="wd">${wg}k</em>`:`<em class="no"></em>`}</i>`; }).join("")}</div>`; });
     h+=`</div>`;
     const tdays=days.filter(d=>dayDiff(d,today)<=7);
     ids.forEach(id=>{ const pl=placeOf(id), rows=tdays.map(d=>({d,T:tideList(pl,d)})); if(!rows.some(r=>r.T&&r.T.st==="ok"&&r.T.items.length)) return;
@@ -1903,8 +1910,8 @@ function wxGet(pl,date){ const k=`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${da
   const dd=dayDiff(date,todayIn(pl.tz)); const cached=wxLoad()[k];
   if(dd>15||dd<-1){ return wx[k]=cached?{...cached,st:"ok",old:1}:{st:"far"}; }
   wx[k]={st:"loading",...(cached||{})}; if(cached) wx[k].st="ok", wx[k].stale=1;
-  const url=`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation_probability&timezone=auto&start_date=${date}&end_date=${date}`;
-  fetch(url).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ const H=j.hourly; const v={t:Date.now(),low:H.cloud_cover_low,mid:H.cloud_cover_mid,high:H.cloud_cover_high,tot:H.cloud_cover,rain:H.precipitation_probability}; wx[k]={...v,st:"ok"}; wxSave(k,v); if(["luz","hoy"].includes(view.screen)){ view.keepScroll=true; render(); } })
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation_probability,wind_speed_10m,wind_gusts_10m&timezone=auto&start_date=${date}&end_date=${date}`;
+  fetch(url).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ const H=j.hourly; const v={t:Date.now(),low:H.cloud_cover_low,mid:H.cloud_cover_mid,high:H.cloud_cover_high,tot:H.cloud_cover,rain:H.precipitation_probability,wind:H.wind_speed_10m,gust:H.wind_gusts_10m}; wx[k]={...v,st:"ok"}; wxSave(k,v); if(["luz","hoy"].includes(view.screen)){ view.keepScroll=true; render(); } })
    .catch(()=>{ wx[k]=cached?{...cached,st:"ok",stale:1}:{st:"err"}; if(["luz","hoy"].includes(view.screen)){ view.keepScroll=true; render(); } });
   return wx[k]; }
 const hourOf=(ms,tz)=>ms==null?null:+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:tz}).format(new Date(ms));
@@ -1918,21 +1925,26 @@ function skyVerdict(w,h0,h1){ if(h0==null||h1==null) return null; const rng=[]; 
   return ["mix","Nubes variables",`${Math.round(tot)} % de cielo cubierto`]; }
 function wxCard(pl,date,L,compact,tm){ const w=wxGet(pl,date);
   if(w.st==="far") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Cielo</b></div><p class="sw-s">La previsión llega hasta 16 días vista. Vuelve más cerca de la fecha.</p></div>`;
-  if(w.st==="err") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Cielo</b></div><p class="sw-s">No he podido consultar la previsión. Hace falta conexión; vuelve a intentarlo en un rato.</p></div>`;
+  if(w.st==="err") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Cielo</b><span class="lz-meta"><button class="lz-ref" data-act="wxref" aria-label="Actualizar previsión">${svg("refresh",2)}</button></span></div><p class="sw-s">No he podido consultar la previsión. Hace falta conexión; vuelve a intentarlo en un rato.</p></div>`;
   if(w.st==="loading"&&!w.tot) return `<div class="card lz-card"><div class="lz-h"><b>Cielo</b><span class="meta">consultando…</span></div></div>`;
   const tz=pl.tz, vA=skyVerdict(w,hourOf(L.blueAm,tz),hourOf(L.goldAmE,tz)), vP=skyVerdict(w,hourOf(L.goldPmS,tz),hourOf(L.bluePmE,tz));
   const vrow=(lab,v)=>v?`<div class="sky-v ${v[0]}"><span>${lab}</span><b>${esc(v[1])}</b><small>${esc(v[2])}</small></div>`:"";
-  let g=`<svg viewBox="0 0 300 70" class="sw sky">`; const rows=[["Altas",w.high],["Medias",w.mid],["Bajas",w.low],["Lluvia",w.rain]];
+  const hasW=Array.isArray(w.wind), svgH=hasW?83:70, lnY=hasW?67:54, txY=hasW?79:66;
+  let g=`<svg viewBox="0 0 300 ${svgH}" class="sw sky">`; const rows=[["Altas",w.high],["Medias",w.mid],["Bajas",w.low],["Lluvia",w.rain]]; if(hasW) rows.push(["Viento",w.wind]);
   rows.forEach(([lab,a],r)=>{ const y=2+r*13; g+=`<text x="0" y="${y+9}" font-size="8" fill="currentColor" opacity=".55" font-family="JetBrains Mono,monospace">${lab.toUpperCase()}</text>`;
-    for(let h=0;h<24;h++){ const v=(a?.[h]??0)/100; g+=`<rect x="${48+h*10.5}" y="${y}" width="9.5" height="11" rx="1.5" style="fill:${r===3?"var(--lz-blue)":"var(--ink)"}" opacity="${(0.06+v*(r===3?.9:.75)).toFixed(2)}" data-tip="${String(h).padStart(2,"0")}:00 · ${lab}|${Math.round(v*100)} %${r===3?" de probabilidad de lluvia":" del cielo cubierto"}"/>`; } });
-  [[L.rise,"↑"],[L.set,"↓"]].forEach(([ms,sym])=>{ const hh=hourOf(ms,tz); if(hh==null) return; const mm=+new Intl.DateTimeFormat("en-GB",{minute:"2-digit",timeZone:tz}).format(new Date(ms)); const x=48+(hh+mm/60)*10.5; g+=`<line x1="${x}" x2="${x}" y1="0" y2="54" stroke="var(--lz-gold)" stroke-width="2" pointer-events="none"/><text x="${x}" y="66" font-size="9" text-anchor="middle" style="fill:var(--lz-gold)" font-weight="700">${sym}</text>`; });
-  let wnow=""; if(tm!=null){ const mi=minsIn(tz,tm), hr=Math.floor(mi/60), x=48+(mi/60)*10.5; g+=`<line x1="${x}" x2="${x}" y1="0" y2="54" stroke="var(--accent)" stroke-width="2.5" pointer-events="none"/>`;
+    for(let h=0;h<24;h++){ const raw=a?.[h]??0, v=r===4?Math.min(1,raw/50):raw/100, col=r===3?"var(--lz-blue)":r===4?"var(--warn)":"var(--ink)";
+      const tip=r===4?`${String(h).padStart(2,"0")}:00 · Viento|${Math.round(raw)} km/h${w.gust&&w.gust[h]!=null?` (rachas de ${Math.round(w.gust[h])} km/h)`:""}`:`${String(h).padStart(2,"0")}:00 · ${lab}|${Math.round(v*100)} %${r===3?" de probabilidad de lluvia":" del cielo cubierto"}`;
+      g+=`<rect x="${48+h*10.5}" y="${y}" width="9.5" height="11" rx="1.5" style="fill:${col}" opacity="${(0.06+v*(r===3?.9:r===4?.85:.75)).toFixed(2)}" data-tip="${esc(tip)}"/>`; } });
+  [[L.rise,"↑"],[L.set,"↓"]].forEach(([ms,sym])=>{ const hh=hourOf(ms,tz); if(hh==null) return; const mm=+new Intl.DateTimeFormat("en-GB",{minute:"2-digit",timeZone:tz}).format(new Date(ms)); const x=48+(hh+mm/60)*10.5; g+=`<line x1="${x}" x2="${x}" y1="0" y2="${lnY}" stroke="var(--lz-gold)" stroke-width="2" pointer-events="none"/><text x="${x}" y="${txY}" font-size="9" text-anchor="middle" style="fill:var(--lz-gold)" font-weight="700">${sym}</text>`; });
+  let wnow=""; if(tm!=null){ const mi=minsIn(tz,tm), hr=Math.floor(mi/60), x=48+(mi/60)*10.5; g+=`<line x1="${x}" x2="${x}" y1="0" y2="${lnY}" stroke="var(--accent)" stroke-width="2.5" pointer-events="none"/>`;
     const v=a=>Math.round(a?.[hr]??0), ly=[["altas",v(w.high)],["medias",v(w.mid)],["bajas",v(w.low)]].filter(z=>z[1]>=15), rn=v(w.rain);
-    wnow=`<div class="td-now">${ly.length?"Nubes "+ly.map(z=>`${z[0]} ${z[1]} %`).join(", "):"Despejado"}${rn>=20?` · lluvia ${rn} %`:""}</div>`; }
-  [0,6,12,18].forEach(hr=>{ g+=`<text x="${48+hr*10.5}" y="66" font-size="8" fill="currentColor" opacity=".45" font-family="JetBrains Mono,monospace">${String(hr).padStart(2,"0")}</text>`; });
+    const ws=hasW?v(w.wind):0, wg=Array.isArray(w.gust)?v(w.gust):0, wt=hasW&&(ws>=5||wg>=20)?` · viento ${ws}${wg>=ws+10?` (rachas ${wg})`:""} km/h`:"";
+    wnow=`<div class="td-now">${ly.length?"Nubes "+ly.map(z=>`${z[0]} ${z[1]} %`).join(", "):"Despejado"}${rn>=20?` · lluvia ${rn} %`:""}${wt}</div>`; }
+  [0,6,12,18].forEach(hr=>{ g+=`<text x="${48+hr*10.5}" y="${txY}" font-size="8" fill="currentColor" opacity=".45" font-family="JetBrains Mono,monospace">${String(hr).padStart(2,"0")}</text>`; });
   g+=`</svg>`;
   if(compact) return `${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}`;
-  return `<div class="card lz-card"><div class="lz-h"><b>Cielo</b><span class="meta">${w.stale||w.old?"guardada":""}</span></div>${wnow}${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}${g}</div>`; }
+  const age=w.stale||w.old?`guardada${w.t?" · "+ageTxt(w.t):""}`:w.t?ageTxt(w.t):"";
+  return `<div class="card lz-card"><div class="lz-h"><b>Cielo</b><span class="lz-meta">${age}<button class="lz-ref" data-act="wxref" aria-label="Actualizar previsión">${svg("refresh",2)}</button></span></div>${wnow}${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}${g}</div>`; }
 
 /* ===== Hiperfocal y profundidad de campo ===== */
 const COC=0.019, DISTS=[0.12,0.15,0.2,0.25,0.3,0.4,0.5,0.75,1,1.5,2,3,5,7,10,15,20,30,50,100,Infinity];
@@ -2249,7 +2261,7 @@ function dirCard(pl,L,tm){ const tz=pl.tz, a=L.m0, b=L.m0+864e5;
   const it=(o,cls,lab)=>o?`<div class="dir-i ${cls}"><i></i><span>${lab}</span><b>${hhmm(o.t,tz)}</b><small>${AZN(o.az)} · ${Math.round(o.az)}°</small></div>`:"";
   const nowIt=today?`<div class="dir-now">${[["Sol",sN,"su"],["Luna",mN,"mo"]].map(([n,p,c])=>`<span class="${c}"><i></i>${n}: ${p.alt>0?`${AZN(p.az)} · ${Math.round(p.alt)}° de altura`:"bajo el horizonte"}</span>`).join("")}</div>`:"";
   const list=it(sr,"su","Sale el sol")+it(ss,"su2","Se pone el sol")+it(mr,"mo","Sale la luna")+it(ms,"mo","Se pone la luna");
-  return `<div class="card lz-card dir"><div class="lz-h"><b>Dirección</b></div><div class="dir-b"><button class="dir-c${S.ui.compass?" on":""}" data-act="compass" aria-label="${S.ui.compass?"Dejar de orientar":"Orientar con la brújula del móvil"}">${g}<span class="dir-h" id="dirhd">${S.ui.compass?(compassHd!=null?"Apuntas al "+AZN(compassHd)+" · "+Math.round(compassHd)+"°":"Buscando el norte…"):"Toca para orientar"}</span></button><div class="dir-l">${list}</div></div>${nowIt}</div>`; }
+  return `<div class="card lz-card dir"><div class="lz-h"><b>Dirección</b><a class="lz-map" href="https://www.google.com/maps/search/?api=1&query=${pl.lat},${pl.lon}" target="_blank" rel="noopener" aria-label="Abrir ${esc(pl.name)} en el mapa">${svg("pin",1.8)} Mapa</a></div><div class="dir-b"><button class="dir-c${S.ui.compass?" on":""}" data-act="compass" aria-label="${S.ui.compass?"Dejar de orientar":"Orientar con la brújula del móvil"}">${g}<span class="dir-h" id="dirhd">${S.ui.compass?(compassHd!=null?"Apuntas al "+AZN(compassHd)+" · "+Math.round(compassHd)+"°":"Buscando el norte…"):"Toca para orientar"}</span></button><div class="dir-l">${list}</div></div>${nowIt}</div>`; }
 let compassOn=false, compassHd=null;
 function compassStart(){ const h=e=>{ if(!S.ui.compass) return; let hd=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null); if(hd==null) return; if(compassHd!=null){ const df=((hd-compassHd+540)%360)-180; if(Math.abs(df)<1.5) return; hd=(compassHd+df*0.25+360)%360; } compassHd=hd; const g=document.getElementById("dirrot"); if(g) g.style.transform=`rotate(${-hd}deg)`; const t=document.getElementById("dirhd"); if(t) t.textContent="Apuntas al "+AZN(hd)+" · "+Math.round(hd)+"°"; };
   if(compassOn) return; compassOn=true; window.addEventListener("deviceorientationabsolute",h,true); window.addEventListener("deviceorientation",h,true); }
@@ -2257,7 +2269,7 @@ function compassStart(){ const h=e=>{ if(!S.ui.compass) return; let hd=e.webkitC
 const tid={};
 function tidLoad(){ try{ return JSON.parse(localStorage.getItem("equipoR7tide")||"{}"); }catch(e){ return {}; } }
 function tidSave(k,v){ try{ const a=tidLoad(); a[k]={...v,t:Date.now()}; const ks=Object.keys(a).sort((x,y)=>a[y].t-a[x].t); ks.slice(30).forEach(z=>delete a[z]); localStorage.setItem("equipoR7tide",JSON.stringify(a)); }catch(e){} }
-function tideData(pl,date){ if(!pl) return null; const k=`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${date}`; if(tid[k]) return tid[k]; { const sv=tidLoad()[k]; tid[k]=sv&&sv.st==="ok"?sv:{st:"loading"}; }
+function tideData(pl,date){ if(!pl) return null; const k=`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${date}`; if(tid[k]) return tid[k]; { const sv=tidLoad()[k]; tid[k]=sv&&sv.st==="ok"?{...sv,old:sv.t}:{st:"loading"}; }
   const end=addDays(date,1);
   const J=u=>fetch(u).then(r=>{ if(!r.ok) throw 0; return r.json(); });
   Promise.all([J(`https://marine-api.open-meteo.com/v1/marine?latitude=${pl.lat}&longitude=${pl.lon}&hourly=sea_level_height_msl&cell_selection=sea&timezone=auto&start_date=${date}&end_date=${end}`),J(`https://api.open-meteo.com/v1/elevation?latitude=${pl.lat}&longitude=${pl.lon}`).catch(()=>null)]).then(([j,el])=>{
@@ -2267,10 +2279,10 @@ function tideData(pl,date){ if(!pl) return null; const k=`${pl.lat.toFixed(2)},$
       const T=j.hourly.time, V=j.hourly.sea_level_height_msl; if(!V||V.filter(v=>v!=null).length<12) return tid[k]={st:"none"};
       const vs=V.filter(v=>v!=null); if(Math.max(...vs)-Math.min(...vs)<0.4) return tid[k]={st:"none"};
       const ex=[]; for(let i=1;i<V.length-1;i++){ const a=V[i-1],b=V[i],c=V[i+1]; if(a==null||b==null||c==null) continue; if((b>=a&&b>c)||(b<=a&&b<c)){ const den=a-2*b+c, off=den?0.5*(a-c)/den:0, hv=b-0.25*(a-c)*off; ex.push({t:T[i],off,v:hv,hi:b>=a&&b>c}); } }
-      tid[k]={st:"ok",ex,T,V,utc:j.utc_offset_seconds||0}; tidSave(k,tid[k]); }).catch(()=>{ if(tid[k].st!=="ok") tid[k]={st:"err"}; }).then(()=>{ clearTimeout(tideData.t); tideData.t=setTimeout(()=>{ if(["luz","trip"].includes(view.screen)){ view.keepScroll=true; render(); } },150); });
+      tid[k]={st:"ok",ex,T,V,utc:j.utc_offset_seconds||0,t:Date.now()}; tidSave(k,tid[k]); }).catch(()=>{ if(tid[k].st!=="ok") tid[k]={st:"err"}; }).then(()=>{ clearTimeout(tideData.t); tideData.t=setTimeout(()=>{ if(["luz","trip"].includes(view.screen)){ view.keepScroll=true; render(); } },150); });
   return tid[k]; }
 function tideList(pl,date){ const D=tideData(pl,date); if(!D||D.st!=="ok") return D; const items=D.ex.map(e=>{ const [hh,mm]=e.t.slice(11,16).split(":").map(Number); let mins=hh*60+mm+Math.round(e.off*60); const d0=e.t.slice(0,10), dd=mins<0?addDays(d0,-1):mins>=1440?addDays(d0,1):d0; mins=(mins+1440)%1440; return {hi:e.hi,d:dd,hm:String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0"),v:e.v}; }).filter(e=>e.d===date); return {st:"ok",items}; }
-function tideCard(pl,date,tm){ const D=tideList(pl,date); if(D&&D.st==="err") return `<div class="card lz-card tides"><div class="lz-h"><b>Mareas</b></div><p class="wxs-n" style="margin-top:0">No he podido consultar las mareas. Hace falta conexión; vuelve a intentarlo en un rato.</p></div>`; if(!D||D.st!=="ok"||!D.items.length) return "";
+function tideCard(pl,date,tm){ const D=tideList(pl,date); if(D&&D.st==="err") return `<div class="card lz-card tides"><div class="lz-h"><b>Mareas</b><span class="lz-meta"><button class="lz-ref" data-act="tidref" aria-label="Actualizar mareas">${svg("refresh",2)}</button></span></div><p class="wxs-n" style="margin-top:0">No he podido consultar las mareas. Hace falta conexión; vuelve a intentarlo en un rato.</p></div>`; if(!D||D.st!=="ok"||!D.items.length) return "";
   const hi=D.items.filter(x=>x.hi), lo=D.items.filter(x=>!x.hi), f=x=>`<b>${x.hm}</b>`;
   let nowT=""; const T0=tideData(pl,date); if(tm!=null&&T0&&T0.st==="ok"){ const nowStr=new Intl.DateTimeFormat("sv-SE",{timeZone:pl.tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(tm)).replace(" ","T");
     const ex=T0.ex.map(e=>{ const [hh,mm]=e.t.slice(11,16).split(":").map(Number); let mins=hh*60+mm+Math.round(e.off*60); const d0=e.t.slice(0,10); const dd=mins<0?addDays(d0,-1):mins>=1440?addDays(d0,1):d0; mins=(mins+1440)%1440; return {hi:e.hi,v:e.v,at:dd+"T"+String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0")}; });
@@ -2278,7 +2290,8 @@ function tideCard(pl,date,tm){ const D=tideList(pl,date); if(D&&D.st==="err") re
     if(nx){ let wd=""; const ix=T0.T.indexOf(nowStr.slice(0,13)+":00");
       if(pv&&ix>=0&&T0.V[ix]!=null&&T0.V[ix+1]!=null){ const v=T0.V[ix]+(T0.V[ix+1]-T0.V[ix])*(+nowStr.slice(14,16))/60, fr=(v-pv.v)/(nx.v-pv.v); wd=fr<.2?(pv.hi?", recién pasada la pleamar":", recién pasada la bajamar"):fr>.8?(nx.hi?", casi en pleamar":", casi en bajamar"):", a media marea"; }
       nowT=`<div class="td-now">${nx.hi?"Sube":"Baja"}${wd} · ${nx.hi?"pleamar":"bajamar"} a las ${nx.at.slice(11)}${nx.at.slice(0,10)!==date?" (mañana)":""}</div>`; } }
-  return `<div class="card lz-card tides"><div class="lz-h"><b>Mareas</b></div>${nowT}<div class="td-r"><span>Pleamar</span><div class="td-v">${hi.map(x=>`<div>${f(x)}</div>`).join("")}</div></div><div class="td-r"><span>Bajamar</span><div class="td-v">${lo.map(x=>`<div>${f(x)}</div>`).join("")}</div></div></div>`; }
+  const tAge=T0&&T0.old?`guardada · ${ageTxt(T0.old)}`:T0&&T0.t?ageTxt(T0.t):"";
+  return `<div class="card lz-card tides"><div class="lz-h"><b>Mareas</b><span class="lz-meta">${tAge}<button class="lz-ref" data-act="tidref" aria-label="Actualizar mareas">${svg("refresh",2)}</button></span></div>${nowT}<div class="td-r"><span>Pleamar</span><div class="td-v">${hi.map(x=>`<div>${f(x)}</div>`).join("")}</div></div><div class="td-r"><span>Bajamar</span><div class="td-v">${lo.map(x=>`<div>${f(x)}</div>`).join("")}</div></div></div>`; }
 /* ===== Noche y estrellas ===== */
 function nightBlock(pl,L,tm){ const tz=pl.tz, a=L.m0+12*36e5, b=a+864e5, st=5*6e4; let segs=[], cur=null;
   for(let t=a;t<=b;t+=st){ const dark=sunPos(t,pl.lat,pl.lon).alt<-18&&moonPos(t,pl.lat,pl.lon).alt<0; if(dark&&!cur) cur={a:t}; if(!dark&&cur){ cur.b=t; segs.push(cur); cur=null; } }
@@ -3322,6 +3335,9 @@ app.addEventListener("click",e=>{
   if(a==="help") return openHelp();
   if(a==="resall"){ view.resAll=!view.resAll; view.keepScroll=true; return render(); }
   if(a==="lznow"){ const pl=luzPlace(); luz.date=todayIn(pl.tz); luz.t=null; view.keepScroll=true; return render(); }
+  if(a==="wxref"){ const pl=luzPlace(); if(pl&&luz.date){ delete wx[`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${luz.date}`]; } toast("Actualizando previsión…"); view.keepScroll=true; return render(); }
+  if(a==="tidref"){ const pl=luzPlace(); if(pl&&luz.date){ delete tid[`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${luz.date}`]; } toast("Actualizando mareas…"); view.keepScroll=true; return render(); }
+  if(a==="dlyref"){ Object.keys(dly).forEach(k=>delete dly[k]); Object.keys(tid).forEach(k=>delete tid[k]); toast("Actualizando previsión…"); view.keepScroll=true; return render(); }
   if(a==="lzq"){ luz.place=d.id; if(d.date) luz.date=d.date; persist(); view.keepScroll=true; return render(); }
   if(a==="lztrip"){ const t=findTrip(d.id); if(t){ luz.place=t.place; if(t.start) luz.date=t.start; } return render(); }
   if(a==="dofh"){ const D=luz.dof, L=inv(D.lens)||optSel(), sn=sensorFor(SX(L)); D.d=Math.ceil(dofOf(D.f,D.n,1,sn.coc).H*10)/10; view.keepScroll=true; return render(); }

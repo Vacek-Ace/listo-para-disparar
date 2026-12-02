@@ -78,6 +78,16 @@ with sync_playwright() as p:
     pg.evaluate("""(()=>{ const el=document.querySelector('.tcar .tcard')||document.querySelector('.tcar'); const r=el.getBoundingClientRect(); const mk=(t,x)=>new TouchEvent(t,{bubbles:true,touches:t==='touchend'?[]:[new Touch({identifier:1,target:el,clientX:x,clientY:r.top+10})],changedTouches:[new Touch({identifier:1,target:el,clientX:x,clientY:r.top+10})]}); el.dispatchEvent(mk('touchstart',r.left+250)); el.dispatchEvent(mk('touchmove',r.left+40)); el.dispatchEvent(mk('touchend',r.left+40)); })()"""); W()
     ok("deslizar plantillas no cambia de pestaña", pg.evaluate("view.step")==st0, pg.evaluate("view.step"))
   ok("refresco de Hoy usa .tipop.on", 'querySelector(".tipop.on")' in APP_PATH.read_text(encoding="utf-8"))
+  # mapa en Escena, viento y antigüedad de caché
+  pg.evaluate("go('luz')"); W()
+  href=pg.evaluate("document.querySelector('a.lz-map')?.getAttribute('href')||''")
+  ok("enlace a mapa en Escena", "google.com/maps" in href and "query=" in href, href)
+  pg.evaluate("""(()=>{ const pl=luzPlace(), d=luz.date, k=pl.lat.toFixed(2)+','+pl.lon.toFixed(2)+'|'+d;
+    wx[k]={st:'ok',stale:1,t:Date.now()-3*3600e3,low:Array(24).fill(10),mid:Array(24).fill(30),high:Array(24).fill(40),tot:Array(24).fill(35),rain:Array(24).fill(5),wind:Array(24).fill(22),gust:Array(24).fill(48)};
+    render(); })()"""); W()
+  cielo_txt=pg.evaluate("document.body.innerText")
+  ok("viento y rachas en Escena", "viento 22 (rachas 48) km/h" in cielo_txt)
+  ok("antigüedad y botón de refresco en Cielo", "guardada · hace 3 h" in cielo_txt and pg.evaluate("!!document.querySelector('[data-act=\"wxref\"]')"))
   ok("sin errores", not errs, errs)
   print("\n".join(R))
   import sys; sys.exit(1 if any(r.startswith('FAIL') for r in R) else 0)

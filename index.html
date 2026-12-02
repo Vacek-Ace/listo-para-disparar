@@ -756,7 +756,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.38";
+const APPV="1.3.40";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1271,6 +1271,13 @@ function lensIco(x){ if(!x) return P.lens; const dm=x.dim||LDIM[x.id]||[Math.max
   else g+=`<g><rect x="${f2(x0)}" y="${f2(y)}" width="${f2(L)}" height="${f2(D)}" rx="1.5"/>`;
   rings.forEach(([a,b])=>{ g+=`<rect x="${f2(x0+L*a)}" y="${f2(y-.6)}" width="${f2(L*(b-a))}" height="${f2(D+1.2)}" rx=".8" fill="currentColor" fill-opacity=".16" stroke-width=".9" stroke-opacity=".7"/>`; });
   return g+`</g>`; }
+function filtKind(x){ const n=(x.name||"")+" "+(x.short||""), nd=n.match(/ND\s*(\d+)/i), kind=/cpl|polar/i.test(n)?"cpl":/mist/i.test(n)?"bm":nd?"nd":/uv/i.test(n)?"uv":"x"; return {kind,op:kind==="nd"?(+nd[1]<=8?.2:+nd[1]<=64?.45:.78):kind==="uv"?.06:.1}; }
+function filtGlass(x,cx,cy,R,mb){ const {kind,op}=filtKind(x), r=R*.7, f=v=>v.toFixed(1);
+  let g=`<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:var(--card)" stroke-width="1.5"/>`+(mb?`<circle cx="${cx}" cy="${cy}" r="${f(R-1.6)}" stroke-width=".8" stroke-dasharray="1.4 1.1"/>`:"")+`<circle cx="${cx}" cy="${cy}" r="${f(r)}" fill="currentColor" fill-opacity="${op}" stroke-opacity=".6" stroke-width="1"/>`;
+  if(kind==="cpl") [-r*.38,0,r*.38].forEach(o=>{ const c=Math.sqrt(Math.max(0,(r-.8)**2-o*o))/Math.SQRT2, ox=o/Math.SQRT2; g+=`<path d="M${f(cx-c+ox)} ${f(cy+c+ox)}L${f(cx+c+ox)} ${f(cy-c+ox)}" stroke-opacity=".55" stroke-width=".8"/>`; });
+  if(kind==="uv") g+=`<path d="M${f(cx-r*.55)} ${f(cy-r*.25)}a${f(r*.7)} ${f(r*.7)} 0 0 1 ${f(r*.5)} -${f(r*.45)}" stroke-opacity=".5" stroke-width=".9"/>`;
+  if(kind==="bm"){ const sp=r*.36; for(let j=-3;j<=3;j++) for(let i=-3;i<=3;i++){ const px=i*sp+(j%2?sp/2:0), py=j*sp*.87; if(px*px+py*py<=(r-1.2)**2) g+=`<circle cx="${f(cx+px)}" cy="${f(cy+py)}" r=".55" fill="currentColor" stroke="none"/>`; } }
+  return g; }
 function filtIco(x){ if(!x) return P.filter; const n=(x.name||"")+" "+(x.short||""), sz=x.size||55, R=Math.max(6.5,Math.min(10,8+(sz-55)*.1333)), r=R-2.4, f2=v=>v.toFixed(2);
   const nd=n.match(/ND\s*(\d+)/i), kind=/cpl|polar/i.test(n)?"cpl":/mist/i.test(n)?"bm":nd?"nd":/uv/i.test(n)?"uv":"x";
   const op=kind==="nd"?(+nd[1]<=8?.2:+nd[1]<=64?.45:.78):kind==="uv"?.06:.1;
@@ -1454,7 +1461,7 @@ function minSpeed(x){ const f=focalOf(x); if(!f) return ""; const fs=f[0]===f[1]
 /* Leyenda al tocar */
 const tipEl=document.createElement("div"); tipEl.className="tipop"; document.body.appendChild(tipEl);
 function hideTip(){ tipEl.classList.remove("on"); }
-document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-tip]"); if(!t){ hideTip(); return; }
+document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-tip]"); if(!t){ hideTip(); return; } { const bt=e.target.closest("button"); if(bt&&bt!==t&&t.contains(bt)){ hideTip(); return; } }
   const [h,b]=t.getAttribute("data-tip").split("|"); tipEl.innerHTML=`<b>${esc(h)}</b>${b?`<span>${esc(b)}</span>`:""}`; tipEl.classList.add("on");
   const r=t.getBoundingClientRect(), w=tipEl.offsetWidth, hh=tipEl.offsetHeight; const cx=e.clientX||r.left+r.width/2;
   let left=Math.max(10,Math.min(window.innerWidth-w-10,cx-w/2)), top=r.top-hh-8; if(top<10) top=r.bottom+8;
@@ -1984,16 +1991,16 @@ function bagTop(o,c){ const bag=o.bag&&inv(o.bag); if(!bag) return ""; const cap
   if(nSd) PK.push([46,24,(x,y)=>`<g${A(sdIds)} data-tip="Tarjetas|${nSd} en total." transform="translate(${x},${y+3})"><rect x="-2" y="-2" width="44" height="22" fill="transparent" stroke="none"/><g transform="scale(.75)" stroke-width="1.7">${icoP("sd")}</g><text x="22" y="13" font-size="11" ${mono} font-weight="600">×${nSd}</text></g>`]);
   banks.forEach(b=>{ const big=/20[.\s]?000/.test(b.name), w=big?50:38; PK.push([w+6,26,(x,y)=>`<g${A([b.id])} data-tip="${esc(b.name)}|Power bank."><rect x="${x}" y="${y+3}" width="${w}" height="20" rx="5" style="fill:var(--card)" stroke-width="1.8"/><rect x="${x+w}" y="${y+10}" width="3" height="6" rx="1"/><path d="M${x+w/2+1} ${y+7}l-3 5h5l-3 5" stroke-width="1.5"/><path d="M${x+5} ${y+19}h6" stroke-opacity=".5"/></g>`]); });
   // huecos del estuche: un filtro y un anillo base del mismo tamaño van juntos en un hueco
-  const bySz={}; K.forEach(k=>{ const x=inv(k); if(x.cat!=="Filtros"||x.ring) return; const z=x.size||0; bySz[z]=bySz[z]||{f:0,r:0}; if(x.mbase) bySz[z].r+=c[k]; else bySz[z].f+=c[k]; });
-  let tok=[]; Object.values(bySz).forEach(({f,r})=>{ const pr=Math.min(f,r); for(let i=0;i<pr;i++) tok.push("fr"); for(let i=pr;i<f;i++) tok.push("f"); if(cases.length) for(let i=pr;i<r;i++) tok.push("r"); });
-  cases.forEach(cs=>{ const cap=cs.cap||4, mine=tok.slice(0,cap); tok=tok.slice(cap); const nf=mine.filter(t=>t!=="r").length, nr=mine.filter(t=>t!=="f").length; const per=Math.min(cap,10), r=cap>6?5:7, w=per*(r*2+5)+8;
-    const lab=[nf?`${nf} filtro${nf===1?"":"s"}`:"",nr?`${nr} anillo${nr===1?"":"s"} base`:""].filter(Boolean).join(" y ")||"vacío";
-    PK.push([w+4,r*2+12,(x,y)=>{ let o=`<g${A([cs.id,...filIds,...mbIds])} data-tip="${esc(cs.name)}|${lab}; ${cap-mine.length} hueco${cap-mine.length===1?"":"s"} libre${cap-mine.length===1?"":"s"}. Un filtro y su anillo base del mismo tamaño van juntos en un hueco."><rect x="${x}" y="${y+1}" width="${w}" height="${r*2+8}" rx="7" style="fill:var(--card)" stroke-width="1.8"/>`;
+  const bySz={}; K.forEach(k=>{ const x=inv(k); if(x.cat!=="Filtros"||x.ring) return; const z=x.size||0; bySz[z]=bySz[z]||{f:[],r:[]}; for(let i=0;i<c[k];i++) (x.mbase?bySz[z].r:bySz[z].f).push(k); });
+  let tok=[]; Object.values(bySz).forEach(({f,r})=>{ const pr=Math.min(f.length,r.length); for(let i=0;i<pr;i++) tok.push({f:f[i],r:r[i]}); for(let i=pr;i<f.length;i++) tok.push({f:f[i]}); if(cases.length) for(let i=pr;i<r.length;i++) tok.push({r:r[i]}); });
+  const fNm=k=>{ const x=inv(k); return x.short||x.name; };
+  cases.forEach(cs=>{ const cap=cs.cap||4, mine=tok.slice(0,cap); tok=tok.slice(cap); const per=Math.min(cap,10), r=cap>6?5.5:7.5, w=per*(r*2+5)+8;
+    const free=cap-mine.length, lab=[...mine.map(t=>t.f?fNm(t.f)+(t.r?" con su anillo base":""):fNm(t.r)+" (solo)"),free?`${free} hueco${free===1?"":"s"} libre${free===1?"":"s"}`:""].filter(Boolean).join(" · ")||"Vacío";
+    PK.push([w+4,r*2+12,(x,y)=>{ let o=`<g${A([cs.id,...filIds,...mbIds])} data-tip="${esc(cs.name)}|${esc(lab)}."><rect x="${x}" y="${y+1}" width="${w}" height="${r*2+8}" rx="7" style="fill:var(--card)" stroke-width="1.8"/>`;
       for(let i=0;i<per;i++){ const cx=x+6+r+i*(r*2+5), cy=y+5+r, t=mine[i];
-        o+=t==="f"||t==="fr"?`<circle cx="${cx}" cy="${cy}" r="${r}" stroke-width="1.4"/><circle cx="${cx}" cy="${cy}" r="${r*.5}" stroke-opacity=".45"/>${t==="fr"?`<circle cx="${cx}" cy="${cy}" r="${r*.78}" stroke-width="1.6" stroke-opacity=".8"/>`:""}`
-          :t==="r"?`<circle cx="${cx}" cy="${cy}" r="${r*.85}" stroke-width="2.2"/>`:`<circle cx="${cx}" cy="${cy}" r="${r}" stroke-opacity=".3" stroke-dasharray="2 2"/>`; }
+        o+=t&&t.f?filtGlass(inv(t.f),cx,cy,r,!!t.r):t&&t.r?`<circle cx="${cx}" cy="${cy}" r="${r*.85}" stroke-width="2.2"/>`:`<circle cx="${cx}" cy="${cy}" r="${r}" stroke-opacity=".3" stroke-dasharray="2 2"/>`; }
       return o+`</g>`; }]); });
-  const filLeft=tok.filter(t=>t!=="r").length;
+  const filLeft=tok.filter(t=>t.f).length;
   if(filLeft) PK.push([46,24,(x,y)=>`<g${A(filIds)} data-tip="Filtros|${filLeft} fuera del estuche." transform="translate(${x},${y+3})"><rect x="-2" y="-2" width="44" height="22" fill="transparent" stroke="none"/><g transform="scale(.75)" stroke-width="2">${P.filter}</g><text x="22" y="13" font-size="11" ${mono} font-weight="600">×${filLeft}</text></g>`]);
   const inW=rowW*U-12; let px=0, py=0, lineH=0; const placed=[]; PK.forEach(([w,h,fn])=>{ if(px+w>inW&&px>0){ px=0; py+=lineH+4; lineH=0; } placed.push([px,py,fn]); px+=w+8; lineH=Math.max(lineH,h); });
   const pocketH=Math.max(30,py+lineH+16);
@@ -2986,7 +2993,7 @@ app.addEventListener("click",e=>{
   if(d.wty){ const i=wiz.types.indexOf(d.wty); i<0?wiz.types.push(d.wty):wiz.types.splice(i,1); return render(); }
   if(d.radar!=null&&d.radar!=="") return openSheet({kind:"radar",id:d.radar});
   if(d.ww){ wiz[d.ww]=!wiz[d.ww]; return render(); }
-  if(d.wxapply==="wiz"){ const sg=climSug(tripClimate(wiz)); if(sg){ if(sg.cold) wiz.cold=true; if(sg.rain) wiz.rain=true; } return render(); }
+  if(d.wxapply==="wiz"){ const A=(wiz.xplaces||[]).length?tripSugAll(wiz):null, sg=A&&A.any?{cold:A.cold.length>0,rain:A.rain.length>0}:climSug(tripClimate(wiz)); if(sg){ if(sg.cold) wiz.cold=true; if(sg.rain) wiz.rain=true; } return render(); }
   if(d.wxapply==="tripview"){ const t=tripNow(); const A=tripSugAll(t), sg=A.any?{cold:A.cold.length>0,rain:A.rain.length>0}:null; if(sg){ if(sg.cold) t.cold=true; if(sg.rain) t.rain=true; toast("Marcado según el tiempo"); view.keepScroll=true; return commit(); } return; }
   if(d.we){ wiz.edit=d.we; return render(); }
   const a=d.act;

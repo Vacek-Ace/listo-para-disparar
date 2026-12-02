@@ -87,7 +87,7 @@ with sync_playwright() as p:
     render(); })()"""); W()
   cielo_txt=pg.evaluate("document.body.innerText")
   ok("viento y rachas en Escena", "viento 22 (rachas 48) km/h" in cielo_txt)
-  ok("antigüedad y botón de refresco en Cielo", "guardada · hace 3 h" in cielo_txt and pg.evaluate("!!document.querySelector('[data-act=\"wxref\"]')"))
+  ok("antigüedad y botón de refresco en Escena", "guardada · hace 3 h" in cielo_txt and pg.evaluate("!!document.querySelector('.lz-foot [data-act=\"metref\"]')"))
   ok("sin errores", not errs, errs)
   print("\n".join(R))
   import sys; sys.exit(1 if any(r.startswith('FAIL') for r in R) else 0)

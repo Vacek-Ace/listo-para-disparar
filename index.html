@@ -739,7 +739,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.2.8";
+const APPV="1.2.10";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1696,10 +1696,11 @@ function wxCard(pl,date,L,compact){ const w=wxGet(pl,date);
   rows.forEach(([lab,a],r)=>{ const y=2+r*13; g+=`<text x="0" y="${y+9}" font-size="8" fill="currentColor" opacity=".55" font-family="JetBrains Mono,monospace">${lab.toUpperCase()}</text>`;
     for(let h=0;h<24;h++){ const v=(a?.[h]??0)/100; g+=`<rect x="${48+h*10.5}" y="${y}" width="9.5" height="11" rx="1.5" style="fill:${r===3?"var(--lz-blue)":"var(--ink)"}" opacity="${(0.06+v*(r===3?.9:.75)).toFixed(2)}" data-tip="${String(h).padStart(2,"0")}:00 · ${lab}|${Math.round(v*100)} %${r===3?" de probabilidad de lluvia":" del cielo cubierto"}"/>`; } });
   [[L.rise,"↑"],[L.set,"↓"]].forEach(([ms,sym])=>{ const hh=hourOf(ms,tz); if(hh==null) return; const mm=+new Intl.DateTimeFormat("en-GB",{minute:"2-digit",timeZone:tz}).format(new Date(ms)); const x=48+(hh+mm/60)*10.5; g+=`<line x1="${x}" x2="${x}" y1="0" y2="54" stroke="var(--lz-gold)" stroke-width="2" pointer-events="none"/><text x="${x}" y="66" font-size="9" text-anchor="middle" style="fill:var(--lz-gold)" font-weight="700">${sym}</text>`; });
+  if(date===todayIn(tz)){ const nw=Date.now(), hh=hourOf(nw,tz), mm=+new Intl.DateTimeFormat("en-GB",{minute:"2-digit",timeZone:tz}).format(new Date(nw)); if(hh!=null){ const x=48+(hh+mm/60)*10.5; g+=`<line x1="${x}" x2="${x}" y1="0" y2="54" stroke="var(--accent)" stroke-width="2" pointer-events="none"/>`; } }
   [0,6,12,18].forEach(hr=>{ g+=`<text x="${48+hr*10.5}" y="66" font-size="8" fill="currentColor" opacity=".45" font-family="JetBrains Mono,monospace">${String(hr).padStart(2,"0")}</text>`; });
   g+=`</svg>`;
   if(compact) return `${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}`;
-  return `<div class="card lz-card"><div class="lz-h"><b>Cielo<button class="nfo" data-tip="Cómo leerlo|Nubes por capas y probabilidad de lluvia, hora a hora (Open-Meteo). Las nubes medias y altas con el horizonte despejado son las que se encienden.">i</button></b><span class="meta">${w.stale||w.old?"guardada":""}</span></div>${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}${g}</div>`; }
+  return `<div class="card lz-card"><div class="lz-h"><b>Cielo</b><span class="meta">${w.stale||w.old?"guardada":""}</span></div>${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}${g}</div>`; }
 
 /* ===== Hiperfocal y profundidad de campo ===== */
 const COC=0.019, DISTS=[0.12,0.15,0.2,0.25,0.3,0.4,0.5,0.75,1,1.5,2,3,5,7,10,15,20,30,50,100,Infinity];
@@ -1953,7 +1954,7 @@ function dirCard(pl,L){ const tz=pl.tz, a=L.m0, b=L.m0+864e5;
   const list=it(sr,"su","Sale el sol")+it(ss,"su2","Se pone el sol")+it(mr,"mo","Sale la luna")+it(ms,"mo","Se pone la luna");
   return `<div class="card lz-card dir"><div class="lz-h"><b>Dirección</b></div><div class="dir-b"><button class="dir-c${S.ui.compass?" on":""}" data-act="compass" aria-label="${S.ui.compass?"Dejar de orientar":"Orientar con la brújula del móvil"}">${g}<span class="dir-h" id="dirhd">${S.ui.compass?(compassHd!=null?"Apuntas al "+AZN(compassHd)+" · "+Math.round(compassHd)+"°":"Buscando el norte…"):"Toca para orientar"}</span></button><div class="dir-l">${list}</div></div>${nowIt}</div>`; }
 let compassOn=false, compassHd=null;
-function compassStart(){ const h=e=>{ let hd=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null); if(hd==null) return; if(compassHd!=null){ const df=((hd-compassHd+540)%360)-180; if(Math.abs(df)<1.5) return; hd=(compassHd+df*0.25+360)%360; } compassHd=hd; const g=document.getElementById("dirrot"); if(g) g.style.transform=`rotate(${-hd}deg)`; const t=document.getElementById("dirhd"); if(t) t.textContent="Apuntas al "+AZN(hd)+" · "+Math.round(hd)+"°"; };
+function compassStart(){ const h=e=>{ if(!S.ui.compass) return; let hd=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null); if(hd==null) return; if(compassHd!=null){ const df=((hd-compassHd+540)%360)-180; if(Math.abs(df)<1.5) return; hd=(compassHd+df*0.25+360)%360; } compassHd=hd; const g=document.getElementById("dirrot"); if(g) g.style.transform=`rotate(${-hd}deg)`; const t=document.getElementById("dirhd"); if(t) t.textContent="Apuntas al "+AZN(hd)+" · "+Math.round(hd)+"°"; };
   if(compassOn) return; compassOn=true; window.addEventListener("deviceorientationabsolute",h,true); window.addEventListener("deviceorientation",h,true); }
 /* ===== Mareas (Open-Meteo Marine, nivel del mar con marea) ===== */
 const tid={};
@@ -2546,7 +2547,7 @@ function renderSheet(){
   }
   if(s.kind==="about"){
     h=`<h3>De dónde salen los datos</h3><div class="about">
-    <p><b>Tiempo.</b> Open-Meteo: previsión hasta 16 días vista y, para viajes más lejanos, la media de esas mismas fechas en los tres últimos años. El buscador de lugares también es de Open-Meteo.</p>
+    <p><b>Tiempo.</b> Open-Meteo: previsión hasta 16 días vista y, para viajes más lejanos, la media de esas mismas fechas en los tres últimos años. Cielo muestra las nubes por capas y la probabilidad de lluvia, hora a hora: las nubes medias y altas con el horizonte despejado son las que se encienden al amanecer y al atardecer. El buscador de lugares también es de Open-Meteo.</p>
     <p><b>Luz.</b> Salida y puesta de sol, horas doradas y azules, y fases de la luna se calculan en el propio móvil a partir de la fecha y la posición, en la hora local del lugar. No necesitan internet. En valles y montaña el sol se esconde antes tras las cumbres.</p>
     <p><b>Nitidez.</b> Pruebas publicadas de cada objetivo: en la R7 cuando existen y, si no, en sensores igual o más exigentes. Cada objetivo dice de dónde salen sus datos; tócalo en Óptica para verlo.</p>
     <p><b>Profundidad de campo y difracción.</b> Cálculo óptico estándar con el tamaño del sensor de la cámara elegida.</p>
@@ -2599,6 +2600,16 @@ const numv=id=>{const v=val(id);return v===""?undefined:Number(v);};
 
 
 /* ===== Menú lateral: ajustes de la app ===== */
+function lpdUpd(loud){ if(APPV==="dev"||!navigator.onLine){ if(loud) toast(navigator.onLine?"Solo funciona con la app instalada":"Sin conexión"); return; }
+  fetch("./",{cache:"reload"}).then(r=>r.text()).then(t=>{ const m=t.match(/const APPV="([^"]+)"/); if(!m) throw 0;
+    if(m[1]===APPV){ if(loud) toast("Ya tienes la última versión"); return; }
+    let tried=""; try{ tried=sessionStorage.getItem("lpdUpd")||""; sessionStorage.setItem("lpdUpd",m[1]); }catch(e){} if(!loud&&tried===m[1]) return;
+    toast("Actualizando a la "+m[1]+"…"); const fin=()=>location.reload();
+    const clr=()=>window.caches?caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))):Promise.resolve();
+    const reg=navigator.serviceWorker?navigator.serviceWorker.getRegistration():Promise.resolve(null);
+    reg.then(r=>r&&r.unregister().catch(()=>{})).then(clr).then(fin,fin); }).catch(()=>{ if(loud) toast("Sin conexión"); }); }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") lpdUpd(false); });
+setTimeout(()=>lpdUpd(false),3000);
 function drawerHtml(){ const on=nightOn();
   return `<div class="dw-bg" data-dw="close"></div><nav class="dw-p" role="dialog" aria-label="Menú"><div class="dw-h"><b>Listo para disparar</b><button class="ib" data-dw="close" aria-label="Cerrar">${svg("x",2.4)}</button></div>
   <div class="dw-l">Pantalla</div><button class="dw-row${on?" on":""}" data-dw="hc">${svg("contrast",2)}<span><b>Alto contraste</b><small>Rojo sobre negro, para la noche</small></span><i class="hcsw"></i></button>
@@ -2616,9 +2627,7 @@ function openDrawer(){ let d=document.getElementById("drawer"); if(!d){ d=docume
       if(k==="exp"){ doExport(); return; }
       if(k==="cam"){ S.ui.optCam=b.dataset.id; view.keepScroll=true; commit(); d.innerHTML=drawerHtml(); d.classList.add("open"); return; }
       if(k==="tpls"||k==="places"||k==="about"){ closeDrawer(); return openSheet({kind:k}); }
-      if(k==="upd"){ if(!("serviceWorker" in navigator)) return toast("Solo funciona con la app instalada");
-        navigator.serviceWorker.getRegistration().then(r=>{ if(!r) return toast("Solo funciona con la app instalada"); toast("Buscando…");
-          r.update().then(()=>{ const w=r.installing||r.waiting; if(!w) return toast("Ya tienes la última versión"); toast("Actualizando…"); const go2=()=>location.reload(); if(w.state==="activated") return go2(); w.addEventListener("statechange",()=>{ if(w.state==="activated") go2(); }); }).catch(()=>toast("Sin conexión")); }).catch(()=>toast("Solo funciona con la app instalada")); return; }
+      if(k==="upd"){ toast("Buscando…"); lpdUpd(true); return; }
       if(k==="imp"){ const f=document.getElementById("impfile"); if(f){ f.value=""; f.click(); } return; }
       if(k==="exptxt"||k==="imptxt"){ closeDrawer(); return openSheet({kind:k}); } });
     d.addEventListener("change",e=>{ if(e.target.id==="impfile"){ const f=e.target.files&&e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ closeDrawer(); importText(String(r.result)); }; r.onerror=()=>toast("No he podido leer el archivo"); r.readAsText(f); } }); }
@@ -2728,7 +2737,7 @@ app.addEventListener("click",e=>{
   if(a==="lzq"){ luz.place=d.id; if(d.date) luz.date=d.date; persist(); view.keepScroll=true; return render(); }
   if(a==="lztrip"){ const t=findTrip(d.id); if(t){ luz.place=t.place; if(t.start) luz.date=t.start; } return render(); }
   if(a==="dofh"){ const D=luz.dof, L=inv(D.lens)||optSel(), sn=sensorFor(SX(L)); D.d=Math.ceil(dofOf(D.f,D.n,1,sn.coc).H*10)/10; view.keepScroll=true; return render(); }
-  if(a==="compass"){ if(S.ui.compass){ S.ui.compass=false; view.keepScroll=true; return render(); } const go2=()=>{ S.ui.compass=true; compassStart(); view.keepScroll=true; render(); }; if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){ DeviceOrientationEvent.requestPermission().then(r=>r==="granted"?go2():toast("Sin permiso para la brújula")).catch(()=>toast("Sin permiso para la brújula")); } else if(typeof DeviceOrientationEvent!=="undefined") go2(); else toast("Este móvil no tiene brújula"); return; }
+  if(a==="compass"){ if(S.ui.compass){ S.ui.compass=false; compassHd=null; view.keepScroll=true; return render(); } const go2=()=>{ S.ui.compass=true; compassStart(); view.keepScroll=true; render(); }; if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){ DeviceOrientationEvent.requestPermission().then(r=>r==="granted"?go2():toast("Sin permiso para la brújula")).catch(()=>toast("Sin permiso para la brújula")); } else if(typeof DeviceOrientationEvent!=="undefined") go2(); else toast("Este móvil no tiene brújula"); return; }
   if(a==="hoypl"){ view.hoyPl=d.id; view.keepScroll=true; return render(); }
   if(a==="lzout"){ const t=tripNow(), o=outNow(); if(t){ luz.place=outPlace(t,o); if(t.start) luz.date=t.start; } return go("luz",{luzFrom:t?{trip:t.id,tab:view.tab}:null}); }
   if(a==="lzluz"){ const t=tripNow(); if(t&&t.place){ luz.place=t.place; if(t.start) luz.date=t.start; } return go("luz",{luzFrom:t?{trip:t.id,tab:view.tab}:null}); }

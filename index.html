@@ -141,7 +141,9 @@ button:active{transform:scale(.97)}
 .hint .t{flex:1}
 .hint button{border:0;background:var(--ink);color:var(--card);border-radius:99px;padding:8px 13px;font-weight:700;font-size:13px;white-space:nowrap}
 /* barra inferior */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 14px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 14px calc(10px + env(safe-area-inset-bottom));pointer-events:none;transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.dock.hide{transform:translateY(calc(100% + 24px));opacity:0}
+.dock.hide .in{pointer-events:none}
 .dock .in{max-width:530px;margin:0 auto;pointer-events:auto;background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:26px;box-shadow:0 10px 40px rgba(16,16,40,.16);padding:8px}
 .dock .in .big{box-shadow:none}
 .live{display:flex;gap:6px;justify-content:space-between;margin-bottom:8px}
@@ -815,7 +817,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.53";
+const APPV="1.3.54";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -3243,7 +3245,8 @@ function render(){
   if(view.screen==="trip"&&!tripNow()) view={screen:"home"};
   if(!["outing","prep","cmp"].includes(view.screen)) view.quick=0;
   const f={home:vHome,wiz:vWiz,trip:vTrip,outing:vOuting,prep:vPrep,inv:vInv,cmp:vCmp,sweet:vOpt,luz:vLuz,hoy:vHoy,lcmp:vLcmp}[view.screen]||vHome;
-  const y=window.scrollY; app.innerHTML=f(); deEmoji(app); app.classList.toggle("tall",view.screen==="trip"); app.classList.toggle("pg",view.screen==="outing"&&!!view.quick); if(view.keepScroll) window.scrollTo(0,y); view.keepScroll=false;
+  const y=window.scrollY; app.innerHTML=f(); deEmoji(app); app.classList.toggle("tall",view.screen==="trip"); app.classList.toggle("pg",view.screen==="outing"&&!!view.quick); if(view.keepScroll){ window.scrollTo(0,y); lastY=window.scrollY; } else { dockHide=false; upAcc=0; downAcc=0; lastY=0; } view.keepScroll=false;
+  { const dk=document.querySelector(".dock"); if(dk) dk.classList.toggle("hide",dockHide); }
   applyNight();
   if(view.optFx){ view.optFx=0; document.querySelectorAll('#app .pad > .card').forEach((c,i)=>{ c.style.animation=`optin .28s ease ${i*0.04}s both`; }); }
   if(view.screen==="wiz"&&WSTEPS[wiz.step]==="name"){ const i=document.getElementById("wname"); i&&setTimeout(()=>i.focus(),50); }
@@ -3426,7 +3429,13 @@ app.addEventListener("change",e=>{ if(e.target.id==="impfile"){ const f=e.target
   if(k==="dof_lens"){ luz.dof={...(luz.dof||{}),lens:e.target.value,f:null,n:null}; } if(k==="dof_f"){ luz.dof.f=Number(e.target.value); } if(k.startsWith("dof")){ view.keepScroll=true; } if(k==="date"&&e.target.value){ luz.date=e.target.value; } render(); });
 function luzRefresh(){ const pl=luzPlace(), tm=luzT(pl), c=document.getElementById("lzcards"); if(!c) return; c.innerHTML=luzCards(pl); const hm=document.getElementById("lzhm"); if(hm) hm.textContent=hhmm(tm,pl.tz); const nb=document.getElementById("lznow"); if(nb) nb.classList.toggle("on",luzLive(pl)); }
 setInterval(()=>{ if(view.screen!=="luz"||document.hidden||!document.getElementById("lzcards")) return; const pl=luzPlace(); if(!luzLive(pl)) return; lzwSet(Math.round(Math.min(1435,minsIn(pl.tz,Date.now()))/5)); luzRefresh(); },30000);
-let stickCmp=false; window.addEventListener("scroll",()=>{ const y=window.scrollY; if(y>110) stickCmp=true; else if(y<30) stickCmp=false; const st=document.querySelector(".stick"); if(st) st.classList.toggle("slim",stickCmp); },{passive:true});
+let stickCmp=false, dockHide=false, lastY=0, upAcc=0, downAcc=0, lastT=0;
+window.addEventListener("scroll",()=>{ const y=Math.max(0,window.scrollY), now=performance.now(), dy=y-lastY, dt=Math.max(1,now-lastT); lastY=y; lastT=now;
+  if(y>110) stickCmp=true; else if(y<30) stickCmp=false; const st=document.querySelector(".stick"); if(st) st.classList.toggle("slim",stickCmp);
+  if(y<30){ dockHide=false; upAcc=0; downAcc=0; }
+  else if(dy>0){ downAcc+=dy; upAcc=0; if(downAcc>28) dockHide=true; }
+  else if(dy<0){ upAcc+=-dy; downAcc=0; if(upAcc>75||(upAcc>24&&(-dy)/dt>0.75)) dockHide=false; }
+  const dk=document.querySelector(".dock"); if(dk) dk.classList.toggle("hide",dockHide); },{passive:true});
 app.addEventListener("input",e=>{ if(e.target.id==="tplq"){ const q=e.target.value.trim().toLowerCase(), cs=[...document.querySelectorAll("#tcar .tcard")]; let n=0; cs.forEach(c=>{ const ok=!q||c.dataset.q.includes(q); c.hidden=!ok; if(ok) n++; }); const z=document.querySelector("#tcar .tcar-0"); if(z) z.hidden=n>0; const c=document.getElementById("tcar"); if(c) c.scrollLeft=0; return; }
   if(e.target.id==="invq"){ invQ=e.target.value; const p=e.target.selectionStart; render(); const n=document.getElementById("invq"); n.focus(); n.setSelectionRange(p,p); } });
 app.addEventListener("keydown",e=>{ if(e.target.id==="evein"&&e.key==="Enter"){ e.preventDefault(); app.querySelector('[data-act="eveadd"]').click(); return; } if(e.target.id==="wname"&&e.key==="Enter"){ e.preventDefault(); app.querySelector('[data-act="wiznext"]').click(); } });

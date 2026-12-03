@@ -288,7 +288,26 @@ button:active{transform:scale(.97)}
 .pn button:disabled{opacity:.35}
 .pn span{font-size:12px;color:var(--muted);font-weight:700;min-width:34px;text-align:center}
 .pcard{padding:14px;margin-bottom:12px}
-.mwtop{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);font-family:var(--mono);margin:2px 0 6px}.mwtop .dlink{margin:0;font-family:var(--sans,inherit);font-size:13px;color:var(--accent);text-decoration:none;font-weight:600}
+.mwtop{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);font-family:var(--mono);margin:2px 0 8px}.mwtop .dlink{margin:0;font-family:var(--sans,inherit);font-size:13px;color:var(--accent);text-decoration:none;font-weight:700}
+.mwnav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.mwnav button{all:unset;cursor:pointer;box-sizing:border-box;background:var(--chip);border:1.5px solid transparent;border-radius:10px;padding:7px 8px;text-align:left;min-width:0}
+.mwnav button span{display:block;font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.mwnav button b{display:block;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.mwnav button.done{background:var(--card);border-color:var(--line)}.mwnav button.done span{color:var(--ok)}.mwnav button.done b{color:var(--ink)}
+.mwnav button.on{background:var(--card);border-color:var(--ink);box-shadow:var(--hs)}.mwnav button.on span{color:var(--accent)}.mwnav button.on b{color:var(--ink)}
+.mwnav button:disabled{opacity:.45;cursor:default}
+.mwseg3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--chip);padding:4px;border-radius:11px}
+.mwseg3 button{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:7px 4px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.2}
+.mwseg3 button small{display:block;font-size:10px;font-weight:500;opacity:.8;margin-top:2px}
+.mwseg3 button.on{background:var(--card);color:var(--ink);border:var(--bd);font-weight:700}
+.wxact{display:flex;align-items:center;gap:9px;background:var(--card);border:var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.wxact:last-child{margin-bottom:0}
+.wxact .ic{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#888) 13%,transparent)}.wxact .ic svg{width:17px;height:17px}
+.wxact .t{flex:1;min-width:0;font-size:12.5px;line-height:1.3}.wxact .t b{display:block;font-size:13px}.wxact .t small{display:block;color:var(--muted);font-size:11.5px}
+.wxact .wbtn{all:unset;cursor:pointer;background:var(--accent);color:#fff;border-radius:8px;padding:6px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.wxact .wbtn.sec{background:transparent;color:var(--accent);border:1.5px solid var(--accent);padding:4.5px 8px}
+.mwsave{display:block;margin:10px auto 120px;border:0;background:none;color:var(--accent);font-weight:700;font-size:13px;padding:6px 10px}
+.mwfoot.last{margin-bottom:4px}
 .mwtops{margin-bottom:6px}.mwopts{gap:8px}.mwopts .opt{padding:12px 14px}
 .mwdec{margin-top:16px;display:grid;gap:12px}
 .mwb{background:var(--chip);border-radius:16px;padding:12px}.mwbh{font-size:12px;font-weight:700;color:var(--muted);text-transform:none;margin:0 0 8px 2px}
@@ -853,7 +872,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.69";
+const APPV="1.3.70";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1121,7 +1140,7 @@ function quickCtx(o){ const c=o.ctx||{}, pl=placeOf(c.place), qt=quickTrip(o), w
   const wLbl=c.when==="man"?"Mañana":c.when==="fecha"?(c.date?new Date(c.date+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"}):"Otro día"):c.when==="hoy"?"Hoy":"Cuándo";
   let h=`<div class="ctx1">${ch(!!pl,'data-act="qplace"',svg("pin",1.8)+(pl?esc(pl.name):"Lugar…"))}${ch(!!c.when,'data-act="qwhencyc"',esc(wLbl))}${ch(cd.wet,'data-act="qcond" data-k="wet"',svg("rain",1.8)+"Lluvia")}${ch(cd.cold,'data-act="qcond" data-k="cold"',svg("snow",1.8)+"Frío")}${ch(cd.dust,'data-act="qcond" data-k="dust"',svg("fog",1.8)+"Polvo")}${c.place||c.when||o.cond?ch(0,'data-act="qclr"',"×"):""}</div>`;
   if(c.when==="fecha") h+=`<div class="ctx1-x"><input type="date" id="qdate" class="qdate" value="${esc(c.date||"")}"></div>`;
-  let n=""; if(qt){ if(w&&w.st==="loading") n="Mirando el tiempo…"; else if(w&&w.st==="ok"&&w.kind==="day") n=`Previsión: ${w.pp?"lluvia "+w.pp+" %":"sin lluvia"}, de ${Math.round(w.lo)} a ${Math.round(w.hi)} °C.`; else if(w&&w.st==="err") n="No he podido consultar el tiempo."; else n="Aún no hay previsión para ese día."; }
+  let n=""; if(qt){ if(w&&w.st==="loading") n="Mirando el tiempo…"; else if(w&&w.st==="ok"&&w.kind==="day") n=`Previsión: ${w.pp?"lluvia "+w.pp+" %":"sin lluvia"}, de ${Math.round(w.lo)} a ${Math.round(w.hi)} °C${w.wg!=null&&w.wg>=30?` · rachas ${w.wg} km/h`:""}.`; else if(w&&w.st==="err") n="No he podido consultar el tiempo."; else n="Aún no hay previsión para ese día."; }
   if(n) h+=`<p class="odw">${esc(n)}</p>`;
   if(o._mw){ if(!n) h+=`<p class="odw">Sirve para el tiempo: con lluvia o frío te añado la funda o una batería. Puedes saltártelo.</p>`; return h; }
   const P=quickPlan(o); if(P.length) h+=`<div class="osg" style="margin-top:8px">${P.map((p,j)=>`<div class="osg-r${p.op==="rm"?" rm":""}"><span>${esc(p.txt)}</span><button data-act="qwx" data-j="${j}">${p.op==="add"?"Añadir":"Quitar"}</button></div>`).join("")}</div>`;
@@ -1734,7 +1753,7 @@ function outWx(t,o){ if(!t||!t.start||!o) return null; const E=whenOf(t,o); if(E
   const wet=ok.filter(r=>r.w.rain);
   return {st:"ok",kind:ok.every(r=>r.w.kind==="day")?"day":"all",multi:true,rain:wet.length>0,cold:ok.some(r=>r.w.cold),pp:Math.max(...ok.map(r=>r.w.pp||0)),lo:Math.min(...ok.map(r=>r.w.lo??99)),hi:Math.max(...ok.map(r=>r.w.hi??-99)),rd:wet.length,n:ok.length,wetAt:wet.map(r=>whenLbl(t,r.e).replace(" · "," en "))}; }
 function outWx1(t,o,e){ if(!t||!t.start||!o) return null; const pid=e.p||t.place; if(!pid||!placeOf(pid)) return null; const dy=e.d, D=placeDaily(pid,t.start,t.days||1), P=v=>v.pp||0;
-  if(D&&D.st==="ok"){ if(dy!=null){ const v=D.m[addDays(t.start,dy)]; if(v) return {st:"ok",kind:"day",rain:P(v)>=50,cold:v.lo<=2,pp:P(v),lo:v.lo,hi:v.hi}; }
+  if(D&&D.st==="ok"){ if(dy!=null){ const v=D.m[addDays(t.start,dy)]; if(v) return {st:"ok",kind:"day",rain:P(v)>=50,cold:v.lo<=2,pp:P(v),lo:v.lo,hi:v.hi,wg:v.wg!=null?Math.round(v.wg):null}; }
     else { const vs=Object.values(D.m); if(vs.length){ const rd=vs.filter(v=>P(v)>=50).length; return {st:"ok",kind:"all",rain:rd>0,cold:vs.some(v=>v.lo<=2),rd,n:vs.length}; } } }
   if(D&&D.st==="loading") return {st:"loading"};
   const c=tripClimate({...t,place:pid}); if(!c) return null; if(c.st!=="ok") return {st:c.st}; const sg=climSug(c); if(!sg) return null;
@@ -2392,12 +2411,12 @@ function wgroup(g,raw,w){ return Object.keys(raw).filter(k=>inv(k)&&(wgOf(k,w)==
 let mw=null;
 const MW_TOP=[["paisaje","Paisaje","mountain"],["calle","Calle y arquitectura","city"],["personas","Personas","walk"],["fauna","Fauna y aves","target"],["macro","Macro y detalle","loupe"],["noche","Noche y estrellas","moon"],["agua","Agua sedosa","wave"]];
 const MW_TN=Object.fromEntries(MW_TOP.map(t=>[t[0],t[1].split(" y ")[0]]));
-const MW_STEPS=["temas","luz","dur","nl","peso","donde"];
+const MW_STEPS=[["que","Qué y luz"],["carga","Ritmo y carga"],["donde","Tiempo"]];
 const MW_DEF={luz:"dia",dur:"medio",nl:"todos",peso:"normal"};
-const MW_LUZ=[["dia","De día","Zooms y versatilidad"],["tarde","Día y anochecer","Algo luminoso por si cae la luz"],["noche","De noche","Luminosos ante todo"]];
-const MW_DUR=[["rato","Un rato","2 o 3 horas"],["medio","Medio día","4 a 6 horas"],["dia","El día entero","De la mañana a la noche"]];
-const MW_NL=[["uno","Uno y olvidarme","Un solo objetivo montado"],["dos","Dos","Cambio alguna vez"],["todos","Los que hagan falta","Uno para cada cosa"]];
-const MW_PESO=[["ligero","Lo más ligero","Bolsa pequeña y lo justo"],["normal","Normal","Equilibrado"],["todo","Me da igual","Mejor que sobre"]];
+const MW_LUZ=[["dia","De día","Zooms"],["tarde","Anochecer","Algo luminoso"],["noche","De noche","Luminosos"]];
+const MW_DUR=[["rato","Un rato","2-3 h"],["medio","Medio día","4-6 h"],["dia","Todo el día","Completo"]];
+const MW_NL=[["uno","Solo uno","Montado"],["dos","Dos","Algún cambio"],["todos","Los necesarios","Sin límite"]];
+const MW_PESO=[["ligero","Ligero","Lo justo"],["normal","Normal","Equilibrado"],["todo","Me da igual","Que sobre"]];
 const lensAp=x=>x.ap||(+(/f\/([\d.]+)/.exec(x.sub||"")||[])[1])||9;
 const lensNm=x=>(x.name.split(/\s+(?:DC|DG|DN|IS|STM|USM)\b|\s*\|/)[0]||x.short||x.name).trim();
 const mwCam=()=>CAM()||S.inv.find(x=>x.cat==="Cámara"&&!x.radar);
@@ -2439,9 +2458,11 @@ function mwBuild(A){ A=A||mw.A; const sel=mw.sel, o={id:"mw",items:{},bag:null},
       else { const r=S.inv.find(r=>r.ring&&r.size===x.size&&th.includes(r.from)); if(r){ it[x.id]=1; it[r.id]=1; if(mb) it[mb.id]=1; } else return; }
       tag[x.id]={cpl:"Cielos y reflejos",nd:"Larga exposición",bm:"Luces suaves de noche"}[kd]; }); });
     if(Object.keys(it).some(k=>inv(k).cat==="Filtros")){ const cs=S.inv.filter(x=>isCase(x)&&!x.radar).sort((a,b)=>a.w-b.w)[0]; if(cs) it[cs.id]=1; } }
+  // tiempo (previsión real + condiciones)
+  const qt=quickTrip(mw.qo), wx0=qt?outWx(qt,{...mw.qo,day:0}):null, wg=(wx0&&wx0.st==="ok"&&wx0.wg)||0;
   // trípode y luz
   const tris=S.inv.filter(x=>x.cat==="Soportes"&&!x.radar).sort((a,b)=>a.w-b.w);
-  let tri=sel.tri!==undefined?sel.tri:(T.includes("noche")||T.includes("agua"))&&tris.length?(A.peso==="todo"&&tris.length>1?tris[tris.length-1].id:tris[0].id):"none";
+  let tri=sel.tri!==undefined?sel.tri:(T.includes("noche")||T.includes("agua"))&&tris.length?((A.peso==="todo"||wg>=40)&&tris.length>1?tris[tris.length-1].id:tris[0].id):"none";
   if(tri!=="none"&&inv(tri)){ it[tri]=1; tag[tri]=T.includes("agua")?"Agua sedosa":T.includes("noche")?"Noche":""; }
   if(T.includes("noche")){ const lt=S.inv.find(x=>x.cat==="Iluminación"&&/linterna/i.test(x.name)&&!x.radar); if(lt){ it[lt.id]=1; tag[lt.id]="Noche"; } }
   // limpieza
@@ -2449,8 +2470,8 @@ function mwBuild(A){ A=A||mw.A; const sel=mw.sel, o={id:"mw",items:{},bag:null},
   // baterías
   const cd=condOf(null,mw.qo), bt=cam&&cam.btype, inC=cam&&cam.inside||{};
   const bats=S.inv.filter(x=>x.bat&&!x.radar&&!inC[x.id]&&(!bt||!x.btype||x.btype===bt)).sort((a,b)=>(b.cable?1:0)-(a.cable?1:0));
-  const maxB=Math.min(3,bats.reduce((a,x)=>a+(x.qty||1),0)), defB=Math.min(maxB,(A.dur==="dia"?2:1)+(cd.cold?1:0));
-  let nb=sel.bat!=null?Math.min(sel.bat,maxB):defB; o._bat={n:nb,max:maxB,def:defB};
+  const maxB=Math.min(3,bats.reduce((a,x)=>a+(x.qty||1),0)), baseB=Math.min(maxB,A.dur==="dia"?2:1), defB=Math.min(maxB,baseB+(cd.cold?1:0));
+  let nb=sel.bat!=null?Math.min(sel.bat,maxB):defB; o._bat={n:nb,max:maxB,def:defB,base:baseB};
   bats.forEach(x=>{ if(nb<=0) return; const q=Math.min(nb,x.qty||1); it[x.id]=q; nb-=q; });
   const banks=S.inv.filter(x=>x.cat==="Energía"&&/power\s*bank|powerbank/i.test(x.name)&&!x.radar).sort((a,b)=>a.w-b.w);
   const bankOn=sel.bank!=null?sel.bank:A.dur==="dia"; if(bankOn&&banks[0]) it[banks[0].id]=1; o._bank={on:bankOn,x:banks[0]};
@@ -2465,17 +2486,26 @@ function mwBuild(A){ A=A||mw.A; const sel=mw.sel, o={id:"mw",items:{},bag:null},
   const bags=S.inv.filter(x=>x.bag&&!x.radar&&x.slots>=need2-1e-9&&(!tele||!x.sling)).sort((a,b)=>a.slots-b.slots);
   const defBag=A.peso==="ligero"?bags[0]:(bags.find(b=>b.slots-need2>=1)||bags[0]); o._bags={list:bags,def:defBag&&defBag.id,need:need2};
   o.bag=sel.bag&&bags.some(b=>b.id===sel.bag)?sel.bag:defBag?defBag.id:fitBag(o);
-  // tiempo
-  if(cd.wet){ const Fu=S.inv.find(x=>x.fits&&x.fits.includes(o.bag)); if(Fu){ it[Fu.id]=1; tag[Fu.id]="Lluvia"; notes.push("Lluvia: funda para la bolsa"); } else if((inv(o.bag)||{}).wp>=2) notes.push("Lluvia: la bolsa ya es impermeable"); else notes.push("Lluvia: esta bolsa no tiene funda, mejor una impermeable"); }
-  if(cd.cold&&sel.bat==null) notes.push("Frío: una batería más");
+  // ajustes por tiempo
+  let rainCover=null, rainBag=null;
+  if(cd.wet){
+    const Fu=S.inv.find(x=>x.fits&&x.fits.includes(o.bag));
+    if(Fu){ rainCover=Fu; if(!(sel.no&&sel.no[Fu.id])){ it[Fu.id]=1; tag[Fu.id]="Lluvia"; notes.push("Lluvia: funda para la bolsa"); } }
+    else if((inv(o.bag)||{}).wp>=2) notes.push("Lluvia: la bolsa ya es impermeable");
+    else { rainBag=bags.find(b=>b.id!==o.bag&&((b.wp||0)>=2||S.inv.some(x=>x.fits&&x.fits.includes(b.id))))||null; notes.push("Lluvia: esta bolsa no tiene funda, mejor una impermeable"); }
+  }
+  if(cd.cold&&sel.bat==null&&o._bat.n>baseB) notes.push("Frío: una batería más");
+  const stabTri=wg>=35&&tri!=="none"&&tris.length>1&&tri!==tris[tris.length-1].id?tris[tris.length-1]:null;
+  if(wg>=35) notes.push(`Rachas de ${wg} km/h: cambia de objetivo a cubierto`);
   if(cd.dust) notes.push("Polvo o arena: cambia de objetivo a cubierto");
-  o._tag=tag; o._notes=notes; o._LL=LL; o._cd=cd; return o; }
+  o._tag=tag; o._notes=notes; o._LL=LL; o._cd=cd; o._wx=wx0; o._wg=wg; o._rainCover=rainCover; o._rainBag=rainBag; o._stabTri=stabTri; return o; }
 function mwApply(){ if(!mw) return; const o=mwBuild(), Q=S.quick; mw._o=o; if(!mw.A.temas.length) return; Q.items=o.items; Q.bag=o.bag; Q.mounted=null; Q.tpl=null; Q.loaded=Q.loaded||{}; Q.ctx=mw.qo.ctx?{...mw.qo.ctx}:undefined; if(mw.qo.cond) Q.cond={...mw.qo.cond}; else delete Q.cond; }
 const dW=(a,b)=>{ const d=a-b; return Math.abs(d)<1?"igual":(d>0?"+ ":"− ")+kg(Math.abs(d)); };
 function mwRow(x,q,tag,extra){ return `<div class="mwr">${icBox(x)}<div class="mn"><b>${q>1?q+" × ":""}${esc(x.cat==="Objetivos"?lensNm(x):x.name)}</b>${tag?`<small>${esc(tag)}</small>`:""}</div>${extra||""}<span class="w">${kg((x.w||0)*(q||1))}</span></div>`; }
 function mwBlock(t,h){ return `<div class="mwb"><div class="mwbh">${t}</div>${h}</div>`; }
+function mwLensSub(x,mot){ const p=[]; if(mot) p.push(mot); const ap=lensAp(x); if(ap<9) p.push("f/"+String(ap).replace(".",",")); if((x.mag||0)>=.5||/macro/i.test(x.name)) p.push("1:1"); if(/manual/i.test(x.sub||"")) p.push("manual"); return p.join(" · "); }
 function mwLensBlock(o){ const LL=o._LL; if(!LL.set.length) return "";
-  let h=LL.set.map(k=>{ const x=inv(k), al=mwAlts(k,LL.set,LL.by[k]); return mwRow(x,1,o._tag[k])+(al.length?`<div class="mwa"><span>o</span>${al.map(y=>{ const ap=lensAp(y)!==lensAp(x)?` · f/${String(lensAp(y)).replace(".",",")}`:""; return `<button class="mwalt" data-mwx="swap|${esc(k)}|${esc(y.id)}">${icBox(y)}<span>${esc(y.short||y.name)}<em>${dW(y.w,x.w)}${ap}</em></span></button>`; }).join("")}</div>`:""); }).join("");
+  let h=LL.set.map(k=>{ const x=inv(k), al=mwAlts(k,LL.set,LL.by[k]); return mwRow(x,1,mwLensSub(x,o._tag[k]))+(al.length?`<div class="mwa"><span>o</span>${al.map(y=>{ const ap=lensAp(y)!==lensAp(x)?` · f/${String(lensAp(y)).replace(".",",")}`:""; return `<button class="mwalt" data-mwx="swap|${esc(k)}|${esc(y.id)}">${icBox(y)}<span>${esc(y.short||y.name)}<em>${dW(y.w,x.w)}${ap}</em></span></button>`; }).join("")}</div>`:""); }).join("");
   if(LL.miss.length) h+=`<p class="mww">${esc(LL.miss.map(t=>MW_TN[t]).join(" y "))}: ningún objetivo ${LL.miss.length>1?"les":"le"} va bien con ${mw.A.nl==="uno"?"uno solo":mw.A.nl==="dos"?"dos":"lo que tienes"}.</p>`;
   if(Object.keys(mw.sel.swap||{}).length) h+=`<button class="dlink mwrst" data-mwx="unswap">Volver a lo que te proponía</button>`;
   return mwBlock("Objetivos",h); }
@@ -2511,19 +2541,59 @@ function mwChanges(k,skip){ const A=mw.A; const b1=mw._o||mwBuild(); let ad=[],r
   const miss=b1._LL.miss.length?`<p class="mww">${esc(b1._LL.miss.map(t=>MW_TN[t]).join(" y "))}: ningún objetivo ${b1._LL.miss.length>1?"les":"le"} va bien así.</p>`:"";
   const lbl=([...MW_LUZ,...MW_NL,...MW_PESO,...MW_DUR].find(z=>z[0]===A[k])||[0,""])[1];
   return `<div class="mwchg"><div class="mwbh">${L.length||dep.length?`Con «${esc(lbl)}» cambio`:"Con esto no cambia nada"}</div>${L.join("")}${dep.length?`<p class="mwn">${L.length?"Y por eso":"Solo"}: ${esc(dep.join(", "))}.</p>`:""}${miss}</div>`; }
-function vMwPage(o){ const i=mw.step, k=MW_STEPS[i], A=mw.A, R=mw._o||mwBuild();
-  const big=(arr,cur,key)=>`<div class="opts mwopts">${arr.map(([v,n,d])=>`<button class="opt${cur===v?" on":""}" data-mwa="${key}|${v}"><div>${n}<small>${d}</small></div></button>`).join("")}</div>`;
-  let h=`<div class="pad page" id="page"><div class="mwtop"><span>Asistente · ${i+1} de ${MW_STEPS.length}</span><button class="dlink" data-act="mwexit">Salir y editar a mano</button></div><div class="dots">${MW_STEPS.map((_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div>`;
-  if(k==="temas"){ h+=`<div class="ptitle">¿Qué vas a fotografiar?</div><p class="mwn" style="margin-top:-4px">Marca todo lo que quieras.</p><div class="chips mwtops">${MW_TOP.map(([v,n,ic])=>`<button class="chip${A.temas.includes(v)?" on":""}" data-mwtop="${v}"><span class="ic" style="--c:#64748b">${svg(ic,2)}</span>${n}</button>`).join("")}</div>`;
-    if(A.temas.length) h+=`<div class="mwdec">${mwLensBlock(R)}${mwFiltBlock(R)}${mwTriBlock(R)}${Object.keys(R.items).filter(k=>inv(k).cat==="Iluminación").map(k=>mwBlock("Luz",mwRow(inv(k),1,R._tag[k]))).join("")}</div>`; }
-  if(k==="luz") h+=`<div class="ptitle">¿Con qué luz?</div>`+big(MW_LUZ,A.luz,"luz")+(A.luz!==MW_DEF.luz?mwChanges("luz"):"");
-  if(k==="dur") h+=`<div class="ptitle">¿Cuánto tiempo fuera?</div>`+big(MW_DUR,A.dur,"dur")+`<div class="mwdec">${mwBatBlock(R)}</div>`;
-  if(k==="nl") h+=`<div class="ptitle">¿Cuántos objetivos quieres cambiar?</div>`+big(MW_NL,A.nl,"nl")+(A.nl!==MW_DEF.nl||R._LL.miss.length?mwChanges("nl"):"");
-  if(k==="peso") h+=`<div class="ptitle">¿Peso?</div>`+big(MW_PESO,A.peso,"peso")+(A.peso!==MW_DEF.peso?mwChanges("peso",["Bolsas","Sujeción"]):"")+`<div class="mwdec">${mwBagBlock(R)}${mwSujBlock(R)}</div>`;
-  if(k==="donde") h+=`<div class="ptitle">¿Dónde y cuándo?</div>`+quickCtx(mw.qo)+`<div class="mwdec">${mwBlock("Por el tiempo",R._notes.length?R._notes.map(n=>`<p class="mwn">${esc(n)}</p>`).join(""):`<p class="mwn">Nada que añadir.</p>`)}</div>`;
+function mwWxBlock(o){ const cd=o._cd||{}, rows=[], sel=mw.sel;
+  const row=(ic,col,b,sm,btn)=>`<div class="wxact"><span class="ic" style="--c:${col}">${svg(ic,1.9)}</span><div class="t"><b>${esc(b)}</b>${sm?`<small>${esc(sm)}</small>`:""}</div>${btn||""}</div>`;
+  if(cd.wet){
+    const fu=o._rainCover, curBag=inv(o.bag);
+    if(fu&&o.items[fu.id]) rows.push(row("rain","#c2562f","Funda para la bolsa",`${fu.name} añadida`,`<button class="wbtn sec" data-mwx="no|${esc(fu.id)}">Quitar</button>`));
+    else if(fu) rows.push(row("rain","#c2562f","Lluvia: funda quitada",fu.name,`<button class="wbtn" data-mwx="keep|${esc(fu.id)}|1">Añadir</button>`));
+    else if(curBag&&(curBag.wp||0)>=2) rows.push(row("rain","#4d7a3a","Bolsa impermeable",`${curBag.name} protege de la lluvia`));
+    else if(o._rainBag){ const bn=o._rainBag.name.replace(/^(Bandolera|Mochila) /,""); rows.push(row("rain","#c2562f","Lluvia sin funda",`${curBag?curBag.name:"Esta bolsa"} no lleva funda`,`<button class="wbtn" data-mwx="bag|${esc(o._rainBag.id)}">Usar ${esc(bn)}</button>`)); }
+    else rows.push(row("rain","#c2562f","Lluvia","Esta bolsa no tiene funda, mejor una impermeable"));
+  }
+  if(cd.cold){
+    const extra=sel.bat==null&&o._bat.n>o._bat.base;
+    const minT=o._wx&&o._wx.st==="ok"&&o._wx.lo!=null?`Mínima ${Math.round(o._wx.lo)} °C · `:"";
+    if(extra) rows.push(row("snow","#3f6a8a","+1 batería por frío",`${minT}se suma automáticamente`,`<button class="wbtn sec" data-mwx="bat|${Math.max(1,o._bat.base)}">Quitar</button>`));
+    else rows.push(row("snow","#3f6a8a","Frío",`${minT}las baterías duran menos`));
+  }
+  if(o._wg>=35){
+    if(o._stabTri){ const tn=o._stabTri.name.split(/\s+\+/)[0]; rows.push(row("fog","#64748b",`Rachas de ${o._wg} km/h`,"Trípode ligero con viento fuerte",`<button class="wbtn" data-mwx="tri|${esc(o._stabTri.id)}">Usar ${esc(tn)}</button>`)); }
+    else rows.push(row("fog","#64748b",`Rachas de ${o._wg} km/h`,"Cambia de objetivo a cubierto"));
+  }
+  if(cd.dust) rows.push(row("fog","#867e6c","Polvo o arena","Cambia de objetivo a cubierto"));
+  return mwBlock("Ajustes por el tiempo",rows.length?rows.join(""):`<p class="mwn">Sin ajustes por el tiempo.</p>`); }
+function mwQuickSum(o){ const c=outingContent(o), ks=Object.keys(c).map(inv).filter(Boolean);
+  const parts=[]; const cam=ks.find(x=>x.cat==="Cámara"); if(cam) parts.push(cam.short||cam.name);
+  ks.filter(x=>x.cat==="Objetivos").forEach(x=>parts.push(x.short||lensNm(x)));
+  ks.filter(x=>x.cat==="Filtros"&&!x.ring&&!x.mbase).forEach(x=>parts.push(x.short||x.name));
+  if(o._bat&&o._bat.n) parts.push(`${o._bat.n} bat.`);
+  if(o.bag&&inv(o.bag)) parts.push(inv(o.bag).name);
+  return mwBlock(`Resumen rápido · ${ks.length} piezas`,`<p class="mwn" style="color:var(--ink);font-weight:600;margin-top:0">${esc(parts.join(" · "))}</p>`); }
+function vMwPage(o){ const i=mw.step, k=MW_STEPS[i][0], A=mw.A, R=mw._o||mwBuild();
+  const seg=(arr,cur,key)=>`<div class="mwseg3">${arr.map(([v,n,d])=>`<button class="${cur===v?"on":""}" data-mwa="${key}|${v}">${n}<small>${d}</small></button>`).join("")}</div>`;
+  let h=`<div class="pad page" id="page"><div class="mwtop"><span>Asistente · ${i+1} de ${MW_STEPS.length}</span><button class="dlink" data-act="mwexit">Salir</button></div>`;
+  h+=`<div class="mwnav">${MW_STEPS.map(([sk,sn],j)=>`<button class="${j===i?"on":j<i?"done":""}" data-mwstep="${j}"${j>0&&!A.temas.length?" disabled":""}><span>${j<i?"✓ ":""}0${j+1}</span><b>${sn}</b></button>`).join("")}</div>`;
+  if(k==="que"){
+    h+=`<div class="ptitle">¿Qué vas a fotografiar?</div><div class="chips mwtops">${MW_TOP.map(([v,n,ic])=>`<button class="chip${A.temas.includes(v)?" on":""}" data-mwtop="${v}"><span class="ic" style="--c:#64748b">${svg(ic,2)}</span>${n}</button>`).join("")}</div>`;
+    h+=`<div class="subl">Luz prevista</div>`+seg(MW_LUZ,A.luz,"luz");
+    if(A.temas.length) h+=`<div class="mwdec">${mwLensBlock(R)}${mwFiltBlock(R)}${mwTriBlock(R)}${Object.keys(R.items).filter(k=>inv(k).cat==="Iluminación").map(k=>mwBlock("Luz",mwRow(inv(k),1,R._tag[k]))).join("")}</div>`;
+  }
+  if(k==="carga"){
+    h+=`<div class="ptitle">¿Cómo vas a salir?</div>`;
+    h+=`<div class="subl" style="margin-top:4px">Tiempo fuera</div>`+seg(MW_DUR,A.dur,"dur");
+    h+=`<div class="subl">Cambios de objetivo</div>`+seg(MW_NL,A.nl,"nl");
+    h+=`<div class="subl">Peso</div>`+seg(MW_PESO,A.peso,"peso");
+    if(A.nl!==MW_DEF.nl||R._LL.miss.length) h+=mwChanges("nl");
+    h+=`<div class="mwdec">${mwBatBlock(R)}${mwBagBlock(R)}${mwSujBlock(R)}</div>`;
+  }
+  if(k==="donde"){
+    h+=`<div class="ptitle">¿Dónde y cuándo?</div>`+quickCtx(mw.qo)+`<div class="mwdec">${mwWxBlock(R)}${mwQuickSum(R)}</div>`;
+  }
   const last=i===MW_STEPS.length-1;
-  h+=`<div class="mwfoot">${i?`<button class="big sec2" data-act="mwprev">Atrás</button>`:""}<button class="big" data-act="mwnext" ${k==="temas"&&!A.temas.length?"disabled":""}>${last?"Terminar":"Siguiente"}</button></div></div>`;
-  return h; }
+  h+=`<div class="mwfoot${last?" last":""}">${i?`<button class="big sec2" data-act="mwprev">Atrás</button>`:A.temas.length?`<button class="big sec2" data-act="mwfin">Terminar ya</button>`:""}<button class="big" data-act="mwnext" ${k==="que"&&!A.temas.length?"disabled":""}>${last?"Ver resumen":"Siguiente ›"}</button></div>`;
+  if(last&&A.temas.length) h+=`<button class="mwsave" data-act="mwsave">＋ Guardar como mochila</button>`;
+  return h+`</div>`; }
 function whenEditor(t,E,sc){ const pids=tripPlaces(t), nd=t.days||1; if(nd<2&&pids.length<2) return "";
   return `<div class="wed">${E.map((e,i)=>`<div class="wer">${nd>1?`<select data-wsel="${sc}|${i}|d"><option value="">Cualquier día</option>${Array.from({length:nd},(_,j)=>`<option value="${j}"${e.d===j?" selected":""}>${esc(dayLbl(t,j))}</option>`).join("")}</select>`:""}${pids.length>1?`<select data-wsel="${sc}|${i}|p">${pids.map((id,j)=>`<option value="${j?esc(id):""}"${(e.p||pids[0])===id?" selected":""}>${esc(placeOf(id).name)}</option>`).join("")}</select>`:""}${E.length>1?`<button class="werx" data-act="wrm" data-sc="${sc}" data-i="${i}" aria-label="Quitar">×</button>`:""}</div>`).join("")}<button class="dlink wadd" data-act="wadd" data-sc="${sc}">+ Otro ${nd>1?"día":"lugar"}</button></div>`; }
 function whenGet(sc){ if(sc==="out"){ const t=tripNow(), o=outNow(); if(!o.when||!o.when.length){ o.when=whenOf(t,o).map(e=>({...e})); delete o.day; delete o.place; } return o.when; }
@@ -3332,7 +3402,7 @@ function placeActs(a,d){
 app.addEventListener("click",e=>{
   if(lpFired&&Date.now()-lpAt<700&&e.target.closest("[data-lp]")){ lpFired=false; e.preventDefault(); return; } lpFired=false;
   if(navigator.vibrate&&e.target.closest("[data-tog],[data-pick],[data-load],[data-pack],[data-bag],[data-tpl]")) try{ navigator.vibrate(8); }catch(_){}
-  const b=e.target.closest("[data-lcopen],[data-lcrm],[data-radar],[data-wxapply],[data-jump],[data-info],[data-cell],[data-prof],[data-step],[data-col],[data-pick],[data-eve],[data-evedel],[data-nav],[data-tpl],[data-go],[data-trip],[data-act],[data-tab],[data-out],[data-tog],[data-bag],[data-hint],[data-pack],[data-load],[data-edit],[data-wd],[data-wt],[data-wty],[data-ww],[data-we],[data-mwtop],[data-mwa],[data-mwx]"); if(!b) return;
+  const b=e.target.closest("[data-lcopen],[data-lcrm],[data-radar],[data-wxapply],[data-jump],[data-info],[data-cell],[data-prof],[data-step],[data-col],[data-pick],[data-eve],[data-evedel],[data-nav],[data-tpl],[data-go],[data-trip],[data-act],[data-tab],[data-out],[data-tog],[data-bag],[data-hint],[data-pack],[data-load],[data-edit],[data-wd],[data-wt],[data-wty],[data-ww],[data-we],[data-mwstep],[data-mwtop],[data-mwa],[data-mwx]"); if(!b) return;
   const d=b.dataset; const t=tripNow();
   if(d.evedel){ snap(); t.eve=t.eve.filter(x=>x.id!==d.evedel); toast("Tarea quitada",1); view.keepScroll=true; return commit(); }
   if(d.eve){ const x=t.eve.find(y=>y.id===d.eve); if(x) x.done=!x.done; view.keepScroll=true; return commit(); }
@@ -3357,8 +3427,9 @@ app.addEventListener("click",e=>{
   if(d.pack){ t.packed[d.pack]=!t.packed[d.pack]; view.keepScroll=true; return commit(); }
   if(d.load){ const o=outNow(); o.loaded[d.load]=!o.loaded[d.load]; view.keepScroll=true; return commit(); }
   if(d.edit) return openSheet({kind:"item",id:d.edit});
-  if(d.mwtop){ const T=mw.A.temas, i=T.indexOf(d.mwtop); i<0?T.push(d.mwtop):T.splice(i,1); mw.sel.swap={}; mw.sel.no={}; mw.sel.keep={}; mwApply(); persist(); view.keepScroll=true; return render(); }
-  if(d.mwa){ const [k,v]=d.mwa.split("|"); mw.A[k]=v; if(k==="nl"||k==="luz"||k==="peso"){ mw.sel.swap={}; mw.sel.no={}; mw.sel.keep={}; } if(k==="dur") delete mw.sel.bat, delete mw.sel.bank; if(k==="peso") delete mw.sel.bag, delete mw.sel.suj; mwApply(); persist(); view.keepScroll=true; return render(); }
+  if(d.mwstep!=null){ const s=+d.mwstep; if(s>0&&!mw.A.temas.length) return; mw.step=s; window.scrollTo(0,0); return render(); }
+  if(d.mwtop){ const T=mw.A.temas, i=T.indexOf(d.mwtop); i<0?T.push(d.mwtop):T.splice(i,1); if(d.mwtop==="noche"&&!mw.sel.luzMan) mw.A.luz=i<0?"noche":"dia"; mw.sel.swap={}; mw.sel.no={}; mw.sel.keep={}; mwApply(); persist(); view.keepScroll=true; return render(); }
+  if(d.mwa){ const [k,v]=d.mwa.split("|"); mw.A[k]=v; if(k==="luz") mw.sel.luzMan=1; if(k==="nl"||k==="luz"||k==="peso"){ mw.sel.swap={}; mw.sel.no={}; mw.sel.keep={}; } if(k==="dur") delete mw.sel.bat, delete mw.sel.bank; if(k==="peso") delete mw.sel.bag, delete mw.sel.suj; mwApply(); persist(); view.keepScroll=true; return render(); }
   if(d.mwx){ const [k,a1,a2]=d.mwx.split("|"), sl=mw.sel;
     if(k==="swap"){ sl.swap=sl.swap||{}; const orig=Object.keys(sl.swap).find(z=>sl.swap[z]===a1)||a1; sl.swap[orig]=a2; if(orig===a2) delete sl.swap[orig]; }
     if(k==="keepsw"){ sl.swap=sl.swap||{}; const orig=Object.keys(sl.swap).find(z=>sl.swap[z]===a1)||a1; sl.swap[orig]=a2; }
@@ -3415,6 +3486,8 @@ app.addEventListener("click",e=>{
   if(a==="wbq"){ wiz.bq=wiz.bq||{}; const raw=wizRaw(wizPreview()), x=inv(d.id), cur=wiz.bq[d.id]!=null?wiz.bq[d.id]:(raw[d.id]||0); wiz.bq[d.id]=Math.max(0,Math.min(x?.qty||9,cur+ +d.d)); view.keepScroll=true; return render(); }
   if(a==="mwiz"){ snap(); const prev=S.quick?JSON.parse(JSON.stringify(S.quick)):null; if(prev&&(Object.keys(prev.items).length||prev.bag)) S.lastQuick=prev; mw={step:0,A:{temas:[],...MW_DEF},sel:{swap:{}},prev,qo:{_mw:1,items:{},bag:null,ctx:S.quick&&S.quick.ctx?{...S.quick.ctx}:undefined,cond:S.quick&&S.quick.cond?{...S.quick.cond}:undefined}}; mwApply(); persist(); window.scrollTo(0,0); return render(); }
   if(a==="mwnext"){ if(!mw.A.temas.length) return; if(mw.step<MW_STEPS.length-1){ mw.step++; window.scrollTo(0,0); return render(); } mw=null; persist(); toast("Mochila lista"); return gotoStep(PAGES.length-1); }
+  if(a==="mwfin"){ if(!mw.A.temas.length) return; mw=null; persist(); toast("Mochila lista"); return gotoStep(PAGES.length-1); }
+  if(a==="mwsave"){ if(!mw.A.temas.length) return; mw=null; persist(); gotoStep(PAGES.length-1); return openSheet({kind:"tpl"}); }
   if(a==="mwprev"){ mw.step=Math.max(0,mw.step-1); window.scrollTo(0,0); return render(); }
   if(a==="mwexit"){ const empty=!mw.A.temas.length; if(empty&&mw.prev) S.quick=mw.prev; mw=null; persist(); return gotoStep(empty?0:1); }
   if(a==="qgps"){ if(!navigator.geolocation) return toast("Sin acceso a la ubicación"); toast("Buscando tu ubicación…"); navigator.geolocation.getCurrentPosition(pos=>{ const la=pos.coords.latitude, lo=pos.coords.longitude; setPlace({for:"quick"},{id:"gps"+la.toFixed(2)+lo.toFixed(2),name:"Mi ubicación",sub:la.toFixed(3)+", "+lo.toFixed(3),lat:la,lon:lo,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Madrid"}); },()=>toast("No se pudo obtener la ubicación"),{timeout:10000}); return; }

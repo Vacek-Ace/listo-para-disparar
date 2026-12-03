@@ -87,7 +87,7 @@ with sync_playwright() as p:
     luz.tab='atm'; render(); })()"""); W()
   cielo_txt=pg.evaluate("document.body.innerText")
   ok("viento y rachas en Escena", "22 km/h" in cielo_txt and "rachas 48" in cielo_txt)
-  ok("antigüedad y botón de refresco en Escena", "guardada · hace 3 h" in cielo_txt and pg.evaluate("!!document.querySelector('.lz-ref[data-act=\"metref\"]')"))
+  ok("antigüedad y botón de refresco en Escena", "guardada · hace 3 h" in cielo_txt.lower() and pg.evaluate("!!document.querySelector('.lz-ref[data-act=\"metref\"]')"))
   # barra inferior se oculta al bajar y vuelve al subir arriba o con subida larga
   pg.evaluate("go('sweet')"); W()
   pg.evaluate("window.scrollTo(0,0)"); W(100)

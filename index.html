@@ -943,7 +943,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.0";
+const APPV="1.4.1";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2541,13 +2541,14 @@ const back=to=>`<button class="ib" data-go="${to}" aria-label="Atrás">${svg("ba
 function tripSub(t){ return `${t.days} día${t.days>1?"s":""} · ${({coche:"coche",avion:"avión",tren:"tren/bus"})[t.transport]}${t.cold?" · frío":""}${t.rain?" · lluvia":""}${t.dust?" · polvo":""}`; }
 
 /* ===== Sincronización con Google Drive (appDataFolder) ===== */
-const GDRIVE_CLIENT_ID="";
+const GDRIVE_CLIENT_ID="946121118398-1c1rhd2ituln011oerkrk09aloeb02du.apps.googleusercontent.com";
 let gdToken=null, gdExp=0, gdBusy=false, gdTimer=null, gdClient=null;
 function gdCid(){ return GDRIVE_CLIENT_ID||(localStorage.getItem("equipoR7gdcid")||"").trim(); }
 function gdLoad(){ try{ return JSON.parse(localStorage.getItem("equipoR7gd")||"{}"); }catch(e){ return {}; } }
 function gdSave(o){ try{ localStorage.setItem("equipoR7gd",JSON.stringify(o)); }catch(e){} }
 function gdStateText(){ const g=gdLoad(); if(gdBusy) return "sincronizando…"; if(g.email) return g.lastSync?`Drive · ${ageTxt(g.lastSync)}`:"Drive conectado"; return "solo en este móvil"; }
 function gdScript(){ return new Promise((ok,no)=>{ if(window.google&&google.accounts&&google.accounts.oauth2) return ok(); const s=document.createElement("script"); s.src="https://accounts.google.com/gsi/client"; s.async=true; s.onload=ok; s.onerror=()=>no(new Error("Sin conexión con Google")); document.head.appendChild(s); }); }
+setTimeout(()=>{ if(navigator.onLine&&gdCid()) gdScript().catch(()=>{}); },1500);
 async function gdAuth(promptMode){
   const cid=gdCid(); if(!cid){ openSheet({kind:"gdsetup"}); throw new Error("nocid"); }
   await gdScript();

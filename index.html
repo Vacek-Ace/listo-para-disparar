@@ -733,6 +733,10 @@ html.nightred .rdb{color:#c4a8d4;background:color-mix(in srgb,#c4a8d4 16%,transp
 .cfl-a{display:flex;flex-wrap:wrap;gap:6px}
 .cfl-a button{all:unset;cursor:pointer;padding:6px 11px;border-radius:9px;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .cfl-a button.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.revbar{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:12px 14px;border-radius:var(--r);background:var(--soft);border:1.5px solid var(--accent);color:var(--ink)}
+.revbar .hi{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 13px/1 var(--mono);display:grid;place-items:center}
+.revbar .t{flex:1;min-width:0;font-size:13px;line-height:1.35;font-weight:500}
+.revbar button{all:unset;cursor:pointer;flex:none;background:var(--accent);color:#fff;padding:7px 12px;border-radius:9px;font-size:12.5px;font-weight:700;white-space:nowrap}
 .dfbtn svg{width:16px;height:16px;flex:none;color:var(--muted)}
 .dfbtn.lz-df{width:auto;flex:none;padding:0 13px;min-width:98px;justify-content:center;gap:6px;white-space:nowrap}
 .dfbtn.qdate{width:auto;padding:7px 11px;font-size:13px;border-radius:10px}
@@ -1046,7 +1050,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.15";
+const APPV="1.4.16";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1520,8 +1524,6 @@ function tripHints(t,m){
   const spare=Object.entries(m).filter(([k])=>k.startsWith("sd_")&&k!=="sd_armor").reduce((a,[,q])=>a+q,0);
   if(m.lector&&spare>(inv("lector").cap||4)) H.push(["warn",`Llevas ${spare} tarjetas de repuesto y en el lector caben ${inv("lector").cap||4}.`]);
   if(spare&&!m.lector&&inv("lector")) H.push(["",`Llevas ${spare} tarjetas sueltas: el lector PGYTECH guarda 4.`]);
-  const nm=nestMap(m), fCap=nm.fConts.reduce((s,c)=>s+(inv(c)?.cap||0),0);
-  if(nm.fConts.length&&nm.fCount>fCap) H.push(["warn",`Llevas ${nm.fCount} filtros y en el estuche caben ${fCap}: cambia al estuche grande.`]);
   return H;
 }
 
@@ -3189,7 +3191,7 @@ function vTrip(){
     h+=`<div class="prog"><i style="width:${keys.length?done/keys.length*100:0}%"></i></div>`;
     h+=autonomyCard(m,t.days,t.cold);
     const cfls=tripConflicts(t,m);
-    if(cfls.length){ h+=`<div class="hint warn"><span class="hi">!</span><span class="t">Hay ${cfls.length} incongruencia${cfls.length>1?"s":""} entre salidas (${cfls.map(x=>x.id==="tri"?"trípodes":x.id==="strap"?"correas":x.id==="fcase"?"filtros":x.id==="bank"?"power banks":"bolsas").join(", ")}).</span><button data-act="openrev">Revisar ›</button></div>`; }
+    if(cfls.length){ h+=`<div class="revbar"><span class="hi">!</span><span class="t">Hay ${cfls.length} incongruencia${cfls.length>1?"s":""} entre salidas (${cfls.map(x=>x.id==="tri"?"trípodes":x.id==="strap"?"correas":x.id==="fcase"?"filtros":x.id==="bank"?"power banks":"bolsas").join(", ")}).</span><button type="button" data-act="openrev">Revisar ›</button></div>`; }
     const hints=tripHints(t,m); if(c.need){ const n=c.cables+(t.days>=4?1:0); hints.unshift(["",`Mete ${n} cable${n>1?"s":""} USB-C${t.days>=4?" (uno de repuesto)":""}: ${c.devs.map(([k,q])=>(q>1?q+"× ":"")+(inv(k).short||inv(k).name)).join(", ")}.`]); }
     if(hints.length){ h+=`<div class="sec"><span class="sd">A tener en cuenta</span></div>`+hints.map(x=>hintHtml(x,null)).join(""); }
 

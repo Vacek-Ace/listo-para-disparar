@@ -908,7 +908,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.80";
+const APPV="1.3.81";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2314,7 +2314,7 @@ function vLuz(){
     h+=`<div class="lz-time"><div class="whl-h"><span class="lzt-l"><span class="subl">Hora</span>${tab==="atm"?luzRefPill(pl):""}</span><span class="lzt-r"><b class="whl-v" id="lzhm">${hhmm(tm,pl.tz)}</b><button class="lzt-now${live?" on":""}" data-act="lznow" id="lznow">Ahora</button></span></div><div class="whl-w"><div class="whl-s lzw" id="lzw" data-i="${Math.round(Math.min(1435,mins)/5)}" style="--iw:9px"><div class="whl-t">${tk}</div></div></div></div>`; }
   const tabs=[["sol","sun","Sol"],["atm","cloud","Atmósfera"],["noche","moon","Noche"]];
   h+=`<div class="lz-tabs">${tabs.map(([k,ic,n])=>`<button class="${tab===k?"on":""}" data-act="lztab" data-v="${k}">${svg(ic,2)}${n}</button>`).join("")}</div><div class="lz-swt">${tabs.map(([k])=>`<i class="${tab===k?"on":""}"></i>`).join("")}</div>`;
-  h+=`<div id="lzcards">${luzCards(pl)}</div>`; requestAnimationFrame(()=>{ const b=document.querySelector(".bar"); if(b) document.documentElement.style.setProperty("--barh",b.offsetHeight+"px"); lzwBind(); });
+  h+=`<div id="lzcards" class="page ${view.dir||""}">${luzCards(pl)}</div>`; requestAnimationFrame(()=>{ const b=document.querySelector(".bar"); if(b) document.documentElement.style.setProperty("--barh",b.offsetHeight+"px"); lzwBind(); });
   h+=`</div><div class="dock"><div class="in">${navTabs("luz")}</div></div>`;
   return h;
 }
@@ -3494,8 +3494,8 @@ let swX=null, swY=null;
     if(go2){ [wx,tid,dly,clim].forEach(o=>Object.keys(o).forEach(k=>delete o[k])); toast("Actualizando datos del tiempo…"); view.keepScroll=true; render(); } };
   document.addEventListener("touchend",end); document.addEventListener("touchcancel",end);
 })();
-document.addEventListener("touchstart",e=>{ if(view.screen!=="outing"||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1")) { swX=null; return; } swX=e.touches[0].clientX; swY=e.touches[0].clientY; },{passive:true});
-document.addEventListener("touchend",e=>{ if(swX==null) return; const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; swX=null; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){ lpFired=false; clearTimeout(lpTimer); gotoStep(view.step+(dx<0?1:-1)); } },{passive:true});
+document.addEventListener("touchstart",e=>{ if(!["outing","luz"].includes(view.screen)||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1,.whl-s,#drawer,#help")) { swX=null; return; } swX=e.touches[0].clientX; swY=e.touches[0].clientY; },{passive:true});
+document.addEventListener("touchend",e=>{ if(swX==null) return; const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; swX=null; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){ lpFired=false; clearTimeout(lpTimer); if(view.screen==="luz"){ const T=["sol","atm","noche"], ci=T.indexOf(luz.tab||"sol"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ luz.tab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; view.keepScroll=true; render(); view.dir=""; } } else gotoStep(view.step+(dx<0?1:-1)); } },{passive:true});
 function cycle(map,id){ const ci=(view.screen==="outing")?camInside(map)[id]:null; const max=Math.max(0,(inv(id).qty||1)-(ci?ci.q:0)); if(!max){ delete map[id]; return; } const q=map[id]||0; if(q>=max) delete map[id]; else map[id]=q+1; }
 
 /* acciones de lugares, comunes a la página y a las hojas */
@@ -3577,7 +3577,7 @@ app.addEventListener("click",e=>{
   if(a==="help") return openHelp();
   if(a==="resall"){ view.resAll=!view.resAll; view.keepScroll=true; return render(); }
   if(a==="lznow"){ const pl=luzPlace(); luz.date=todayIn(pl.tz); luz.t=null; view.keepScroll=true; return render(); }
-  if(a==="lztab"){ luz.tab=d.v; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.keepScroll=true; return render(); }
+  if(a==="lztab"){ const T=["sol","atm","noche"], ci=T.indexOf(luz.tab||"sol"), ni=T.indexOf(d.v); if(ni!==ci){ luz.tab=d.v; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=ni>ci?"r":"l"; view.keepScroll=true; render(); view.dir=""; } return; }
   if(a==="metref"||a==="dlyref"){ [wx,tid,dly,clim].forEach(o=>Object.keys(o).forEach(k=>delete o[k])); toast("Actualizando datos del tiempo…"); view.keepScroll=true; return render(); }
   if(a==="lzq"){ luz.place=d.id; if(d.date) luz.date=d.date; persist(); view.keepScroll=true; return render(); }
   if(a==="lztrip"){ const t=findTrip(d.id); if(t){ luz.place=t.place; if(t.start) luz.date=t.start; } return render(); }

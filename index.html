@@ -1005,12 +1005,12 @@ const INV0=[
 ];
 const FIXED=[]; // ya no hay nada fijo: la cámara se elige como el resto
 const TYPES={
- montana:{ic:"⛰️",name:"Montaña / naturaleza",desc:"18-50, 50-120 y 100-400"},
- ciudad:{ic:"🏙️",name:"Ciudad / calle",desc:"Dos zooms y el 30"},
- noche:{ic:"🌙",name:"Noche / poca luz",desc:"30 f/1.4 y 50 f/1.8"},
- costa:{ic:"🌊",name:"Costa / playa",desc:"Zooms, ND y UV"},
- ligera:{ic:"🚶",name:"Paseo ligero",desc:"Solo el 18-50"},
- creativa:{ic:"🔍",name:"Macro / creativa",desc:"60 macro y 35 tilt"}
+ montana:{ic:"⛰️",name:"Montaña / naturaleza",desc:"Paisaje, rutas y fauna"},
+ ciudad:{ic:"🏙️",name:"Ciudad / calle",desc:"Arquitectura, calle e interiores"},
+ noche:{ic:"🌙",name:"Noche / poca luz",desc:"Estrellas, nocturna y poca luz"},
+ costa:{ic:"🌊",name:"Costa / playa",desc:"Acantilados, agua sedosa y playa"},
+ ligera:{ic:"🚶",name:"Paseo ligero",desc:"Equipo mínimo para caminar ligero"},
+ creativa:{ic:"🔍",name:"Macro / creativa",desc:"Detalle, enfoque selectivo y juego"}
 };
 const TPL={
  // Montaña: los tres zooms cubren de 18 a 400; polarizador y ND64 para agua y cielo; UGREEN (ligera); correa al hombro por el peso del tele
@@ -1034,7 +1034,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.8";
+const APPV="1.4.9";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1203,6 +1203,7 @@ function normalize(){
   if(!S.fmtMig1){ S.fmtMig1=1; INV0.forEach(d=>{ if(d.mount||d.fmt) S.inv.filter(x=>x.id===d.id).forEach(x=>{ if(!x.mount) x.mount=d.mount; if(!x.fmt) x.fmt=d.fmt; if(d.crop&&!x.crop) x.crop=d.crop; }); }); S.inv.filter(x=>x.cat==="Objetivos"&&!x.mount).forEach(x=>{ x.mount="RF"; }); }
   if(!S.tipMig1){ S.tipMig1=1; INV0.filter(d=>d.cat==="Objetivos"&&d.tip).forEach(d=>{ S.inv.filter(x=>x.id===d.id).forEach(x=>{ x.tip=d.tip; }); }); }
   if(!S.radarMig3){ S.radarMig3=1; const map={s1018:/10-18/,t1770:/17-70/,rf100500:/100-500/}; Object.keys(map).forEach(id=>{ const d=INV0.find(i=>i.id===id); if(!d) return; let xs=S.inv.filter(x=>x.cat==="Objetivos"&&(x.id===id||(x.radar&&map[id].test((x.short||"")+" "+(x.name||""))))); if(!xs.length&&d.radar){ S.inv.push(JSON.parse(JSON.stringify(d))); xs=[inv(id)]; } xs.forEach(x=>{ delete x.nosharp; ["best","weak","apC","apE","rank","tip","src","seal","thread","ap"].forEach(k=>{ if(d[k]!=null) x[k]=d[k]; }); const c=CLOSE0[id]; if(c){ x.mfd=c[0]; x.mfdT=c[1]; x.mag=c[2]; } const pr=PRICE0[id]; if(pr&&x.radar){ x.price=String(pr[0]); x.rnote=pr[1]; } }); }); }
+  if(!S.tplDescMig){ S.tplDescMig=1; const OLD={montana:"18-50, 50-120 y 100-400",ciudad:"Dos zooms y el 30",noche:"30 f/1.4 y 50 f/1.8",costa:"Zooms, ND y UV",ligera:"Solo el 18-50",creativa:"60 macro y 35 tilt"}; (S.templates||[]).forEach(tp=>{ if(OLD[tp.id]&&tp.desc===OLD[tp.id]&&TYPES[tp.id]) tp.desc=TYPES[tp.id].desc; }); }
   if(!S.wMig3){ S.wMig3=1; const x=inv("anker"); if(x&&(x.w==null||x.w===400||x.w===350)){ x.w=360; delete x.approx; } }
   if(!S.wMig2){ S.wMig2=1; const x=inv("lector"); if(x&&(x.w==null||x.w===60)){ x.w=133; delete x.approx; } }
   if(!S.wMig1){ S.wMig1=1; const W={"ko234":[1500,1241],"vt20":[450,620],"pgy16":[1100,1160],"s1850":[300,300],"s30":[235,285],"ugreen":[200,249],"sr_bat":[80,83],"sr_chg":[110,65],"correa_air":[90,76],"muneca":[30,25],"falcam_clip":[40,86],"anker":[350,400]}; S.inv.forEach(x=>{ const w=W[x.id]; if(w&&(x.w==null||x.w===w[0])){ x.w=w[1]; if(x.id!=="anker") delete x.approx; } }); }

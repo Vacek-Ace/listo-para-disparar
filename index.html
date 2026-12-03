@@ -2348,7 +2348,7 @@ function luzCards(pl){ const ck=pl.id+"|"+pl.lat+"|"+luz.date; if(!luzLC||luzLC.
     const durL=!polar&&L.rise!=null&&L.set!=null?`${durTxt(L.set-L.rise)} de luz · máx. ${Math.round(L.max)}°`:L.max>0?"No se pone":"No sale";
     let h=hero(st[0],st[1],[["Salida",polar?"—":hhmm(L.rise,tz)],["Puesta",polar?"—":hhmm(L.set,tz)],["Altura",`${Math.round(sp.alt)}°`],["Acimut",`${AZN(sp.az)} ${Math.round(sp.az)}°`]]);
     h+=`<div class="card lz-card"><div class="lz-h"><b>Fases del sol</b><span class="meta">${durL}</span></div>${g}
-      ${row("Azul mañana",hhmm(L.blueAm,tz),hhmm(L.goldAmS,tz),"var(--lz-blue)")}${row("Dorada mañana",hhmm(L.goldAmS,tz),hhmm(L.goldAmE,tz),"var(--lz-gold)")}${row("Dorada tarde",hhmm(L.goldPmS,tz),hhmm(L.bluePmS,tz),"var(--lz-gold)")}${row("Azul tarde",hhmm(L.bluePmS,tz),hhmm(L.bluePmE,tz),"var(--lz-blue)")}</div>`;
+      ${row("Hora azul · mañana",hhmm(L.blueAm,tz),hhmm(L.goldAmS,tz),"var(--lz-blue)")}${row("Hora dorada · mañana",hhmm(L.goldAmS,tz),hhmm(L.goldAmE,tz),"var(--lz-gold)")}${row("Hora dorada · tarde",hhmm(L.goldPmS,tz),hhmm(L.bluePmS,tz),"var(--lz-gold)")}${row("Hora azul · tarde",hhmm(L.bluePmS,tz),hhmm(L.bluePmE,tz),"var(--lz-blue)")}</div>`;
     return h+dirCard(pl,L,tm);
   }
   if(tab==="atm"){

@@ -727,6 +727,12 @@ html.nightred .rdb{color:#c4a8d4;background:color-mix(in srgb,#c4a8d4 16%,transp
 .dfbtn .df-m{display:flex;align-items:center;gap:8px;min-width:0}
 .dfbtn .df-b{font:600 11px/1 var(--mono);color:var(--accent);padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 12%,transparent);white-space:nowrap}
 .dfbtn.empty{color:var(--muted)}
+.cfl{background:var(--warn-soft);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--warn) 40%,var(--line));border-radius:var(--r);padding:12px 13px;margin:8px 0}
+.cfl-t{font-size:13.5px;font-weight:700;line-height:1.3;margin-bottom:3px;color:var(--warn)}
+.cfl-d{font-size:12.5px;line-height:1.4;color:var(--muted);margin:0 0 9px}
+.cfl-a{display:flex;flex-wrap:wrap;gap:6px}
+.cfl-a button{all:unset;cursor:pointer;padding:6px 11px;border-radius:9px;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cfl-a button.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .dfbtn svg{width:16px;height:16px;flex:none;color:var(--muted)}
 .dfbtn.lz-df{width:auto;flex:none;padding:0 13px;min-width:98px;justify-content:center;gap:6px;white-space:nowrap}
 .dfbtn.qdate{width:auto;padding:7px 11px;font-size:13px;border-radius:10px}
@@ -1040,7 +1046,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.13";
+const APPV="1.4.14";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1187,6 +1193,14 @@ function newTrip(w){
     const bags=S.inv.filter(x=>x.bag&&(!tele||!x.sling)).sort((a,b)=>a.slots-b.slots);
     const best=(bags.find(b=>b.slots>=need-1e-9)||bags[bags.length-1])?.id||null;
     if(best) t.outings.forEach(o=>{ o.bag=best; if(t.rain&&best==="pgy16") o.items.rain_pgy=1; else delete o.items.rain_pgy; });
+  }
+  if(w.fix){
+    const fx=w.fix;
+    if(fx.tri){ t.outings.forEach(o=>{ if(o.items.vt20||o.items.ko234){ delete o.items.vt20; delete o.items.ko234; o.items[fx.tri]=1; } }); }
+    if(fx.strap){ t.outings.forEach(o=>{ if(o.items.correa_air||o.items.correa_negra){ delete o.items.correa_air; delete o.items.correa_negra; o.items[fx.strap]=1; } }); }
+    if(fx.fcase){ t.outings.forEach(o=>{ if(o.items.est_peq||o.items.est_grande){ delete o.items.est_peq; delete o.items.est_grande; o.items[fx.fcase]=1; } }); }
+    if(fx.bank){ t.outings.forEach(o=>{ if(o.items.anker||o.items.ugreen){ delete o.items.anker; delete o.items.ugreen; o.items[fx.bank]=1; } }); }
+    if(fx.okDup) t.okDup={...fx.okDup};
   }
   t.base=makeBase(t);
   if(w.off) for(const k in w.off) delete t.base[k];
@@ -1420,6 +1434,68 @@ function eveDefaults(t){
   if(t.transport==="avion"){ add("Baterías y power banks en el equipaje de cabina"); if(m.navaja) add("Navaja en la maleta facturada"); }
   if(t.transport==="coche"&&(m.sensor||m.perilla_g)) add("Kit de sensor y perilla grande en el coche");
   return L;
+}
+function tripConflicts(t,m){
+  const C=[], ok=t.okDup||{};
+  // 1. Dos trípodes distintos (mini + grande)
+  if(m.vt20&&m.ko234&&!ok.tri){
+    C.push({id:"tri",title:"Llevas dos trípodes en la maleta",desc:"Unas salidas piden el mini (VT-20) y otras el grande (K&F O234A1). ¿Unificas o cargas con los dos?",
+      acts:[["Solo el grande","tri","ko234",1],["Solo el mini","tri","vt20",0],["Llevo los dos","keep","tri",0]]});
+  }
+  // 2. Dos correas al hombro/cuello distintas (negra + verde)
+  if(m.correa_negra&&m.correa_air&&!ok.strap){
+    C.push({id:"strap",title:"Llevas dos correas al hombro",desc:"Unas salidas llevan la negra y otras la Air verde. Con una suele bastar para todo el viaje.",
+      acts:[["Solo la negra","strap","correa_negra",1],["Solo la verde","strap","correa_air",0],["Llevo las dos","keep","strap",0]]});
+  }
+  // 3. Estuche pequeño con más filtros de los que caben (o ambos estuches)
+  const nm=nestMap(m), fCap=nm.fConts.reduce((s,c)=>s+(inv(c)?.cap||0),0);
+  if(((m.est_peq&&m.est_grande)||(m.est_peq&&!m.est_grande&&nm.fCount>fCap&&inv("est_grande")))&&!ok.fcase){
+    C.push({id:"fcase",title:m.est_grande?"Llevas los dos estuches de filtros":`Llevas ${nm.fCount} filtros y en el estuche caben ${fCap}`,
+      desc:"Entre todas las salidas te conviene unificar en el estuche grande (10) para llevar todos los filtros juntos.",
+      acts:[["Usar estuche grande (10)","fcase","est_grande",1],["Dejarlo así","keep","fcase",0]]});
+  }
+  // 4. Dos power banks distintos
+  if(m.anker&&m.ugreen&&!ok.bank){
+    C.push({id:"bank",title:"Llevas dos power banks",desc:"Unas salidas llevan el UGREEN y otras el Anker. ¿Unificas en uno?",
+      acts:[["Solo UGREEN","bank","ugreen",1],["Solo Anker","bank","anker",0],["Llevo los dos","keep","bank",0]]});
+  }
+  // 5. Varias bolsas distintas entre salidas
+  const bags=[...new Set(t.outings.map(o=>o.bag).filter(Boolean))];
+  if(bags.length>1&&!ok.bags){
+    const need=Math.max(...t.outings.map(o=>slotsUsed(o)));
+    const tele=t.outings.some(o=>Object.keys(o.items).some(k=>inv(k)?.cat==="Objetivos"&&volOf(inv(k))>=2));
+    const allB=S.inv.filter(x=>x.bag&&(!tele||!x.sling)).sort((a,b)=>a.slots-b.slots);
+    const best=allB.find(b=>b.slots>=need-1e-9)||allB[allB.length-1];
+    if(best){
+      C.push({id:"bags",title:`Llevas ${bags.length} bolsas distintas`,desc:`${bags.map(id=>inv(id)?.name||id).join(" + ")}. Puedes unificar todo el viaje en una sola.`,
+        acts:[[`Solo ${best.name}`,"bags",best.id,1],["Llevo varias","keep","bags",0]]});
+    }
+  }
+  return C;
+}
+function conflictsHtml(cs,scope){
+  if(!cs.length) return "";
+  return cs.map(c=>`<div class="cfl"><div class="cfl-t">${esc(c.title)}</div><p class="cfl-d">${esc(c.desc)}</p><div class="cfl-a">${c.acts.map(([lb,op,arg,pri])=>`<button type="button" class="${pri?"pri":""}" data-tfix="${scope}|${op}|${esc(arg)}">${esc(lb)}</button>`).join("")}</div></div>`).join("");
+}
+function applyTripFix(scope,op,arg){
+  if(scope==="wiz"&&wiz){
+    wiz.fix=wiz.fix||{};
+    if(op==="keep"){ wiz.fix.okDup={...(wiz.fix.okDup||{}),[arg]:1}; }
+    else if(op==="tri"){ wiz.fix.tri=arg; wiz.tripod=arg==="vt20"?"mini":"auto"; }
+    else if(op==="strap"){ wiz.fix.strap=arg; }
+    else if(op==="fcase"){ wiz.fix.fcase=arg; }
+    else if(op==="bank"){ wiz.fix.bank=arg; }
+    else if(op==="bags"){ wiz.onebag=true; }
+    view.keepScroll=true; return render();
+  }
+  const t=tripNow(); if(!t) return;
+  if(op==="keep"){ t.okDup={...(t.okDup||{}),[arg]:1}; }
+  else if(op==="tri"){ t.outings.forEach(o=>{ if(o.items.vt20||o.items.ko234){ delete o.items.vt20; delete o.items.ko234; o.items[arg]=1; } }); }
+  else if(op==="strap"){ t.outings.forEach(o=>{ if(o.items.correa_air||o.items.correa_negra){ delete o.items.correa_air; delete o.items.correa_negra; o.items[arg]=1; } }); }
+  else if(op==="fcase"){ t.outings.forEach(o=>{ if(o.items.est_peq||o.items.est_grande){ delete o.items.est_peq; delete o.items.est_grande; o.items[arg]=1; } }); if(t.base&&(t.base.est_peq||t.base.est_grande)){ delete t.base.est_peq; t.base[arg]=1; } }
+  else if(op==="bank"){ t.outings.forEach(o=>{ if(o.items.anker||o.items.ugreen){ delete o.items.anker; delete o.items.ugreen; o.items[arg]=1; } }); if(t.base&&(t.base.anker||t.base.ugreen)){ delete t.base.anker; delete t.base.ugreen; t.base[arg]=1; } }
+  else if(op==="bags"){ t.outings.forEach(o=>{ o.bag=arg; if(t.rain&&arg==="pgy16") o.items.rain_pgy=1; else delete o.items.rain_pgy; }); }
+  toast("Viaje ajustado"); view.keepScroll=true; return commit();
 }
 function tripHints(t,m){
   const H=[]; const bats=Object.entries(m).filter(([k])=>inv(k)?.bat).reduce((s,[,q])=>s+q,0); const tg=batTarget(t);
@@ -3021,12 +3097,17 @@ function vWiz(){
   }
   if(st==="matices"){
     h+=`<h2>Afina cada salida</h2>`;
-    w.prof=w.prof||{}; w.types.forEach(ty=>{ const os=T.outings.filter(x=>x.type===ty&&x._wk), ed=(w.outs||[]).some(e=>e.type===ty&&e.edit); h+=`<div class="card pcard"><div class="ph"><span>${TYPES[ty].ic}</span><b>${esc(TYPES[ty].name)}</b></div>${profEditor(ty,w.prof[ty],"w:"+ty)}${ed?`<p class="wif">Hay alguna editada a mano: si cambias algo aquí, se rehace.</p>`:""}${os.map(outSum).join("")}</div>`; }); }
+    w.prof=w.prof||{}; w.types.forEach(ty=>{ const os=T.outings.filter(x=>x.type===ty&&x._wk), ed=(w.outs||[]).some(e=>e.type===ty&&e.edit); h+=`<div class="card pcard"><div class="ph"><span>${TYPES[ty].ic}</span><b>${esc(TYPES[ty].name)}</b></div>${profEditor(ty,w.prof[ty],"w:"+ty)}${ed?`<p class="wif">Hay alguna editada a mano: si cambias algo aquí, se rehace.</p>`:""}${os.map(outSum).join("")}</div>`; });
+    const cfls=tripConflicts(T,suitcase(T));
+    if(cfls.length) h+=`<div class="sec"><span class="sd">Incongruencias entre salidas</span><span class="n">${cfls.length}</span></div>`+conflictsHtml(cfls,"wiz"); }
   if(st==="weather") h+=`<h2>¿Qué tiempo esperas?</h2>${w.place&&w.start&&!w.nodates?climBlock(w,"wiz"):""}<div class="opts">${[["cold","🥶","Frío","Una batería más, ojo con la condensación"],["rain","🌧️","Lluvia o humedad","Funda, bolsas zip, gamuzas"],["dust","🌫️","Polvo o arena","Desierto, playa, viento: objetivos sellados"]].map(([k,i,n,d])=>`<button class="opt${w[k]?" on":""}" data-ww="${k}"><span>${i}</span><div>${n}<small>${d}</small></div></button>`).join("")}</div>`;
   if(st==="weather"){ const ks=wgroup("weather",raw,w), fd=T.outings.filter(o=>o.items.rain_pgy).map(o=>o.name), wl=[w.rain&&"lluvia",w.cold&&"frío",w.dust&&"polvo"].filter(Boolean); const head=wl.length?`Con ${wl.join(", ")}, al alojamiento`:"Sin lluvia, frío ni polvo"; const foot=!ks.length?(w.dust?"En las salidas: avisos de sellado y cambio de objetivo a cubierto.":"Nada extra."):fd.length?`En las salidas: funda de lluvia en ${esc(fd.join(", "))}.${w.dust?" Además, avisos por polvo.":""}`:w.dust?"Además, avisos por polvo en las salidas.":""; h+=wimp(head,ks,raw,foot); }
   if(st==="edit") h+=`<h2>¿Vas a hacer copias o editar?</h2><div class="opts">${[["tablet","📱","Tablet","Con SSD y hub para copias"],["laptop","💻","Portátil","Con el cargador de 100 W"],["none","💾","Solo tarjetas","La doble ranura de la R7 como copia"]].map(([k,i,n,d])=>`<button class="opt${w.edit===k?" on":""}" data-we="${k}"><span>${i}</span><div>${n}<small>${d}</small></div></button>`).join("")}</div>`;
   if(st==="edit"){ const ks=wgroup("edit",raw,w); h+=wimp(w.edit==="tablet"?"Con tablet, al alojamiento":w.edit==="laptop"?"Con portátil, al alojamiento":"Solo tarjetas",ks,raw,ks.length?"":"Nada extra: las copias, en la segunda ranura."); }
-  if(st==="sum"){ h+=`<h2>Así queda el viaje</h2><div class="sec"><span class="sd">${svg("caseI",1.8)} Alojamiento</span></div>`;
+  if(st==="sum"){ h+=`<h2>Así queda el viaje</h2>`;
+    const cfls=tripConflicts(T,suitcase(T));
+    if(cfls.length) h+=`<div class="sec"><span class="sd">Incongruencias detectadas</span><span class="n">${cfls.length}</span></div>`+conflictsHtml(cfls,"wiz");
+    h+=`<div class="sec"><span class="sd">${svg("caseI",1.8)} Alojamiento</span></div>`;
     const tl={coche:"En coche",avion:"En avión",tren:"En tren o bus"}[w.transport], el={tablet:"Copias con tablet",laptop:"Copias con portátil",none:"Solo tarjetas"}[w.edit];
     const G=[["when",`${w.days} día${w.days>1?"s":""}`,"when"],["transport",tl,"transport"],["weather",[w.rain&&"Lluvia",w.cold&&"Frío"].filter(Boolean).join(" y ")||"Tiempo","weather"],["edit",el,"edit"],["other","Siempre",null]];
     let any=0; G.forEach(([g,lb,stp])=>{ const ks=Object.keys(raw).filter(k=>inv(k)&&wgOf(k,w)===g); if(!ks.length) return; any=1; h+=`<div class="wsr"><span>${esc(lb)}</span>${stp?`<button class="dlink" data-act="wizgo" data-s="${WSTEPS.indexOf(stp)}">Cambiar</button>`:""}</div><div class="chips">${ks.map(k=>wchip(k,raw[k])).join("")}</div>`; });
@@ -3097,6 +3178,8 @@ function vTrip(){
     const m=suitcase(t); const keys=Object.keys(m); const done=keys.filter(k=>t.packed[k]).length; const c=cableInfo(m);
     h+=`<div class="prog"><i style="width:${keys.length?done/keys.length*100:0}%"></i></div>`;
     h+=autonomyCard(m,t.days,t.cold);
+    const cfls=tripConflicts(t,m);
+    if(cfls.length){ h+=`<div class="sec"><span class="sd">Revisar duplicados</span><span class="n">${cfls.length}</span></div>`+conflictsHtml(cfls,"trip"); }
     const hints=tripHints(t,m); if(c.need){ const n=c.cables+(t.days>=4?1:0); hints.unshift(["",`Mete ${n} cable${n>1?"s":""} USB-C${t.days>=4?" (uno de repuesto)":""}: ${c.devs.map(([k,q])=>(q>1?q+"× ":"")+(inv(k).short||inv(k).name)).join(", ")}.`]); }
     if(hints.length){ h+=`<div class="sec"><span class="sd">A tener en cuenta</span></div>`+hints.map(x=>hintHtml(x,null)).join(""); }
 
@@ -3964,9 +4047,10 @@ function placeActs(a,d){
 app.addEventListener("click",e=>{
   if(lpFired&&Date.now()-lpAt<700&&e.target.closest("[data-lp]")){ lpFired=false; e.preventDefault(); return; } lpFired=false;
   if(navigator.vibrate&&e.target.closest("[data-tog],[data-pick],[data-load],[data-pack],[data-bag],[data-tpl]")) try{ navigator.vibrate(8); }catch(_){}
-  const b=e.target.closest("[data-cal],[data-wglob],[data-lcopen],[data-lcrm],[data-radar],[data-wxapply],[data-jump],[data-info],[data-cell],[data-prof],[data-step],[data-col],[data-pick],[data-eve],[data-evedel],[data-nav],[data-tpl],[data-go],[data-trip],[data-act],[data-tab],[data-out],[data-tog],[data-bag],[data-hint],[data-pack],[data-load],[data-edit],[data-wd],[data-wt],[data-wty],[data-ww],[data-we],[data-mwstep],[data-mwtop],[data-mwa],[data-mwx]"); if(!b) return;
+  const b=e.target.closest("[data-cal],[data-wglob],[data-tfix],[data-lcopen],[data-lcrm],[data-radar],[data-wxapply],[data-jump],[data-info],[data-cell],[data-prof],[data-step],[data-col],[data-pick],[data-eve],[data-evedel],[data-nav],[data-tpl],[data-go],[data-trip],[data-act],[data-tab],[data-out],[data-tog],[data-bag],[data-hint],[data-pack],[data-load],[data-edit],[data-wd],[data-wt],[data-wty],[data-ww],[data-we],[data-mwstep],[data-mwtop],[data-mwa],[data-mwx]"); if(!b) return;
   const d=b.dataset; const t=tripNow();
   if(d.cal) return openCal(d.cal,d.for,d.focus);
+  if(d.tfix){ const [sc,op,arg]=d.tfix.split("|"); return applyTripFix(sc,op,arg); }
   if(d.wglob&&wiz){ const [k,v]=d.wglob.split("|");
     if(k==="peso"){ wiz.peso=v; wiz.prof=wiz.prof||{}; (wiz.types||[]).forEach(ty=>{ wiz.prof[ty]={...profBase(ty),...(wiz.prof[ty]||{}),peso:v}; (wiz.outs||[]).forEach(en=>{ if(en.type===ty) delete en.edit; }); }); }
     else if(k==="tripod") wiz.tripod=v;

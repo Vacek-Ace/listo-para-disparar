@@ -14,7 +14,12 @@ with sync_playwright() as p:
     n0=pg.evaluate("S.trips.length"); pg.click('[data-nav="home"]'); W(); pg.click('[data-act="newtrip"]'); W()
     pg.fill('#wname','Prueba')
     for i in range(9):
-        if pg.locator('#wstart').count(): pg.fill('#wstart','2027-05-10'); pg.dispatch_event('#wstart','change'); W(200)
+        if pg.locator('#wstart').count():
+            pg.click('#wstart'); W(200)
+            pg.evaluate("calState.y=2027;calState.m=4;renderCal()"); W(100)
+            pg.click('[data-ca="day"][data-v="2027-05-10"]'); W(100)
+            pg.click('[data-ca="day"][data-v="2027-05-14"]'); W(100)
+            pg.click('[data-ca="ok"]'); W(200)
         if pg.locator('[data-wty]').count() and not pg.locator('[data-wty].on').count(): pg.locator('[data-wty]').nth(0).click(); pg.locator('[data-wty]').nth(2).click()
         pg.click('[data-act="wiznext"]'); W(300)
         if pg.evaluate("view.screen")!="wiz": break

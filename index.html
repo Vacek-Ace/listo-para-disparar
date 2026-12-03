@@ -614,11 +614,11 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .rc-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;opacity:.8;margin:4px 0 10px}.rc-leg span{display:flex;align-items:center;gap:5px}.rc-leg i{width:14px;height:8px;border-radius:4px;display:inline-block}.rc-leg i.rc-me{background:var(--accent)}.rc-leg i.rc-own{background:color-mix(in srgb,var(--ink) 16%,transparent)}.rc-leg i.rc-rep{border:1.4px dashed var(--ink)}.rc-leg i.rc-new{background:#3f7a4a;opacity:.3}
 .rc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 10px}.rc-stats>div{border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px;min-width:0}.rc-stats small{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}.rc-stats b{font-size:15px}.rc-stats b.warn{color:var(--accent)}.rc-stats em{font-style:normal;font-size:11px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc-stats .seal svg{width:8px;height:11px}
 .lz-ctl .ib{width:46px;height:46px;border-radius:var(--r);box-shadow:none;border:var(--bd)}.big svg{width:18px;height:18px;vertical-align:-3px}.sheet .two+.two,.sheet .chips+.two{margin-top:14px}.empty-st{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:28px 10px}.empty-st svg{width:34px;height:34px;opacity:.5;margin-bottom:4px}.empty-st span{opacity:.65;font-size:14px;margin-bottom:10px}.empty-st .big{width:100%}
-.lz-ref{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:var(--mono);font-size:10px;font-weight:600;white-space:nowrap}
-.lz-ref svg{width:11px;height:11px;color:var(--accent)}
-.lzt-l{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.lz-time .whl-h{align-items:flex-end;min-height:38px}
-.lz-time .lzt-r{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.lz-ref{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:1.5px 7px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-family:var(--mono);font-size:9.5px;font-weight:600;line-height:1.25;white-space:nowrap}
+.lz-ref svg{width:10px;height:10px;color:var(--accent)}
+.lzt-l{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:3px}
+.lz-time .whl-h{align-items:flex-end;height:40px}
+.lz-time .lzt-r{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:3px}
 .lz-tabs{border:0;border-radius:0;background:transparent;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 0}
 .lz-tabs button{all:unset;cursor:pointer;box-sizing:border-box;padding:8px 4px;border-radius:10px;text-align:center;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .lz-tabs button svg{width:13px;height:13px;flex:none}
@@ -944,7 +944,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.2";
+const APPV="1.4.3";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2349,7 +2349,7 @@ function vLuz(){
   const live=luzLive(pl), tm=luzT(pl), mins=luz.t!=null?luz.t:minsIn(pl.tz,tm);
   { const LD=dayLight(luz.date,pl), cl={night:"var(--lz-night)",blue:"var(--lz-blue)",gold:"var(--lz-gold)",day:"var(--lz-day)"}, phase=m=>{ const i=Math.min(LD.N-1,Math.floor(m/2)); const sg=LD.segs.find(x=>i>=x.a&&i<x.b); return sg?cl[sg.c]:"transparent"; };
     let tk=""; for(let m=0;m<1440;m+=5) tk+=`<i class="${m%60===0?"mj":""}" style="--c:${phase(m)}">${m%60===0?`<em>${String(m/60).padStart(2,"0")}</em>`:""}</i>`;
-    h+=`<div class="lz-time"><div class="whl-h"><span class="lzt-l"><span class="subl">Hora</span>${tab==="atm"?luzRefPill(pl):""}</span><span class="lzt-r"><b class="whl-v" id="lzhm">${hhmm(tm,pl.tz)}</b><button class="lzt-now${live?" on":""}" data-act="lznow" id="lznow">Ahora</button></span></div><div class="whl-w"><div class="whl-s lzw" id="lzw" data-i="${Math.round(Math.min(1435,mins)/5)}" style="--iw:9px"><div class="whl-t">${tk}</div></div></div></div>`; }
+    h+=`<div class="lz-time"><div class="whl-h"><span class="lzt-l">${tab==="atm"?luzRefPill(pl):""}<span class="subl">Hora</span></span><span class="lzt-r"><b class="whl-v" id="lzhm">${hhmm(tm,pl.tz)}</b><button class="lzt-now${live?" on":""}" data-act="lznow" id="lznow">Ahora</button></span></div><div class="whl-w"><div class="whl-s lzw" id="lzw" data-i="${Math.round(Math.min(1435,mins)/5)}" style="--iw:9px"><div class="whl-t">${tk}</div></div></div></div>`; }
   const tabs=[["sol","sun","Sol"],["atm","cloud","Atmósfera"],["noche","moon","Noche"]];
   h+=`<div class="lz-tabs">${tabs.map(([k,ic,n])=>`<button class="${tab===k?"on":""}" data-act="lztab" data-v="${k}">${svg(ic,2)}${n}</button>`).join("")}</div><div class="lz-swt">${tabs.map(([k])=>`<i class="${tab===k?"on":""}"></i>`).join("")}</div>`;
   h+=`<div id="lzcards" class="page ${view.dir||""}">${luzCards(pl)}</div>`; requestAnimationFrame(()=>{ const b=document.querySelector(".bar"); if(b) document.documentElement.style.setProperty("--barh",b.offsetHeight+"px"); lzwBind(); });
@@ -2554,9 +2554,16 @@ async function gdAuth(promptMode){
   const cid=gdCid(); if(!cid){ openSheet({kind:"gdsetup"}); throw new Error("nocid"); }
   await gdScript();
   return new Promise((ok,no)=>{
-    if(!gdClient) gdClient=google.accounts.oauth2.initTokenClient({client_id:cid,scope:"https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile",callback:r=>{ if(r.error){ no(new Error(r.error)); return; } gdToken=r.access_token; gdExp=Date.now()+((r.expires_in||3500)-60)*1000; ok(gdToken); }});
+    if(!gdClient) gdClient=google.accounts.oauth2.initTokenClient({client_id:cid,scope:"https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile",callback:r=>{ if(r.error){ no(new Error(r.error)); return; } gdToken=r.access_token; gdExp=Date.now()+((r.expires_in||3500)-60)*1000; ok(gdToken); }});
     gdClient.requestAccessToken({prompt:promptMode||""});
   });
+}
+async function gdFolder(tk){
+  const q=encodeURIComponent("mimeType='application/vnd.google-apps.folder' and name='Listo para disparar' and trashed=false");
+  const ls=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.json());
+  if(ls.files&&ls.files[0]) return ls.files[0].id;
+  const cr=await fetch("https://www.googleapis.com/drive/v3/files",{method:"POST",headers:{Authorization:"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify({name:"Listo para disparar",mimeType:"application/vnd.google-apps.folder"})}).then(r=>r.json());
+  return cr.id;
 }
 async function gdConnect(){
   if(!gdCid()) return openSheet({kind:"gdsetup"});
@@ -2565,7 +2572,7 @@ async function gdConnect(){
     gdBusy=true; render();
     const tk=await gdAuth("consent");
     const ui=await fetch("https://www.googleapis.com/oauth2/v2/userinfo",{headers:{Authorization:"Bearer "+tk}}).then(r=>r.json()).catch(()=>({}));
-    const g=gdLoad(); g.email=ui.email||"Google"; g.name=ui.given_name||ui.name||""; gdSave(g);
+    const g=gdLoad(); g.email=ui.email||"Google"; g.name=ui.given_name||ui.name||""; g.sv=2; gdSave(g);
     await gdSync(true);
   }catch(e){ gdBusy=false; if(e&&e.message!=="nocid") toast("No se pudo conectar con Google"); render(); }
 }
@@ -2573,9 +2580,12 @@ async function gdSync(loud){
   const g=gdLoad(); if(!g.email||!gdCid()||!navigator.onLine){ if(loud&&!navigator.onLine) toast("Sin conexión"); return; }
   try{
     gdBusy=true; if(view.screen==="portada") render();
-    const tk=(gdToken&&Date.now()<gdExp)?gdToken:await gdAuth("");
-    const q=encodeURIComponent("name='listo-para-disparar.json' and trashed=false");
-    const ls=await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.json());
+    const needNew=g.sv!==2;
+    const tk=(!needNew&&gdToken&&Date.now()<gdExp)?gdToken:await gdAuth(needNew?"consent":"");
+    if(needNew){ g.sv=2; gdSave(g); }
+    const fid=await gdFolder(tk);
+    const q=encodeURIComponent(`name='listo-para-disparar.json' and '${fid}' in parents and trashed=false`);
+    const ls=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,modifiedTime)`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.json());
     const f=(ls.files||[])[0];
     if(f){
       const remTxt=await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.text());
@@ -2585,13 +2595,13 @@ async function gdSync(loud){
     }
     S.updatedAt=Date.now();
     const body=JSON.stringify({app:"equipo-r7",v:1,updatedAt:S.updatedAt,at:new Date().toISOString(),data:S});
-    const meta=JSON.stringify(f?{name:"listo-para-disparar.json"}:{name:"listo-para-disparar.json",parents:["appDataFolder"]});
+    const meta=JSON.stringify(f?{name:"listo-para-disparar.json"}:{name:"listo-para-disparar.json",parents:[fid]});
     const bnd="lpd_sync_"+Date.now(), mp=`--${bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bnd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bnd}--`;
     const upUrl=f?`https://www.googleapis.com/upload/drive/v3/files/${f.id}?uploadType=multipart`:`https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
     const res=await fetch(upUrl,{method:f?"PATCH":"POST",headers:{Authorization:"Bearer "+tk,"Content-Type":"multipart/related; boundary="+bnd},body:mp});
     if(!res.ok) throw 0;
     const saved=await res.json(); g.fileId=saved.id||g.fileId; g.lastSync=Date.now(); gdSave(g);
-    gdBusy=false; if(loud) toast("Sincronizado con Drive"); render();
+    gdBusy=false; if(loud) toast("Guardado en Drive › Listo para disparar"); render();
   }catch(e){ gdBusy=false; if(loud) toast("No se pudo sincronizar con Drive"); render(); }
 }
 function gdLogout(){ try{ if(gdToken&&window.google&&google.accounts&&google.accounts.oauth2) google.accounts.oauth2.revoke(gdToken,()=>{}); }catch(_){} gdToken=null; gdExp=0; localStorage.removeItem("equipoR7gd"); toast("Sesión de Google cerrada"); render(); }

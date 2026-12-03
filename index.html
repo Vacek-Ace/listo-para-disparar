@@ -1040,7 +1040,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.12";
+const APPV="1.4.13";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1434,6 +1434,8 @@ function tripHints(t,m){
   const spare=Object.entries(m).filter(([k])=>k.startsWith("sd_")&&k!=="sd_armor").reduce((a,[,q])=>a+q,0);
   if(m.lector&&spare>(inv("lector").cap||4)) H.push(["warn",`Llevas ${spare} tarjetas de repuesto y en el lector caben ${inv("lector").cap||4}.`]);
   if(spare&&!m.lector&&inv("lector")) H.push(["",`Llevas ${spare} tarjetas sueltas: el lector PGYTECH guarda 4.`]);
+  const nm=nestMap(m), fCap=nm.fConts.reduce((s,c)=>s+(inv(c)?.cap||0),0);
+  if(nm.fConts.length&&nm.fCount>fCap) H.push(["warn",`Llevas ${nm.fCount} filtros y en el estuche caben ${fCap}: cambia al estuche grande.`]);
   return H;
 }
 
@@ -1457,7 +1459,8 @@ function nestMap(m){ // contenedor -> [[id,qty]], y conjunto de anidados
 function checkRows(m,done,attr){ // filas agrupadas por categoría con contenidos anidados
   const {inside,nested}=nestMap(m); let h="";
   const row=(k,sub)=>{const x=inv(k);const on=done[k];const cont=inside[k];return `<div class="row${on?" done":""}${sub?" sub":""}" data-${attr}="${esc(k)}">${icBox(x,"ric")}<div class="main"><div class="nm">${esc(x.name)}${x.radar?` <span class="rdb in">Radar</span>`:""}</div>${(()=>{ const parts=[m[k]>1?m[k]+" unidades":"", cont?"Dentro: "+cont.map(([i,q])=>(q>1?q+"× ":"")+inv(i).name).join(", "):(x.note&&!x.holds?x.note:"")].filter(Boolean); return parts.length?`<div class="meta">${esc(parts.join(" · "))}</div>`:""; })()}</div><span class="chk${on?" on":""}">✓</span></div>`+(cont?cont.map(([i])=>row(i,true)).join(""):"");};
-  CATS.forEach(cat=>{ const ks=Object.keys(m).filter(k=>inv(k).cat===cat&&!nested.has(k)); if(!ks.length) return;
+  const rowCat=k=>{ const x=inv(k); return x&&x.holds&&x.holds.filters?"Filtros":x?.cat; };
+  CATS.forEach(cat=>{ const ks=Object.keys(m).filter(k=>rowCat(k)===cat&&!nested.has(k)); if(!ks.length) return;
     const all=ks.flatMap(k=>[k,...(inside[k]||[]).map(x=>x[0])]);
     h+=secH(cat,all.filter(k=>done[k]).length+"/"+all.length)+`<div class="card list">`+ks.map(k=>row(k,false)).join("")+`</div>`; });
   return h;

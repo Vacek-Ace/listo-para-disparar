@@ -829,7 +829,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.65";
+const APPV="1.3.66";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2753,9 +2753,9 @@ function vOuting(){
   const ph=P.k==="res"?H:H.filter(x=>hintPage(x[1])===P.k&&!(P.k==="bolsa"&&/Elige una bolsa/.test(x[1])));
   const hintsHtml=ph.map(x=>hintHtml(x,x[2]?H.indexOf(x):null)).join("");
   if(P.k==="inicio"){
-    h+=hoyBanner()+(q?quickCtx(o):"")+`<div class="ptitle">¿Desde dónde empiezas?</div><div class="tgrid">${q&&S.lastQuick&&(Object.keys(S.lastQuick.items).length||S.lastQuick.bag)?`<button class="tcard last" data-act="restorelast"><span class="be">↩️</span><span><b>La de la última vez</b><small>${esc((S.lastQuick.bag&&inv(S.lastQuick.bag)?inv(S.lastQuick.bag).name+" · ":"")+Object.keys(S.lastQuick.items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>x.short).join(", "))}</small></span></button>`:""}${q?`<button class="tcard mwc" data-act="mwiz"><span class="be">✨</span><b>Ayúdame a montarla</b><small>Te pregunto y te propongo</small></button>`:""}<button class="tcard${o.tpl==="empty"&&!Object.keys(o.items).length?" on":""}" data-act="empty"><span class="be">✨</span><b>Vacía</b><small>Empiezo de cero</small></button><button class="tcard addc" data-act="savetpl"><span class="be">＋</span><b>Guardar la actual</b><small>Como plantilla</small></button></div>
-    ${S.templates.length?`<div class="sec"><span class="sd">Mis plantillas</span></div>${S.templates.length>4?`<input class="search tplq" id="tplq" placeholder="Buscar plantilla…" autocomplete="off">`:""}<div class="tcar" id="tcar">${S.templates.map(v=>`<button class="tcard${o.tpl===v.id&&o.tplSig===sigOf(o)?" on":""}" data-tpl="${esc(v.id)}" data-lp="tpl" data-q="${esc((v.name+" "+(v.desc||"")).toLowerCase())}"><span class="be">${esc(v.ic)}</span><b>${esc(v.name.split(" /")[0])}</b><small>${esc(v.desc||"")}</small></button>`).join("")}<p class="tcar-0" hidden>Ninguna plantilla con ese nombre</p></div>`:""}
-    <button class="lnk" style="margin-top:12px" data-act="tpls">Editar plantillas</button>`;
+    h+=hoyBanner()+(q?quickCtx(o):"")+`<div class="ptitle">¿Desde dónde empiezas?</div><div class="tgrid">${q&&S.lastQuick&&(Object.keys(S.lastQuick.items).length||S.lastQuick.bag)?`<button class="tcard last" data-act="restorelast"><span class="be">↩️</span><span><b>La de la última vez</b><small>${esc((S.lastQuick.bag&&inv(S.lastQuick.bag)?inv(S.lastQuick.bag).name+" · ":"")+Object.keys(S.lastQuick.items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>x.short).join(", "))}</small></span></button>`:""}${q?`<button class="tcard mwc" data-act="mwiz"><span class="be">✨</span><b>Ayúdame a montarla</b><small>Te pregunto y te propongo</small></button>`:""}<button class="tcard${o.tpl==="empty"&&!Object.keys(o.items).length?" on":""}" data-act="empty"><span class="be">✨</span><b>Vacía</b><small>Empiezo de cero</small></button><button class="tcard addc" data-act="savetpl"><span class="be">＋</span><b>Guardar la actual</b><small>En mis mochilas</small></button></div>
+    ${S.templates.length?`<div class="sec"><span class="sd">Mis mochilas</span></div>${S.templates.length>4?`<input class="search tplq" id="tplq" placeholder="Buscar mochila…" autocomplete="off">`:""}<div class="tcar" id="tcar">${S.templates.map(v=>`<button class="tcard${o.tpl===v.id&&o.tplSig===sigOf(o)?" on":""}" data-tpl="${esc(v.id)}" data-lp="tpl" data-q="${esc((v.name+" "+(v.desc||"")).toLowerCase())}"><span class="be">${esc(v.ic)}</span><b>${esc(v.name.split(" /")[0])}</b><small>${esc(v.desc||"")}</small></button>`).join("")}<p class="tcar-0" hidden>Ninguna mochila con ese nombre</p></div>`:""}
+    <button class="lnk" style="margin-top:12px" data-act="tpls">Editar mochilas</button>`;
     setTimeout(()=>{ const c=document.getElementById("tcar"), on=c&&c.querySelector(".tcard.on"); if(on) c.scrollLeft=Math.max(0,on.offsetLeft-16); },0);
   }
   if(P.k==="bolsa"){
@@ -2807,7 +2807,7 @@ function vOuting(){
     const npz=Object.values(c).reduce((a,v)=>a+v,0);
     h+=`<button class="mchk resall${view.resAll?" open":""}" data-act="resall"><span class="mmsg">Todo lo que llevas · ${npz} pieza${npz===1?"":"s"}</span><span class="mchv">${view.resAll?"⌃":"›"}</span></button>`;
     if(view.resAll) h+=chipEditor(o.items,["Cámara","Objetivos","Filtros","Soportes","Energía","Almacenamiento","Limpieza","Sujeción","Iluminación","Electrónica","Varios","Bolsas"],"sum",mounted&&mounted.id);
-    if(q) h+=`<div style="margin-top:18px;display:grid"><button class="lnk sumsave" data-act="savetpl">Guardar como plantilla</button></div>`;
+    if(q) h+=`<div style="margin-top:18px;display:grid"><button class="lnk sumsave" data-act="savetpl">Guardar en mis mochilas</button></div>`;
   }
   h+=`</div>`;
   if(q) h+=`<div class="dock"><div class="in">${navTabs("bag")}</div></div>`;
@@ -3075,11 +3075,11 @@ function renderSheet(){
     <button class="big" style="margin-top:10px" data-act="close">Listo</button>`;
   }
   if(s.kind==="addout"){
-    h=`<h3>Nueva salida</h3><div class="sec" style="margin-top:4px"><span class="sd">Por tipo de salida</span></div><div class="opts grid2">${Object.entries(TYPES).map(([k,v])=>`<button class="opt" data-newout="type:${k}"><span>${v.ic}</span><div>${esc(v.name)}<small>${esc(v.desc)}</small></div></button>`).join("")}</div>${S.templates.length?`<div class="sec"><span class="sd">Desde mis plantillas</span></div><div class="opts grid2">${S.templates.map(v=>`<button class="opt" data-newout="${esc(v.id)}"><span>${esc(v.ic)}</span><div>${esc(v.name)}<small>${esc(v.desc||"")}</small></div></button>`).join("")}</div>`:""}<div class="opts" style="margin-top:12px"><button class="opt" data-newout="__empty"><span>✨</span><div>Vacía<small>Solo la cámara</small></div></button></div>`;
+    h=`<h3>Nueva salida</h3><div class="sec" style="margin-top:4px"><span class="sd">Por tipo de salida</span></div><div class="opts grid2">${Object.entries(TYPES).map(([k,v])=>`<button class="opt" data-newout="type:${k}"><span>${v.ic}</span><div>${esc(v.name)}<small>${esc(v.desc)}</small></div></button>`).join("")}</div>${S.templates.length?`<div class="sec"><span class="sd">Desde mis mochilas</span></div><div class="opts grid2">${S.templates.map(v=>`<button class="opt" data-newout="${esc(v.id)}"><span>${esc(v.ic)}</span><div>${esc(v.name)}<small>${esc(v.desc||"")}</small></div></button>`).join("")}</div>`:""}<div class="opts" style="margin-top:12px"><button class="opt" data-newout="__empty"><span>✨</span><div>Vacía<small>Solo la cámara</small></div></button></div>`;
   }
   if(s.kind==="quick"){
     h=`<h3>Mochila</h3><div class="sec">Añadir como salida de un viaje</div>${S.trips.length?S.trips.map(t=>`<button class="card outing" data-copyto="${esc(t.id)}"><div class="ic">🧭</div><div class="main"><b>${esc(t.name)}</b><div class="meta">${esc(tripSub(t))}</div></div><span class="chev">›</span></button>`).join(""):`<p class="note">Aún no tienes viajes.</p>`}
-    <div class="sec">Más</div><button class="big sec2" data-act="savetpl3">Guardar como plantilla</button><button class="big sec2" style="margin-top:10px" data-act="cmp2">Comparar con otra mochila</button><button class="big sec2" style="margin-top:10px" data-act="tagimg2">Guardar etiqueta como imagen</button><button class="big sec2" style="margin-top:10px" data-act="empty2">Vaciar mochila</button><button class="big" style="margin-top:10px" data-act="close">Cerrar</button>`;
+    <div class="sec">Más</div><button class="big sec2" data-act="savetpl3">Guardar en mis mochilas</button><button class="big sec2" style="margin-top:10px" data-act="cmp2">Comparar con otra mochila</button><button class="big sec2" style="margin-top:10px" data-act="tagimg2">Guardar etiqueta como imagen</button><button class="big sec2" style="margin-top:10px" data-act="empty2">Vaciar mochila</button><button class="big" style="margin-top:10px" data-act="close">Cerrar</button>`;
   }
   if(s.kind==="exptxt"){ h=`<h3>Copia como texto</h3><p class="note" style="margin-top:0">Cópialo y guárdalo en una nota o un correo. Para restaurarlo, usa «Pegar una copia».</p><textarea id="bk_txt" class="bk-ta" readonly>${esc(backupJSON())}</textarea><div style="display:grid;gap:10px;margin-top:12px"><button class="big" data-act="bkcopy">Copiar</button></div>`; }
   if(s.kind==="imptxt"){ h=`<h3>Pegar una copia</h3><p class="note" style="margin-top:0">Pega el texto de una copia. Sustituirá todo lo que hay ahora (podrás deshacerlo justo después).</p><textarea id="bk_in" class="bk-ta" placeholder='{"app":"equipo-r7", …}'></textarea><div style="display:grid;gap:10px;margin-top:12px"><button class="big" data-act="bkrestore">Restaurar</button></div>`; }
@@ -3121,15 +3121,15 @@ function renderSheet(){
     <p><b>Precios.</b> Los que apuntas tú en el radar.</p></div><button class="big" style="margin-top:12px" data-act="close">Listo</button>`;
   }
   if(s.kind==="tpls"){
-    h=`<h3>Plantillas</h3><div style="margin-top:12px">${S.templates.map(tp=>`<button class="card outing" data-edittpl="${esc(tp.id)}"><div class="ic">${esc(tp.ic)}</div><div class="main"><b>${esc(tp.name)}</b><div class="meta">${esc(Object.keys(tp.items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>x.short).join(" · ")||"Sin objetivos")}</div></div><span class="chev">›</span></button>`).join("")}</div>
-    <button class="big sec2" data-act="savetpl2">＋ Nueva plantilla con la mochila actual</button><button class="big sec2" style="margin-top:10px" data-act="resettpl">Recuperar las plantillas de serie</button><button class="big" style="margin-top:10px" data-act="close">Listo</button>`;
+    h=`<h3>Mis mochilas</h3><div style="margin-top:12px">${S.templates.map(tp=>`<button class="card outing" data-edittpl="${esc(tp.id)}"><div class="ic">${esc(tp.ic)}</div><div class="main"><b>${esc(tp.name)}</b><div class="meta">${esc(Object.keys(tp.items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>x.short).join(" · ")||"Sin objetivos")}</div></div><span class="chev">›</span></button>`).join("")}</div>
+    <button class="big sec2" data-act="savetpl2">＋ Nueva mochila con la actual</button><button class="big sec2" style="margin-top:10px" data-act="resettpl">Recuperar las mochilas de serie</button><button class="big" style="margin-top:10px" data-act="close">Listo</button>`;
   }
   if(s.kind==="tpl"){
     const tp=s.id?tplGet(s.id):{ic:"🎒",name:"",desc:""};
-    h=`<h3>${s.id?"Editar plantilla":"Nueva plantilla"}</h3>
+    h=`<h3>${s.id?"Editar mochila":"Nueva mochila"}</h3>
     <div class="two" style="grid-template-columns:80px 1fr"><label class="field">Icono<input id="p_ic" value="${esc(tp.ic)}" maxlength="4" style="text-align:center;font-size:22px"></label><label class="field">Nombre<input id="p_name" value="${esc(tp.name)}" placeholder="Ej. Londres calle"></label></div>
     <label class="field">Descripción corta<input id="p_desc" value="${esc(tp.desc||"")}" placeholder="Ej. 18-50, 50-120 y 30"></label>
-    ${s.id?`<p class="note">Contenido: ${esc((tp.bag&&inv(tp.bag)?inv(tp.bag).name+" · ":"")+Object.keys(tp.items).map(inv).filter(Boolean).length+" piezas")}</p><button class="big sec2" style="margin-top:10px" data-act="tplupd">Sustituir el contenido por la mochila actual</button><button class="big sec2 danger" style="margin-top:10px" data-act="tpldel">Borrar plantilla</button>`:`<p class="note">Se guardará con lo que tienes ahora en la mochila.</p>`}
+    ${s.id?`<p class="note">Contenido: ${esc((tp.bag&&inv(tp.bag)?inv(tp.bag).name+" · ":"")+Object.keys(tp.items).map(inv).filter(Boolean).length+" piezas")}</p><button class="big sec2" style="margin-top:10px" data-act="tplupd">Sustituir el contenido por la mochila actual</button><button class="big sec2 danger" style="margin-top:10px" data-act="tpldel">Borrar mochila</button>`:`<p class="note">Se guardará con lo que tienes ahora en la mochila.</p>`}
     <button class="big" style="margin-top:10px" data-act="tplsave">Guardar</button>`;
   }
   if(s.kind==="lcpick"){
@@ -3147,7 +3147,7 @@ function renderSheet(){
   if(s.kind==="outmenu"){
     const o=outNow(), t0=tripNow(), c=outingContent(o);
     h=`<h3>${esc(o.name)}</h3><p class="note" style="margin-top:-6px">${esc(o.bag?inv(o.bag).name:"Sin bolsa")} · ${kg(weightOf(c))}</p>
-    <div style="display:grid;gap:10px;margin-top:14px"><button class="big sec2" data-act="omopen">Elegir equipo</button><button class="big sec2" data-act="omset">Nombre y ajustes</button><button class="big sec2" data-act="dupout">Duplicar salida</button><button class="big sec2" data-act="outtpl">Guardar como plantilla</button><button class="big sec2" data-act="cmp2">Comparar con otra mochila</button><button class="big sec2 danger" data-act="delout">Borrar salida</button><button class="big" data-act="close">Cancelar</button></div>`;
+    <div style="display:grid;gap:10px;margin-top:14px"><button class="big sec2" data-act="omopen">Elegir equipo</button><button class="big sec2" data-act="omset">Nombre y ajustes</button><button class="big sec2" data-act="dupout">Duplicar salida</button><button class="big sec2" data-act="outtpl">Guardar en mis mochilas</button><button class="big sec2" data-act="cmp2">Comparar con otra mochila</button><button class="big sec2 danger" data-act="delout">Borrar salida</button><button class="big" data-act="close">Cancelar</button></div>`;
   }
   if(s.kind==="out"){
     const o=outNow();
@@ -3155,7 +3155,7 @@ function renderSheet(){
     h=`<h3>Salida</h3><label class="field">Nombre<input id="o_name" value="${esc(o.name)}"></label>
     ${tt?`<div class="sec" style="margin-top:6px"><span class="sd">Cuándo y dónde</span></div>${whenEditor(tt,whenOf(tt,o),"out")}<button class="chip sm" data-act="pickplace" data-for="outx" style="margin-top:8px">+ Buscar otro lugar</button>`:""}
     ${TYPES[o.type]?`<div class="sec" style="margin-top:6px"><span class="sd">Afinar</span></div><div class="card pcard">${profEditor(o.type,s.prof||o.prof,"o")}</div><button class="big sec2" style="margin:10px 0 10px" data-act="reprof">Rehacer la salida con estos matices</button>`:""}
-    <button class="big sec2" data-act="dupout">Duplicar salida</button><button class="big sec2" style="margin-top:10px" data-act="outtpl">Guardar como plantilla</button><button class="big sec2" style="margin-top:10px" data-act="cmp2">Comparar con otra mochila</button>
+    <button class="big sec2" data-act="dupout">Duplicar salida</button><button class="big sec2" style="margin-top:10px" data-act="outtpl">Guardar en mis mochilas</button><button class="big sec2" style="margin-top:10px" data-act="cmp2">Comparar con otra mochila</button>
     <button class="big sec2 danger" style="margin-top:10px" data-act="delout">Borrar salida</button>
     <button class="big" style="margin-top:10px" data-act="close">Listo</button>`;
   }
@@ -3182,7 +3182,7 @@ function drawerHtml(){ const on=nightOn();
   return `<div class="dw-bg" data-dw="close"></div><nav class="dw-p" role="dialog" aria-label="Menú"><div class="dw-h"><b>Listo para disparar</b><button class="ib" data-dw="close" aria-label="Cerrar">${svg("x",2.4)}</button></div>
   <div class="dw-l">Pantalla</div><button class="dw-row${on?" on":""}" data-dw="hc">${svg("contrast",2)}<span><b>Alto contraste</b><small>Rojo sobre negro, para la noche</small></span><i class="hcsw"></i></button>
   <div class="dw-l">Mi cámara</div>${CAMS().map(c=>{ const sel=(CAMS().find(x=>x.id===S.ui.optCam)||CAMS().find(x=>!x.radar)||CAMS()[0]).id===c.id; return `<button class="dw-row${sel?" on":""}" data-dw="cam" data-id="${esc(c.id)}">${svg("camera",1.9)}<span><b>${esc(c.name)}</b><small>${esc([c.fmt==="FF"?"Full frame":"APS-C",c.radar?"en el radar":""].filter(Boolean).join(" · "))}</small></span><i class="dw-ck">${sel?svg("check",2.4):""}</i></button>`; }).join("")}<p class="dw-n">Para Óptica, el paso universal y la nitidez. Cada mochila usa la cámara que lleve.</p>
-  <div class="dw-l">Tus cosas</div><button class="dw-row" data-dw="tpls">${svg("bag",1.9)}<span><b>Mis plantillas</b><small>${S.templates.length} plantilla${S.templates.length===1?"":"s"} de mochila</small></span><span class="chev">›</span></button><button class="dw-row" data-dw="places">${svg("pin",1.9)}<span><b>Lugares guardados</b><small>${(S.places||[]).length} de 30</small></span><span class="chev">›</span></button>
+  <div class="dw-l">Tus cosas</div><button class="dw-row" data-dw="tpls">${svg("bag",1.9)}<span><b>Mis mochilas</b><small>${S.templates.length} mochila${S.templates.length===1?"":"s"} guardada${S.templates.length===1?"":"s"}</small></span><span class="chev">›</span></button><button class="dw-row" data-dw="places">${svg("pin",1.9)}<span><b>Lugares guardados</b><small>${(S.places||[]).length} de 30</small></span><span class="chev">›</span></button>
   <div class="dw-l">Copia de seguridad</div><button class="dw-row" data-dw="exp">${svg("download",1.9)}<span><b>Exportar</b><small>Guarda un archivo con todo</small></span></button><button class="dw-row" data-dw="imp">${svg("upload",1.9)}<span><b>Importar</b><small>Carga un archivo exportado</small></span></button>
   <div class="dw-ln"><button class="lnk" data-dw="exptxt">Copiar como texto</button> · <button class="lnk" data-dw="imptxt">Pegar una copia</button></div>
   <input type="file" id="impfile" accept=".json,application/json" hidden>
@@ -3191,11 +3191,11 @@ function drawerHtml(){ const on=nightOn();
 const HELP={
  bag:{t:"Mochila",i:"Prepara lo que te llevas: eliges bolsa y vas metiendo equipo. Arriba ves cuánto pesa y cuánto sitio queda.",c:[
   ["Peso y bolsa","El peso total de lo que llevas. Toca la bolsa para elegir otra y ver si cabe todo."],
-  ["Pestañas","Inicio para empezar desde una plantilla. El resto, por categorías, para meter o sacar cosas."],
-  ["Plantillas","Mochilas guardadas para repetir. «Guardar la actual» crea una nueva; se editan desde el menú."],
+  ["Rueda","Inicio para empezar desde una mochila guardada, la rueda central para las categorías y Resumen para ver cómo queda."],
+  ["Mis mochilas","Mochilas guardadas para repetir. «Guardar la actual» crea una nueva; se editan desde el menú."],
   ["Objetivos","La gráfica muestra qué focales cubres, con el paso universal debajo. La i de cada objetivo abre su ficha."],
   ["¿Lo llevo todo?","Al pie de la tarjeta del peso: cuántas cosas llevas marcadas. Tócalo para abrir la lista y marcar antes de salir."],
-  ["Tres puntos","En la tarjeta del peso: añadir esta mochila a un viaje, guardarla como plantilla, compararla con otra o vaciarla."]],d:[["Pesos y medidas","Los de cada pieza en Equipo, que puedes corregir."]]},
+  ["Tres puntos","En la tarjeta del peso: añadir esta mochila a un viaje, guardarla en mis mochilas, compararla con otra o vaciarla."]],d:[["Pesos y medidas","Los de cada pieza en Equipo, que puedes corregir."]]},
  home:{t:"Viajes",i:"Planifica cada viaje por días y salidas, y prepara una mochila para cada salida.",c:[
   ["Nuevo viaje","El botón te guía paso a paso: nombre, lugares (el primero es el principal) y fechas de ida y vuelta."],
   ["Días y salidas","Cada día puede tener varias salidas, cada una con su lugar y su mochila."],
@@ -3320,7 +3320,7 @@ app.addEventListener("click",e=>{
   if(d.col){ S.ui.col[d.col]=!S.ui.col[d.col]; view.keepScroll=true; return commit(); }
   if(d.pick){ const [w,k]=d.pick.split("|"); view["cmp"+w]=k; view.keepScroll=true; return render(); }
   if(d.nav){ if(d.nav==="bag") return go("outing",{quick:1,step:null,from:null}); return go(d.nav,{optFrom:null,luzFrom:null}); }
-  if(d.tpl){ snap(); const O=outNow(); const n=makeOuting(d.tpl,"Mi mochila"); O.type=d.tpl; O.bag=n.bag; O.items=n.items; O.loaded={}; O.mounted=null; O.tpl=d.tpl; O.tplSig=sigOf(O); toast((tplGet(d.tpl)?.name||"Plantilla").split(" /")[0]+" cargada",1); persist(); return gotoStep(1); }
+  if(d.tpl){ snap(); const O=outNow(); const n=makeOuting(d.tpl,"Mi mochila"); O.type=d.tpl; O.bag=n.bag; O.items=n.items; O.loaded={}; O.mounted=null; O.tpl=d.tpl; O.tplSig=sigOf(O); toast((tplGet(d.tpl)?.name||"Mochila").split(" /")[0]+" cargada",1); persist(); return gotoStep(1); }
   if(d.go){ if(d.go==="outing"&&view.quick) return go("outing",{quick:1}); if(d.go==="outing"&&view.out) return go("outing",{quick:0}); return go(d.go,{quick:0}); }
   if(d.trip) return go("trip",{trip:d.trip,tab:"salidas",quick:0});
   if(d.tab){ view.tab=d.tab; view.baseAll=false; window.scrollTo(0,0); return render(); }
@@ -3511,16 +3511,16 @@ sheetEl.addEventListener("click",e=>{
   if(a==="outtpl") return openSheet({kind:"tpl",src:"o"});
   if(a==="tagimg2"){ closeSheet(); setTimeout(()=>{ const b=document.createElement("button"); b.dataset.act="tagimg"; b.hidden=true; app.appendChild(b); b.click(); b.remove(); },250); return; }
   if(a==="cmp2"){ const fromMenu=s.kind==="outmenu"; closeSheet(); return go("cmp",{cmpA:view.quick?"q":"o:"+view.trip+":"+view.out,cmpB:null,cmpFrom:fromMenu?"trip":"outing"}); }
-  if(a==="resettpl"){ snap(); const have=new Set(S.templates.map(x=>x.id)); seedTemplates().forEach(x=>{ if(!have.has(x.id)) S.templates.push(x); }); closeSheet(); toast("Plantillas de serie recuperadas",1); return commit(); }
+  if(a==="resettpl"){ snap(); const have=new Set(S.templates.map(x=>x.id)); seedTemplates().forEach(x=>{ if(!have.has(x.id)) S.templates.push(x); }); closeSheet(); toast("Mochilas de serie recuperadas",1); return commit(); }
   if(a==="tplsave"){
     const name=val("p_name").trim(); if(!name) return toast("Ponle un nombre");
     const ic=val("p_ic").trim()||"🎒", desc=val("p_desc").trim();
-    if(s.id){ const tp=S.templates.find(x=>x.id===s.id); Object.assign(tp,{name,ic,desc}); toast("Plantilla guardada"); }
-    else { const src=s.src==="o"?outNow():S.quick; const tp={id:"t"+nid(),ic,name,desc,bag:src.bag,items:{...src.items}}; S.templates.push(tp); if(src===S.quick){ S.quick.tpl=tp.id; S.quick.tplSig=sigOf(S.quick); } toast("Plantilla creada"); }
+    if(s.id){ const tp=S.templates.find(x=>x.id===s.id); Object.assign(tp,{name,ic,desc}); toast("Mochila guardada"); }
+    else { const src=s.src==="o"?outNow():S.quick; const tp={id:"t"+nid(),ic,name,desc,bag:src.bag,items:{...src.items}}; S.templates.push(tp); if(src===S.quick){ S.quick.tpl=tp.id; S.quick.tplSig=sigOf(S.quick); } toast("Mochila guardada"); }
     closeSheet(); return commit();
   }
-  if(a==="tplupd"){ const tp=S.templates.find(x=>x.id===s.id); snap(); tp.bag=S.quick.bag; tp.items={...S.quick.items}; S.quick.tpl=tp.id; S.quick.tplSig=sigOf(S.quick); closeSheet(); toast("Plantilla actualizada",1); return commit(); }
-  if(a==="tpldel"){ snap(); S.templates=S.templates.filter(x=>x.id!==s.id); closeSheet(); toast("Plantilla borrada",1); return commit(); }
+  if(a==="tplupd"){ const tp=S.templates.find(x=>x.id===s.id); snap(); tp.bag=S.quick.bag; tp.items={...S.quick.items}; S.quick.tpl=tp.id; S.quick.tplSig=sigOf(S.quick); closeSheet(); toast("Mochila actualizada",1); return commit(); }
+  if(a==="tpldel"){ snap(); S.templates=S.templates.filter(x=>x.id!==s.id); closeSheet(); toast("Mochila borrada",1); return commit(); }
   if(a==="rebase"){ t.name=val("t_name").trim()||t.name; t.base=makeBase(t); closeSheet(); toast("Alojamiento rehecho"); view.tab="base"; return commit(); }
   if(a==="deltrip"){ snap(); S.trips=S.trips.filter(x=>x.id!==t.id); closeSheet(); persist(); toast("Viaje borrado",1); return go("home"); }
   if(a==="lcfromradar"){ const id=s.id; const x=inv(id); x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; closeSheet(); return go("lcmp",{lc:[id],lcFrom:"inv"}); }

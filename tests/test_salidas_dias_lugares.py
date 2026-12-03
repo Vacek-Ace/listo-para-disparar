@@ -38,7 +38,7 @@ with sync_playwright() as p:
   pg.evaluate("window.scrollTo(0,0)"); pg.screenshot(path=os.path.join(OUT,"when_wiz.png"),full_page=True)
   pg.evaluate("wiz.step=WSTEPS.length-1; render()"); W(); pg.click('[data-act="wiznext"]'); W(700)
   t=pg.evaluate("(()=>{const t=tripNow(); return t.outings.map(o=>({n:o.name,w:o.when,f:o.items.rain_pgy||0}))})()")
-  ok("nombres", t[0]["n"]=="Picos y costa" and t[1]["n"]=="Montaña / naturaleza 2", t)
+  ok("nombres", t[0]["n"]=="Picos y costa" and t[1]["n"]=="Montaña / paisaje 2", t)
   ok("cuándo guardado", t[0]["w"] and len(t[0]["w"])==2, t)
   ok("funda en la primera", t[0]["f"]==1, t)
   pg.evaluate("document.querySelectorAll('.dock').forEach(d=>d.style.display='none')"); pg.screenshot(path=os.path.join(OUT,"when_trip.png"),full_page=True)

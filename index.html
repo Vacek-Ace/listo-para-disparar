@@ -995,7 +995,7 @@ const INV0=[
  {id:"sd_sandisk",cat:"Almacenamiento",name:"SD SanDisk V30 128",w:2,qty:2,card:"SD"},
  {id:"sd_silver",cat:"Almacenamiento",name:"SD Lexar Silver 64",w:2,qty:2,card:"SD"},
  {id:"lector",cat:"Almacenamiento",name:"Lector de tarjetas PGYTECH",w:133,cap:4,holds:{sd:1},note:"Caben 4 tarjetas SD"},
- {id:"ssd",cat:"Almacenamiento",name:"SSD Lexar 1 TB",w:45,approx:1},
+ {id:"ssd",cat:"Almacenamiento",name:"SSD Lexar 1 TB",w:45,approx:1,note:"Incluye cable USB-C"},
  {id:"hub",cat:"Almacenamiento",name:"Hub USB-C",w:60,approx:1},
  {id:"oneplus",cat:"Electrónica",name:"OnePlus 12",w:220,cable:1},
  {id:"tablet",cat:"Electrónica",name:"Tablet Samsung",w:500,approx:1,cable:1},
@@ -1054,7 +1054,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.20";
+const APPV="1.4.21";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1350,7 +1350,8 @@ function cableInfo(m){
   const need=devs.reduce((s,[k,q])=>s+inv(k).cable*q,0);
   const ports=Object.entries(m).reduce((s,[k,q])=>s+((inv(k)?.portsC)||0)*q,0);
   const nChg=Object.entries(m).reduce((s,[k,q])=>s+((inv(k)?.portsC||0)>0?q:0),0);
-  return {need,ports,nChg,cables:ports?Math.min(need,ports):need,devs};
+  const ssdCable=m.ssd?1:0;
+  return {need,ports,nChg,ssdCable,cables:ports?Math.min(need,ports):need,devs};
 }
 function sealDrops(l){ const n=l>=3?3:l===2?2:l; return [1,2,3].map(i=>`<svg viewBox="0 0 10 13" class="${i<=n?"on":""}"><path d="M5 .6C5 .6 1.1 5.6 1.1 8.7a3.9 3.9 0 0 0 7.8 0C8.9 5.6 5 .6 5 .6z"/></svg>`).join(""); }
 function sealLine(x){ if(x.seal==null) return ""; return `<div class="sw-s sw-seal" data-tip="${esc(SEAL_TXT[x.seal])}|${esc(SEAL_LONG[x.seal])}"><span class="seal s${x.seal}">${sealDrops(x.seal)}</span> ${esc(SEAL_TXT[x.seal])}</div>`; }
@@ -3197,7 +3198,7 @@ function vTrip(){
     h+=autonomyCard(m,t.days,t.cold);
     const cfls=tripConflicts(t,m);
     if(cfls.length){ h+=`<div class="revbar"><span class="hi">!</span><span class="t">Hay ${cfls.length} incongruencia${cfls.length>1?"s":""} entre salidas (${cfls.map(x=>x.id==="tri"?"trípodes":x.id==="strap"?"correas":x.id==="fcase"?"filtros":x.id==="bank"?"power banks":"bolsas").join(", ")}).</span><button type="button" data-act="openrev">Revisar ›</button></div>`; }
-    const hints=tripHints(t,m); if(c.need){ const n=c.cables+(t.days>=4?1:0); hints.unshift(["",`Mete ${n} cable${n>1?"s":""} USB-C${t.days>=4?" (uno de repuesto)":""}: ${c.devs.map(([k,q])=>(q>1?q+"× ":"")+(inv(k).short||inv(k).name)).join(", ")}.`]); }
+    const hints=tripHints(t,m); if(c.need){ const n=Math.max(0,c.cables+(t.days>=4?1:0)-c.ssdCable); hints.unshift(["",n?`Mete ${n} cable${n===1?"":"s"} USB-C${c.ssdCable?(n===1?" suelto":" sueltos"):""}${t.days>=4?" (uno de repuesto)":""}${c.ssdCable?" (el SSD Lexar ya trae otro)":""}: ${c.devs.map(([k,q])=>(q>1?q+"× ":"")+(inv(k).short||inv(k).name)).join(", ")}.`:`Con el cable USB-C del SSD Lexar ya te vale para ${c.devs.map(([k,q])=>(q>1?q+"× ":"")+(inv(k).short||inv(k).name)).join(", ")}.`]); }
     if(hints.length){ h+=`<div class="sec"><span class="sd">A tener en cuenta</span></div>`+hints.map(x=>hintHtml(x,null)).join(""); }
 
     h+=checkRows(m,t.packed,"pack");

@@ -882,7 +882,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.76";
+const APPV="1.3.77";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2004,9 +2004,9 @@ function skyVerdict(w,h0,h1){ if(h0==null||h1==null) return null; const rng=[]; 
   return ["mix","Nubes variables",`${Math.round(tot)} % de cielo cubierto`]; }
 function metPill(ts,stale,err){ const tx=err?"reintentar":stale&&ts?`guardada · ${ageTxt(ts)}`:ts?ageTxt(ts):"consultando…"; return `<button class="lz-ref" data-act="metref" aria-label="Actualizar datos del tiempo">${svg("refresh",2)}<span>${tx}</span></button>`; }
 function wxCard(pl,date,L,compact,tm){ const w=wxGet(pl,date);
-  if(w.st==="far") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Cielo</b></div><p class="sw-s">La previsión llega hasta 16 días vista. Vuelve más cerca de la fecha.</p></div>`;
-  if(w.st==="err") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Cielo</b>${metPill(null,0,1)}</div><p class="sw-s">No he podido consultar la previsión. Hace falta conexión; vuelve a intentarlo en un rato.</p></div>`;
-  if(w.st==="loading"&&!w.tot) return `<div class="card lz-card"><div class="lz-h"><b>Cielo</b><span class="meta">consultando…</span></div></div>`;
+  if(w.st==="far") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Atmósfera</b></div><p class="sw-s">La previsión llega hasta 16 días vista. Vuelve más cerca de la fecha.</p></div>`;
+  if(w.st==="err") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Atmósfera</b>${metPill(null,0,1)}</div><p class="sw-s">No he podido consultar la previsión. Hace falta conexión; vuelve a intentarlo en un rato.</p></div>`;
+  if(w.st==="loading"&&!w.tot) return `<div class="card lz-card"><div class="lz-h"><b>Atmósfera</b><span class="meta">consultando…</span></div></div>`;
   const tz=pl.tz, vA=skyVerdict(w,hourOf(L.blueAm,tz),hourOf(L.goldAmE,tz)), vP=skyVerdict(w,hourOf(L.goldPmS,tz),hourOf(L.bluePmE,tz));
   let vDew=null; if(Array.isArray(w.temp)&&Array.isArray(w.dew)){ const hR=hourOf(L.rise,tz); if(hR!=null){ const hs=[Math.max(0,hR-1),hR].filter(h=>w.temp[h]!=null&&w.dew[h]!=null); if(hs.length){ const sp=Math.min(...hs.map(h=>w.temp[h]-w.dew[h])), ws=Math.min(...hs.map(h=>w.wind?.[h]??0)); if(sp<=1.5&&ws<=15) vDew=["grey","Posible niebla y rocío","al amanecer: ojo a la condensación en lente o filtros"]; else if(sp<=2.5&&ws<=18) vDew=["mix","Riesgo de rocío","al amanecer: ten gamuzas a mano para la lente"]; } } }
   const vrow=(lab,v)=>v?`<div class="sky-v ${v[0]}"><span>${lab}</span><b>${esc(v[1])}</b><small>${esc(v[2])}</small></div>`:"";
@@ -2031,7 +2031,7 @@ function wxCard(pl,date,L,compact,tm){ const w=wxGet(pl,date);
   [0,6,12,18].forEach(hr=>{ g+=`<text x="${48+hr*10.5}" y="${txY}" font-size="8" fill="currentColor" opacity=".45" font-family="JetBrains Mono,monospace">${String(hr).padStart(2,"0")}</text>`; });
   g+=`</svg>`;
   if(compact) return `${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}`;
-  return `<div class="card lz-card"><div class="lz-h"><b>${hasW?"Cielo y viento":"Cielo"}</b>${metPill(w.t,w.stale||w.old,0)}</div>${wnow}${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}${vrow("Viento",vWind)}${vrow("Rocío",vDew)}${g}</div>`; }
+  return `<div class="card lz-card"><div class="lz-h"><b>Atmósfera</b>${metPill(w.t,w.stale||w.old,0)}</div>${wnow}${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}${vrow("Viento",vWind)}${vrow("Rocío",vDew)}${g}</div>`; }
 
 /* ===== Hiperfocal y profundidad de campo ===== */
 const COC=0.019, DISTS=[0.12,0.15,0.2,0.25,0.3,0.4,0.5,0.75,1,1.5,2,3,5,7,10,15,20,30,50,100,Infinity];

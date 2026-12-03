@@ -359,8 +359,7 @@ button.mwr{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:fle
 .in-sec .in-acts{display:inline-flex;align-items:center;gap:12px}
 .in-sec .in-acts button{border:0;background:none;color:var(--accent);font-weight:700;font-size:13px;padding:0;font-family:Inter,system-ui,sans-serif}
 .tcar .tcard{flex:0 0 156px;min-height:108px;padding:11px 12px;gap:3px}
-.tcard .ttop{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;width:100%}
-.tcard .tic{width:28px;height:28px;border-radius:8px;background:var(--chip);display:grid;place-items:center;font-size:15px}
+.tcard .ttop{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:3px;width:100%}
 .tcard .twt{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:600}
 .mw-hero{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:var(--r);background:var(--ink);color:var(--card);border:var(--bd);box-shadow:var(--hs);text-align:left}
 .mw-hero .hi{width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
@@ -854,7 +853,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.67";
+const APPV="1.3.68";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2793,7 +2792,7 @@ function vOuting(){
     if(S.templates.length){
       h+=`<div class="sec in-sec"><span class="sd">Mis mochilas</span><span class="in-acts">${S.templates.length>4?`<button data-act="tplsrh">${view.tplSrh?"Cerrar":"Buscar"}</button>`:""}<button data-act="tpls">Editar</button></span></div>`;
       if(view.tplSrh&&S.templates.length>4) h+=`<input class="search tplq" id="tplq" placeholder="Buscar mochila…" autocomplete="off">`;
-      h+=`<div class="tcar" id="tcar">${S.templates.map(v=>{ const w=weightOf(outingContent({bag:v.bag&&inv(v.bag)?v.bag:null,items:v.items||{}})); return `<button class="tcard${o.tpl===v.id&&o.tplSig===sigOf(o)?" on":""}" data-tpl="${esc(v.id)}" data-lp="tpl" data-q="${esc((v.name+" "+(v.desc||"")).toLowerCase())}"><div class="ttop"><span class="tic">${esc(v.ic)}</span><span class="twt">${kg(w)}</span></div><b>${esc(v.name.split(" /")[0])}</b><small>${esc(v.desc||"")}</small></button>`; }).join("")}<p class="tcar-0" hidden>Ninguna mochila con ese nombre</p></div>`;
+      h+=`<div class="tcar" id="tcar">${S.templates.map(v=>{ const w=weightOf(outingContent({bag:v.bag&&inv(v.bag)?v.bag:null,items:v.items||{}})); return `<button class="tcard${o.tpl===v.id&&o.tplSig===sigOf(o)?" on":""}" data-tpl="${esc(v.id)}" data-lp="tpl" data-q="${esc((v.name+" "+(v.desc||"")).toLowerCase())}"><div class="ttop"><span class="be">${esc(v.ic)}</span><span class="twt">${kg(w)}</span></div><b>${esc(v.name.split(" /")[0])}</b><small>${esc(v.desc||"")}</small></button>`; }).join("")}<p class="tcar-0" hidden>Ninguna mochila con ese nombre</p></div>`;
     }
     h+=`<div class="sec in-sec"><span class="sd">O empieza de cero</span></div>`;
     if(q) h+=`<button class="mw-hero" data-act="mwiz"><span class="hi">✦</span><div><b>Ayúdame a montarla</b><small>Te pregunto y te propongo equipo</small></div><span class="ch">›</span></button>`;

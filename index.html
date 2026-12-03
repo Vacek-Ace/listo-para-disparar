@@ -639,6 +639,28 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .lzh-g button span{color:#e3a84f;opacity:1}
 .lzh-g span{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;opacity:.68;letter-spacing:.06em}
 .lzh-g b{display:block;font-family:var(--mono);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-g{background:var(--card);border:1.5px dashed var(--ink);border-radius:var(--r);padding:12px 13px;display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.pt-gi{width:34px;height:34px;border-radius:9px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;flex:none;font-family:var(--serif);font-weight:800;font-size:18px;color:var(--accent)}
+.pt-gt{flex:1;min-width:0}.pt-gt b{display:block;font-size:13.5px;line-height:1.2}.pt-gt small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.pt-gb{all:unset;cursor:pointer;background:var(--ink);color:var(--card);border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+@media (prefers-color-scheme:dark){.pt-gb{color:#0c0c0d}}
+.pt-hero{width:100%;text-align:left;background:var(--ink);color:var(--card);border:0;border-radius:var(--r);padding:14px;box-shadow:var(--hs);margin-bottom:12px;display:block}
+@media (prefers-color-scheme:dark){.pt-hero{background:var(--card);color:var(--ink);border:var(--bd)}}
+.pt-ht{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px}.pt-ht span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#e3a84f;font-weight:700}.pt-ht em{font-style:normal;font-family:var(--mono);font-size:10px;opacity:.7}
+.pt-hero b{font-family:var(--serif);font-size:21px;display:block;line-height:1.15}
+.pt-hs{font-size:12.5px;opacity:.82;margin-top:3px}
+.pt-hf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:9px;border-top:1px dashed color-mix(in srgb,currentColor 22%,transparent)}
+.pt-hf .st{font-family:var(--mono);font-size:11px}.pt-hf .act{background:var(--accent);color:#fff;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700}
+.pt-card{width:100%;text-align:left;background:var(--card);border:var(--bd);border-radius:var(--r);box-shadow:var(--hs);padding:13px 14px;margin-bottom:12px;display:block}
+.pt-ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:8px}.pt-ch b{font-family:var(--serif);font-size:17px}.pt-ch span{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pt-lr{display:flex;align-items:center;justify-content:space-between;gap:10px}.pt-lp b{font-size:14.5px;display:block}.pt-lp small{font-size:12px;color:var(--muted)}
+.pt-ln{display:flex;gap:12px;font-family:var(--mono);font-size:13px;font-weight:700;text-align:right}.pt-ln span{color:var(--muted);font-weight:500;font-size:9.5px;display:block;text-transform:uppercase}
+.pt-mr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.pt-mr b{font-family:var(--mono);font-size:24px;letter-spacing:-.04em}
+.pt-ma{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pt-ma button{border:var(--bd);border-radius:10px;padding:9px 8px;font-size:13px;font-weight:700;background:var(--bg);color:var(--ink)}.pt-ma button.dk{background:var(--ink);color:var(--card);border-color:var(--ink)}
+@media (prefers-color-scheme:dark){.pt-ma button.dk{color:#0c0c0d}}
+.pt-q2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.pt-qb{background:var(--card);border:var(--bd);border-radius:var(--r);padding:11px 12px;display:flex;align-items:center;gap:9px;text-align:left}
+.pt-qb svg{width:19px;height:19px;color:var(--accent);flex:none}.pt-qb b{display:block;font-size:13.5px;line-height:1.15}.pt-qb small{display:block;font-size:11px;color:var(--muted)}
 .npf-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
 .npf-c{all:unset;cursor:pointer;box-sizing:border-box;background:var(--card);border:var(--bd);border-radius:var(--r);padding:10px 10px 11px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative}
 .npf-c.on{border-color:var(--accent)!important;background:var(--soft);box-shadow:var(--hs)}
@@ -921,7 +943,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.87";
+const APPV="1.4.0";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -942,7 +964,7 @@ let S=null;
 const nid=()=>Math.random().toString(36).slice(2,9);
 const inv=id=>S.inv.find(x=>x.id===id);
 const findTrip=id=>id==="__wiz"?wizT:S.trips.find(t=>t.id===id);
-let view={screen:"outing",quick:1,step:null}; // outing(quick) | home | wiz | trip | prep | inv
+let view={screen:"portada",quick:1,step:null}; // portada | outing(quick) | home | wiz | trip | prep | inv
 let wiz=null, sheetState=null, wizT=null;
 
 function batTarget(t){ let n=t.days<=1?2:3; if(t.cold) n++; return n; }
@@ -1112,7 +1134,9 @@ function normalize(){
 let booted=false; let docRef=null, saving=false, dirty=false, timer=null, syncMode="local";
 function persist(){
   if(S&&S.quick){ const sg=JSON.stringify([S.quick.items,S.quick.bag,S.quick.loaded]); if(sg!==S.quick._sg){ S.quick._sg=sg; S.quick.mt=Date.now(); } }
+  if(S) S.updatedAt=Date.now();
   try{ localStorage.setItem("equipoR7v2",JSON.stringify(S)); }catch(e){}
+  gdQueue();
   if(!docRef) return; dirty=true; clearTimeout(timer); timer=setTimeout(flush,700);
 }
 async function flush(){
@@ -2030,8 +2054,8 @@ function wxGet(pl,date){ const k=`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${da
   if(dd>15||dd<-1){ return wx[k]=cached?{...cached,st:"ok",old:1}:{st:"far"}; }
   wx[k]={st:"loading",...(cached||{})}; if(cached) wx[k].st="ok", wx[k].stale=1;
   const url=`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation_probability,wind_speed_10m,wind_gusts_10m,temperature_2m,dew_point_2m&timezone=auto&start_date=${date}&end_date=${date}`;
-  fetch(url).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ const H=j.hourly; const v={t:Date.now(),low:H.cloud_cover_low,mid:H.cloud_cover_mid,high:H.cloud_cover_high,tot:H.cloud_cover,rain:H.precipitation_probability,wind:H.wind_speed_10m,gust:H.wind_gusts_10m,temp:H.temperature_2m,dew:H.dew_point_2m}; wx[k]={...v,st:"ok"}; wxSave(k,v); if(["luz","hoy"].includes(view.screen)){ view.keepScroll=true; render(); } })
-   .catch(()=>{ wx[k]=cached?{...cached,st:"ok",stale:1}:{st:"err"}; if(["luz","hoy"].includes(view.screen)){ view.keepScroll=true; render(); } });
+  fetch(url).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ const H=j.hourly; const v={t:Date.now(),low:H.cloud_cover_low,mid:H.cloud_cover_mid,high:H.cloud_cover_high,tot:H.cloud_cover,rain:H.precipitation_probability,wind:H.wind_speed_10m,gust:H.wind_gusts_10m,temp:H.temperature_2m,dew:H.dew_point_2m}; wx[k]={...v,st:"ok"}; wxSave(k,v); if(["luz","hoy","portada"].includes(view.screen)){ view.keepScroll=true; render(); } })
+   .catch(()=>{ wx[k]=cached?{...cached,st:"ok",stale:1}:{st:"err"}; if(["luz","hoy","portada"].includes(view.screen)){ view.keepScroll=true; render(); } });
   return wx[k]; }
 const hourOf=(ms,tz)=>ms==null?null:+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:tz}).format(new Date(ms));
 function skyVerdict(w,h0,h1){ if(h0==null||h1==null) return null; const rng=[]; for(let h=Math.max(0,h0);h<=Math.min(23,h1);h++) rng.push(h); if(!rng.length) return null;
@@ -2512,9 +2536,94 @@ function ndCard(L){
 /* ================= Vistas ================= */
 const app=document.getElementById("app");
 const MAINTAB=()=>["home","luz","sweet","inv"].includes(view.screen)||(view.screen==="outing"&&view.quick);
-function bar(title,sub,left,right){ if(!left&&MAINTAB()) left=`<button class="ib mnu-b" data-act="drawer" aria-label="Menú">${svg("menu",2.2)}</button>`; if(MAINTAB()) right=(right||"")+`<button class="ib hlp-b" data-act="help" aria-label="Cómo funciona esta pantalla">i</button>`; return `<div class="bar">${left||""}<h1>${esc(title)}${sub?`<span class="sub">${esc(sub)}</span>`:""}</h1>${right||""}</div>`; }
+function bar(title,sub,left,right){ if(!left&&(MAINTAB()||view.screen==="portada")) left=`<button class="ib mnu-b" data-act="drawer" aria-label="Menú">${svg("menu",2.2)}</button>`; if(MAINTAB()) right=(right||"")+`<button class="ib hlp-b" data-act="help" aria-label="Cómo funciona esta pantalla">i</button>`; return `<div class="bar">${left||""}<h1>${esc(title)}${sub?`<span class="sub">${esc(sub)}</span>`:""}</h1>${right||""}</div>`; }
 const back=to=>`<button class="ib" data-go="${to}" aria-label="Atrás">${svg("back",2.4)}</button>`;
 function tripSub(t){ return `${t.days} día${t.days>1?"s":""} · ${({coche:"coche",avion:"avión",tren:"tren/bus"})[t.transport]}${t.cold?" · frío":""}${t.rain?" · lluvia":""}${t.dust?" · polvo":""}`; }
+
+/* ===== Sincronización con Google Drive (appDataFolder) ===== */
+const GDRIVE_CLIENT_ID="";
+let gdToken=null, gdExp=0, gdBusy=false, gdTimer=null, gdClient=null;
+function gdCid(){ return GDRIVE_CLIENT_ID||(localStorage.getItem("equipoR7gdcid")||"").trim(); }
+function gdLoad(){ try{ return JSON.parse(localStorage.getItem("equipoR7gd")||"{}"); }catch(e){ return {}; } }
+function gdSave(o){ try{ localStorage.setItem("equipoR7gd",JSON.stringify(o)); }catch(e){} }
+function gdStateText(){ const g=gdLoad(); if(gdBusy) return "sincronizando…"; if(g.email) return g.lastSync?`Drive · ${ageTxt(g.lastSync)}`:"Drive conectado"; return "solo en este móvil"; }
+function gdScript(){ return new Promise((ok,no)=>{ if(window.google&&google.accounts&&google.accounts.oauth2) return ok(); const s=document.createElement("script"); s.src="https://accounts.google.com/gsi/client"; s.async=true; s.onload=ok; s.onerror=()=>no(new Error("Sin conexión con Google")); document.head.appendChild(s); }); }
+async function gdAuth(promptMode){
+  const cid=gdCid(); if(!cid){ openSheet({kind:"gdsetup"}); throw new Error("nocid"); }
+  await gdScript();
+  return new Promise((ok,no)=>{
+    if(!gdClient) gdClient=google.accounts.oauth2.initTokenClient({client_id:cid,scope:"https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile",callback:r=>{ if(r.error){ no(new Error(r.error)); return; } gdToken=r.access_token; gdExp=Date.now()+((r.expires_in||3500)-60)*1000; ok(gdToken); }});
+    gdClient.requestAccessToken({prompt:promptMode||""});
+  });
+}
+async function gdConnect(){
+  if(!gdCid()) return openSheet({kind:"gdsetup"});
+  if(!navigator.onLine) return toast("Sin conexión");
+  try{
+    gdBusy=true; render();
+    const tk=await gdAuth("consent");
+    const ui=await fetch("https://www.googleapis.com/oauth2/v2/userinfo",{headers:{Authorization:"Bearer "+tk}}).then(r=>r.json()).catch(()=>({}));
+    const g=gdLoad(); g.email=ui.email||"Google"; g.name=ui.given_name||ui.name||""; gdSave(g);
+    await gdSync(true);
+  }catch(e){ gdBusy=false; if(e&&e.message!=="nocid") toast("No se pudo conectar con Google"); render(); }
+}
+async function gdSync(loud){
+  const g=gdLoad(); if(!g.email||!gdCid()||!navigator.onLine){ if(loud&&!navigator.onLine) toast("Sin conexión"); return; }
+  try{
+    gdBusy=true; if(view.screen==="portada") render();
+    const tk=(gdToken&&Date.now()<gdExp)?gdToken:await gdAuth("");
+    const q=encodeURIComponent("name='listo-para-disparar.json' and trashed=false");
+    const ls=await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.json());
+    const f=(ls.files||[])[0];
+    if(f){
+      const remTxt=await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.text());
+      try{ const rem=JSON.parse(remTxt); const rTs=rem.updatedAt||new Date(f.modifiedTime).getTime()||0, lTs=S.updatedAt||0;
+        if(rTs>lTs+2000&&rem.data&&rem.data.inv){ S=rem.data; S.updatedAt=rTs; migrate(); localStorage.setItem("equipoR7v2",JSON.stringify(S)); if(loud) toast("Datos restaurados desde Drive"); }
+      }catch(_){}
+    }
+    S.updatedAt=Date.now();
+    const body=JSON.stringify({app:"equipo-r7",v:1,updatedAt:S.updatedAt,at:new Date().toISOString(),data:S});
+    const meta=JSON.stringify(f?{name:"listo-para-disparar.json"}:{name:"listo-para-disparar.json",parents:["appDataFolder"]});
+    const bnd="lpd_sync_"+Date.now(), mp=`--${bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bnd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bnd}--`;
+    const upUrl=f?`https://www.googleapis.com/upload/drive/v3/files/${f.id}?uploadType=multipart`:`https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+    const res=await fetch(upUrl,{method:f?"PATCH":"POST",headers:{Authorization:"Bearer "+tk,"Content-Type":"multipart/related; boundary="+bnd},body:mp});
+    if(!res.ok) throw 0;
+    const saved=await res.json(); g.fileId=saved.id||g.fileId; g.lastSync=Date.now(); gdSave(g);
+    gdBusy=false; if(loud) toast("Sincronizado con Drive"); render();
+  }catch(e){ gdBusy=false; if(loud) toast("No se pudo sincronizar con Drive"); render(); }
+}
+function gdLogout(){ try{ if(gdToken&&window.google&&google.accounts&&google.accounts.oauth2) google.accounts.oauth2.revoke(gdToken,()=>{}); }catch(_){} gdToken=null; gdExp=0; localStorage.removeItem("equipoR7gd"); toast("Sesión de Google cerrada"); render(); }
+function gdQueue(){ if(!gdLoad().email||!gdToken||Date.now()>=gdExp) return; clearTimeout(gdTimer); gdTimer=setTimeout(()=>gdSync(false),4000); }
+
+function vPortada(){
+  const g=gdLoad(), act=activeTrip(), pl=luzPlace(); if(!luz.date) luz.date=todayIn(pl.tz);
+  const L=dayLight(luz.date,pl), tm=Date.now(), sp=sunPos(tm,pl.lat,pl.lon), st=lightShort(L,tm,pl.tz,sp.alt);
+  const w=wxGet(pl,todayIn(pl.tz)), hr=Math.floor(minsIn(pl.tz,tm)/60);
+  const deg=w.st==="ok"&&Array.isArray(w.temp)&&w.temp[hr]!=null?Math.round(w.temp[hr]):null;
+  const tot=w.st==="ok"&&Array.isArray(w.tot)&&w.tot[hr]!=null?Math.round(w.tot[hr]):null;
+  let h=bar("Listo para disparar",`v${APPV} · ${gdStateText()}`)+`<div class="pad">`;
+  if(!g.email) h+=`<div class="pt-g"><div class="pt-gi">G</div><div class="pt-gt"><b>Guarda tus cosas en Drive</b><small>Sincroniza equipo, mochilas y viajes</small></div><button class="pt-gb" data-act="gdcon">Conectar</button></div>`;
+  if(act){
+    const d=hoyDay(act), o=act.outings.find(x=>x.id===(act.plan&&act.plan[d.date]))||act.outings[0];
+    const c=o?outingContent(o):{}, ks=Object.keys(c), dn=o?ks.filter(k=>o.loaded&&o.loaded[k]).length:0;
+    h+=`<button class="pt-hero" data-act="hoy" data-id="${esc(act.id)}"><div class="pt-ht"><span>Hoy en viaje · día ${d.n} de ${act.days}</span><em>${esc(act.name)}</em></div><b>${esc(o?o.name:act.name)}</b><div class="pt-hs">${o?`${kg(weightOf(c))} · ${o.bag&&inv(o.bag)?inv(o.bag).name:"sin bolsa"}`:`${act.outings.length} salidas`}</div><div class="pt-hf"><span class="st">${dn} de ${ks.length} revisado</span><span class="act">Modo Hoy ›</span></div></button>`;
+  } else {
+    const td=todayIn(pl.tz), nxt=S.trips.filter(t=>t.start&&addDays(t.start,(t.days||1)-1)>=td).sort((a,b)=>a.start<b.start?-1:1)[0]||S.trips[0];
+    if(nxt){
+      const m=suitcase(nxt), totM=Object.keys(m).length, dnM=Object.keys(m).filter(k=>nxt.packed&&nxt.packed[k]).length, d0=nxt.start?dayDiff(nxt.start,td):null;
+      const kick=d0!=null&&d0>0?`Próximo viaje · en ${d0} día${d0===1?"":"s"}`:d0===0?"Empieza hoy":"Último viaje";
+      h+=`<button class="pt-hero" data-trip="${esc(nxt.id)}"><div class="pt-ht"><span>${kick}</span><em>${nxt.days} día${nxt.days>1?"s":""}</em></div><b>${esc(nxt.name)}</b><div class="pt-hs">${nxt.place&&placeOf(nxt.place)?esc(placeOf(nxt.place).name)+" · ":""}${nxt.outings.length} salida${nxt.outings.length===1?"":"s"} · ${dnM} de ${totM} metido</div><div class="pt-hf"><span class="st">${kg(weightOf(m))} maleta</span><span class="act">Abrir viaje ›</span></div></button>`;
+    } else {
+      h+=`<button class="pt-hero" data-act="newtrip"><div class="pt-ht"><span>Viajes</span><em>Planificador</em></div><b>Prepara tu próximo viaje</b><div class="pt-hs">Salidas por día, maleta y previsión del tiempo</div><div class="pt-hf"><span class="st">Paso a paso</span><span class="act">Nuevo viaje ›</span></div></button>`;
+    }
+  }
+  h+=`<button class="pt-card" data-nav="luz"><div class="pt-ch"><b>Luz ahora</b><span>${esc(pl.name)} ›</span></div><div class="pt-lr"><div class="pt-lp"><b>${esc(st[0])}</b><small>${esc(st[1]||"Ver sol, atmósfera y noche")}</small></div>${deg!=null||tot!=null?`<div class="pt-ln">${deg!=null?`<div>${deg}°<span>temp</span></div>`:""}${tot!=null?`<div>${tot} %<span>nubes</span></div>`:""}</div>`:""}</div></button>`;
+  const qo=S.quick||{items:{},bag:null,loaded:{}}, qc=outingContent(qo), qks=Object.keys(qc), qdn=qks.filter(k=>qo.loaded&&qo.loaded[k]).length, qbag=qo.bag&&inv(qo.bag);
+  h+=`<div class="pt-card"><div class="pt-ch"><b>Tu mochila</b><span>${qks.length?`${qdn} de ${qks.length} revisado`:"vacía"}</span></div><div class="pt-mr"><b>${kg(weightOf(qc))}</b><span class="mbag">${esc(qbag?qbag.name:"Sin bolsa")}</span></div><div class="pt-ma"><button data-nav="bag">Abrir mochila</button><button class="dk" data-act="portmw">✦ Asistente</button></div></div>`;
+  const ownCnt=S.inv.filter(x=>!x.radar).length, radCnt=S.inv.filter(x=>x.radar).length;
+  h+=`<div class="pt-q2"><button class="pt-qb" data-nav="sweet">${svg("target",1.9)}<div><b>Óptica</b><small>Hiperfocal · ND</small></div></button><button class="pt-qb" data-nav="inv">${svg("nav_gear",1.9)}<div><b>Equipo</b><small>${ownCnt} piezas${radCnt?` · ${radCnt} radar`:""}</small></div></button></div>`;
+  return h+`</div><div class="dock"><div class="in">${navTabs("portada")}</div></div>`;
+}
 
 function vHome(){
   let h=bar("Viajes","Planifica por días y salidas");
@@ -3288,6 +3397,9 @@ function renderSheet(){
     <button class="big" data-act="saveitem">${s.id?"Guardar":"Añadir"}</button>
     ${s.id?`<button class="big sec2 danger" style="margin-top:10px" data-act="delitem">${s.confirm?"Pulsa otra vez para borrar":"Borrar de mi equipo"}</button>`:""}`;
   }
+  if(s.kind==="gdsetup"){
+    h=`<h3>Conectar con Google Drive</h3><p class="note" style="margin-top:0">Guarda tu equipo, mochilas y viajes en la carpeta privada de tu Google Drive (sin acceso al resto de tus archivos).</p><label class="field">Client ID de Google Cloud<input id="gdcid" placeholder="…apps.googleusercontent.com" value="${esc(gdCid())}" autocomplete="off"></label><p class="note" style="margin-top:4px">Lo creas gratis en Google Cloud Console (Google Drive API + origen <code>https://vacek-ace.github.io</code>).</p><div style="display:grid;gap:10px;margin-top:14px"><button class="big" data-act="savegdcid">Guardar y conectar</button><button class="big sec2" data-act="close">Cancelar</button></div>`;
+  }
   if(s.kind==="npf"){
     const cur=bestAstroLens(), mine=new Set(Object.keys(S.quick&&S.quick.items||{})), ls=S.inv.filter(x=>x.cat==="Objetivos"&&!x.radar&&focalOf(x)).map(npfFor).filter(Boolean).sort((a,b)=>(b.s/(b.ap*b.ap))-(a.s/(a.ap*a.ap)));
     h=`<h3>Estrellas sin trazas (NPF)</h3><p class="note" style="margin-top:0">Ordenados de mejor a peor para estrellas (luz × tiempo). Un f/ más abierto recoge mucha más luz aunque aguante algún segundo menos.</p><div class="npf-g">${ls.map(n=>`<button class="npf-c${cur&&cur.x.id===n.x.id?" on":""}" data-npf="${esc(n.x.id)}">${mine.has(n.x.id)?`<i class="dl-in" title="En tu mochila"></i>`:""}${lensArt(n.x)}<span class="ns">máx. ${n.s} s</span><b>${esc(n.x.short||lensNm(n.x))}</b><small>${n.f} mm · f/${String(n.ap).replace(".",",")}</small></button>`).join("")}</div><button class="big" style="margin-top:12px" data-act="close">Cerrar</button>`;
@@ -3414,8 +3526,10 @@ function lpdUpd(loud){ if(APPV==="dev"||!navigator.onLine){ if(loud) toast(navig
     reg.then(r=>r&&r.unregister().catch(()=>{})).then(clr).then(fin,fin); }).catch(()=>{ if(loud) toast("Sin conexión"); }); }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") lpdUpd(false); });
 setTimeout(()=>lpdUpd(false),3000);
-function drawerHtml(){ const on=nightOn();
+function drawerHtml(){ const on=nightOn(), gd=gdLoad();
   return `<div class="dw-bg" data-dw="close"></div><nav class="dw-p" role="dialog" aria-label="Menú"><div class="dw-h"><b>Listo para disparar</b><button class="ib" data-dw="close" aria-label="Cerrar">${svg("x",2.4)}</button></div>
+  <button class="dw-row" data-dw="portada">${svg("sun",1.9)}<span><b>Portada</b><small>Resumen inicial y accesos rápidos</small></span><span class="chev">›</span></button>
+  <div class="dw-l">Google Drive</div>${gd.email?`<button class="dw-row" data-dw="gdsync">${svg("refresh",1.9)}<span><b>${esc(gd.email)}</b><small>${esc(gdStateText())} · toca para sincronizar</small></span></button><div class="dw-ln"><button class="lnk" data-dw="gdout">Cerrar sesión de Google</button></div>`:`<button class="dw-row" data-dw="gdcon">${svg("upload",1.9)}<span><b>Conectar con Google Drive</b><small>Sincroniza equipo, mochilas y viajes</small></span><span class="chev">›</span></button>`}
   <div class="dw-l">Pantalla</div><button class="dw-row${on?" on":""}" data-dw="hc">${svg("contrast",2)}<span><b>Alto contraste</b><small>Rojo sobre negro, para la noche</small></span><i class="hcsw"></i></button>
   <div class="dw-l">Mi cámara</div>${CAMS().map(c=>{ const sel=(CAMS().find(x=>x.id===S.ui.optCam)||CAMS().find(x=>!x.radar)||CAMS()[0]).id===c.id; return `<button class="dw-row${sel?" on":""}" data-dw="cam" data-id="${esc(c.id)}">${svg("camera",1.9)}<span><b>${esc(c.name)}</b><small>${esc([c.fmt==="FF"?"Full frame":"APS-C",c.radar?"en el radar":""].filter(Boolean).join(" · "))}</small></span><i class="dw-ck">${sel?svg("check",2.4):""}</i></button>`; }).join("")}<p class="dw-n">Para Óptica, el paso universal y la nitidez. Cada mochila usa la cámara que lleve.</p>
   <div class="dw-l">Tus cosas</div><button class="dw-row" data-dw="tpls">${svg("bag",1.9)}<span><b>Mis mochilas</b><small>${S.templates.length} mochila${S.templates.length===1?"":"s"} guardada${S.templates.length===1?"":"s"}</small></span><span class="chev">›</span></button><button class="dw-row" data-dw="places">${svg("pin",1.9)}<span><b>Lugares guardados</b><small>${(S.places||[]).length} de 30</small></span><span class="chev">›</span></button>
@@ -3427,31 +3541,29 @@ function drawerHtml(){ const on=nightOn();
 const HELP={
  bag:{t:"Mochila",i:"Prepara lo que te llevas: eliges bolsa y vas metiendo equipo. Arriba ves cuánto pesa y cuánto sitio queda.",c:[
   ["Peso y bolsa","El peso total de lo que llevas. Toca la bolsa para elegir otra y ver si cabe todo."],
-  ["Rueda","Inicio para empezar desde una mochila guardada, la rueda central para las categorías y Resumen para ver cómo queda."],
-  ["Mis mochilas","Mochilas guardadas para repetir. «Guardar la actual» crea una nueva; se editan desde el menú."],
+  ["Rueda y navegación","Inicio a la izquierda, rueda central para las categorías (puedes deslizar lateralmente) y Resumen a la derecha."],
+  ["Mis mochilas y asistente","En Inicio tienes el carrusel de tus mochilas guardadas y el asistente de 3 pasos que te propone equipo según qué fotografías, peso y tiempo."],
   ["Objetivos","La gráfica muestra qué focales cubres, con el paso universal debajo. La i de cada objetivo abre su ficha."],
-  ["¿Lo llevo todo?","Al pie de la tarjeta del peso: cuántas cosas llevas marcadas. Tócalo para abrir la lista y marcar antes de salir."],
+  ["¿Lo llevo todo?","Al pie de la tarjeta del peso: cuántas cosas llevas marcadas. Tócalo para abrir la lista y revisar antes de salir."],
   ["Tres puntos","En la tarjeta del peso: añadir esta mochila a un viaje, guardarla en mis mochilas, compararla con otra o vaciarla."]],d:[["Pesos y medidas","Los de cada pieza en Equipo, que puedes corregir."]]},
  home:{t:"Viajes",i:"Planifica cada viaje por días y salidas, y prepara una mochila para cada salida.",c:[
-  ["Nuevo viaje","El botón te guía paso a paso: nombre, lugares (el primero es el principal) y fechas de ida y vuelta."],
+  ["Nuevo viaje","El asistente te guía paso a paso: nombre, lugares (el primero es el principal), fechas, salidas y alojamiento. Desde el resumen final puedes saltar a cualquier paso y volver al resumen."],
   ["Días y salidas","Cada día puede tener varias salidas, cada una con su lugar y su mochila."],
-  ["Previsión","Tiempo de cada lugar del viaje, día a día, y mareas si hay costa."],
-  ["Hoy","Durante el viaje, el modo Hoy junta la luz, el cielo y la mochila de la salida del día."]],d:[["Tiempo y mareas","Open-Meteo. Más allá de 16 días, la media de esas fechas en los tres últimos años."]]},
- luz:{t:"Escena",i:"Lo que pasa en un lugar el día y la hora que elijas. Si no tocas nada, ahora mismo.",c:[
-  ["Hora","Gira la rueda para ver otro momento; la franja de colores marca la luz del día. «Ahora» vuelve al momento actual."],
-  ["Sol","Qué luz hay y cuánto le queda. Colores: noche, hora azul, dorada y día."],
-  ["Dirección","Por dónde salen y se ponen el sol y la luna, y dónde están en ese momento. Tócala para orientarla con el móvil: el triángulo marca hacia dónde apuntas."],
-  ["Cielo","Nubes por capas y lluvia, hora a hora. Las nubes medias y altas con el horizonte despejado son las que se encienden."],
-  ["Mareas","Si sube o baja el agua y cuándo llega la pleamar o la bajamar. Solo en lugares junto al mar."],
-  ["Luna","Fase, cuándo es la próxima nueva o llena, y cuándo hay noche cerrada sin luna para estrellas."]],d:[["Sol y luna","Calculados en el móvil, sin internet. En valles y montaña el sol se esconde antes tras las cumbres."],["Tiempo y mareas","Open-Meteo. Las mareas pueden diferir unos minutos de las tablas del puerto."]]},
+  ["Previsión","Tiempo de cada lugar del viaje, día a día (incluyendo rachas de viento), y mareas si hay costa."],
+  ["Hoy","Durante el viaje, el modo Hoy junta la luz, el tiempo, la mochila del día y accesos directos a Hiperfocal y Filtros ND."]],d:[["Tiempo y mareas","Open-Meteo. Más allá de 16 días, la media de esas fechas en los tres últimos años."]]},
+ luz:{t:"Escena",i:"Lo que pasa en un lugar el día y la hora que elijas. Desliza o usa el selector para cambiar entre Sol, Atmósfera y Noche.",c:[
+  ["Hora","Gira la rueda para ver otro momento. La franja de colores marca la luz del día y «Ahora» vuelve al momento actual."],
+  ["Sol","Estado de la luz, salida, puesta, altura, acimut, fases del día y brújula en vivo (toca la brújula para orientar con el móvil)."],
+  ["Atmósfera","Temperatura, nubes por capas, lluvia, viento con rachas, riesgo de rocío al amanecer y mareas en costa. Tira hacia abajo o toca la píldora de refresco para actualizar."],
+  ["Noche","Fase lunar, salida y puesta de la luna, próximas luna llena y nueva, ventana sin luna y próximas noches. Toca NPF en la tarjeta oscura para ver el tiempo máximo de estrellas por objetivo."]],d:[["Sol y luna","Calculados en el móvil, sin internet. En valles y montaña el sol se esconde antes tras las cumbres."],["Atmósfera y mareas","Open-Meteo. Las mareas pueden diferir unos minutos de las tablas del puerto."]]},
  sweet:{t:"Óptica",i:"Cómo rinde cada objetivo y cómo sacarle partido en la toma.",c:[
   ["Objetivos","Elige uno en la fila. Mantén pulsado otro para compararlos. Montura y formato filtran la lista."],
   ["Ficha","Medidas, peso, sellado y dónde rinde mejor."],
   ["Nitidez","En qué focales y diafragmas está más fino, en el centro y en las esquinas, y a qué velocidad dispararlo a pulso."],
-  ["Enfoque","Elige focal, diafragma y distancia con las ruedas. Te dice desde dónde y hasta dónde sale nítido; la H marca la hiperfocal. Si hace falta apilar, cuántas fotos; con gran angular y diafragma abierto, los segundos para estrellas sin trazos. Toca la focal o el diafragma para ver el paso universal."],
+  ["Enfoque","Elige focal, diafragma y distancia con las ruedas. Te dice desde dónde y hasta dónde sale nítido, con la H marcando la hiperfocal, fotos de apilado y segundos para estrellas sin trazos. Toca la focal o el diafragma para ver el paso universal."],
   ["Exposición con ND","La velocidad que te queda al poner filtros, sumando sus pasos."]],d:[["Nitidez","Pruebas publicadas de cada objetivo con la cámara elegida en el menú o con un sensor igual o más exigente. Al cambiar de cámara cambian los datos. Cada ficha dice su fuente."],["Enfoque","Cálculo óptico estándar con el sensor de la cámara elegida en el menú."]]},
  inv:{t:"Mi equipo",i:"Todo tu material, por categorías. Es la base de las mochilas y de Óptica.",c:[
-  ["Cajones","Cada categoría muestra sus piezas en iconos. Tócala para abrirla o cerrarla; el número es cuántas piezas tiene y lo que pesan."],
+  ["Cajones","Cada categoría muestra sus piezas en iconos. Tócala para abrirla o cerrarla. El número indica cuántas piezas tiene y lo que pesan."],
   ["Añadir","Dentro de un cajón abierto, «Añadir en…» ya pone la categoría. Toca cualquier pieza para editarla: peso, medidas, cantidad."],
   ["En el radar","Lo que te gustaría tener, con su precio, para compararlo con lo que ya llevas. Va en su pestaña, aparte de lo que tienes."]],d:[["Precios","Los que apuntas tú en el radar."]]}};
 function helpKey(){ return view.screen==="outing"&&view.quick?"bag":view.screen; }
@@ -3465,6 +3577,10 @@ function closeHelp(fromPop){ const d=document.getElementById("help"); if(d) d.cl
 function openDrawer(){ if(!drawerH){ navPush(); drawerH=true; } let d=document.getElementById("drawer"); if(!d){ d=document.createElement("div"); d.id="drawer"; document.body.appendChild(d);
     d.addEventListener("click",e=>{ const b=e.target.closest("[data-dw]"); if(!b) return; const k=b.dataset.dw;
       if(k==="close") return closeDrawer();
+      if(k==="portada"){ closeDrawer(); return go("portada"); }
+      if(k==="gdcon"){ closeDrawer(); return gdConnect(); }
+      if(k==="gdsync"){ closeDrawer(); return gdSync(true); }
+      if(k==="gdout"){ gdLogout(); d.innerHTML=drawerHtml(); d.classList.add("open"); return; }
       if(k==="hc"){ const on=nightOn(); S.ui.night=on?"off":"on"; view.keepScroll=true; commit(); d.innerHTML=drawerHtml(); d.classList.add("open"); return; }
       if(k==="exp"){ doExport(); return; }
       if(k==="cam"){ S.ui.optCam=b.dataset.id; view.keepScroll=true; commit(); d.innerHTML=drawerHtml(); d.classList.add("open"); return; }
@@ -3493,14 +3609,14 @@ function render(){
   if((view.screen==="outing"||view.screen==="prep")&&!outNow()) view={screen:"trip",trip:view.trip};
   if(view.screen==="trip"&&!tripNow()) view={screen:"home"};
   if(!["outing","prep","cmp"].includes(view.screen)) view.quick=0;
-  const f={home:vHome,wiz:vWiz,trip:vTrip,outing:vOuting,prep:vPrep,inv:vInv,cmp:vCmp,sweet:vOpt,luz:vLuz,hoy:vHoy,lcmp:vLcmp}[view.screen]||vHome;
+  const f={portada:vPortada,home:vHome,wiz:vWiz,trip:vTrip,outing:vOuting,prep:vPrep,inv:vInv,cmp:vCmp,sweet:vOpt,luz:vLuz,hoy:vHoy,lcmp:vLcmp}[view.screen]||vPortada;
   const y=window.scrollY, _st0=document.getElementById("steps"), _sx=_st0?_st0.scrollLeft:null; app.innerHTML=f(); deEmoji(app); app.classList.toggle("tall",view.screen==="trip"); app.classList.toggle("pg",view.screen==="outing"&&!!view.quick); document.documentElement.classList.toggle("luz-ptr",view.screen==="luz"); document.body.classList.toggle("luz-ptr",view.screen==="luz"); if(_sx!=null){ const _st1=document.getElementById("steps"); if(_st1) _st1.scrollLeft=_sx; } if(view.keepScroll){ window.scrollTo(0,y); lastY=window.scrollY; } else { dockHide=false; upAcc=0; downAcc=0; lastY=0; } view.keepScroll=false;
   { const dk=document.querySelector(".dock"); if(dk) dk.classList.toggle("hide",dockHide); }
   applyNight();
   if(view.optFx){ view.optFx=0; document.querySelectorAll('#app .pad > .card').forEach((c,i)=>{ c.style.animation=`optin .28s ease ${i*0.04}s both`; }); }
   if(view.screen==="wiz"&&WSTEPS[wiz.step]==="name"){ const i=document.getElementById("wname"); i&&setTimeout(()=>i.focus(),50); }
 }
-const NAVORD=["outing","home","trip","hoy","luz","sweet","lcmp","inv","wiz","prep","cmp"];
+const NAVORD=["portada","outing","home","trip","hoy","luz","sweet","lcmp","inv","wiz","prep","cmp"];
 function optSnap(){ return view.screen==="outing"?{trip:view.trip,out:view.out,quick:view.quick,step:view.step,from:view.from}:(view.screen==="sweet"||view.screen==="lcmp")?view.optFrom:null; }
 function go(screen,extra){ const ex=extra||{}; const prev=view.screen; if(prev!==screen){ const top=navStack[navStack.length-1]; if(top&&top.screen===screen&&(ex.trip==null||ex.trip===top.trip)){ navStack.pop(); popSkip++; try{ history.back(); }catch(e){ popSkip--; } } else { navStack.push({...view}); if(navStack.length>40) navStack.shift(); navPush(); } } const keep={from:["outing","prep"].includes(screen)?view.from:null,prepFrom:screen==="prep"?view.prepFrom:null,optFrom:["sweet","lcmp"].includes(screen)?view.optFrom:null,luzFrom:screen==="luz"?view.luzFrom:null};
   const doIt=()=>{ view={...view,...keep,screen,...ex}; window.scrollTo(0,0); render(); };
@@ -3602,6 +3718,8 @@ app.addEventListener("click",e=>{
   if(d.wxapply==="tripview"){ const t=tripNow(); const A=tripSugAll(t), sg=A.any?{cold:A.cold.length>0,rain:A.rain.length>0}:null; if(sg){ if(sg.cold) t.cold=true; if(sg.rain) t.rain=true; toast("Marcado según el tiempo"); view.keepScroll=true; return commit(); } return; }
   if(d.we){ wiz.edit=d.we; view.keepScroll=true; return render(); }
   const a=d.act;
+  if(a==="gdcon") return gdConnect();
+  if(a==="portmw"){ go("outing",{quick:1,step:0}); const btn=document.querySelector('[data-act="mwiz"]'); if(btn) btn.click(); return; }
   if(a==="hoy"){ return go("hoy",{trip:d.id}); }
   if(a==="hoyout"){ const t=findTrip(view.trip)||activeTrip(); t.plan=t.plan||{}; delete t.plan.undefined; t.plan[hoyDay(t).date]=d.id; view.hoyPl=null; view.keepScroll=true; return commit(); }
   if(a==="hoyopen"||a==="hoyprep"){ const t=findTrip(view.trip)||activeTrip(); return go(a==="hoyopen"?"outing":"prep",{trip:t.id,out:d.id,quick:0,step:a==="hoyopen"?10:view.step,from:"hoy",prepFrom:a==="hoyprep"?"hoy":null}); }
@@ -3740,6 +3858,7 @@ sheetEl.addEventListener("click",e=>{
   if(d.act==="oday"){ const o=outNow(); if(o){ const ne=document.getElementById("o_name"); if(ne) o.name=ne.value.trim()||o.name; if(d.v==="") delete o.day; else o.day=+d.v; persist(); render(); return renderSheet(); } return; }
   if(d.act&&["rmxpl","oplace","rmplace","clrplaces"].includes(d.act)){ placeActs(d.act,d); return; }
   if(d.lcpick&&s&&s.kind==="lcpick"){ view.lc=[...(view.lc||[]),d.lcpick].slice(0,3); closeSheet(); view.keepScroll=true; return render(); }
+  if(d.act==="savegdcid"&&s&&s.kind==="gdsetup"){ const v=val("gdcid").trim(); if(!v) return toast("Pega un Client ID"); localStorage.setItem("equipoR7gdcid",v); gdClient=null; closeSheet(); return gdConnect(); }
   if(d.npf&&s&&s.kind==="npf"){ luz.npfLens=d.npf; closeSheet(); view.keepScroll=true; return render(); }
   if(d.lzq&&s&&s.kind==="place"){ luz.place=d.lzq; if(d.date) luz.date=d.date; closeSheet(); persist(); view.keepScroll=true; return render(); }
   if(d.pick!=null&&s&&s.kind==="place"){ const p=(s.cand||[])[+d.pick]; if(p) setPlace(s,p); return; }

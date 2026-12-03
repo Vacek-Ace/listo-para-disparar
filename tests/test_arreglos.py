@@ -110,6 +110,9 @@ with sync_playwright() as p:
   ok("rueda con Inicio y Resumen a los lados", pg.evaluate("!!document.querySelector('.dialbar [data-step=\"0\"]') && !!document.querySelector('.dialbar [data-step=\"10\"]') && !!document.querySelector('#steps')"))
   pg.evaluate("window.scrollTo(0,220)"); W(150); pg.evaluate("gotoStep(10)"); W(150)
   ok("Resumen conserva estado oculto y tiene .mini", pg.evaluate("!!document.querySelector('.mini') && document.querySelector('.mini').getBoundingClientRect().bottom <= 80"))
+  # Portada v1.4 sin botón de ayuda derecho y con acceso a Drive
+  pg.evaluate("go('portada')"); W(200)
+  ok("Portada sin ayuda derecha y con Drive", pg.evaluate("view.screen==='portada' && !document.querySelector('.hlp-b') && !!document.querySelector('[data-act=\"gdcon\"]')"))
   ok("sin errores", not errs, errs)
   print("\n".join(R))
   import sys; sys.exit(1 if any(r.startswith('FAIL') for r in R) else 0)

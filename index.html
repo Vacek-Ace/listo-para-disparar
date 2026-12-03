@@ -908,7 +908,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.81";
+const APPV="1.3.82";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2405,7 +2405,7 @@ function dirCard(pl,L,tm){ const tz=pl.tz, a=L.m0, b=L.m0+864e5;
   const W=220, C=W/2, R0=86, P=(az,r)=>[C+r*Math.sin(az*RAD),C-r*Math.cos(az*RAD)];
   const ray=(o,cls,lab)=>{ if(!o) return ""; const [x,y]=P(o.az,R0), [tx,ty]=P(o.az,R0+18); return `<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" class="${cls}"/><circle cx="${x}" cy="${y}" r="4.5" class="${cls} d"/><text x="${tx}" y="${ty+3.5}" text-anchor="middle" class="${cls} t">${lab}</text>`; };
   if(S.ui.compass) setTimeout(compassStart,0); const hd=S.ui.compass&&compassHd!=null?compassHd:0;
-  let g=`<svg viewBox="-24 -24 ${W+48} ${W+48}" class="dirc"><g id="dirrot" style="transform:rotate(${-hd}deg);transform-origin:${C}px ${C}px"><circle cx="${C}" cy="${C}" r="${R0}" class="ring"/>`;
+  let g=`<svg viewBox="-24 -24 ${W+48} ${W+48}" class="dirc"><g id="dirrot" transform="rotate(${(-hd).toFixed(1)} ${C} ${C})"><circle cx="${C}" cy="${C}" r="${R0}" class="ring"/>`;
   for(let k=0;k<360;k+=15){ const [x1,y1]=P(k,R0), [x2,y2]=P(k,R0-(k%90?4:9)); g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="tk"/>`; }
   [["N",0],["E",90],["S",180],["O",270]].forEach(([l,az])=>{ const [x,y]=P(az,R0-20); g+=`<text x="${x}" y="${y+4}" text-anchor="middle" class="card${l==="N"?" n":""}">${l}</text>`; });
   const today=tm!=null, sN=today?sunPos(tm,pl.lat,pl.lon):null, mN=today?moonPos(tm,pl.lat,pl.lon):null;
@@ -2415,9 +2415,32 @@ function dirCard(pl,L,tm){ const tz=pl.tz, a=L.m0, b=L.m0+864e5;
   const nowIt=today?`<div class="dir-now">${[["Sol",sN,"su"],["Luna",mN,"mo"]].map(([n,p,c])=>`<span class="${c}"><i></i>${n}: ${p.alt>0?`${AZN(p.az)} · ${Math.round(p.alt)}° de altura`:"bajo el horizonte"}</span>`).join("")}</div>`:"";
   const list=it(sr,"su","Sale el sol")+it(ss,"su2","Se pone el sol")+it(mr,"mo","Sale la luna")+it(ms,"mo","Se pone la luna");
   return `<div class="card lz-card dir"><div class="lz-h"><b>Dirección</b></div><div class="dir-b"><button class="dir-c${S.ui.compass?" on":""}" data-act="compass" aria-label="${S.ui.compass?"Dejar de orientar":"Orientar con la brújula del móvil"}">${g}<span class="dir-h" id="dirhd">${S.ui.compass?(compassHd!=null?"Apuntas al "+AZN(compassHd)+" · "+Math.round(compassHd)+"°":"Buscando el norte…"):"Toca para orientar"}</span></button><div class="dir-l">${list}</div></div>${nowIt}</div>`; }
-let compassOn=false, compassHd=null;
-function compassStart(){ const h=e=>{ if(!S.ui.compass) return; let hd=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null); if(hd==null) return; if(compassHd!=null){ const df=((hd-compassHd+540)%360)-180; if(Math.abs(df)<1.5) return; hd=(compassHd+df*0.25+360)%360; } compassHd=hd; const g=document.getElementById("dirrot"); if(g) g.style.transform=`rotate(${-hd}deg)`; const t=document.getElementById("dirhd"); if(t) t.textContent="Apuntas al "+AZN(hd)+" · "+Math.round(hd)+"°"; };
-  if(compassOn) return; compassOn=true; window.addEventListener("deviceorientationabsolute",h,true); window.addEventListener("deviceorientation",h,true); }
+let compassOn=false, compassHd=null, compassAbs=false;
+function compassHeading(e){
+  if(e.webkitCompassHeading!=null){ if(e.webkitCompassAccuracy!=null&&e.webkitCompassAccuracy<0) return null; return (e.webkitCompassHeading+360)%360; }
+  if(!e.absolute||e.alpha==null) return null;
+  const scr=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+  let hd;
+  if(e.beta!=null&&e.gamma!=null&&Math.abs(e.beta)>70){
+    const x=e.beta*RAD, y=e.gamma*RAD, z=e.alpha*RAD;
+    const cX=Math.cos(x), cY=Math.cos(y), cZ=Math.cos(z), sX=Math.sin(x), sY=Math.sin(y), sZ=Math.sin(z);
+    const vx=-cZ*sY-sZ*sX*cY, vy=-sZ*sY+cZ*sX*cY;
+    hd=Math.atan2(vx,vy)/RAD; if(hd<0) hd+=360;
+  } else { hd=(360-e.alpha)%360; }
+  return (hd+scr+360)%360;
+}
+function compassStart(){
+  const upd=e=>{ if(!S.ui.compass) return;
+    if(e.type==="deviceorientationabsolute") compassAbs=true;
+    else if(compassAbs&&e.webkitCompassHeading==null) return;
+    let hd=compassHeading(e); if(hd==null||isNaN(hd)) return;
+    if(compassHd!=null){ const df=((hd-compassHd+540)%360)-180; if(Math.abs(df)<1) return; hd=(compassHd+df*0.28+360)%360; }
+    compassHd=hd;
+    const g=document.getElementById("dirrot"); if(g) g.setAttribute("transform",`rotate(${(-hd).toFixed(1)} 110 110)`);
+    const t=document.getElementById("dirhd"); if(t) t.textContent="Apuntas al "+AZN(hd)+" · "+Math.round(hd)+"°"; };
+  if(compassOn) return; compassOn=true;
+  window.addEventListener("deviceorientationabsolute",upd,true);
+  window.addEventListener("deviceorientation",upd,true); }
 /* ===== Mareas (Open-Meteo Marine, nivel del mar con marea) ===== */
 const tid={};
 function tidLoad(){ try{ return JSON.parse(localStorage.getItem("equipoR7tide")||"{}"); }catch(e){ return {}; } }

@@ -639,6 +639,7 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .lzh-g button span{color:#e3a84f;opacity:1}
 .lzh-g span{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;opacity:.68;letter-spacing:.06em}
 .lzh-g b{display:block;font-family:var(--mono);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.pt-bar h1{font-size:clamp(21px,5.6vw,26px)}
 .pt-g{background:var(--card);border:1.5px dashed var(--ink);border-radius:var(--r);padding:12px 13px;display:flex;align-items:center;gap:11px;margin-bottom:12px}
 .pt-gi{width:34px;height:34px;border-radius:9px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;flex:none;font-family:var(--serif);font-weight:800;font-size:18px;color:var(--accent)}
 .pt-gt{flex:1;min-width:0}.pt-gt b{display:block;font-size:13.5px;line-height:1.2}.pt-gt small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
@@ -943,7 +944,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.1";
+const APPV="1.4.2";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2536,7 +2537,7 @@ function ndCard(L){
 /* ================= Vistas ================= */
 const app=document.getElementById("app");
 const MAINTAB=()=>["home","luz","sweet","inv"].includes(view.screen)||(view.screen==="outing"&&view.quick);
-function bar(title,sub,left,right){ if(!left&&(MAINTAB()||view.screen==="portada")) left=`<button class="ib mnu-b" data-act="drawer" aria-label="Menú">${svg("menu",2.2)}</button>`; if(MAINTAB()) right=(right||"")+`<button class="ib hlp-b" data-act="help" aria-label="Cómo funciona esta pantalla">i</button>`; return `<div class="bar">${left||""}<h1>${esc(title)}${sub?`<span class="sub">${esc(sub)}</span>`:""}</h1>${right||""}</div>`; }
+function bar(title,sub,left,right){ if(!left&&(MAINTAB()||view.screen==="portada")) left=`<button class="ib mnu-b" data-act="drawer" aria-label="Menú">${svg("menu",2.2)}</button>`; if(MAINTAB()) right=(right||"")+`<button class="ib hlp-b" data-act="help" aria-label="Cómo funciona esta pantalla">i</button>`; return `<div class="bar${view.screen==="portada"?" pt-bar":""}">${left||""}<h1>${esc(title)}${sub?`<span class="sub">${esc(sub)}</span>`:""}</h1>${right||""}</div>`; }
 const back=to=>`<button class="ib" data-go="${to}" aria-label="Atrás">${svg("back",2.4)}</button>`;
 function tripSub(t){ return `${t.days} día${t.days>1?"s":""} · ${({coche:"coche",avion:"avión",tren:"tren/bus"})[t.transport]}${t.cold?" · frío":""}${t.rain?" · lluvia":""}${t.dust?" · polvo":""}`; }
 

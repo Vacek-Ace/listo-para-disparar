@@ -629,6 +629,7 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .lz-tabs button.on svg{color:#e3a84f}
 @media (prefers-color-scheme:dark){.lz-tabs button.on{background:var(--ink);color:#0c0c0d}.lz-tabs button.on svg{color:var(--accent)}}
 .lz-swt{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;padding:5px 0 12px}
+.lz-tabs.t2,.lz-swt.t2{grid-template-columns:repeat(2,1fr)}
 .lz-swt i{width:2px;height:5px;border-radius:1px;background:var(--line);display:block;transition:height .15s,background .15s}
 .lz-swt i.on{height:7px;background:var(--accent)}
 .lz-hero{background:var(--ink);color:var(--card);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
@@ -1050,7 +1051,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.16";
+const APPV="1.4.17";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1345,7 +1346,8 @@ function cableInfo(m){
   const devs=Object.entries(m).map(([k,q])=>[k,k==="sr_bat"?q-inChg:q]).filter(([k,q])=>q>0&&inv(k)?.cable>0);
   const need=devs.reduce((s,[k,q])=>s+inv(k).cable*q,0);
   const ports=Object.entries(m).reduce((s,[k,q])=>s+((inv(k)?.portsC)||0)*q,0);
-  return {need,ports,cables:ports?Math.min(need,ports):need,devs};
+  const nChg=Object.entries(m).reduce((s,[k,q])=>s+((inv(k)?.portsC||0)>0?q:0),0);
+  return {need,ports,nChg,cables:ports?Math.min(need,ports):need,devs};
 }
 function sealDrops(l){ const n=l>=3?3:l===2?2:l; return [1,2,3].map(i=>`<svg viewBox="0 0 10 13" class="${i<=n?"on":""}"><path d="M5 .6C5 .6 1.1 5.6 1.1 8.7a3.9 3.9 0 0 0 7.8 0C8.9 5.6 5 .6 5 .6z"/></svg>`).join(""); }
 function sealLine(x){ if(x.seal==null) return ""; return `<div class="sw-s sw-seal" data-tip="${esc(SEAL_TXT[x.seal])}|${esc(SEAL_LONG[x.seal])}"><span class="seal s${x.seal}">${sealDrops(x.seal)}</span> ${esc(SEAL_TXT[x.seal])}</div>`; }
@@ -1515,7 +1517,7 @@ function tripHints(t,m){
   const H=[]; const bats=Object.entries(m).filter(([k])=>inv(k)?.bat).reduce((s,[,q])=>s+q,0); const tg=batTarget(t);
   if(bats<tg) H.push(["warn",`${bats} baterías; para ${t.days} días${t.cold?" con frío":""} te recomiendo ${tg}.`]);
   const c=cableInfo(m);
-  if(c.need&&c.need>c.ports&&c.ports) H.push(["",`Cargas ${c.need} cosas por USB-C y el cargador tiene ${c.ports} puertos: toca cargar por turnos.`]);
+  if(c.need&&c.need>c.ports&&c.ports) H.push(["",`Cargas ${c.need} cosas por USB-C y ${c.nChg>1?`entre tus ${c.nChg} cargadores suman`:"el cargador tiene"} ${c.ports} puertos: toca cargar por turnos.`]);
   if(t.days>=2&&!c.ports) H.push(["warn","No llevas cargador de pared."]);
   if(m.gan100&&!m.laptop) H.push(["","Sin portátil, mejor el de 45 W: más pequeño y con más puertos."]);
   if(t.transport==="avion"){ H.push(["","Baterías y power banks, siempre en cabina."]); if(m.navaja) H.push(["warn","La navaja, en la maleta facturada (no en cabina)."]); if(m.ko234) H.push(["","El trípode grande seguramente vaya facturado."]); }
@@ -3154,7 +3156,7 @@ function dockTrip(t,tab){
 
 function vTrip(){
   const t=tripNow(), tab=view.tab||"salidas";
-  let h=bar(t.name,tripSub(t),back("home"),`<button class="ib" data-act="tripset" aria-label="Ajustes del viaje">${svg("cog",2)}</button>`)+`<div class="pad">`;
+  let h=bar(t.name,tripSub(t),back("home"),`<button class="ib" data-act="tripset" aria-label="Ajustes del viaje">${svg("cog",2)}</button>`)+`<div class="pad${view.dir?" slide-"+view.dir:""}">`;
   if(tab==="salidas"){
     if(t.place&&placeOf(t.place)){ const pl=placeOf(t.place), dt=t.start||todayIn(pl.tz), L=dayLight(dt,pl); h+=`<button class="card lz-mini" data-act="lzluz">${svg("sun",1.8)}<div><b>${esc(pl.name)}${t.start?" · "+new Date(dt+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"}):""}</b><div class="meta">Sale ${hhmm(L.rise,pl.tz)} · se pone ${hhmm(L.set,pl.tz)} · dorada desde ${hhmm(L.goldPmS,pl.tz)}</div></div><span class="chev">›</span></button>`; }
     else h+=`<button class="lnk" data-act="tripset" style="margin:4px 0 6px">${svg("sun",1.8)} Añade lugar y fecha para ver la luz y el tiempo</button>`;
@@ -3562,7 +3564,7 @@ let invQ="";
 function vInv(){
   const own=S.inv.filter(x=>!x.radar), rad=S.inv.filter(x=>x.radar), tab=view.invTab==="radar"?"radar":"own";
   const pcs=own.reduce((s,x)=>s+(x.qty||1),0), wt=xs=>xs.reduce((s,x)=>s+(x.w||0)*(x.qty||1),0);
-  let h=bar("Mi equipo",`${pcs} piezas · ${kg(wt(own))}`)+`<div class="pad"><div class="seg iseg"><button class="${tab==="own"?"on":""}" data-act="invtab" data-t="own">Tengo</button><button class="${tab==="radar"?"on":""}" data-act="invtab" data-t="radar">En el radar · ${rad.length}</button></div><input type="search" class="search" id="invq" placeholder="${tab==="own"?"Buscar en tu equipo…":"Buscar en el radar…"}" value="${esc(invQ)}" autocomplete="lpd-off" enterkeyhint="search">`;
+  let h=bar("Mi equipo",`${pcs} piezas · ${kg(wt(own))}`)+`<div class="pad"><div class="lz-tabs t2" style="margin-top:0"><button class="${tab==="own"?"on":""}" data-act="invtab" data-t="own">${svg("nav_gear",1.9)}Tengo</button><button class="${tab==="radar"?"on":""}" data-act="invtab" data-t="radar">${svg("radar",1.9)}En el radar · ${rad.length}</button></div><div class="lz-swt t2"><i class="${tab==="own"?"on":""}"></i><i class="${tab==="radar"?"on":""}"></i></div><div class="${view.dir?"slide-"+view.dir:""}"><input type="search" class="search" id="invq" placeholder="${tab==="own"?"Buscar en tu equipo…":"Buscar en el radar…"}" value="${esc(invQ)}" autocomplete="lpd-off" enterkeyhint="search">`;
   const q=invQ.toLowerCase(), hit=x=>!q||x.name.toLowerCase().includes(q);
   const meta=x=>esc([(x.qty||1)>1?x.qty+" unidades":"",x.w?(x.approx?"≈ ":"")+kg(x.w)+((x.qty||1)>1?" cada una":""):"",x.thread?"rosca "+x.thread:"",x.ring?"de "+x.from+" a "+x.size+" mm":"",x.size&&!x.ring?x.size+" mm":"",x.note||""].filter(Boolean).join(" · "));
   if(tab==="own"){ const op=S.ui.invOpen||(S.ui.invOpen={});
@@ -3578,7 +3580,7 @@ function vInv(){
     h+=rs.length?`<div class="card list">`+rs.map(x=>`<div class="row" data-radar="${esc(x.id)}">${icBox(x,"ric")}<div class="main"><div class="nm">${esc(x.name)}</div><div class="meta">${esc([x.price?eur(x.price):"",x.w?(x.approx?"≈ ":"")+kg(x.w):"",x.rnote||""].filter(Boolean).join(" · "))}</div></div><span class="chev meta">›</span></div>`).join("")+`</div>`:`<p class="note" style="margin-top:0">${q?"Nada con «"+esc(invQ)+"» en el radar.":"Lo que te planteas comprar. Aquí no se mezcla con tu equipo y puedes ver qué ganarías."}</p>`;
     h+=`<button class="dadd dnew" data-act="radarnew">+ Añadir al radar</button>`;
   }
-  return h+`<div class="sync" id="syncline">${esc(syncText())}</div></div><div class="dock"><div class="in">${navTabs("inv")}</div></div>`;
+  return h+`</div><div class="sync" id="syncline">${esc(syncText())}</div></div><div class="dock"><div class="in">${navTabs("inv")}</div></div>`;
 }
 
 function navTabs(active){
@@ -4048,8 +4050,8 @@ let swX=null, swY=null;
     if(go2){ [wx,tid,dly,clim].forEach(o=>Object.keys(o).forEach(k=>delete o[k])); toast("Actualizando datos del tiempo…"); view.keepScroll=true; render(); } };
   document.addEventListener("touchend",end); document.addEventListener("touchcancel",end);
 })();
-document.addEventListener("touchstart",e=>{ if(!["outing","luz"].includes(view.screen)||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1,.whl-s,#drawer,#help")) { swX=null; return; } swX=e.touches[0].clientX; swY=e.touches[0].clientY; },{passive:true});
-document.addEventListener("touchend",e=>{ if(swX==null) return; const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; swX=null; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){ lpFired=false; clearTimeout(lpTimer); if(view.screen==="luz"){ const T=["sol","atm","noche"], ci=T.indexOf(luz.tab||"sol"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ luz.tab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; view.keepScroll=true; render(); view.dir=""; } } else gotoStep(view.step+(dx<0?1:-1)); } },{passive:true});
+document.addEventListener("touchstart",e=>{ if(!["outing","luz","trip","inv"].includes(view.screen)||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1,.whl-s,#drawer,#help,#calbg")) { swX=null; return; } swX=e.touches[0].clientX; swY=e.touches[0].clientY; },{passive:true});
+document.addEventListener("touchend",e=>{ if(swX==null) return; const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; swX=null; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){ lpFired=false; clearTimeout(lpTimer); if(view.screen==="luz"){ const T=["sol","atm","noche"], ci=T.indexOf(luz.tab||"sol"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ luz.tab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; view.keepScroll=true; render(); view.dir=""; } } else if(view.screen==="trip"){ const T=["salidas","base","maleta","vispera"], ci=T.indexOf(view.tab||"salidas"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.tab=T[ni]; view.baseAll=false; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else if(view.screen==="inv"){ const T=["own","radar"], ci=T.indexOf(view.invTab==="radar"?"radar":"own"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.invTab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else gotoStep(view.step+(dx<0?1:-1)); } },{passive:true});
 function cycle(map,id){ const ci=(view.screen==="outing")?camInside(map)[id]:null; const max=Math.max(0,(inv(id).qty||1)-(ci?ci.q:0)); if(!max){ delete map[id]; return; } const q=map[id]||0; if(q>=max) delete map[id]; else map[id]=q+1; }
 
 /* acciones de lugares, comunes a la página y a las hojas */
@@ -4211,7 +4213,7 @@ app.addEventListener("click",e=>{
   if(a==="unpack"){ t.packed={}; return commit(); }
   if(a==="newitem") return openSheet({kind:"item"});
   if(a==="newincat") return openSheet({kind:"item",draft:{cat:d.cat}});
-  if(a==="invtab"){ view.invTab=d.t; return render(); }
+  if(a==="invtab"){ const cur=view.invTab==="radar"?"radar":"own"; if(d.t!==cur){ view.dir=d.t==="radar"?"r":"l"; view.invTab=d.t; render(); view.dir=""; } return; }
   if(a==="invdrw"){ const op=S.ui.invOpen||(S.ui.invOpen={}); op[d.cat]=!op[d.cat]; view.keepScroll=true; persist(); return render(); }
   if(a==="radarnew") return openSheet({kind:"item",draft:{cat:"Objetivos",radar:1}});
   if(d.lcopen){ view.lcOpen=view.lcOpen===d.lcopen?null:d.lcopen; view.keepScroll=true; return render(); }

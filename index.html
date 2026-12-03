@@ -336,12 +336,12 @@ button.mwr{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:fle
 .mwc button{all:unset;cursor:pointer;font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap;padding:4px 2px}
 .mwseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-bottom:4px}.mwseg button{all:unset;cursor:pointer;text-align:center;background:var(--card);border:var(--bd);border-radius:12px;padding:8px 4px}.mwseg b{display:block;font-size:18px}.mwseg small{font-family:var(--mono);font-size:11px;color:var(--muted)}.mwseg button.on{border:2px solid var(--ink);padding:7px 3px}
 .mwfoot{display:flex;gap:10px;margin:20px 0 120px}.mwfoot .big{flex:1}
-.wed{display:grid;gap:6px;margin:6px 0 2px}.wer{display:flex;gap:6px;align-items:center}.wer select{flex:1;min-width:0;font:inherit;font-size:13.5px;padding:7px 8px;border-radius:10px;border:var(--bd);background:var(--card);color:var(--ink)}
+.wed{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:6px 0 2px}.wer{display:flex;gap:6px;align-items:center;min-width:0;max-width:100%}.wer select{flex:1 1 0;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;font:inherit;font-size:13.5px;padding:7px 8px;border-radius:10px;border:var(--bd);background:var(--card);color:var(--ink)}
 .werx{all:unset;cursor:pointer;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;color:var(--muted);font-size:18px}.wadd{margin:2px 0 0!important;text-align:left;color:var(--accent)!important;text-decoration:none!important;font-weight:600!important;font-size:13.5px!important}
 .wnm{display:flex;gap:8px;align-items:center;margin-bottom:4px}.wnm .k{flex:none;width:52px;font-size:12.5px;color:var(--muted)}.wnm input{flex:1;min-width:0;font:inherit;font-size:14.5px!important;font-weight:600;padding:8px 10px!important;height:auto!important;border-radius:10px;border:var(--bd);background:var(--card);color:var(--ink)}
 .osum-l{display:flex;flex-wrap:wrap;gap:4px 16px}.osum-l .dlink{margin:6px 0 0}
 .wcn{display:flex;flex-direction:column;line-height:1.2}.wcn em{margin:2px 0 0!important;font-size:11px!important}
-.odp{margin:-4px 0 6px;padding:10px 14px;border-radius:14px;background:var(--card);border:var(--bd)}
+.odp{margin:-4px 0 6px;padding:10px 14px;border-radius:14px;background:var(--card);border:var(--bd);overflow:hidden}
 .pcard .odp{margin:10px 0 0}
 .odr{display:flex;gap:8px;align-items:flex-start;margin:2px 0}.odr .k{flex:none;width:52px;font-size:12.5px;color:var(--muted);padding-top:7px}.odr .chips{gap:6px}
 .odw{font-size:12.5px;color:var(--muted);margin:8px 0 0}.odw.on{color:var(--accent);font-weight:600}
@@ -1015,21 +1015,21 @@ const TYPES={
  creativa:{ic:"🔍",name:"Macro / creativa",desc:"Detalle, enfoque selectivo y juego"}
 };
 const TPL={
- // Montaña / paisaje: 17-40 f/1.8 + 50-120 f/2.8 (ambos sellados), CPL y ND64, trípode mini y clip Falcam
- montana:{bag:"pgy16",items:{r7:1,s1740:1,s50120:1,mb67:1,f67cpl:1,mb55:1,f55cpl:1,f55nd64:1,est_peq:1,vt20:1,sr_bat:1,ugreen:1,lenspen:1,gamuzas:2,perilla_s:1,correa_air:1,falcam_clip:1,falcam_base:1}},
- // Fauna / aves: 100-400 + 50-120 en mochila impermeable de 22 L, 2 baterías y correa al hombro
- fauna:{bag:"ul22",items:{r7:1,rf100400:1,s50120:1,mb67:1,f67uv:1,sr_bat:2,ugreen:1,lenspen:1,gamuzas:2,perilla_s:1,correa_air:1,falcam_clip:1,falcam_base:1}},
+ // Montaña / paisaje: 17-40 f/1.8 + 50-120 f/2.8 (ambos sellados), CPL y ND64, trípode mini, correa negra y clip Falcam
+ montana:{bag:"pgy16",items:{r7:1,s1740:1,s50120:1,mb67:1,f67cpl:1,mb55:1,f55cpl:1,f55nd64:1,est_peq:1,vt20:1,sr_bat:1,ugreen:1,lenspen:1,gamuzas:2,perilla_s:1,correa_negra:1,falcam_clip:1,falcam_base:1}},
+ // Fauna / aves: 100-400 + 50-120 en mochila impermeable de 22 L, 2 baterías y correa negra
+ fauna:{bag:"ul22",items:{r7:1,rf100400:1,s50120:1,mb67:1,f67uv:1,sr_bat:2,ugreen:1,lenspen:1,gamuzas:2,perilla_s:1,correa_negra:1,falcam_clip:1,falcam_base:1}},
  // Ciudad / calle: 17-40 f/1.8 (cubre día, interiores y anochecer) + 50-120, CPL y Black Mist en bandolera 9 L
- ciudad:{bag:"ul9",items:{r7:1,s1740:1,s50120:1,mb67:1,f67cpl:1,f67bm:1,est_peq:1,sr_bat:1,ugreen:1,lenspen:1,gamuzas:1,muneca:1}},
- // Noche / estrellas: 17-40 f/1.8 (angular luminoso) + 30 f/1.4, trípode grande, linterna y 2 baterías
- noche:{bag:"pgy16",items:{r7:1,s1740:1,s30:1,ko234:1,sr_bat:2,lenspen:1,gamuzas:1,correa_air:1,rf05b:1}},
- // Costa / playa: zooms con CPL, ND64, ND1000 y UV, trípode grande para viento y bolsa zip contra arena
+ ciudad:{bag:"ul9",items:{r7:1,s1740:1,s50120:1,mb67:1,f67cpl:1,f67bm:1,est_peq:1,sr_bat:1,ugreen:1,lenspen:1,gamuzas:1,correa_negra:1}},
+ // Noche / estrellas: 17-40 f/1.8 (angular luminoso) + 30 f/1.4, trípode grande, linterna, 2 baterías y correa negra
+ noche:{bag:"pgy16",items:{r7:1,s1740:1,s30:1,ko234:1,sr_bat:2,lenspen:1,gamuzas:1,correa_negra:1,rf05b:1}},
+ // Costa / playa: zooms ligeros con CPL, ND64, ND1000 y UV contra arena/salitre, trípode grande, correa verde y bolsa zip
  costa:{bag:"pgy16",items:{r7:1,s1850:1,s50120:1,mb55:2,f55cpl:1,f55nd64:1,f55nd1000:1,f55uv:1,est_peq:1,ko234:1,sr_bat:1,lenspen:1,gamuzas:2,perilla_s:1,correa_air:1,zip:1}},
- // Retrato / eventos: 17-40 f/1.8 + 50-120 f/2.8, flash Godox T32, Black Mist y 2 baterías en bandolera 9 L
- social:{bag:"ul9",items:{r7:1,s1740:1,s50120:1,mb67:1,f67bm:1,godox:1,sr_bat:2,lenspen:1,gamuzas:1,correa_air:1}},
- // Paseo ligero: cámara con el 18-50 y una batería de repuesto
+ // Retrato / eventos: 17-40 f/1.8 + 50-120 f/2.8, flash Godox T32, Black Mist, 2 baterías y correa negra en bandolera 9 L
+ social:{bag:"ul9",items:{r7:1,s1740:1,s50120:1,mb67:1,f67bm:1,godox:1,sr_bat:2,lenspen:1,gamuzas:1,correa_negra:1}},
+ // Paseo ligero: cámara con el 18-50, muñequera y una batería de repuesto
  ligera:{bag:"ul6",items:{r7:1,s1850:1,sr_bat:1,lenspen:1,gamuzas:1,muneca:1}},
- // Macro y creativa: los dos manuales, trípode mini y linterna como luz de apoyo
+ // Macro y creativa: los dos manuales, trípode mini, muñequera y linterna como luz de apoyo
  creativa:{bag:"ul6",items:{r7:1,a60:1,tt35:1,vt20:1,sr_bat:1,lenspen:1,gamuzas:1,muneca:1,rf05b:1}}
 };
 
@@ -1040,7 +1040,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.11";
+const APPV="1.4.12";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1093,7 +1093,7 @@ function applyProfile(o,type,p){
   if(type==="montana") setLenses(p.fauna?["s1740","s50120","rf100400"]:["s1740","s50120"]);
   if(type==="fauna")  setLenses(d==="cerca"?["s1850","rf100400"]:d==="lejos"?["rf100400"]:["s50120","rf100400"]);
   if(type==="social") setLenses(d==="cerca"?["s1740","rf50"]:d==="lejos"?["s50120"]:["s1740","s50120"]);
-  if(type==="costa"&&p.aves&&has("rf100400")) it.rf100400=1;
+  if(type==="costa"&&p.aves&&has("rf100400")){ it.rf100400=1; if(has("mb67")) it.mb67=1; if(has("f67uv")) it.f67uv=1; }
   if(type==="costa"){ if(p.larga){ ["f55nd64","f55nd1000"].forEach(k=>{ if(has(k)) it[k]=1; }); if(p.peso==="ligero"){ delete it.ko234; if(has("vt20")) it.vt20=1; } else if(has("ko234")){ delete it.vt20; it.ko234=1; } } else { delete it.f55nd1000; delete it.f55nd64; delete it.ko234; } }
   if(type==="noche"){ if(p.peso==="ligero"){ delete it.ko234; if(has("vt20")) it.vt20=1; } else if(has("ko234")){ delete it.vt20; it.ko234=1; } }
   // luz
@@ -1109,7 +1109,13 @@ function applyProfile(o,type,p){
     if(it.anker&&has("ugreen")){ delete it.anker; it.ugreen=1; }
   }
   if(p.peso==="todo"){ if(type!=="creativa"&&!it.s30&&has("s30")) it.s30=1; }
-  // filtros sin objetivo de su medida: fuera (los anillos los sugiere la app)
+  // sujeción según peso de objetivos: negra si hay objetivo pesado (>=500 g), verde si son ligeros, muñequera en salidas compactas
+  const heavyL=lensIds().some(k=>(inv(k)?.w||0)>=500);
+  delete it.correa_air; delete it.correa_negra; delete it.muneca;
+  if(heavyL&&has("correa_negra")) it.correa_negra=1;
+  else if((type==="ligera"||type==="creativa"||(type==="ciudad"&&p.peso==="ligero"))&&has("muneca")) it.muneca=1;
+  else if(has("correa_air")) it.correa_air=1;
+  else if(has("muneca")) it.muneca=1;
   o.mounted=null;
   o.bag=fitBag(o,p.peso==="ligero"?null:o.bag);
   o.prof=p; return o;
@@ -1228,7 +1234,7 @@ function normalize(){
   if(!S.tipMig1){ S.tipMig1=1; INV0.filter(d=>d.cat==="Objetivos"&&d.tip).forEach(d=>{ S.inv.filter(x=>x.id===d.id).forEach(x=>{ x.tip=d.tip; }); }); }
   if(!S.radarMig3){ S.radarMig3=1; const map={s1018:/10-18/,t1770:/17-70/,rf100500:/100-500/}; Object.keys(map).forEach(id=>{ const d=INV0.find(i=>i.id===id); if(!d) return; let xs=S.inv.filter(x=>x.cat==="Objetivos"&&(x.id===id||(x.radar&&map[id].test((x.short||"")+" "+(x.name||""))))); if(!xs.length&&d.radar){ S.inv.push(JSON.parse(JSON.stringify(d))); xs=[inv(id)]; } xs.forEach(x=>{ delete x.nosharp; ["best","weak","apC","apE","rank","tip","src","seal","thread","ap"].forEach(k=>{ if(d[k]!=null) x[k]=d[k]; }); const c=CLOSE0[id]; if(c){ x.mfd=c[0]; x.mfdT=c[1]; x.mag=c[2]; } const pr=PRICE0[id]; if(pr&&x.radar){ x.price=String(pr[0]); x.rnote=pr[1]; } }); }); }
   if(!S.tplDescMig){ S.tplDescMig=1; const OLD={montana:"18-50, 50-120 y 100-400",ciudad:"Dos zooms y el 30",noche:"30 f/1.4 y 50 f/1.8",costa:"Zooms, ND y UV",ligera:"Solo el 18-50",creativa:"60 macro y 35 tilt"}; (S.templates||[]).forEach(tp=>{ if(OLD[tp.id]&&tp.desc===OLD[tp.id]&&TYPES[tp.id]) tp.desc=TYPES[tp.id].desc; }); }
-  if(!S.tplPackMig){ S.tplPackMig=1; const fresh=seedTemplates(); fresh.forEach(ft=>{ const ex=S.templates.find(x=>x.id===ft.id); if(ex){ ex.ic=ft.ic; ex.name=ft.name; ex.desc=ft.desc; ex.bag=ft.bag; ex.items={...ft.items}; } else S.templates.push(ft); }); }
+  if(!S.tplPackMig2){ S.tplPackMig2=1; const fresh=seedTemplates(); fresh.forEach(ft=>{ const ex=S.templates.find(x=>x.id===ft.id); if(ex){ ex.ic=ft.ic; ex.name=ft.name; ex.desc=ft.desc; ex.bag=ft.bag; ex.items={...ft.items}; } else S.templates.push(ft); }); }
   if(!S.wMig3){ S.wMig3=1; const x=inv("anker"); if(x&&(x.w==null||x.w===400||x.w===350)){ x.w=360; delete x.approx; } }
   if(!S.wMig2){ S.wMig2=1; const x=inv("lector"); if(x&&(x.w==null||x.w===60)){ x.w=133; delete x.approx; } }
   if(!S.wMig1){ S.wMig1=1; const W={"ko234":[1500,1241],"vt20":[450,620],"pgy16":[1100,1160],"s1850":[300,300],"s30":[235,285],"ugreen":[200,249],"sr_bat":[80,83],"sr_chg":[110,65],"correa_air":[90,76],"muneca":[30,25],"falcam_clip":[40,86],"anker":[350,400]}; S.inv.forEach(x=>{ const w=W[x.id]; if(w&&(x.w==null||x.w===w[0])){ x.w=w[1]; if(x.id!=="anker") delete x.approx; } }); }
@@ -2768,7 +2774,7 @@ function vHome(){
   return h+`<div class="dock"><div class="in">${navTabs("home")}</div></div>`;
 }
 
-const WSTEPS=["name","when","transport","types","matices","weather","edit","sum"];
+const WSTEPS=["name","when","transport","types","estilo","matices","weather","edit","sum"];
 const WG={sd_gold:"when",lector:"edit",gan45:"when",sr_bat:"when",kf_bat:"when",tablet:"edit",ssd:"edit",hub:"edit",laptop:"edit",sensor:"transport",perilla_g:"transport",zip:"weather",rain_pgy:"weather"};
 const WHY={gan45:"Para cargar cada noche",gan100:"Carga el portátil y lo demás",sd_gold:"Más días, más fotos",sr_bat:"Repuesto para varios días",kf_bat:"Repuesto para varios días",lector:"Para pasar las fotos",tablet:"Para copiar y ver las fotos",ssd:"Copia de seguridad",hub:"Para conectar tarjetas y SSD",laptop:"Para copiar y editar",sensor:"Se queda en el coche",perilla_g:"Limpieza a fondo, en el coche",zip:"Contra la humedad",rain_pgy:"Funda de lluvia",oneplus:"Siempre contigo"};
 const wgOf=(k,w)=>k==="gan100"?(w.edit==="laptop"?"edit":"when"):(WG[k]||"other");
@@ -2847,10 +2853,10 @@ function mwBuild(A){ A=A||mw.A; const sel=mw.sel, o={id:"mw",items:{},bag:null},
   bats.forEach(x=>{ if(nb<=0) return; const q=Math.min(nb,x.qty||1); it[x.id]=q; nb-=q; });
   const banks=S.inv.filter(x=>x.cat==="Energía"&&/power\s*bank|powerbank/i.test(x.name)&&!x.radar).sort((a,b)=>a.w-b.w);
   const bankOn=sel.bank!=null?sel.bank:A.dur==="dia"; if(bankOn&&banks[0]) it[banks[0].id]=1; o._bank={on:bankOn,x:banks[0]};
-  // sujeción
-  const su=S.inv.filter(x=>x.cat==="Sujeción"&&!x.radar&&!/base/i.test(x.name)), lw=LL.set.reduce((a,k)=>a+inv(k).w,0);
-  const strap=su.filter(x=>/correa/i.test(x.name)).sort((a,b)=>a.w-b.w)[0], wrist=su.find(x=>/muñeq/i.test(x.name));
-  let sj=sel.suj||((A.peso==="ligero"&&lw<700&&!T.includes("fauna")&&wrist)?wrist.id:(lw>600||T.includes("fauna"))&&strap?strap.id:(wrist||strap||su[0]||{}).id);
+  // sujeción: correa negra con objetivos pesados (>=500 g), verde con ligeros, muñequera en salidas ligeras/cortas
+  const su=S.inv.filter(x=>x.cat==="Sujeción"&&!x.radar&&!/base/i.test(x.name)), lw=LL.set.reduce((a,k)=>a+inv(k).w,0), heavyL=LL.set.some(k=>(inv(k)?.w||0)>=500);
+  const straps=su.filter(x=>/correa/i.test(x.name)), strapH=straps.find(x=>/negra/i.test(x.name))||straps.sort((a,b)=>b.w-a.w)[0], strapL=straps.find(x=>/air|verde/i.test(x.name))||straps.sort((a,b)=>a.w-b.w)[0], wrist=su.find(x=>/muñeq/i.test(x.name));
+  let sj=sel.suj||(heavyL&&strapH?strapH.id:((A.peso==="ligero"||A.dur==="rato"||T.includes("calle")||T.includes("macro"))&&lw<650&&!T.includes("fauna")&&wrist)?wrist.id:(strapL||strapH||wrist||su[0]||{}).id);
   if(sj&&inv(sj)){ it[sj]=1; if(/clip/i.test(inv(sj).name)){ const b=S.inv.find(x=>x.cat==="Sujeción"&&/base/i.test(x.name)); if(b) it[b.id]=1; } }
   Object.keys(sel.no||{}).forEach(k=>delete it[k]); Object.entries(sel.keep||{}).forEach(([k,q])=>{ if(inv(k)) it[k]=Math.max(it[k]||0,q); });
   // bolsa
@@ -3004,11 +3010,14 @@ function vWiz(){
   if(st==="transport") h+=`<h2>¿Cómo vas?</h2><div class="opts">${[["coche","🚗","Coche","Sin límite de peso; el kit de sensor se queda en el coche"],["avion","✈️","Avión","Baterías en cabina, lo justo"],["tren","🚆","Tren o bus","Todo a cuestas"]].map(([k,i,n,d])=>`<button class="opt${w.transport===k?" on":""}" data-wt="${k}"><span>${i}</span><div>${n}<small>${d}</small></div></button>`).join("")}</div>`;
   if(st==="transport"){ const ks=wgroup("transport",raw,w); h+=w.transport==="coche"?wimp("En coche, se queda en el alojamiento o en el coche",ks,raw):wimp(w.transport==="avion"?"En avión":"En tren o bus",[],raw,w.transport==="avion"?"El trípode grande no va en ninguna salida, y las baterías van en cabina.":"Nada extra: todo va a cuestas."); }
   if(st==="types") h+=`<h2>¿Qué tipo de salidas vas a hacer?</h2><div class="opts">${Object.entries(TYPES).map(([k,v])=>{ const on=w.types.includes(k), os=on?T.outings.filter(o=>o.type===k&&o._wk):[]; return `<button class="opt${on?" on":""}" data-wty="${k}"><span>${v.ic}</span><div>${esc(v.name)}<small>${esc(v.desc)}</small></div></button>${os.map(outSum).join("")}`; }).join("")}</div><p class="wif" style="margin-top:12px">Así salen las salidas. Puedes editarlas aquí o cuando el viaje esté creado.</p>`;
-  if(st==="matices"){
+  if(st==="estilo"){
     const gp=w.peso||"normal", gt=w.tripod||"auto", gb=!!w.onebag;
     const oneBagName=gb&&T.outings[0]&&T.outings[0].bag?inv(T.outings[0].bag)?.name:"";
     const gg=(lab,k,cur,opts)=>`<div class="pq"><span>${lab}</span><div class="chips">${opts.map(([v,n])=>`<button class="chip sm${cur===v?" on":""}" data-wglob="${k}|${v}">${n}</button>`).join("")}</div></div>`;
-    h+=`<h2>Afina cada salida</h2><div class="card pcard"><div class="ph"><span>🎒</span><b>Para todo el viaje</b></div>${gg("Ritmo del viaje","peso",gp,[["ligero","Ligero"],["normal","Equilibrado"],["todo","Sin límite"]])}${gg("Trípode","tripod",gt,[["auto","Grande si toca"],["mini","Solo el mini"],["none","Sin trípode"]])}${gg("Bolsas","onebag",gb?1:0,[[0,"Según salida"],[1,"Una sola bolsa"]])}${oneBagName?`<p class="wif">Todo el viaje con <b>${esc(oneBagName)}</b>.</p>`:""}</div>`;
+    h+=`<h2>En general, ¿cómo vas?</h2><div class="card pcard">${gg("Ritmo del viaje","peso",gp,[["ligero","Ligero"],["normal","Equilibrado"],["todo","Sin límite"]])}${gg("Trípode","tripod",gt,[["auto","Grande si toca"],["mini","Solo el mini"],["none","Sin trípode"]])}${gg("Bolsas","onebag",gb?1:0,[[0,"Según salida"],[1,"Una sola bolsa"]])}${oneBagName?`<p class="wif">Todo el viaje con <b>${esc(oneBagName)}</b>.</p>`:""}</div><p class="wif" style="margin-top:10px">Se aplica a todas las salidas. En el siguiente paso puedes ajustar cualquiera por separado.</p>`;
+  }
+  if(st==="matices"){
+    h+=`<h2>Afina cada salida</h2>`;
     w.prof=w.prof||{}; w.types.forEach(ty=>{ const os=T.outings.filter(x=>x.type===ty&&x._wk), ed=(w.outs||[]).some(e=>e.type===ty&&e.edit); h+=`<div class="card pcard"><div class="ph"><span>${TYPES[ty].ic}</span><b>${esc(TYPES[ty].name)}</b></div>${profEditor(ty,w.prof[ty],"w:"+ty)}${ed?`<p class="wif">Hay alguna editada a mano: si cambias algo aquí, se rehace.</p>`:""}${os.map(outSum).join("")}</div>`; }); }
   if(st==="weather") h+=`<h2>¿Qué tiempo esperas?</h2>${w.place&&w.start&&!w.nodates?climBlock(w,"wiz"):""}<div class="opts">${[["cold","🥶","Frío","Una batería más, ojo con la condensación"],["rain","🌧️","Lluvia o humedad","Funda, bolsas zip, gamuzas"],["dust","🌫️","Polvo o arena","Desierto, playa, viento: objetivos sellados"]].map(([k,i,n,d])=>`<button class="opt${w[k]?" on":""}" data-ww="${k}"><span>${i}</span><div>${n}<small>${d}</small></div></button>`).join("")}</div>`;
   if(st==="weather"){ const ks=wgroup("weather",raw,w), fd=T.outings.filter(o=>o.items.rain_pgy).map(o=>o.name), wl=[w.rain&&"lluvia",w.cold&&"frío",w.dust&&"polvo"].filter(Boolean); const head=wl.length?`Con ${wl.join(", ")}, al alojamiento`:"Sin lluvia, frío ni polvo"; const foot=!ks.length?(w.dust?"En las salidas: avisos de sellado y cambio de objetivo a cubierto.":"Nada extra."):fd.length?`En las salidas: funda de lluvia en ${esc(fd.join(", "))}.${w.dust?" Además, avisos por polvo.":""}`:w.dust?"Además, avisos por polvo en las salidas.":""; h+=wimp(head,ks,raw,foot); }

@@ -738,6 +738,9 @@ html.nightred .rdb{color:#c4a8d4;background:color-mix(in srgb,#c4a8d4 16%,transp
 .revbar .hi{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 13px/1 var(--mono);display:grid;place-items:center}
 .revbar .t{flex:1;min-width:0;font-size:13px;line-height:1.35;font-weight:500}
 .revbar button{all:unset;cursor:pointer;flex:none;background:var(--accent);color:#fff;padding:7px 12px;border-radius:9px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.mal-c{display:flex;align-items:center;gap:6px;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.mal-c:first-child{margin-top:2px}
+.mal-c svg{width:14px;height:14px;color:var(--c,var(--muted))}
 .dfbtn svg{width:16px;height:16px;flex:none;color:var(--muted)}
 .dfbtn.lz-df{width:auto;flex:none;padding:0 13px;min-width:98px;justify-content:center;gap:6px;white-space:nowrap}
 .dfbtn.qdate{width:auto;padding:7px 11px;font-size:13px;border-radius:10px}
@@ -1051,7 +1054,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.18";
+const APPV="1.4.19";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -3594,6 +3597,21 @@ function navPush(){ if(spareH){ spareH=false; return; } try{ history.pushState({
 function dropH(){ spareH=true; setTimeout(()=>{ if(spareH){ spareH=false; popSkip++; try{ history.back(); }catch(e){ popSkip--; } } },0); }
 function openSheet(s){ if(!sheetH){ navPush(); sheetH=true; } sheetState=s; renderSheet(); }
 function closeSheet(fromPop){ sheetState=null; sheetEl.innerHTML=""; if(sheetH){ sheetH=false; if(!fromPop) dropH(); } }
+function malListHtml(m,q){
+  q=(q||"").trim().toLowerCase();
+  let h="";
+  CATS.forEach(cat=>{
+    if(cat==="Bolsas") return;
+    const xs=S.inv.filter(x=>x.cat===cat&&!x.radar&&!x.bag&&(!q||x.name.toLowerCase().includes(q)||(x.short&&x.short.toLowerCase().includes(q))||cat.toLowerCase().includes(q)))
+      .sort((a,b)=>((m[a.id]||0)>=(a.qty||1)?1:0)-((m[b.id]||0)>=(b.qty||1)?1:0));
+    if(!xs.length) return;
+    h+=`<div class="mal-c" style="--c:${CATCOL[cat]||"#888"}">${svg(iconKey({cat,id:"",name:""}),1.8)}${esc(cat)}</div><div class="chips">${xs.map(x=>{
+      const qm=m[x.id]||0, max=x.qty||1, full=qm>=max;
+      return `<button type="button" class="chip${qm?" on":""}" data-madd="${esc(x.id)}"${full?" style='opacity:.5'":""}>${icBox(x)}${esc(x.short||x.name)}${qm?`<span class="q">${max>1?`×${qm}/${max}`:"en maleta"}</span>`:""}</button>`;
+    }).join("")}</div>`;
+  });
+  return h||`<p class="note" style="margin:6px 0">Nada con «${esc(q)}» en tu equipo.</p>`;
+}
 function renderSheet(){
   const s=sheetState; if(!s){ sheetEl.innerHTML=""; return; }
   let h="";
@@ -3652,18 +3670,12 @@ function renderSheet(){
     h=`<div class="pl-hd"><div class="pl-top"><h3>Lugar</h3><button class="dlink" data-act="close">Cancelar</button></div><input type="search" class="search" id="plq" placeholder="Busca un pueblo, ciudad, parque…" value="${esc(s.q||"")}" autocomplete="lpd-off" enterkeyhint="search"><button class="big sec2 pl-gps" id="plgps" data-pgps${(s.q||"").trim().length>=2?" hidden":""}>${svg("compass",1.8)} Usar mi ubicación</button></div><div class="pl-bd"><div id="plres">${placeResults()}</div></div>`;
   }
   if(s.kind==="maladd"){
-    const t=tripNow(), dest=s.dest&&s.dest.length?s.dest:["base"], q=(s.q||"").trim().toLowerCase();
-    const m=t?suitcase(t):{};
+    const t=tripNow(), dest=s.dest&&s.dest.length?s.dest:["base"], m=t?suitcase(t):{};
     const dChips=[["base","Alojamiento"],...(t?t.outings.map(o=>[o.id,o.name]):[])];
-    const items=S.inv.filter(x=>!x.radar&&!x.bag&&(!q||x.name.toLowerCase().includes(q)||(x.short&&x.short.toLowerCase().includes(q))||x.cat.toLowerCase().includes(q))).sort((a,b)=>((m[a.id]||0)>=(a.qty||1)?1:0)-((m[b.id]||0)>=(b.qty||1)?1:0));
-    const listHtml=items.length?items.map(x=>{
-      const qm=m[x.id]||0, max=x.qty||1, full=qm>=max;
-      return `<button type="button" class="chip${qm?" on":""}" data-madd="${esc(x.id)}"${full?" style='opacity:.5'":""}>${icBox(x)}${esc(x.short||x.name)}${qm?`<span class="q">${max>1?`×${qm}/${max}`:"en maleta"}</span>`:""}</button>`;
-    }).join(""):`<p class="note" style="margin:6px 0">Nada con «${esc(s.q)}» en tu equipo.</p>`;
     h=`<h3>Añadir a la maleta</h3>
     <div class="pq" style="margin-top:4px"><span>¿Dónde lo meto?</span><div class="chips">${dChips.map(([id,nm])=>`<button type="button" class="chip sm${dest.includes(id)?" on":""}" data-mdest="${esc(id)}">${esc(nm)}</button>`).join("")}</div></div>
     <input type="search" class="search" id="malq" placeholder="Buscar en tu equipo…" value="${esc(s.q||"")}" autocomplete="one-time-code" enterkeyhint="search" style="margin:10px 0 8px">
-    <div id="malres" class="chips" style="max-height:42vh;overflow-y:auto;padding-bottom:6px">${listHtml}</div>
+    <div id="malres" style="max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:8px">${malListHtml(m,s.q)}</div>
     <button class="big" data-act="close" style="margin-top:12px">Listo</button>`;
   }
   if(s.kind==="tripcfl"){
@@ -4045,7 +4057,7 @@ function gotoStep(n){ n=Math.max(0,Math.min(PAGES.length-1,n)); if(n===view.step
 let swX=null, swY=null;
 /* Deslizar hacia abajo para cerrar hojas */
 (()=>{ let y0=null, dy=0, sh=null, ok=false;
-  sheetEl.addEventListener("touchstart",e=>{ sh=e.target.closest(".sheet"); if(!sh) return; const onGrab=e.touches[0].clientY-sh.getBoundingClientRect().top<44; ok=onGrab||sh.scrollTop<=0; if(e.target.closest("input,select,textarea")&&!onGrab) ok=false; y0=e.touches[0].clientY; dy=0; sh.style.transition="none"; },{passive:true});
+  sheetEl.addEventListener("touchstart",e=>{ sh=e.target.closest(".sheet"); if(!sh) return; const onGrab=e.touches[0].clientY-sh.getBoundingClientRect().top<44; const sc=e.target.closest("#malres,.pl-bd"); ok=onGrab||(sh.scrollTop<=0&&(!sc||sc.scrollTop<=0)); if(sc&&!onGrab) ok=false; if(e.target.closest("input,select,textarea")&&!onGrab) ok=false; y0=e.touches[0].clientY; dy=0; sh.style.transition="none"; },{passive:true});
   sheetEl.addEventListener("touchmove",e=>{ if(!sh||y0==null||!ok) return; dy=e.touches[0].clientY-y0; if(dy<0){ dy=0; sh.style.transform=""; return; } if(sh.scrollTop>0&&dy<8){ ok=false; return; } sh.style.transform=`translateY(${dy}px)`; const bg=sh.parentElement; if(bg) bg.style.background=`rgba(0,0,0,${Math.max(0,.4-dy/600)})`; if(dy>6&&e.cancelable) e.preventDefault(); },{passive:false});
   const end=()=>{ if(!sh) return; const s0=sh; s0.style.transition="transform .2s ease"; if(ok&&dy>90){ s0.style.transform="translateY(100%)"; setTimeout(()=>{ const bg=s0.parentElement; if(bg) bg.click(); if(sheetState) closeSheet(); },180); } else { s0.style.transform=""; const bg=s0.parentElement; if(bg) bg.style.background=""; } sh=null; y0=null; dy=0; };
   sheetEl.addEventListener("touchend",end); sheetEl.addEventListener("touchcancel",end);
@@ -4262,7 +4274,7 @@ app.addEventListener("keydown",e=>{ if(e.target.id==="evein"&&e.key==="Enter"){ 
 
 sheetEl.addEventListener("change",e=>{ const id=e.target.id; if(e.target.dataset&&e.target.dataset.wsel){ const o0=outNow(), ne=document.getElementById("o_name"); if(o0&&ne) o0.name=ne.value.trim()||o0.name; return whenSel(e.target); } if((id==="t_start"||id==="t_end")&&sheetState&&sheetState.kind==="trip"){ const t=tripNow(), v=e.target.value; t.name=val("t_name").trim()||t.name; if(id==="t_start") t.start=v||undefined; else if(v){ if(!t.start) t.start=dAdd(v,-(t.days-1)); const n=dDiff(t.start,v); if(n<0) toast("La vuelta va después de la ida"); else t.days=Math.min(60,n+1); } persist(); renderSheet(); render(); } });
 sheetEl.addEventListener("input",e=>{ if(e.target.id==="plq"&&sheetState){ sheetState.q=e.target.value; plSearch(); }
-  if(e.target.id==="malq"&&sheetState&&sheetState.kind==="maladd"){ sheetState.q=e.target.value; const t=tripNow(), m=t?suitcase(t):{}, q=sheetState.q.trim().toLowerCase(), box=document.getElementById("malres"); if(box){ const items=S.inv.filter(x=>!x.radar&&!x.bag&&(!q||x.name.toLowerCase().includes(q)||(x.short&&x.short.toLowerCase().includes(q))||x.cat.toLowerCase().includes(q))); box.innerHTML=items.length?items.map(x=>{ const qm=m[x.id]||0, max=x.qty||1, full=qm>=max; return `<button type="button" class="chip${qm?" on":""}" data-madd="${esc(x.id)}"${full?" style='opacity:.5'":""}>${icBox(x)}${esc(x.short||x.name)}${qm?`<span class="q">${max>1?`×${qm}/${max}`:"en maleta"}</span>`:""}</button>`; }).join(""):`<p class="note" style="margin:6px 0">Nada con «${esc(sheetState.q)}» en tu equipo.</p>`; } } });
+  if(e.target.id==="malq"&&sheetState&&sheetState.kind==="maladd"){ sheetState.q=e.target.value; const t=tripNow(), m=t?suitcase(t):{}, box=document.getElementById("malres"); if(box) box.innerHTML=malListHtml(m,sheetState.q); } });
 sheetEl.addEventListener("click",e=>{
   if(e.target.hasAttribute("data-bg")) return closeSheet();
   const b=e.target.closest("button"); if(!b) return; const d=b.dataset, s=sheetState, t=tripNow();
@@ -4276,7 +4288,7 @@ sheetEl.addEventListener("click",e=>{
       if(did==="base"){ t.base=t.base||{}; const q=t.base[x.id]||0; if(q<max){ t.base[x.id]=q+1; names.push("Alojamiento"); } }
       else { const o=t.outings.find(z=>z.id===did); if(o){ const q=o.items[x.id]||0; if(q<max){ o.items[x.id]=q+1; names.push(o.name); } } }
     });
-    if(names.length){ persist(); view.keepScroll=true; render(); renderSheet(); toast(`${x.short||x.name} -> ${names.join(", ")}`); }
+    if(names.length){ const mr=document.getElementById("malres"), ms=mr?mr.scrollTop:0; persist(); view.keepScroll=true; render(); renderSheet(); const mr2=document.getElementById("malres"); if(mr2) mr2.scrollTop=ms; toast(`${x.short||x.name} -> ${names.join(", ")}`); }
     else toast("Ya llevas todas las unidades en la maleta");
     return;
   }

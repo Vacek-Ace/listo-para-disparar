@@ -723,6 +723,8 @@ html.nightred .npf-c.on,html.nightred .dl.on{border-color:var(--ink)!important;b
 html.nightred .tile.on::after,html.nightred .tcard.on::after,html.nightred .dl.on::after{--b:#78be7c}
 html.nightred .tile .mnt{background:#ebe6dc;color:#12110f}
 html.nightred .rdb{color:#c4a8d4;background:color-mix(in srgb,#c4a8d4 16%,transparent)}
+html.nightred .toast button{color:var(--accent)}
+html.light{color-scheme:light;background-color:#f4efe4;--bg:#f4efe4;--card:#fffdf7;--ink:#2b2a26;--muted:#867e6c;--line:#d9cfba;--accent:#c2562f;--accent2:#a8431f;--accent-ink:#fff;--soft:#f7e6da;--chip:#ece5d5;--warn:#b4471f;--warn-soft:#f8e2d4;--ok:#4d7a3a;--ok-soft:#e5eedb;--danger:#c0362c;--bd:1.5px solid var(--ink);--hs:3px 3px 0 var(--ink);--dot:#e2d9c5;--dock:#2b2a26;--dock-ink:#f4efe4;--dock-mut:#a59d8a;--sw-opt:#3f7a4f;--sw-near:#a9c49a;--sw-light-bg:#e4ecdc;--sw-weak:#d08a2c;--sw-dif:#c2562f;--sw-dif-bg:#f3dccf;--lz-night:#2b2a26;--lz-blue:#3f6a8a;--lz-gold:#d08a2c;--lz-day:#ece5d5;--lz-moonlit:#f4efe4}
 /* ===== Calendario propio (Cuaderno de campo / Visor) ===== */
 .dfbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:12px 14px;border-radius:var(--r);border:var(--bd);background:var(--card);color:var(--ink);font:500 14.5px/1.2 Inter,system-ui,sans-serif;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
 .dfbtn .df-m{display:flex;align-items:center;gap:8px;min-width:0}
@@ -792,7 +794,7 @@ html.nightred #calbg{background:rgba(0,0,0,.64)}
 .cal-ms{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .cal-ms button{all:unset;cursor:pointer;box-sizing:border-box;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13px/1 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
 .cal-ms button.on{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:600}
-#nightpill{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;border:var(--bd);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:600 12px var(--sans,Inter,sans-serif)}#nightpill svg{width:14px;height:14px}body.haspill #app{padding-top:40px}body.haspill .bar{top:40px}body.haspill #app::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 44px);background:var(--bg);z-index:9}#drawer,#help{position:fixed;inset:0;z-index:80;pointer-events:none}#help .dw-bg{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .22s}#help .dw-p{position:absolute;top:0;bottom:0;right:0;width:min(86vw,340px);background:var(--bg);border-left:var(--bd);transform:translateX(102%);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;overflow-y:auto}#help.open{pointer-events:auto}#help.open .dw-bg{opacity:1}#help.open .dw-p{transform:none}.hp-k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}.hp-i{font-size:13.5px;line-height:1.45;margin:0 0 4px;color:var(--muted)}.hp-c{border:var(--bd);border-radius:12px;background:var(--card);padding:10px 12px}.hp-c b{font-size:14px}.hp-c p{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted)}.hp-d{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}.hp-d b{color:var(--ink)}.bar>.ib:first-child,.ib.mnu-b{border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--card) 85%,transparent)!important}.ib.hlp-b{font-family:var(--serif,Georgia),serif;font-size:18px;font-weight:600;color:var(--muted);border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--card) 45%,transparent)!important}#drawer .dw-bg{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .22s}#drawer .dw-p{position:absolute;top:0;bottom:0;left:0;width:min(82vw,320px);background:var(--bg);border-right:var(--bd);transform:translateX(-102%);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;overflow-y:auto}#drawer.open{pointer-events:auto}#drawer.open .dw-bg{opacity:1}#drawer.open .dw-p{transform:none}.dw-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.dw-h b{font-family:var(--serif);font-size:24px;line-height:1.1}.dw-l{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 2px 2px}.dw-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;background:var(--card);border:var(--bd);border-radius:var(--r);font:inherit;color:inherit;cursor:pointer}.dw-row>svg{width:20px;height:20px;flex:none}.dw-row span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dw-row small{font-size:12.5px;color:var(--muted)}.dw-row.on .hcsw{background:var(--accent)}.dw-row.on .hcsw::after{transform:translateX(18px)}.dw-ln{font-size:13.5px;margin:4px 2px}.dw-n{font-size:11.5px;color:var(--muted);margin:2px 4px 6px;line-height:1.35}.dw-ck{margin-left:auto;width:18px;height:18px;display:flex;color:var(--accent)}.dw-ck svg{width:18px;height:18px}.dw-row span.chev{flex:none;display:block;margin-left:auto;color:var(--muted)}
+#drawer,#help{position:fixed;inset:0;z-index:80;pointer-events:none}#help .dw-bg{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .22s}#help .dw-p{position:absolute;top:0;bottom:0;right:0;width:min(86vw,340px);background:var(--bg);border-left:var(--bd);transform:translateX(102%);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;overflow-y:auto}#help.open{pointer-events:auto}#help.open .dw-bg{opacity:1}#help.open .dw-p{transform:none}.hp-k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}.hp-i{font-size:13.5px;line-height:1.45;margin:0 0 4px;color:var(--muted)}.hp-c{border:var(--bd);border-radius:12px;background:var(--card);padding:10px 12px}.hp-c b{font-size:14px}.hp-c p{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted)}.hp-d{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}.hp-d b{color:var(--ink)}.bar>.ib:first-child,.ib.mnu-b{border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--card) 85%,transparent)!important}.ib.hlp-b{font-family:var(--serif,Georgia),serif;font-size:18px;font-weight:600;color:var(--muted);border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--card) 45%,transparent)!important}#drawer .dw-bg{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .22s}#drawer .dw-p{position:absolute;top:0;bottom:0;left:0;width:min(82vw,320px);background:var(--bg);border-right:var(--bd);transform:translateX(-102%);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;overflow-y:auto}#drawer.open{pointer-events:auto}#drawer.open .dw-bg{opacity:1}#drawer.open .dw-p{transform:none}.dw-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.dw-h b{font-family:var(--serif);font-size:24px;line-height:1.1}.dw-l{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 2px 2px}.dw-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;background:var(--card);border:var(--bd);border-radius:var(--r);font:inherit;color:inherit;cursor:pointer}.dw-row>svg{width:20px;height:20px;flex:none}.dw-row span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dw-row small{font-size:12.5px;color:var(--muted)}.dw-row.on .hcsw{background:var(--accent)}.dw-row.on .hcsw::after{transform:translateX(18px)}.dw-ln{font-size:13.5px;margin:4px 2px}.dw-n{font-size:11.5px;color:var(--muted);margin:2px 4px 6px;line-height:1.35}.dw-ck{margin-left:auto;width:18px;height:18px;display:flex;color:var(--accent)}.dw-ck svg{width:18px;height:18px}.dw-row span.chev{flex:none;display:block;margin-left:auto;color:var(--muted)}
 .lsh{margin:4px 2px 12px}.lsh .sw-h2 b{white-space:normal}
 .about p{font-size:14px;line-height:1.45;margin:0 0 10px}
 .dw-f{margin-top:auto;padding-top:20px;font-size:12px;color:var(--muted);line-height:1.5}.hcrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:14px 0 4px;padding:14px 16px;font:inherit;color:inherit;cursor:pointer}.hcrow>svg{width:22px;height:22px;flex:none}.hcrow span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.hcrow small{font-size:12.5px;color:var(--muted)}.hcsw{flex:none;width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}.hcsw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}.hcrow.on .hcsw{background:var(--accent)}.hcrow.on .hcsw::after{transform:translateX(18px)}
@@ -801,7 +803,7 @@ html.nightred #calbg{background:rgba(0,0,0,.64)}
 .tc-sub{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13.5px;color:var(--muted);margin-top:6px}.tc-sub span{display:flex;align-items:center;gap:5px}.tc-sub svg{width:14px;height:14px}.ttag{font-style:normal;font-size:11.5px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--ink)}
 .tc-foot{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:var(--muted)}.tc-foot .prog{margin:0}.tc-foot .mono{font-family:var(--mono);font-size:11.5px}
 @keyframes optin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.dock{view-transition-name:dock}#nightpill{view-transition-name:npill}
+.dock{view-transition-name:dock}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:ease}
 html[data-vt=fwd]::view-transition-old(root){animation-name:vt-out-l}html[data-vt=fwd]::view-transition-new(root){animation-name:vt-in-r}
 html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-vt=back]::view-transition-new(root){animation-name:vt-in-l}
@@ -1054,7 +1056,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.22";
+const APPV="1.4.23";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1065,7 +1067,7 @@ function CROP(){ const c=CAM(); return c&&c.crop?c.crop:(c?1:1.6); }
 function LFAC(x){ const f=CROP(); return f===1&&x&&x.fmt==="APS-C"?1.6:f; }
 const FMTS=[["APS-C","APS-C"],["FF","Full frame"]];
 const mountList=()=>[...new Set(["RF",...S.inv.map(x=>x.mount).filter(Boolean)])];
-const mountField=x=>`<label class="field">Montura<select id="f_mount" onchange="document.getElementById('f_mount2').hidden=this.value!=='__otra'">${mountList().map(m=>`<option${(x.mount||"RF")===m?" selected":""}>${esc(m)}</option>`).join("")}<option value="__otra">Otra…</option></select><input id="f_mount2" type="text" placeholder="Escribe la montura" hidden style="margin-top:6px"></label>`;
+const mountField=x=>`<label class="field">Montura<select id="f_mount" onchange="document.getElementById('f_mount2').hidden=this.value!=='__otra'">${mountList().map(m=>`<option${(x.mount||"RF")===m?" selected":""}>${esc(m)}</option>`).join("")}<option value="__otra">Otra…</option></select><input id="f_mount2" type="search" placeholder="Escribe la montura" autocomplete="one-time-code" hidden style="margin-top:6px"></label>`;
 const fmtTxt=x=>x&&(x.mount||x.fmt)?[x.mount,(FMTS.find(f=>f[0]===x.fmt)||[])[1]].filter(Boolean).join(" · "):"";
 const SEAL_SHORT=["Sin sellado","Junta en montura","Polvo y gotas","Sellado y repelente"];
 const SEAL_TXT=["Sin sellado","Junta en la montura","Resistente a polvo y gotas","Sellado y recubrimiento repelente"];
@@ -1280,34 +1282,13 @@ function normalize(){
 }
 
 /* ================= Guardado ================= */
-let booted=false; let docRef=null, saving=false, dirty=false, timer=null, syncMode="local";
 function persist(){
   if(S&&S.quick){ const sg=JSON.stringify([S.quick.items,S.quick.bag,S.quick.loaded]); if(sg!==S.quick._sg){ S.quick._sg=sg; S.quick.mt=Date.now(); } }
   if(S) S.updatedAt=Date.now();
   try{ localStorage.setItem("equipoR7v2",JSON.stringify(S)); }catch(e){}
   gdQueue();
-  if(!docRef) return; dirty=true; clearTimeout(timer); timer=setTimeout(flush,700);
 }
-async function flush(){
-  if(!docRef||saving||!dirty) return; saving=true; dirty=false;
-  try{ await docRef.set({json:JSON.stringify(S),updated:new Date().toISOString()}); syncMode="cloud"; }
-  catch(e){ syncMode="local"; if(e&&e.code==="unavailable"){ dirty=true; setTimeout(flush,1500+Math.random()*1000); } }
-  saving=false; if(dirty) flush();
-  const s=document.getElementById("syncline"); if(s) s.textContent=syncText();
-}
-function syncText(){ return syncMode==="slow"?"Conectando con tu cuenta…":""; }
-async function initCloud(){
-  try{
-    if(!window.claude||!claude.use) return;
-    const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
-    if(!d||!u) return; const id=await u.id(); if(!id) return;
-    const ref=d.doc("data/users/"+id+"/state2");
-    const to=setTimeout(()=>{syncMode="slow";render();},10000);
-    const snap=await ref.get(); clearTimeout(to); docRef=ref;
-    if(snap.exists){ const x=snap.data(); if(x&&typeof x.json==="string"){ try{ const keepLast=S.lastQuick; S=JSON.parse(x.json); normalize(); if(view.screen==="outing"&&view.quick&&!Object.keys(S.quick.items||{}).length&&!S.quick.bag){} else if(view.quick&&!booted){ freshStart(); } if(!S.lastQuick&&keepLast) S.lastQuick=keepLast; booted=true; }catch(e){} } syncMode="cloud"; render(); }
-    else { syncMode="cloud"; dirty=true; flush(); render(); }
-  }catch(e){}
-}
+function syncText(){ return ""; }
 
 /* ================= Utilidades ================= */
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -3078,7 +3059,7 @@ function whenSel(el){ const [sc,i,f]=el.dataset.wsel.split("|"), W=whenGet(sc), 
 function whenAdd(sc){ const W=whenGet(sc), t=sc==="out"?tripNow():wizT, nd=(t&&t.days)||1, last=W[W.length-1]||{}; const d=nd>1&&last.d!=null&&last.d+1<nd?last.d+1:null; W.push({d,p:last.p||null}); return whenDone(sc); }
 function whenRm(sc,i){ const W=whenGet(sc); W.splice(+i,1); if(!W.length) W.push({d:null,p:null}); return whenDone(sc); }
 function wDayPlace(o){ const T=wizT, en=(wiz&&wiz.outs||[]).find(e=>e.k===o._wk); if(!T||!en) return "";
-  let h=`<div class="odp"><label class="wnm"><span class="k">Nombre</span><input type="text" data-wnm="${esc(en.k)}" value="${esc(en.name||o.name)}" autocomplete="off"></label>`;
+  let h=`<div class="odp"><label class="wnm"><span class="k">Nombre</span><input type="search" data-wnm="${esc(en.k)}" value="${esc(en.name||o.name)}" autocomplete="one-time-code"></label>`;
   h+=whenEditor(T,en.when&&en.when.length?en.when:[{d:null,p:null}],"w:"+en.k);
   const E=whenOf(T,o).filter(e=>e.d!=null);
   if(E.length){ const w=outWx(T,o); let tx="";
@@ -3190,7 +3171,7 @@ function vTrip(){
       if(!ks.length) h+=`<p class="note">Aún no dejas nada en el alojamiento.</p>`;
       BC.forEach(cat=>{ const xs=ks.map(inv).filter(x=>x.cat===cat); if(!xs.length) return;
         h+=`<div class="sec"><span class="sd"><span class="dotc" style="--c:${CATCOL[cat]||"#888"}">${svg(iconKey({cat,id:"",name:""}),1.8)}</span>${esc(cat)}</span><span class="n">${xs.length}</span></div><div class="chips sel">`+xs.map(x=>{ const q=t.base[x.id]; return `<button class="chip on" data-tog="${esc(x.id)}">${icBox(x)}${esc(x.name)}${U[x.id]?`<em>repuesto</em>`:""}${(x.qty||1)>1?`<span class="q">×${q}</span>`:""}</button>`; }).join("")+`</div>`; });
-      h+=`<button class="dadd dnew" data-act="baseall" data-v="1">+ Añadir algo que se quede en el alojamiento</button>`; }
+      h+=`<button class="dadd dnew" data-act="maladd">+ Añadir algo que se quede en el alojamiento</button>`; }
   }
   if(tab==="maleta"){
     const m=suitcase(t); const keys=Object.keys(m); const done=keys.filter(k=>t.packed[k]).length; const c=cableInfo(m);
@@ -3210,7 +3191,7 @@ function vTrip(){
     const done=t.eve.filter(x=>x.done).length;
     h+=`<div class="stats3" style="grid-template-columns:1fr 1fr;margin-top:4px"><div><b>${done}/${t.eve.length}</b><small>hecho</small></div><div><b>${t.days} día${t.days>1?"s":""}</b><small>${esc(({coche:"en coche",avion:"en avión",tren:"en tren/bus"})[t.transport])}</small></div></div><div class="prog"><i style="width:${t.eve.length?done/t.eve.length*100:0}%"></i></div>`;
     h+=`<div class="sec"><span class="sd">La noche antes</span><button class="lnk" data-act="everegen">Rehacer lista</button></div><div class="card list">`+(t.eve.length?t.eve.map(x=>`<div class="row${x.done?" done":""}" data-eve="${esc(x.id)}"><span class="chk${x.done?" on":""}">✓</span><div class="main"><div class="nm">${esc(x.text)}</div></div><button class="del" data-evedel="${esc(x.id)}" aria-label="Quitar">×</button></div>`).join(""):`<div class="meta" style="padding:12px 0">Sin tareas.</div>`)+`</div>`;
-    h+=`<div class="eve-add"><input id="evein" placeholder="Añadir tarea…" autocomplete="off"><button data-act="eveadd">Añadir</button></div>`;
+    h+=`<div class="eve-add"><input type="search" id="evein" placeholder="Añadir tarea…" autocomplete="one-time-code"><button data-act="eveadd">Añadir</button></div>`;
   }
   return h+`</div>`+dockTrip(t,tab);
 }
@@ -3690,7 +3671,7 @@ function renderSheet(){
     <div class="sec">Transporte</div><div class="chips">${[["coche","Coche"],["avion","Avión"],["tren","Tren/bus"]].map(([k,n])=>`<button class="chip${t.transport===k?" on":""}" data-tt="${k}">${n}</button>`).join("")}</div>
     <div class="sec">Lugares</div>${plList(t.place,t.xplaces,"trmpl",t.place&&placeOf(t.place)?"tripx":"trip")}<p class="wxs-n" style="margin-top:4px">El primero es el principal: manda en la luz y el tiempo. Los demás se pueden asignar a cada salida.</p>
     <div class="sec">Tiempo</div><div class="chips"><button class="chip${t.cold?" on":""}" data-tw="cold">Frío</button><button class="chip${t.rain?" on":""}" data-tw="rain">Lluvia</button><button class="chip${t.dust?" on":""}" data-tw="dust">Polvo o arena</button></div>${climBlock(t,"trip")}
-    <div style="margin-top:18px"><button class="big sec2" data-act="rebase">Rehacer lo del alojamiento</button></div>
+    <div style="margin-top:18px;display:grid;gap:10px"><button class="big sec2" data-act="revcfl">Revisar incongruencias</button><button class="big sec2" data-act="rebase">Rehacer lo del alojamiento</button></div>
     <button class="big sec2 danger" style="margin-top:10px" data-act="deltrip">Borrar viaje</button>
     <button class="big" style="margin-top:10px" data-act="close">Listo</button>`;
   }
@@ -3823,11 +3804,11 @@ const HELP={
   ["Objetivos","La gráfica muestra qué focales cubres, con el paso universal debajo. La i de cada objetivo abre su ficha."],
   ["¿Lo llevo todo?","Al pie de la tarjeta del peso: cuántas cosas llevas marcadas. Tócalo para abrir la lista y revisar antes de salir."],
   ["Tres puntos","En la tarjeta del peso: añadir esta mochila a un viaje, guardarla en mis mochilas, compararla con otra o vaciarla."]],d:[["Pesos y medidas","Los de cada pieza en Equipo, que puedes corregir."]]},
- home:{t:"Viajes",i:"Planifica cada viaje por días y salidas, y prepara una mochila para cada salida.",c:[
-  ["Nuevo viaje","El asistente te guía paso a paso: nombre, lugares (el primero es el principal), fechas, salidas y alojamiento. Desde el resumen final puedes saltar a cualquier paso y volver al resumen."],
-  ["Días y salidas","Cada día puede tener varias salidas, cada una con su lugar y su mochila."],
-  ["Previsión","Tiempo de cada lugar del viaje, día a día (incluyendo rachas de viento), y mareas si hay costa."],
-  ["Hoy","Durante el viaje, el modo Hoy junta la luz, el tiempo, la mochila del día y accesos directos a Hiperfocal y Filtros ND."]],d:[["Tiempo y mareas","Open-Meteo. Más allá de 16 días, la media de esas fechas en los tres últimos años."]]},
+ home:{t:"Viajes",i:"Planifica cada viaje por días y salidas, y prepara una mochila para cada salida. Dentro de un viaje puedes deslizar entre Salidas, Alojamiento, Maleta y Víspera.",c:[
+  ["Nuevo viaje","El asistente te guía paso a paso: nombre, lugares, fechas en un solo calendario, salidas, ajustes generales (ritmo, trípode y bolsa), afinado por salida y alojamiento."],
+  ["Incongruencias y duplicados","Si entre salidas llevas dos trípodes, dos correas, varias bolsas o más filtros de los que caben en el estuche, la app te avisa para unificarlo en un toque."],
+  ["Maleta y añadir sobre la marcha","En Maleta ves todo junto, agrupado por categorías. Si te falta algo mientras haces la maleta, usa «+ Añadir algo a la maleta» para asignarlo a Alojamiento o a cualquier salida."],
+  ["Previsión y Hoy","Tiempo de cada lugar día a día (con rachas de viento y mareas en costa). Durante el viaje, el modo Hoy junta luz, tiempo, mochila del día y accesos a Hiperfocal y Filtros ND."]],d:[["Tiempo y mareas","Open-Meteo. Más allá de 16 días, la media de esas fechas en los tres últimos años."]]},
  luz:{t:"Escena",i:"Lo que pasa en un lugar el día y la hora que elijas. Desliza o usa el selector para cambiar entre Sol, Atmósfera y Noche.",c:[
   ["Hora","Gira la rueda para ver otro momento. La franja de colores marca la luz del día y «Ahora» vuelve al momento actual."],
   ["Sol","Estado de la luz, salida, puesta, altura, acimut, fases del día y brújula en vivo (toca la brújula para orientar con el móvil)."],
@@ -3839,7 +3820,7 @@ const HELP={
   ["Nitidez","En qué focales y diafragmas está más fino, en el centro y en las esquinas, y a qué velocidad dispararlo a pulso."],
   ["Enfoque","Elige focal, diafragma y distancia con las ruedas. Te dice desde dónde y hasta dónde sale nítido, con la H marcando la hiperfocal, fotos de apilado y segundos para estrellas sin trazos. Toca la focal o el diafragma para ver el paso universal."],
   ["Exposición con ND","La velocidad que te queda al poner filtros, sumando sus pasos."]],d:[["Nitidez","Pruebas publicadas de cada objetivo con la cámara elegida en el menú o con un sensor igual o más exigente. Al cambiar de cámara cambian los datos. Cada ficha dice su fuente."],["Enfoque","Cálculo óptico estándar con el sensor de la cámara elegida en el menú."]]},
- inv:{t:"Mi equipo",i:"Todo tu material, por categorías. Es la base de las mochilas y de Óptica.",c:[
+ inv:{t:"Mi equipo",i:"Todo tu material, por categorías. Desliza o usa las pestañas superiores para cambiar entre Tengo y En el radar.",c:[
   ["Cajones","Cada categoría muestra sus piezas en iconos. Tócala para abrirla o cerrarla. El número indica cuántas piezas tiene y lo que pesan."],
   ["Añadir","Dentro de un cajón abierto, «Añadir en…» ya pone la categoría. Toca cualquier pieza para editarla: peso, medidas, cantidad."],
   ["En el radar","Lo que te gustaría tener, con su precio, para compararlo con lo que ya llevas. Va en su pestaña, aparte de lo que tienes."]],d:[["Precios","Los que apuntas tú en el radar."]]}};
@@ -4021,11 +4002,8 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(calStat
 /* ================= Render y eventos ================= */
 /* ===== Modo oscuro (Visor cálido) ===== */
 function nightOn(){ return S.ui.night==="on"; }
-function applyNight(){ const on=nightOn();
-  const r=document.documentElement; r.classList.toggle("nightred",on); r.classList.remove("nr-light");
-  const nr=document.getElementById("nr-defs"); if(nr) nr.remove();
-  const pill=document.getElementById("nightpill"); if(pill) pill.remove();
-  document.body.classList.remove("haspill"); }
+function applyNight(){ const on=nightOn(), off=S.ui.night==="off";
+  const r=document.documentElement; r.classList.toggle("nightred",on); r.classList.toggle("light",off); }
 function render(){
   if((view.screen==="outing"||view.screen==="prep")&&!outNow()) view={screen:"trip",trip:view.trip};
   if(view.screen==="trip"&&!tripNow()) view={screen:"home"};
@@ -4348,6 +4326,7 @@ sheetEl.addEventListener("click",e=>{
   }
   if(a==="tplupd"){ const tp=S.templates.find(x=>x.id===s.id); snap(); tp.bag=S.quick.bag; tp.items={...S.quick.items}; S.quick.tpl=tp.id; S.quick.tplSig=sigOf(S.quick); closeSheet(); toast("Mochila actualizada",1); return commit(); }
   if(a==="tpldel"){ snap(); S.templates=S.templates.filter(x=>x.id!==s.id); closeSheet(); toast("Mochila borrada",1); return commit(); }
+  if(a==="revcfl"&&t){ delete t.okDup; persist(); return openSheet({kind:"tripcfl"}); }
   if(a==="rebase"){ t.name=val("t_name").trim()||t.name; t.base=makeBase(t); closeSheet(); toast("Alojamiento rehecho"); view.tab="base"; return commit(); }
   if(a==="deltrip"){ snap(); S.trips=S.trips.filter(x=>x.id!==t.id); closeSheet(); persist(); toast("Viaje borrado",1); return go("home"); }
   if(a==="lcfromradar"){ const id=s.id; const x=inv(id); x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; closeSheet(); return go("lcmp",{lc:[id],lcFrom:"inv"}); }
@@ -4402,14 +4381,13 @@ let lpSwallow=0;
 document.addEventListener("toggle",e=>{ if(e.target.classList&&e.target.classList.contains("chu")) S.ui.chu=e.target.open; },true);
 setInterval(()=>{ if(view.screen==="hoy"&&!sheetState&&document.visibilityState==="visible"&&!document.querySelector(".tipop.on")){ view.keepScroll=true; render(); } },60000);
 /* Tras una pulsación larga, el navegador lanza un "click" al soltar: se lo traga para que no cierre el menú ni abra la tarjeta */
-document.addEventListener("click",e=>{ const np=e.target.closest&&e.target.closest("#nightpill"); if(np){ S.ui.night="off"; toast("Alto contraste desactivado"); view.keepScroll=true; commit(); return; } },false);
 document.addEventListener("click",e=>{ if(lpSwallow>Date.now()){ lpSwallow=0; lpFired=false; e.preventDefault(); e.stopPropagation(); } },true);
 app.addEventListener("pointermove",e=>{ if(lpStart&&Math.hypot(e.clientX-lpStart[0],e.clientY-lpStart[1])>10) clearTimeout(lpTimer); });
 app.addEventListener("contextmenu",e=>{ if(e.target.closest("[data-lp]")) e.preventDefault(); });
 /* ================= Arranque ================= */
 try{ const x=localStorage.getItem("equipoR7v2"); if(x) S=JSON.parse(x); }catch(e){}
 function freshStart(){ if(S.quick&&S.quick.mt&&Date.now()-S.quick.mt<12*3600e3&&(Object.keys(S.quick.items).length||S.quick.bag)) return; if(S.quick&&(Object.keys(S.quick.items).length||S.quick.bag)){ S.lastQuick=JSON.parse(JSON.stringify(S.quick)); } S.quick={id:nid(),name:"Mi mochila",type:null,bag:null,items:{},loaded:{},tpl:"empty"}; view.step=0; }
-normalize(); freshStart(); render(); initCloud();
+normalize(); freshStart(); render();
 </script>
 <script>if("serviceWorker" in navigator&&window.isSecureContext) navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>

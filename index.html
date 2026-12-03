@@ -619,8 +619,8 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .lzt-l{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .lz-time .whl-h{align-items:flex-end;min-height:38px}
 .lz-time .lzt-r{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-.lz-tabs{border:var(--bd);border-radius:var(--r);background:var(--card);padding:4px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:2px 0 0}
-.lz-tabs button{all:unset;cursor:pointer;box-sizing:border-box;padding:8px 4px;border-radius:8px;text-align:center;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.lz-tabs{border:0;border-radius:0;background:transparent;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 0}
+.lz-tabs button{all:unset;cursor:pointer;box-sizing:border-box;padding:8px 4px;border-radius:10px;text-align:center;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .lz-tabs button svg{width:13px;height:13px;flex:none}
 .lz-tabs button.on{background:var(--ink);color:var(--card)}
 .lz-tabs button.on svg{color:#e3a84f}
@@ -631,8 +631,8 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .lz-hero{background:var(--ink);color:var(--card);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
 @media (prefers-color-scheme:dark){.lz-hero{background:var(--card);color:var(--ink);border:var(--bd)}}
 .lzh-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
-.lzh-t b{font-family:var(--serif);font-size:19px;line-height:1.1}
-.lzh-t span{font-family:var(--mono);font-size:10.5px;color:#e3a84f;text-align:right}
+.lzh-t b{font-family:var(--serif);font-size:18px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lzh-t span{font-family:var(--mono);font-size:10.5px;color:#e3a84f;text-align:right;white-space:nowrap;flex:none}
 .lzh-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-top:1px dashed color-mix(in srgb,currentColor 22%,transparent);padding-top:8px}
 .lzh-g div{min-width:0}
 .lzh-g span{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;opacity:.68;letter-spacing:.06em}
@@ -640,8 +640,8 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .lz-npf{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:10px}
 .lz-npf .k{font-family:var(--mono);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
 .lz-npf .v{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:3px}
-.lz-npf .v b{font-family:var(--mono);font-size:18px;color:var(--accent);white-space:nowrap}
-.lz-npf .v span{font-size:11.5px;color:var(--muted);text-align:right}
+.lz-npf .v b{font-family:var(--mono);font-size:18px;color:var(--accent);white-space:nowrap;flex:none}
+.lz-npf .v span{font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 html.luz-ptr,body.luz-ptr{overscroll-behavior-y:contain}
 .ptr{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-160%);z-index:55;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;background:var(--ink);color:var(--card);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.03em;box-shadow:0 6px 20px rgba(0,0,0,.22);pointer-events:none;transition:transform .16s ease,opacity .16s ease;opacity:0}
 .ptr svg{width:14px;height:14px;color:var(--accent)}.ptr.show{opacity:1}.ptr.rdy{background:var(--accent);color:#fff}.ptr.rdy svg{color:#fff}
@@ -908,7 +908,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.82";
+const APPV="1.3.83";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2341,12 +2341,20 @@ function bestAstroLens(){ const qLs=Object.keys(S.quick&&S.quick.items||{}).map(
   if(!cand) return null; const f=focalOf(cand)[0], ap=lensAp(cand), cm=CAM(), sn=sensorFor(SX(cand));
   const pt=cm&&cm.pitch&&((cm.fmt==="FF")===(sn.crop===1))?cm.pitch:(sn.crop>1?3.2:4.4);
   return {x:cand,f,ap,s:Math.max(1,Math.floor((35*ap+30*pt)/f))}; }
+function lightShort(L,t,tz,alt){ const F=x=>hhmm(x,tz), Q=x=>durTxt(x-t);
+  if(L.blueAm&&t<L.blueAm) return ["Noche",`Azul ${F(L.blueAm)} · en ${Q(L.blueAm)}`];
+  if(L.goldAmS&&t<L.goldAmS) return ["Hora azul",`Dorada ${F(L.goldAmS)} · en ${Q(L.goldAmS)}`];
+  if(L.goldAmE&&t<L.goldAmE) return ["Hora dorada",`hasta ${F(L.goldAmE)} · quedan ${Q(L.goldAmE)}`];
+  if(L.goldPmS&&t<L.goldPmS) return ["Luz de día",`Dorada ${F(L.goldPmS)} · en ${Q(L.goldPmS)}`];
+  if(L.bluePmS&&t<L.bluePmS) return ["Hora dorada",`hasta ${F(L.bluePmS)} · quedan ${Q(L.bluePmS)}`];
+  if(L.bluePmE&&t<L.bluePmE) return ["Hora azul",`hasta ${F(L.bluePmE)} · quedan ${Q(L.bluePmE)}`];
+  return [alt>=6?"Luz de día":alt>=-6?"Crepúsculo":"Noche",""]; }
 function luzCards(pl){ const ck=pl.id+"|"+pl.lat+"|"+luz.date; if(!luzLC||luzLC.k!==ck) luzLC={k:ck,L:dayLight(luz.date,pl)};
   const L=luzLC.L, tm=luzT(pl), mo=moonOf(tm), tz=pl.tz, tab=luz.tab||"sol", w=wxGet(pl,luz.date), mi=minsIn(tz,tm), hr=Math.floor(mi/60);
   const hero=(title,sub,cols)=>`<div class="lz-hero"><div class="lzh-t"><b>${esc(title)}</b>${sub?`<span>${esc(sub)}</span>`:""}</div><div class="lzh-g">${cols.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div></div>`;
   const row=(lab,a,b,c)=>`<div class="lz-row"><i style="background:${c}"></i><span>${lab}</span><b>${a}${b?` – ${b}`:""}</b></div>`;
   if(tab==="sol"){
-    const sp=sunPos(tm,pl.lat,pl.lon), st=lightAt(L,tm,tz,sp.alt), polar=L.rise==null&&L.set==null;
+    const sp=sunPos(tm,pl.lat,pl.lon), st=lightShort(L,tm,tz,sp.alt), polar=L.rise==null&&L.set==null;
     const X=i=>6+i/L.N*288, col={night:"var(--lz-night)",blue:"var(--lz-blue)",gold:"var(--lz-gold)",day:"var(--lz-day)"};
     const tipOf={night:"Noche|Sol a más de 6° bajo el horizonte.",blue:"Hora azul|Sol entre 4° y 6° bajo el horizonte: cielo azul intenso, luces encendidas.",gold:"Hora dorada|Sol entre 4° bajo y 6° sobre el horizonte: luz cálida, sombras largas.",day:"Día|Sol alto: luz más dura."};
     let g=`<svg viewBox="0 0 300 44" class="sw lz-bar">`; L.segs.forEach(sg=>{ g+=`<rect x="${X(sg.a)}" y="6" width="${Math.max(1,X(sg.b)-X(sg.a))}" height="16" style="fill:${col[sg.c]}" data-tip="${esc(tipOf[sg.c])}"/>`; });
@@ -2383,10 +2391,10 @@ function luzCards(pl){ const ck=pl.id+"|"+pl.lat+"|"+luz.date; if(!luzLC||luzLC.
   const fDay=n=>{ const dt=new Date(addDays(luz.date,n)+"T12:00:00"); return n===0?"hoy":`${dt.toLocaleDateString("es-ES",{day:"numeric",month:"short"})} (en ${n} d)`; };
   const v=a=>w.st==="ok"&&Array.isArray(a)&&a[hr]!=null?Math.round(a[hr]):null, deg=v(w.temp), tot=v(w.tot), ws=v(w.wind);
   const nVerd=tot!=null&&tot>=70?["Noche tapada",`${tot} % de nubes, difícil ver estrellas o luna`]:mo.ill<.25?["Buena noche para estrellas",`Poca luna (${lit} %)${tot!=null?` y ${tot} % de nubes`:""}`]:mo.ill>.75?["Buena noche para la luna",`Luna al ${lit} %${tot!=null?` y ${tot} % de nubes`:""}`]:["Luna a medias",`Iluminada al ${lit} % · estrellas cuando se ponga`];
-  let h=hero(`${mo.name} · ${lit} %`,mUpDn||(dFull===0?"luna llena hoy":`llena en ${dFull} d`),[["Temp.",deg!=null?`${deg}°`:"—"],["Nubes",tot!=null?`${tot} %`:"—"],["Viento",ws!=null?`${ws} km/h`:"—"],["NPF",npf?`máx. ${npf.s} s`:"—"]]);
+  let h=hero(`${mo.name.replace(/^Gibosa /,"")} · ${lit} %`,mUpDn||(dFull===0?"luna llena hoy":`llena en ${dFull} d`),[["Temp.",deg!=null?`${deg}°`:"—"],["Nubes",tot!=null?`${tot} %`:"—"],["Viento",ws!=null?`${ws} km/h`:"—"],["NPF",npf?`máx. ${npf.s} s`:"—"]]);
   h+=`<div class="card lz-card"><div class="lz-h">${moonSvg}<div><b>${esc(nVerd[0])}</b><div class="meta">${esc(nVerd[1])}</div></div></div>${nightBlock(pl,L,tm)}
     ${row("Próxima luna llena",fDay(dFull),"","var(--lz-gold)")}${row("Próxima luna nueva",fDay(dNew),"","var(--lz-blue)")}
-    ${npf?`<div class="lz-npf"><div class="k">Estrellas sin trazas (regla NPF)</div><div class="v"><b>máx. ${npf.s} s</b><span>${esc(lensNm(npf.x))} · ${npf.f} mm · f/${String(npf.ap).replace(".",",")}</span></div></div>`:""}</div>`;
+    ${npf?`<div class="lz-npf"><div class="k">Estrellas sin trazas (regla NPF)</div><div class="v"><b>máx. ${npf.s} s</b><span>${esc(npf.x.short||lensNm(npf.x))} · ${npf.f} mm · f/${String(npf.ap).replace(".",",")}</span></div></div>`:""}</div>`;
   const D5=placeDaily(pl.id,luz.date,5);
   let nxt=""; for(let j=0;j<5;j++){ const dd=addDays(luz.date,j), dt=new Date(dd+"T12:00:00"), m2=moonOf(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate(),23,0)), il=Math.round(m2.ill*100);
     const dv=D5&&D5.st==="ok"&&D5.m[dd], pp=dv?(dv.pp||0):null;

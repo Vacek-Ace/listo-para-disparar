@@ -946,7 +946,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.4";
+const APPV="1.4.5";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -3102,7 +3102,7 @@ function vOuting(){
     h+=hoyBanner()+(q?quickCtx(o):"");
     if(S.templates.length){
       h+=`<div class="sec in-sec"><span class="sd">Mis mochilas</span><span class="in-acts">${S.templates.length>4?`<button data-act="tplsrh">${view.tplSrh?"Cerrar":"Buscar"}</button>`:""}<button data-act="tpls">Editar</button></span></div>`;
-      if(view.tplSrh&&S.templates.length>4) h+=`<input class="search tplq" id="tplq" placeholder="Buscar mochila…" autocomplete="off">`;
+      if(view.tplSrh&&S.templates.length>4) h+=`<input type="search" class="search tplq" id="tplq" placeholder="Buscar mochila…" autocomplete="lpd-off" enterkeyhint="search">`;
       h+=`<div class="tcar" id="tcar">${S.templates.map(v=>{ const w=weightOf(outingContent({bag:v.bag&&inv(v.bag)?v.bag:null,items:v.items||{}})); return `<button class="tcard${o.tpl===v.id&&o.tplSig===sigOf(o)?" on":""}" data-tpl="${esc(v.id)}" data-lp="tpl" data-q="${esc((v.name+" "+(v.desc||"")).toLowerCase())}"><div class="ttop"><span class="be">${esc(v.ic)}</span><span class="twt">${kg(w)}</span></div><b>${esc(v.name.split(" /")[0])}</b><small>${esc(v.desc||"")}</small></button>`; }).join("")}<p class="tcar-0" hidden>Ninguna mochila con ese nombre</p></div>`;
     }
     h+=`<div class="sec in-sec"><span class="sd">O empieza de cero</span></div>`;
@@ -3335,7 +3335,7 @@ let invQ="";
 function vInv(){
   const own=S.inv.filter(x=>!x.radar), rad=S.inv.filter(x=>x.radar), tab=view.invTab==="radar"?"radar":"own";
   const pcs=own.reduce((s,x)=>s+(x.qty||1),0), wt=xs=>xs.reduce((s,x)=>s+(x.w||0)*(x.qty||1),0);
-  let h=bar("Mi equipo",`${pcs} piezas · ${kg(wt(own))}`)+`<div class="pad"><div class="seg iseg"><button class="${tab==="own"?"on":""}" data-act="invtab" data-t="own">Tengo</button><button class="${tab==="radar"?"on":""}" data-act="invtab" data-t="radar">En el radar · ${rad.length}</button></div><input class="search" id="invq" placeholder="${tab==="own"?"Buscar en tu equipo…":"Buscar en el radar…"}" value="${esc(invQ)}">`;
+  let h=bar("Mi equipo",`${pcs} piezas · ${kg(wt(own))}`)+`<div class="pad"><div class="seg iseg"><button class="${tab==="own"?"on":""}" data-act="invtab" data-t="own">Tengo</button><button class="${tab==="radar"?"on":""}" data-act="invtab" data-t="radar">En el radar · ${rad.length}</button></div><input type="search" class="search" id="invq" placeholder="${tab==="own"?"Buscar en tu equipo…":"Buscar en el radar…"}" value="${esc(invQ)}" autocomplete="lpd-off" enterkeyhint="search">`;
   const q=invQ.toLowerCase(), hit=x=>!q||x.name.toLowerCase().includes(q);
   const meta=x=>esc([(x.qty||1)>1?x.qty+" unidades":"",x.w?(x.approx?"≈ ":"")+kg(x.w)+((x.qty||1)>1?" cada una":""):"",x.thread?"rosca "+x.thread:"",x.ring?"de "+x.from+" a "+x.size+" mm":"",x.size&&!x.ring?x.size+" mm":"",x.note||""].filter(Boolean).join(" · "));
   if(tab==="own"){ const op=S.ui.invOpen||(S.ui.invOpen={});
@@ -3419,7 +3419,7 @@ function renderSheet(){
     h=`<h3>Estrellas sin trazas (NPF)</h3><p class="note" style="margin-top:0">Ordenados de mejor a peor para estrellas (luz × tiempo). Un f/ más abierto recoge mucha más luz aunque aguante algún segundo menos.</p><div class="npf-g">${ls.map(n=>`<button class="npf-c${cur&&cur.x.id===n.x.id?" on":""}" data-npf="${esc(n.x.id)}">${mine.has(n.x.id)?`<i class="dl-in" title="En tu mochila"></i>`:""}${lensArt(n.x)}<span class="ns">máx. ${n.s} s</span><b>${esc(n.x.short||lensNm(n.x))}</b><small>${n.f} mm · f/${String(n.ap).replace(".",",")}</small></button>`).join("")}</div><button class="big" style="margin-top:12px" data-act="close">Cerrar</button>`;
   }
   if(s.kind==="place"){
-    h=`<div class="pl-hd"><div class="pl-top"><h3>Lugar</h3><button class="dlink" data-act="close">Cancelar</button></div><input class="search" id="plq" placeholder="Busca un pueblo, ciudad, parque…" value="${esc(s.q||"")}" autocomplete="off" enterkeyhint="search"><button class="big sec2 pl-gps" id="plgps" data-pgps${(s.q||"").trim().length>=2?" hidden":""}>${svg("compass",1.8)} Usar mi ubicación</button></div><div class="pl-bd"><div id="plres">${placeResults()}</div></div>`;
+    h=`<div class="pl-hd"><div class="pl-top"><h3>Lugar</h3><button class="dlink" data-act="close">Cancelar</button></div><input type="search" class="search" id="plq" placeholder="Busca un pueblo, ciudad, parque…" value="${esc(s.q||"")}" autocomplete="lpd-off" enterkeyhint="search"><button class="big sec2 pl-gps" id="plgps" data-pgps${(s.q||"").trim().length>=2?" hidden":""}>${svg("compass",1.8)} Usar mi ubicación</button></div><div class="pl-bd"><div id="plres">${placeResults()}</div></div>`;
   }
   if(s.kind==="trip"){
     const t=tripNow();
@@ -3518,8 +3518,9 @@ function renderSheet(){
     <button class="big" style="margin-top:10px" data-act="close">Listo</button>`;
   }
   const isPl=s.kind==="place";
-  sheetEl.innerHTML=`<div class="sheet-bg${isPl?" pl-bg":""}" data-bg><div class="sheet${isPl?" pl-sh":""}">${isPl?"":`<div class="grab"></div>`}${h}</div></div>`; deEmoji(sheetEl); if(isPl) vvSync();
+  sheetEl.innerHTML=`<div class="sheet-bg${isPl?" pl-bg":""}" data-bg><div class="sheet${isPl?" pl-sh":""}">${isPl?"":`<div class="grab"></div>`}${h}</div></div>`; deEmoji(sheetEl); noAutofill(sheetEl); if(isPl) vvSync();
 }
+function noAutofill(root){ root.querySelectorAll('input:not([type="date"]):not([type="checkbox"]):not([type="file"]),textarea').forEach(el=>{ el.setAttribute("autocomplete","lpd-off"); el.setAttribute("data-form-type","other"); el.setAttribute("data-lpignore","true"); el.setAttribute("data-1p-ignore","true"); }); }
 function vvSync(){ const bg=sheetEl.querySelector(".sheet-bg.pl-bg"); if(!bg) return; const vv=window.visualViewport;
   if(vv){ const hh=Math.round(vv.height)+"px"; bg.style.setProperty("--vvh",hh); bg.style.top=Math.round(vv.offsetTop)+"px"; bg.style.bottom="auto"; bg.style.height=hh; } }
 if(window.visualViewport){ window.visualViewport.addEventListener("resize",vvSync); window.visualViewport.addEventListener("scroll",vvSync); }
@@ -3624,7 +3625,7 @@ function render(){
   if(view.screen==="trip"&&!tripNow()) view={screen:"home"};
   if(!["outing","prep","cmp"].includes(view.screen)) view.quick=0;
   const f={portada:vPortada,home:vHome,wiz:vWiz,trip:vTrip,outing:vOuting,prep:vPrep,inv:vInv,cmp:vCmp,sweet:vOpt,luz:vLuz,hoy:vHoy,lcmp:vLcmp}[view.screen]||vPortada;
-  const y=window.scrollY, _st0=document.getElementById("steps"), _sx=_st0?_st0.scrollLeft:null; app.innerHTML=f(); deEmoji(app); app.classList.toggle("tall",view.screen==="trip"); app.classList.toggle("pg",view.screen==="outing"&&!!view.quick); document.documentElement.classList.toggle("luz-ptr",view.screen==="luz"); document.body.classList.toggle("luz-ptr",view.screen==="luz"); if(_sx!=null){ const _st1=document.getElementById("steps"); if(_st1) _st1.scrollLeft=_sx; } if(view.keepScroll){ window.scrollTo(0,y); lastY=window.scrollY; } else { dockHide=false; upAcc=0; downAcc=0; lastY=0; } view.keepScroll=false;
+  const y=window.scrollY, _st0=document.getElementById("steps"), _sx=_st0?_st0.scrollLeft:null; app.innerHTML=f(); deEmoji(app); noAutofill(app); app.classList.toggle("tall",view.screen==="trip"); app.classList.toggle("pg",view.screen==="outing"&&!!view.quick); document.documentElement.classList.toggle("luz-ptr",view.screen==="luz"); document.body.classList.toggle("luz-ptr",view.screen==="luz"); if(_sx!=null){ const _st1=document.getElementById("steps"); if(_st1) _st1.scrollLeft=_sx; } if(view.keepScroll){ window.scrollTo(0,y); lastY=window.scrollY; } else { dockHide=false; upAcc=0; downAcc=0; lastY=0; } view.keepScroll=false;
   { const dk=document.querySelector(".dock"); if(dk) dk.classList.toggle("hide",dockHide); }
   applyNight();
   if(view.optFx){ view.optFx=0; document.querySelectorAll('#app .pad > .card').forEach((c,i)=>{ c.style.animation=`optin .28s ease ${i*0.04}s both`; }); }

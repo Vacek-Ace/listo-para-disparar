@@ -13,7 +13,7 @@ with sync_playwright() as p:
     # 1 wizard create trip
     n0=pg.evaluate("S.trips.length"); pg.click('[data-nav="home"]'); W(); pg.click('[data-act="newtrip"]'); W()
     pg.fill('#wname','Prueba')
-    for i in range(9):
+    for i in range(11):
         if pg.locator('#wstart').count():
             pg.click('#wstart'); W(200)
             pg.evaluate("calState.y=2027;calState.m=4;renderCal()"); W(100)

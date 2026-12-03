@@ -25,7 +25,7 @@ with sync_playwright() as p:
   W()
   ok("lector no está en Cuándo", pg.locator('.wimp [data-id="lector"]').count()==0)
   ok("porqué en cada cosa", pg.locator('.wimp .wcn em').count()>=2)
-  pg.evaluate("wiz.step=6; render()"); W(); ok("lector en Copias", pg.locator('.wimp [data-id="lector"]').count()==1)
+  pg.evaluate("wiz.step=WSTEPS.indexOf('edit'); render()"); W(); ok("lector en Copias", pg.locator('.wimp [data-id="lector"]').count()==1)
   pg.evaluate("wiz.step=3; render()"); W()
   pg.click('[data-wty="montana"]'); W()
   ok("tarjeta con nombre y selects", pg.locator('[data-wnm]').count()==1 and pg.locator('select[data-wsel]').count()==2)

@@ -84,7 +84,7 @@ with sync_playwright() as p:
   ok("enlace a mapa en Escena", "google.com/maps" in href and "query=" in href, href)
   pg.evaluate("""(()=>{ const pl=luzPlace(), d=luz.date, k=pl.lat.toFixed(2)+','+pl.lon.toFixed(2)+'|'+d;
     wx[k]={st:'ok',stale:1,t:Date.now()-3*3600e3,low:Array(24).fill(10),mid:Array(24).fill(30),high:Array(24).fill(40),tot:Array(24).fill(35),rain:Array(24).fill(5),wind:Array(24).fill(22),gust:Array(24).fill(48)};
-    render(); })()"""); W()
+    luz.tab='atm'; render(); })()"""); W()
   cielo_txt=pg.evaluate("document.body.innerText")
   ok("viento y rachas en Escena", "22 km/h" in cielo_txt and "rachas 48" in cielo_txt)
   ok("antigüedad y botón de refresco en Escena", "guardada · hace 3 h" in cielo_txt and pg.evaluate("!!document.querySelector('.lz-ref[data-act=\"metref\"]')"))

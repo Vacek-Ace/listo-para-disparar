@@ -1054,7 +1054,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.19";
+const APPV="1.4.20";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1522,7 +1522,7 @@ function tripHints(t,m){
   const c=cableInfo(m);
   if(c.need&&c.need>c.ports&&c.ports) H.push(["",`Cargas ${c.need} cosas por USB-C y ${c.nChg>1?`entre tus ${c.nChg} cargadores suman`:"el cargador tiene"} ${c.ports} puertos: toca cargar por turnos.`]);
   if(t.days>=2&&!c.ports) H.push(["warn","No llevas cargador de pared."]);
-  if(m.gan100&&!m.laptop) H.push(["","Sin portátil, mejor el de 45 W: más pequeño y con más puertos."]);
+  if(m.gan100&&!m.gan45&&!m.laptop) H.push(["","Sin portátil, mejor el de 45 W: más pequeño y con más puertos."]);
   if(t.transport==="avion"){ H.push(["","Baterías y power banks, siempre en cabina."]); if(m.navaja) H.push(["warn","La navaja, en la maleta facturada (no en cabina)."]); if(m.ko234) H.push(["","El trípode grande seguramente vaya facturado."]); }
   if(t.cold||t.rain) H.push(["","Al entrar del frío o la humedad, no abras la bolsa hasta que la cámara coja temperatura."]);
   H.push(["","Graba en las dos ranuras de la R7: copia de seguridad desde el disparo."]);

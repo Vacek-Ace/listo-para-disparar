@@ -1054,7 +1054,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.21";
+const APPV="1.4.22";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -4012,8 +4012,9 @@ window.addEventListener("popstate",()=>{ if(popSkip>0){ popSkip--; return; }
   const hp=document.getElementById("help"); if(hp&&hp.classList.contains("open")){ closeHelp(true); return; }
   const d=document.getElementById("drawer"); if(d&&d.classList.contains("open")){ closeDrawer(true); return; }
   if(sheetState){ closeSheet(true); return; }
+  if(view.screen==="trip"&&view.tab==="base"&&view.baseAll){ view.baseAll=false; return render(); }
   if(view.screen==="wiz"&&wiz&&wiz.step>0){ wiz.step--; navPush(); return render(); }
-  if(view.screen==="outing"&&view.quick&&mw&&mw.step>0){ mw.step--; navPush(); window.scrollTo(0,0); return render(); }
+  if(view.screen==="outing"&&view.quick&&mw){ if(mw.step>0){ mw.step--; navPush(); window.scrollTo(0,0); return render(); } const empty=!mw.A.temas.length; if(empty&&mw.prev) S.quick=mw.prev; mw=null; persist(); navPush(); return gotoStep(empty?0:1); }
   if(navStack.length){ const v=navStack.pop(); view={...v,keepScroll:false}; window.scrollTo(0,0); render(); } });
 function closeDrawer(fromPop){ const d=document.getElementById("drawer"); if(d) d.classList.remove("open"); if(drawerH){ drawerH=false; if(!fromPop) dropH(); } }
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(calState) return closeCal(); const hp=document.getElementById("help"), dr=document.getElementById("drawer"); if(hp&&hp.classList.contains("open")) return closeHelp(); if(dr&&dr.classList.contains("open")) return closeDrawer(); if(sheetState) closeSheet(); });
@@ -4038,7 +4039,7 @@ function render(){
 }
 const NAVORD=["portada","outing","home","trip","hoy","luz","sweet","lcmp","inv","wiz","prep","cmp"];
 function optSnap(){ return view.screen==="outing"?{trip:view.trip,out:view.out,quick:view.quick,step:view.step,from:view.from}:(view.screen==="sweet"||view.screen==="lcmp")?view.optFrom:null; }
-function go(screen,extra){ const ex=extra||{}; const prev=view.screen; if(prev!==screen){ const top=navStack[navStack.length-1]; if(top&&top.screen===screen&&(ex.trip==null||ex.trip===top.trip)){ navStack.pop(); popSkip++; try{ history.back(); }catch(e){ popSkip--; } } else { navStack.push({...view}); if(navStack.length>40) navStack.shift(); navPush(); } } const keep={from:["outing","prep"].includes(screen)?view.from:null,prepFrom:screen==="prep"?view.prepFrom:null,optFrom:["sweet","lcmp"].includes(screen)?view.optFrom:null,luzFrom:screen==="luz"?view.luzFrom:null};
+function go(screen,extra){ const ex=extra||{}; const prev=view.screen; if(prev!==screen){ const top=navStack[navStack.length-1]; if(top&&top.screen===screen&&(ex.trip==null||ex.trip===top.trip)){ navStack.pop(); if(spareH){ spareH=false; } else { popSkip++; try{ history.back(); }catch(e){ popSkip--; } } } else { navStack.push({...view}); if(navStack.length>40) navStack.shift(); navPush(); } } const keep={from:["outing","prep"].includes(screen)?view.from:null,prepFrom:screen==="prep"?view.prepFrom:null,optFrom:["sweet","lcmp"].includes(screen)?view.optFrom:null,luzFrom:screen==="luz"?view.luzFrom:null};
   const doIt=()=>{ view={...view,...keep,screen,...ex}; window.scrollTo(0,0); render(); };
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(prev!==screen&&document.startViewTransition&&!reduce){ const back=NAVORD.indexOf(screen)<NAVORD.indexOf(prev); document.documentElement.dataset.vt=back?"back":"fwd"; try{ const vt=document.startViewTransition(doIt); [vt.ready,vt.finished,vt.updateCallbackDone].forEach(pr=>pr&&pr.catch(()=>{})); }catch(e){ doIt(); } } else doIt(); }
@@ -4079,7 +4080,7 @@ let swX=null, swY=null;
     if(go2){ [wx,tid,dly,clim].forEach(o=>Object.keys(o).forEach(k=>delete o[k])); toast("Actualizando datos del tiempo…"); view.keepScroll=true; render(); } };
   document.addEventListener("touchend",end); document.addEventListener("touchcancel",end);
 })();
-document.addEventListener("touchstart",e=>{ if(!["outing","luz","trip","inv"].includes(view.screen)||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1,.whl-s,#drawer,#help,#calbg")) { swX=null; return; } swX=e.touches[0].clientX; swY=e.touches[0].clientY; },{passive:true});
+document.addEventListener("touchstart",e=>{ const tx=e.touches[0].clientX; if(tx<28||tx>window.innerWidth-28||!["outing","luz","trip","inv"].includes(view.screen)||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1,.whl-s,#drawer,#help,#calbg")) { swX=null; return; } swX=tx; swY=e.touches[0].clientY; },{passive:true});
 document.addEventListener("touchend",e=>{ if(swX==null) return; const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; swX=null; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){ lpFired=false; clearTimeout(lpTimer); if(view.screen==="luz"){ const T=["sol","atm","noche"], ci=T.indexOf(luz.tab||"sol"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ luz.tab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; view.keepScroll=true; render(); view.dir=""; } } else if(view.screen==="trip"){ const T=["salidas","base","maleta","vispera"], ci=T.indexOf(view.tab||"salidas"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.tab=T[ni]; view.baseAll=false; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else if(view.screen==="inv"){ const T=["own","radar"], ci=T.indexOf(view.invTab==="radar"?"radar":"own"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.invTab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else gotoStep(view.step+(dx<0?1:-1)); } },{passive:true});
 function cycle(map,id){ const ci=(view.screen==="outing")?camInside(map)[id]:null; const max=Math.max(0,(inv(id).qty||1)-(ci?ci.q:0)); if(!max){ delete map[id]; return; } const q=map[id]||0; if(q>=max) delete map[id]; else map[id]=q+1; }
 
@@ -4212,12 +4213,12 @@ app.addEventListener("click",e=>{
   if(a==="wnodates"){ wiz.nodates=d.v==="1"; if(wiz.nodates) delete wiz.start; return render(); }
   if(a==="owx"){ const t=tripNow(), o=t&&t.outings.find(x=>x.id===d.o); if(o){ const p=wxPlan(t,o)[+d.j]; if(p){ wxDo(o,p); persist(); view.keepScroll=true; render(); } } return; }
   if(a==="wxfix"){ const t=tripNow(); if(!t) return; snap(); const log=[]; t.outings.forEach(o=>{ wxPlan(t,o).forEach(p=>{ wxDo(o,p); log.push((p.op==="add"?"+ ":"− ")+(p.bat?"batería":"funda")+" en "+o.name); }); }); persist(); view.keepScroll=true; render(); toast(log.slice(0,3).join(" · ")+(log.length>3?` y ${log.length-3} más`:""),true); return; }
-  if(a==="baseall"){ view.baseAll=d.v==="1"; return render(); }
+  if(a==="baseall"){ const on=d.v==="1"; if(on&&!view.baseAll) navPush(); else if(!on&&view.baseAll) dropH(); view.baseAll=on; return render(); }
   if(a==="basewhere"){ const t=tripNow(), ns=t?t.outings.filter(o=>outingContent(o)[d.id]).map(o=>o.name):[]; view.tab="salidas"; render(); toast("Va en: "+ns.join(", ")); return; }
   if(a==="wiznext"){
     if(WSTEPS[wiz.step]==="name"){ wiz.name=val("wname").trim()||(placeOf(wiz.place)?.name||""); }
     if(wiz.step<WSTEPS.length-1){ wiz.step++; window.scrollTo(0,0); return render(); }
-    const nt=newTrip({...wiz,name:wiz.name||"Viaje"}); nt.outings.forEach(o=>delete o._wk); S.trips.unshift(nt); persist(); toast("Viaje creado"); return go("trip",{trip:nt.id,tab:"salidas"});
+    const nt=newTrip({...wiz,name:wiz.name||"Viaje"}); nt.outings.forEach(o=>delete o._wk); S.trips.unshift(nt); wiz=null; persist(); toast("Viaje creado"); view={screen:"trip",trip:nt.id,tab:"salidas"}; window.scrollTo(0,0); return render();
   }
   if(a==="maladd") return openSheet({kind:"maladd",dest:["base"],q:""});
   if(a==="openrev") return openSheet({kind:"tripcfl"});

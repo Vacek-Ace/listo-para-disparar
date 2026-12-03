@@ -620,8 +620,9 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .lz-time .subl{margin:0!important;line-height:1.1}
 .lz-time .whl-h{align-items:flex-end;height:44px;margin-bottom:8px}
 .lz-time .whl-v{line-height:1}
-.lzt-l{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;height:100%}
-.lz-time .lzt-r{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:4px;height:100%}
+.lzt-l{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;height:100%}
+.lzt-l:has(.lz-ref){justify-content:space-between}
+.lz-time .lzt-r{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;height:100%}
 .lz-tabs{border:0;border-radius:0;background:transparent;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 0}
 .lz-tabs button{all:unset;cursor:pointer;box-sizing:border-box;padding:8px 4px;border-radius:10px;text-align:center;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .lz-tabs button svg{width:13px;height:13px;flex:none}
@@ -1056,7 +1057,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.25";
+const APPV="1.4.26";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2270,7 +2271,7 @@ function skyVerdict(w,h0,h1){ if(h0==null||h1==null) return null; const rng=[]; 
   if(midhi>=25&&low<50) return ["fire","Puede haber color",`nubes medias y altas que cogen luz; bajas ${Math.round(low)} %`];
   if(tot<15) return ["clear","Despejado","luz limpia, sin nubes que se tiñan"];
   return ["mix","Nubes variables",`${Math.round(tot)} % de cielo cubierto`]; }
-function metPill(ts,stale,err){ const tx=err?"reintentar":stale&&ts?`guardada · ${ageTxt(ts)}`:ts?ageTxt(ts):"consultando…"; return `<button class="lz-ref" data-act="metref" aria-label="Actualizar datos del tiempo">${svg("refresh",2)}<span>${tx}</span></button>`; }
+function metPill(ts,stale,err){ const ag=ts?ageTxt(ts):""; const tx=err?"Reintentar":stale&&ts?`Guardada · ${ag}`:ts?(ag==="ahora"?"Actualizado":ag):"Consultando…"; return `<button class="lz-ref" data-act="metref" aria-label="Actualizar datos del tiempo">${svg("refresh",2)}<span>${tx}</span></button>`; }
 function wxCard(pl,date,L,compact,tm){ const w=wxGet(pl,date);
   if(w.st==="far") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Atmósfera</b></div><p class="sw-s">La previsión llega hasta 16 días vista. Vuelve más cerca de la fecha.</p></div>`;
   if(w.st==="err") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Atmósfera</b></div><p class="sw-s">No he podido consultar la previsión. Hace falta conexión; vuelve a intentarlo en un rato.</p></div>`;

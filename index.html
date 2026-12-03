@@ -1040,7 +1040,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.10";
+const APPV="1.4.11";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1162,7 +1162,12 @@ function datesBlock(start,days,idS,idE,stepAttr,nodates,toggleAct){
   return `<button type="button" id="${idS}" class="dfbtn${start?"":" empty"}" data-cal="range" data-for="${fr}" data-focus="start"><span class="df-m">${svg("cal",1.8)}<span>${esc(txt)}</span></span>${badge}</button><button class="dlink" data-act="${toggleAct}" data-v="1" style="margin-top:8px">Aún no sé las fechas</button>`; }
 function newTrip(w){
   const t={id:nid(),name:w.name||"Viaje",place:w.place,xplaces:(w.xplaces||[]).length?[...w.xplaces]:undefined,start:w.nodates?undefined:w.start,days:w.days,transport:w.transport,cold:w.cold,rain:w.rain,dust:w.dust,edit:w.edit,outings:[],base:{},packed:{}};
-  const mod=o=>{ if(t.rain&&o.bag==="pgy16") o.items.rain_pgy=1; if(t.transport==="avion"&&o.items.ko234){ delete o.items.ko234; if(inv("vt20")) o.items.vt20=1; } return o; };
+  const mod=o=>{
+    if(w.tripod==="none"){ delete o.items.ko234; delete o.items.vt20; }
+    else if((w.tripod==="mini"||t.transport==="avion")&&o.items.ko234){ delete o.items.ko234; if(inv("vt20")) o.items.vt20=1; }
+    if(t.rain&&o.bag==="pgy16") o.items.rain_pgy=1;
+    return o;
+  };
   const ents=w.outs&&w.outs.length?w.outs:(w.types||[]).map(ty=>({k:ty,type:ty})), cnt={};
   ents.forEach(en=>{ const ty=en.type; cnt[ty]=(cnt[ty]||0)+1; const o=en.edit||mod(TPL[ty]?makeTypeOuting(ty,(w.prof||{})[ty]):makeOuting(ty));
     if(w.outs) o._wk=en.k; if(en.name) o.name=en.name; else if(!en.edit&&cnt[ty]>1&&TYPES[ty]) o.name=TYPES[ty].name+" "+cnt[ty];
@@ -1170,6 +1175,13 @@ function newTrip(w){
     t.outings.push(o); });
   if(w.wxAuto) t.outings.forEach(o=>{ const P=wxPlan({...t,rain:false,cold:false},o); (whenOf(t,o).some(e=>e.d!=null)?P:P.filter(p=>p.op==="rm")).forEach(p=>wxDo(o,p)); });
   if(!t.outings.length) t.outings.push(mod(makeOuting("ligera")));
+  if(w.onebag&&t.outings.length){
+    const need=Math.max(...t.outings.map(o=>slotsUsed(o)));
+    const tele=t.outings.some(o=>Object.keys(o.items).some(k=>inv(k)?.cat==="Objetivos"&&volOf(inv(k))>=2));
+    const bags=S.inv.filter(x=>x.bag&&(!tele||!x.sling)).sort((a,b)=>a.slots-b.slots);
+    const best=(bags.find(b=>b.slots>=need-1e-9)||bags[bags.length-1])?.id||null;
+    if(best) t.outings.forEach(o=>{ o.bag=best; if(t.rain&&best==="pgy16") o.items.rain_pgy=1; else delete o.items.rain_pgy; });
+  }
   t.base=makeBase(t);
   if(w.off) for(const k in w.off) delete t.base[k];
   if(w.bq) for(const k in w.bq){ if(w.bq[k]>0) t.base[k]=w.bq[k]; else delete t.base[k]; }
@@ -2992,7 +3004,11 @@ function vWiz(){
   if(st==="transport") h+=`<h2>¿Cómo vas?</h2><div class="opts">${[["coche","🚗","Coche","Sin límite de peso; el kit de sensor se queda en el coche"],["avion","✈️","Avión","Baterías en cabina, lo justo"],["tren","🚆","Tren o bus","Todo a cuestas"]].map(([k,i,n,d])=>`<button class="opt${w.transport===k?" on":""}" data-wt="${k}"><span>${i}</span><div>${n}<small>${d}</small></div></button>`).join("")}</div>`;
   if(st==="transport"){ const ks=wgroup("transport",raw,w); h+=w.transport==="coche"?wimp("En coche, se queda en el alojamiento o en el coche",ks,raw):wimp(w.transport==="avion"?"En avión":"En tren o bus",[],raw,w.transport==="avion"?"El trípode grande no va en ninguna salida, y las baterías van en cabina.":"Nada extra: todo va a cuestas."); }
   if(st==="types") h+=`<h2>¿Qué tipo de salidas vas a hacer?</h2><div class="opts">${Object.entries(TYPES).map(([k,v])=>{ const on=w.types.includes(k), os=on?T.outings.filter(o=>o.type===k&&o._wk):[]; return `<button class="opt${on?" on":""}" data-wty="${k}"><span>${v.ic}</span><div>${esc(v.name)}<small>${esc(v.desc)}</small></div></button>${os.map(outSum).join("")}`; }).join("")}</div><p class="wif" style="margin-top:12px">Así salen las salidas. Puedes editarlas aquí o cuando el viaje esté creado.</p>`;
-  if(st==="matices"){ h+=`<h2>Afina cada salida</h2>`;
+  if(st==="matices"){
+    const gp=w.peso||"normal", gt=w.tripod||"auto", gb=!!w.onebag;
+    const oneBagName=gb&&T.outings[0]&&T.outings[0].bag?inv(T.outings[0].bag)?.name:"";
+    const gg=(lab,k,cur,opts)=>`<div class="pq"><span>${lab}</span><div class="chips">${opts.map(([v,n])=>`<button class="chip sm${cur===v?" on":""}" data-wglob="${k}|${v}">${n}</button>`).join("")}</div></div>`;
+    h+=`<h2>Afina cada salida</h2><div class="card pcard"><div class="ph"><span>🎒</span><b>Para todo el viaje</b></div>${gg("Ritmo del viaje","peso",gp,[["ligero","Ligero"],["normal","Equilibrado"],["todo","Sin límite"]])}${gg("Trípode","tripod",gt,[["auto","Grande si toca"],["mini","Solo el mini"],["none","Sin trípode"]])}${gg("Bolsas","onebag",gb?1:0,[[0,"Según salida"],[1,"Una sola bolsa"]])}${oneBagName?`<p class="wif">Todo el viaje con <b>${esc(oneBagName)}</b>.</p>`:""}</div>`;
     w.prof=w.prof||{}; w.types.forEach(ty=>{ const os=T.outings.filter(x=>x.type===ty&&x._wk), ed=(w.outs||[]).some(e=>e.type===ty&&e.edit); h+=`<div class="card pcard"><div class="ph"><span>${TYPES[ty].ic}</span><b>${esc(TYPES[ty].name)}</b></div>${profEditor(ty,w.prof[ty],"w:"+ty)}${ed?`<p class="wif">Hay alguna editada a mano: si cambias algo aquí, se rehace.</p>`:""}${os.map(outSum).join("")}</div>`; }); }
   if(st==="weather") h+=`<h2>¿Qué tiempo esperas?</h2>${w.place&&w.start&&!w.nodates?climBlock(w,"wiz"):""}<div class="opts">${[["cold","🥶","Frío","Una batería más, ojo con la condensación"],["rain","🌧️","Lluvia o humedad","Funda, bolsas zip, gamuzas"],["dust","🌫️","Polvo o arena","Desierto, playa, viento: objetivos sellados"]].map(([k,i,n,d])=>`<button class="opt${w[k]?" on":""}" data-ww="${k}"><span>${i}</span><div>${n}<small>${d}</small></div></button>`).join("")}</div>`;
   if(st==="weather"){ const ks=wgroup("weather",raw,w), fd=T.outings.filter(o=>o.items.rain_pgy).map(o=>o.name), wl=[w.rain&&"lluvia",w.cold&&"frío",w.dust&&"polvo"].filter(Boolean); const head=wl.length?`Con ${wl.join(", ")}, al alojamiento`:"Sin lluvia, frío ni polvo"; const foot=!ks.length?(w.dust?"En las salidas: avisos de sellado y cambio de objetivo a cubierto.":"Nada extra."):fd.length?`En las salidas: funda de lluvia en ${esc(fd.join(", "))}.${w.dust?" Además, avisos por polvo.":""}`:w.dust?"Además, avisos por polvo en las salidas.":""; h+=wimp(head,ks,raw,foot); }
@@ -3936,9 +3952,14 @@ function placeActs(a,d){
 app.addEventListener("click",e=>{
   if(lpFired&&Date.now()-lpAt<700&&e.target.closest("[data-lp]")){ lpFired=false; e.preventDefault(); return; } lpFired=false;
   if(navigator.vibrate&&e.target.closest("[data-tog],[data-pick],[data-load],[data-pack],[data-bag],[data-tpl]")) try{ navigator.vibrate(8); }catch(_){}
-  const b=e.target.closest("[data-cal],[data-lcopen],[data-lcrm],[data-radar],[data-wxapply],[data-jump],[data-info],[data-cell],[data-prof],[data-step],[data-col],[data-pick],[data-eve],[data-evedel],[data-nav],[data-tpl],[data-go],[data-trip],[data-act],[data-tab],[data-out],[data-tog],[data-bag],[data-hint],[data-pack],[data-load],[data-edit],[data-wd],[data-wt],[data-wty],[data-ww],[data-we],[data-mwstep],[data-mwtop],[data-mwa],[data-mwx]"); if(!b) return;
+  const b=e.target.closest("[data-cal],[data-wglob],[data-lcopen],[data-lcrm],[data-radar],[data-wxapply],[data-jump],[data-info],[data-cell],[data-prof],[data-step],[data-col],[data-pick],[data-eve],[data-evedel],[data-nav],[data-tpl],[data-go],[data-trip],[data-act],[data-tab],[data-out],[data-tog],[data-bag],[data-hint],[data-pack],[data-load],[data-edit],[data-wd],[data-wt],[data-wty],[data-ww],[data-we],[data-mwstep],[data-mwtop],[data-mwa],[data-mwx]"); if(!b) return;
   const d=b.dataset; const t=tripNow();
   if(d.cal) return openCal(d.cal,d.for,d.focus);
+  if(d.wglob&&wiz){ const [k,v]=d.wglob.split("|");
+    if(k==="peso"){ wiz.peso=v; wiz.prof=wiz.prof||{}; (wiz.types||[]).forEach(ty=>{ wiz.prof[ty]={...profBase(ty),...(wiz.prof[ty]||{}),peso:v}; (wiz.outs||[]).forEach(en=>{ if(en.type===ty) delete en.edit; }); }); }
+    else if(k==="tripod") wiz.tripod=v;
+    else if(k==="onebag") wiz.onebag=v==="1";
+    view.keepScroll=true; return render(); }
   if(d.evedel){ snap(); t.eve=t.eve.filter(x=>x.id!==d.evedel); toast("Tarea quitada",1); view.keepScroll=true; return commit(); }
   if(d.eve){ const x=t.eve.find(y=>y.id===d.eve); if(x) x.done=!x.done; view.keepScroll=true; return commit(); }
   if(d.step!=null&&d.step!==""){ const n=+d.step; if(n<0) return; if(n>=PAGES.length){ return go("prep"); } return gotoStep(n); }

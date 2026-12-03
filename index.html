@@ -1005,22 +1005,28 @@ const INV0=[
 ];
 const FIXED=[]; // ya no hay nada fijo: la cámara se elige como el resto
 const TYPES={
- montana:{ic:"⛰️",name:"Montaña / naturaleza",desc:"Paisaje, rutas y fauna"},
+ montana:{ic:"⛰️",name:"Montaña / paisaje",desc:"Paisaje, rutas y miradores"},
+ fauna:{ic:"🎯",name:"Fauna / aves",desc:"Teleobjetivo, naturaleza y acción"},
  ciudad:{ic:"🏙️",name:"Ciudad / calle",desc:"Arquitectura, calle e interiores"},
- noche:{ic:"🌙",name:"Noche / poca luz",desc:"Estrellas, nocturna y poca luz"},
+ noche:{ic:"🌙",name:"Noche / estrellas",desc:"Estrellas, nocturna y poca luz"},
  costa:{ic:"🌊",name:"Costa / playa",desc:"Acantilados, agua sedosa y playa"},
+ social:{ic:"⚡",name:"Retrato / eventos",desc:"Personas, interior y flash"},
  ligera:{ic:"🚶",name:"Paseo ligero",desc:"Equipo mínimo para caminar ligero"},
  creativa:{ic:"🔍",name:"Macro / creativa",desc:"Detalle, enfoque selectivo y juego"}
 };
 const TPL={
- // Montaña: los tres zooms cubren de 18 a 400; polarizador y ND64 para agua y cielo; UGREEN (ligera); correa al hombro por el peso del tele
- montana:{bag:"pgy16",items:{r7:1,s1850:1,s50120:1,rf100400:1,mb55:1,f55cpl:1,f55nd64:1,est_peq:1,vt20:1,sr_bat:1,ugreen:1,lenspen:1,gamuzas:2,perilla_s:1,correa_air:1,falcam_clip:1,falcam_base:1}},
- // Ciudad: 18-50 + 50-120 de día y el 30 para interiores y anochecer; polarizador para reflejos y Black Mist (con aro 55→67) para luces de noche
- ciudad:{bag:"ul9",items:{r7:1,s1850:1,s50120:1,s30:1,mb55:1,f55cpl:1,aro5567:1,mb67:1,f67bm:1,est_peq:1,vt20:1,sr_bat:1,ugreen:1,lenspen:1,gamuzas:1,muneca:1}},
- // Noche: dos fijos luminosos y ligeros; trípode mini y linterna
- noche:{bag:"ul6",items:{r7:1,s30:1,rf50:1,vt20:1,sr_bat:1,lenspen:1,gamuzas:1,muneca:1,rf05b:1}},
- // Costa: zooms con polarizador, ND64 y ND1000 para el agua y UV contra arena y salitre; perilla y bolsa zip por la arena
- costa:{bag:"ul9",items:{r7:1,s1850:1,s50120:1,mb55:2,f55cpl:1,f55nd64:1,f55nd1000:1,f55uv:1,est_peq:1,vt20:1,sr_bat:1,lenspen:1,gamuzas:2,perilla_s:1,muneca:1,zip:1}},
+ // Montaña / paisaje: 17-40 f/1.8 + 50-120 f/2.8 (ambos sellados), CPL y ND64, trípode mini y clip Falcam
+ montana:{bag:"pgy16",items:{r7:1,s1740:1,s50120:1,mb67:1,f67cpl:1,mb55:1,f55cpl:1,f55nd64:1,est_peq:1,vt20:1,sr_bat:1,ugreen:1,lenspen:1,gamuzas:2,perilla_s:1,correa_air:1,falcam_clip:1,falcam_base:1}},
+ // Fauna / aves: 100-400 + 50-120 en mochila impermeable de 22 L, 2 baterías y correa al hombro
+ fauna:{bag:"ul22",items:{r7:1,rf100400:1,s50120:1,mb67:1,f67uv:1,sr_bat:2,ugreen:1,lenspen:1,gamuzas:2,perilla_s:1,correa_air:1,falcam_clip:1,falcam_base:1}},
+ // Ciudad / calle: 17-40 f/1.8 (cubre día, interiores y anochecer) + 50-120, CPL y Black Mist en bandolera 9 L
+ ciudad:{bag:"ul9",items:{r7:1,s1740:1,s50120:1,mb67:1,f67cpl:1,f67bm:1,est_peq:1,sr_bat:1,ugreen:1,lenspen:1,gamuzas:1,muneca:1}},
+ // Noche / estrellas: 17-40 f/1.8 (angular luminoso) + 30 f/1.4, trípode grande, linterna y 2 baterías
+ noche:{bag:"pgy16",items:{r7:1,s1740:1,s30:1,ko234:1,sr_bat:2,lenspen:1,gamuzas:1,correa_air:1,rf05b:1}},
+ // Costa / playa: zooms con CPL, ND64, ND1000 y UV, trípode grande para viento y bolsa zip contra arena
+ costa:{bag:"pgy16",items:{r7:1,s1850:1,s50120:1,mb55:2,f55cpl:1,f55nd64:1,f55nd1000:1,f55uv:1,est_peq:1,ko234:1,sr_bat:1,lenspen:1,gamuzas:2,perilla_s:1,correa_air:1,zip:1}},
+ // Retrato / eventos: 17-40 f/1.8 + 50-120 f/2.8, flash Godox T32, Black Mist y 2 baterías en bandolera 9 L
+ social:{bag:"ul9",items:{r7:1,s1740:1,s50120:1,mb67:1,f67bm:1,godox:1,sr_bat:2,lenspen:1,gamuzas:1,correa_air:1}},
  // Paseo ligero: cámara con el 18-50 y una batería de repuesto
  ligera:{bag:"ul6",items:{r7:1,s1850:1,sr_bat:1,lenspen:1,gamuzas:1,muneca:1}},
  // Macro y creativa: los dos manuales, trípode mini y linterna como luz de apoyo
@@ -1034,7 +1040,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.9";
+const APPV="1.4.10";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1066,7 +1072,9 @@ const PROF0={dist:"mixto",luz:"dia",peso:"normal",fauna:false,larga:true,aves:fa
 const profBase=type=>({...PROF0,...(type==="noche"?{luz:"noche"}:{})});
 const DIST_LBL={
  ciudad:["Calles estrechas","Mixto","Grandes distancias"], ligera:["De cerca","Mixto","De lejos"],
- noche:["De cerca","Mixto","Paisaje nocturno"], costa:["Calas y rocas","Mixto","Playas abiertas"], montana:null, creativa:null };
+ noche:["De cerca","Mixto","Paisaje nocturno"], costa:["Calas y rocas","Mixto","Playas abiertas"],
+ fauna:["Fauna y paisaje","Mixto","Solo tele"], social:["Interiores","Mixto","Retrato tele"],
+ montana:null, creativa:null };
 function fitBag(o,prefer){
   const need=slotsUsed(o), tele=Object.keys(o.items).some(k=>inv(k)?.cat==="Objetivos"&&volOf(inv(k))>=2);
   const bags=S.inv.filter(x=>x.bag&&(!tele||!x.sling)).sort((a,b)=>a.slots-b.slots);
@@ -1078,22 +1086,26 @@ function applyProfile(o,type,p){
   const lensIds=()=>Object.keys(it).filter(k=>inv(k)?.cat==="Objetivos");
   const setLenses=ids=>{ lensIds().forEach(k=>delete it[k]); ids.filter(has).forEach(k=>it[k]=1); };
   const d=p.dist;
-  if(type==="ciudad") setLenses(d==="cerca"?["s1850","s30"]:d==="lejos"?["s1850","s50120","rf100400"]:["s1850","s50120","s30"]);
+  if(type==="ciudad") setLenses(d==="cerca"?["s1740"]:d==="lejos"?["s1740","s50120","rf100400"]:["s1740","s50120"]);
   if(type==="ligera") setLenses(d==="cerca"?["s30"]:d==="lejos"?["s1850","s50120"]:["s1850"]);
-  if(type==="noche")  setLenses(d==="cerca"?["s30","rf50"]:d==="lejos"?["s1850","s30","s50120"]:["s30","s1850"]);
-  if(type==="costa")  setLenses(d==="cerca"?["s1850","s30"]:d==="lejos"?["s1850","s50120"]:["s1850","s50120"]);
-  if(type==="montana") setLenses(p.fauna?["s1850","s50120","rf100400"]:["s1850","s50120"]);
+  if(type==="noche")  setLenses(d==="cerca"?["s1740","s30"]:d==="lejos"?["s1740","s50120"]:["s1740","s30"]);
+  if(type==="costa")  setLenses(d==="cerca"?["s1850","s30"]:["s1850","s50120"]);
+  if(type==="montana") setLenses(p.fauna?["s1740","s50120","rf100400"]:["s1740","s50120"]);
+  if(type==="fauna")  setLenses(d==="cerca"?["s1850","rf100400"]:d==="lejos"?["rf100400"]:["s50120","rf100400"]);
+  if(type==="social") setLenses(d==="cerca"?["s1740","rf50"]:d==="lejos"?["s50120"]:["s1740","s50120"]);
   if(type==="costa"&&p.aves&&has("rf100400")) it.rf100400=1;
-  if(type==="costa"){ if(p.larga){ ["f55nd64","f55nd1000","vt20"].forEach(k=>{ if(has(k)) it[k]=1; }); } else { delete it.f55nd1000; delete it.f55nd64; } }
+  if(type==="costa"){ if(p.larga){ ["f55nd64","f55nd1000"].forEach(k=>{ if(has(k)) it[k]=1; }); if(p.peso==="ligero"){ delete it.ko234; if(has("vt20")) it.vt20=1; } else if(has("ko234")){ delete it.vt20; it.ko234=1; } } else { delete it.f55nd1000; delete it.f55nd64; delete it.ko234; } }
+  if(type==="noche"){ if(p.peso==="ligero"){ delete it.ko234; if(has("vt20")) it.vt20=1; } else if(has("ko234")){ delete it.vt20; it.ko234=1; } }
   // luz
   const fast=()=>lensIds().some(k=>(inv(k).ap||9)<=1.8);
   if(p.luz!=="dia"&&!fast()&&has("s30")) it.s30=1;
-  if(p.luz==="noche"){ if(has("vt20")) it.vt20=1; if(has("rf05b")) it.rf05b=1; if(p.peso==="todo"&&has("rf50")) it.rf50=1; }
+  if(p.luz==="noche"){ if(!it.ko234&&has("vt20")) it.vt20=1; if(has("rf05b")) it.rf05b=1; if(p.peso==="todo"&&has("rf50")) it.rf50=1; }
   // peso
   if(p.peso==="ligero"){
+    if(it.s1740&&has("s1850")&&type!=="noche"){ delete it.s1740; it.s1850=1; }
     const order=["rf50","s30","s50120","rf100400","s1850","s1740","tt35","a60"];
-    while(lensIds().length>2){ const drop=order.find(k=>it[k]&&!(p.luz!=="dia"&&k==="s30")&&!(p.fauna&&k==="rf100400")&&!(p.aves&&k==="rf100400")); if(!drop) break; delete it[drop]; }
-    const nd=Object.keys(it).some(k=>/ND/.test(inv(k)?.name||"")); if(!nd&&p.luz!=="noche") delete it.vt20;
+    while(lensIds().length>2){ const drop=order.find(k=>it[k]&&!(p.luz!=="dia"&&k==="s30")&&!(type==="fauna"&&k==="rf100400")&&!(p.fauna&&k==="rf100400")&&!(p.aves&&k==="rf100400")); if(!drop) break; delete it[drop]; }
+    const nd=Object.keys(it).some(k=>/ND/.test(inv(k)?.name||"")); if(!nd&&p.luz!=="noche"){ delete it.vt20; delete it.ko234; }
     if(it.anker&&has("ugreen")){ delete it.anker; it.ugreen=1; }
   }
   if(p.peso==="todo"){ if(type!=="creativa"&&!it.s30&&has("s30")) it.s30=1; }
@@ -1150,7 +1162,7 @@ function datesBlock(start,days,idS,idE,stepAttr,nodates,toggleAct){
   return `<button type="button" id="${idS}" class="dfbtn${start?"":" empty"}" data-cal="range" data-for="${fr}" data-focus="start"><span class="df-m">${svg("cal",1.8)}<span>${esc(txt)}</span></span>${badge}</button><button class="dlink" data-act="${toggleAct}" data-v="1" style="margin-top:8px">Aún no sé las fechas</button>`; }
 function newTrip(w){
   const t={id:nid(),name:w.name||"Viaje",place:w.place,xplaces:(w.xplaces||[]).length?[...w.xplaces]:undefined,start:w.nodates?undefined:w.start,days:w.days,transport:w.transport,cold:w.cold,rain:w.rain,dust:w.dust,edit:w.edit,outings:[],base:{},packed:{}};
-  const mod=o=>{ if(t.rain&&o.bag==="pgy16") o.items.rain_pgy=1; if(t.transport==="avion") delete o.items.ko234; return o; };
+  const mod=o=>{ if(t.rain&&o.bag==="pgy16") o.items.rain_pgy=1; if(t.transport==="avion"&&o.items.ko234){ delete o.items.ko234; if(inv("vt20")) o.items.vt20=1; } return o; };
   const ents=w.outs&&w.outs.length?w.outs:(w.types||[]).map(ty=>({k:ty,type:ty})), cnt={};
   ents.forEach(en=>{ const ty=en.type; cnt[ty]=(cnt[ty]||0)+1; const o=en.edit||mod(TPL[ty]?makeTypeOuting(ty,(w.prof||{})[ty]):makeOuting(ty));
     if(w.outs) o._wk=en.k; if(en.name) o.name=en.name; else if(!en.edit&&cnt[ty]>1&&TYPES[ty]) o.name=TYPES[ty].name+" "+cnt[ty];
@@ -1204,6 +1216,7 @@ function normalize(){
   if(!S.tipMig1){ S.tipMig1=1; INV0.filter(d=>d.cat==="Objetivos"&&d.tip).forEach(d=>{ S.inv.filter(x=>x.id===d.id).forEach(x=>{ x.tip=d.tip; }); }); }
   if(!S.radarMig3){ S.radarMig3=1; const map={s1018:/10-18/,t1770:/17-70/,rf100500:/100-500/}; Object.keys(map).forEach(id=>{ const d=INV0.find(i=>i.id===id); if(!d) return; let xs=S.inv.filter(x=>x.cat==="Objetivos"&&(x.id===id||(x.radar&&map[id].test((x.short||"")+" "+(x.name||""))))); if(!xs.length&&d.radar){ S.inv.push(JSON.parse(JSON.stringify(d))); xs=[inv(id)]; } xs.forEach(x=>{ delete x.nosharp; ["best","weak","apC","apE","rank","tip","src","seal","thread","ap"].forEach(k=>{ if(d[k]!=null) x[k]=d[k]; }); const c=CLOSE0[id]; if(c){ x.mfd=c[0]; x.mfdT=c[1]; x.mag=c[2]; } const pr=PRICE0[id]; if(pr&&x.radar){ x.price=String(pr[0]); x.rnote=pr[1]; } }); }); }
   if(!S.tplDescMig){ S.tplDescMig=1; const OLD={montana:"18-50, 50-120 y 100-400",ciudad:"Dos zooms y el 30",noche:"30 f/1.4 y 50 f/1.8",costa:"Zooms, ND y UV",ligera:"Solo el 18-50",creativa:"60 macro y 35 tilt"}; (S.templates||[]).forEach(tp=>{ if(OLD[tp.id]&&tp.desc===OLD[tp.id]&&TYPES[tp.id]) tp.desc=TYPES[tp.id].desc; }); }
+  if(!S.tplPackMig){ S.tplPackMig=1; const fresh=seedTemplates(); fresh.forEach(ft=>{ const ex=S.templates.find(x=>x.id===ft.id); if(ex){ ex.ic=ft.ic; ex.name=ft.name; ex.desc=ft.desc; ex.bag=ft.bag; ex.items={...ft.items}; } else S.templates.push(ft); }); }
   if(!S.wMig3){ S.wMig3=1; const x=inv("anker"); if(x&&(x.w==null||x.w===400||x.w===350)){ x.w=360; delete x.approx; } }
   if(!S.wMig2){ S.wMig2=1; const x=inv("lector"); if(x&&(x.w==null||x.w===60)){ x.w=133; delete x.approx; } }
   if(!S.wMig1){ S.wMig1=1; const W={"ko234":[1500,1241],"vt20":[450,620],"pgy16":[1100,1160],"s1850":[300,300],"s30":[235,285],"ugreen":[200,249],"sr_bat":[80,83],"sr_chg":[110,65],"correa_air":[90,76],"muneca":[30,25],"falcam_clip":[40,86],"anker":[350,400]}; S.inv.forEach(x=>{ const w=W[x.id]; if(w&&(x.w==null||x.w===w[0])){ x.w=w[1]; if(x.id!=="anker") delete x.approx; } }); }

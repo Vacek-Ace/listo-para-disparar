@@ -201,6 +201,11 @@ button:active{transform:scale(.97)}
 /* hoja inferior */
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
 .sheet{background:var(--bg);width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .25s ease}
+.sheet-bg.pl-bg{align-items:flex-start}
+.sheet.pl-sh{border-radius:0 0 22px 22px;height:var(--vvh,100dvh);max-height:var(--vvh,100dvh);display:flex;flex-direction:column;overflow:hidden;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;animation:fade .16s ease}
+.pl-hd{flex:none}.pl-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.pl-top h3{margin:0}.pl-top .dlink{margin:0;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none}
+.pl-gps{margin:6px 0 4px;display:flex;align-items:center;justify-content:center;gap:8px}.pl-gps[hidden]{display:none}
+.pl-bd{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:14px}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .sheet .grab{width:42px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 14px}
@@ -872,7 +877,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.72";
+const APPV="1.3.73";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1605,8 +1610,8 @@ document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closes
 window.addEventListener("scroll",hideTip,{passive:true});
 
 /* ================= Luz: sol, luna y ND ================= */
-const PLACES=[["covadonga","Lagos de Covadonga",43.270,-4.985,"Europe/Madrid"],["cangas","Cangas de Onís",43.351,-5.129,"Europe/Madrid"],["llanes","Llanes",43.420,-4.755,"Europe/Madrid"],["gijon","Gijón",43.532,-5.661,"Europe/Madrid"],["oviedo","Oviedo",43.361,-5.849,"Europe/Madrid"],["santander","Santander",43.462,-3.810,"Europe/Madrid"],["bilbao","Bilbao",43.263,-2.935,"Europe/Madrid"],["madrid","Madrid",40.417,-3.704,"Europe/Madrid"],["barcelona","Barcelona",41.387,2.169,"Europe/Madrid"],["valencia","Valencia",39.470,-0.376,"Europe/Madrid"],["sevilla","Sevilla",37.389,-5.984,"Europe/Madrid"],["granada","Granada",37.177,-3.599,"Europe/Madrid"],["teide","Teide (Tenerife)",28.272,-16.643,"Atlantic/Canary"],["londres","Londres",51.507,-0.128,"Europe/London"],["paris","París",48.857,2.352,"Europe/Paris"],["lisboa","Lisboa",38.722,-9.139,"Europe/Lisbon"],["roma","Roma",41.903,12.496,"Europe/Rome"],["tokio","Tokio",35.676,139.650,"Asia/Tokyo"],["nyc","Nueva York",40.713,-74.006,"America/New_York"]];
-const placeOf=id=>{ if(!id) return null; const c=(S.places||[]).find(x=>x.id===id)||(S.placeArch||[]).find(x=>x.id===id); if(c) return c; const p=PLACES.find(x=>x[0]===id); return p?{id:p[0],name:p[1],lat:p[2],lon:p[3],tz:p[4]}:null; };
+const PLACES=[["covadonga","Lagos de Covadonga",43.270,-4.985,"Europe/Madrid","Asturias, España"],["cangas","Cangas de Onís",43.351,-5.129,"Europe/Madrid","Asturias, España"],["llanes","Llanes",43.420,-4.755,"Europe/Madrid","Asturias, España"],["gijon","Gijón",43.532,-5.661,"Europe/Madrid","Asturias, España"],["oviedo","Oviedo",43.361,-5.849,"Europe/Madrid","Asturias, España"],["santander","Santander",43.462,-3.810,"Europe/Madrid","Cantabria, España"],["bilbao","Bilbao",43.263,-2.935,"Europe/Madrid","País Vasco, España"],["madrid","Madrid",40.417,-3.704,"Europe/Madrid","Comunidad de Madrid, España"],["barcelona","Barcelona",41.387,2.169,"Europe/Madrid","Cataluña, España"],["valencia","Valencia",39.470,-0.376,"Europe/Madrid","Comunidad Valenciana, España"],["sevilla","Sevilla",37.389,-5.984,"Europe/Madrid","Andalucía, España"],["granada","Granada",37.177,-3.599,"Europe/Madrid","Andalucía, España"],["teide","Teide (Tenerife)",28.272,-16.643,"Atlantic/Canary","Canarias, España"],["londres","Londres",51.507,-0.128,"Europe/London","Reino Unido"],["paris","París",48.857,2.352,"Europe/Paris","Francia"],["lisboa","Lisboa",38.722,-9.139,"Europe/Lisbon","Portugal"],["roma","Roma",41.903,12.496,"Europe/Rome","Italia"],["tokio","Tokio",35.676,139.650,"Asia/Tokyo","Japón"],["nyc","Nueva York",40.713,-74.006,"America/New_York","Estados Unidos"]];
+const placeOf=id=>{ if(!id) return null; const c=(S.places||[]).find(x=>x.id===id)||(S.placeArch||[]).find(x=>x.id===id); if(c) return c; const p=PLACES.find(x=>x[0]===id); return p?{id:p[0],name:p[1],sub:p[5]||"",lat:p[2],lon:p[3],tz:p[4]}:null; };
 let luz={place:"madrid",date:null,gps:null,base:7,nd:{},cpl:false};
 const RAD=Math.PI/180;
 function sunElev(ms,lat,lon){ const d=ms/864e5+2440587.5-2451545.0; const g=(357.529+0.98560028*d)*RAD, q=357.529, L=((280.459+0.98564736*d)+1.915*Math.sin(g)+0.020*Math.sin(2*g))*RAD, e=(23.439-0.00000036*d)*RAD;
@@ -1638,7 +1643,8 @@ function moonIcon(mo,cls){ const mf=mo.f, r=14, cx=18, k=Math.cos(2*Math.PI*mf);
 const hhmm=(ms,tz)=>ms==null?"—":new Intl.DateTimeFormat("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:tz}).format(new Date(ms));
 /* ===== Buscador de lugares (Open-Meteo Geocoding, sin clave) ===== */
 const normTxt=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-function builtinPlaces(){ return PLACES.map(p=>({id:p[0],name:p[1],lat:p[2],lon:p[3],tz:p[4]})); }
+function builtinPlaces(){ return PLACES.map(p=>({id:p[0],name:p[1],sub:p[5]||"",lat:p[2],lon:p[3],tz:p[4]})); }
+const plSub=p=>p.sub||(PLACES.find(z=>z[0]===p.id)||[])[5]||"";
 function placeResults(){ const s=sheetState; if(!s) return ""; const q=(s.q||"").trim();
   let cand=[], head="", tripsHtml="";
   if(q.length<2){
@@ -1646,16 +1652,17 @@ function placeResults(){ const s=sheetState; if(!s) return ""; const q=(s.q||"")
       const qk=[], seen=new Set(), addQ=(id,lab,sub,date)=>{ if(!id||seen.has(id)||!placeOf(id)||qk.length>=6) return; seen.add(id); qk.push({id,lab,sub,date}); };
       S.trips.filter(t=>t.place&&placeOf(t.place)&&t.start&&addDays(t.start,(t.days||1)-1)>=todayIn(placeOf(t.place).tz)).sort((a,b)=>a.start<b.start?-1:1)
         .forEach(t=>{ const p=placeOf(t.place); addQ(t.place,t.name,p.name,t.start); (t.xplaces||[]).forEach(id=>{ const xp=placeOf(id); if(xp) addQ(id,xp.name,t.name,t.start); }); });
-      if(qk.length) tripsHtml=`<div class="sec" style="margin-top:12px">De tus viajes</div><div class="card list">${qk.map(x=>`<button class="row" data-lzq="${esc(x.id)}"${x.date?` data-date="${x.date}"`:""}><div class="main"><div class="nm">${esc(x.lab)}</div>${x.sub&&x.sub!==x.lab?`<div class="meta">${esc(x.sub)}</div>`:""}</div><span class="chev meta">›</span></button>`).join("")}</div>`;
+      if(qk.length) tripsHtml=`<div class="sec" style="margin-top:10px">De tus viajes</div><div class="card list">${qk.map(x=>`<button class="row" data-lzq="${esc(x.id)}"${x.date?` data-date="${x.date}"`:""}><div class="main"><div class="nm">${esc(x.lab)}</div>${x.sub&&x.sub!==x.lab?`<div class="meta">${esc(x.sub)}</div>`:""}</div><span class="chev meta">›</span></button>`).join("")}</div>`;
     }
     const rec=S.places.slice(0,8); cand=rec.length?rec:builtinPlaces().slice(0,8); head=rec.length?"Recientes":"Sugerencias"; }
   else { const n=normTxt(q); const local=[...S.places,...builtinPlaces()].filter((p,i,a)=>normTxt(p.name).includes(n)&&a.findIndex(z=>z.id===p.id)===i);
     const rem=(s.res||[]).filter(r=>!local.some(l=>Math.abs(l.lat-r.lat)<.01&&Math.abs(l.lon-r.lon)<.01));
     cand=[...local,...rem]; head=s.st==="loading"?"Buscando…":s.st==="err"?"Sin conexión: solo lugares guardados":cand.length?"Resultados":"Sin resultados"; }
   s.cand=cand;
-  return `${tripsHtml}<div class="sec" style="margin-top:12px">${esc(head)}</div>${cand.length?`<div class="card list">${cand.map((p,i)=>`<button class="row" data-pick="${i}"><div class="main"><div class="nm">${esc(p.name)}</div>${p.sub?`<div class="meta">${esc(p.sub)}</div>`:""}</div><span class="chev meta">›</span></button>`).join("")}</div>`:""}${s.st==="err"?`<p class="note">La búsqueda necesita internet y funciona en la app instalada.</p>`:""}`; }
+  return `${tripsHtml}<div class="sec" style="margin-top:10px">${esc(head)}</div>${cand.length?`<div class="card list">${cand.map((p,i)=>{ const sub=plSub(p); return `<button class="row" data-pick="${i}"><div class="main"><div class="nm">${esc(p.name)}</div>${sub?`<div class="meta">${esc(sub)}</div>`:""}</div><span class="chev meta">›</span></button>`; }).join("")}</div>`:""}${s.st==="err"?`<p class="note">La búsqueda necesita internet y funciona en la app instalada.</p>`:""}`; }
 let plTimer=null, plSeq=0;
 function plSearch(){ const s=sheetState; if(!s||s.kind!=="place") return; const q=(s.q||"").trim(); clearTimeout(plTimer);
+  const g=document.getElementById("plgps"); if(g) g.hidden=q.length>=2;
   const upd=()=>{ const el=document.getElementById("plres"); if(el){ el.innerHTML=placeResults(); deEmoji(el); } };
   if(q.length<2){ s.res=[]; s.st=null; return upd(); }
   s.st="loading"; upd(); const my=++plSeq;
@@ -3157,9 +3164,7 @@ function renderSheet(){
     ${s.id?`<button class="big sec2 danger" style="margin-top:10px" data-act="delitem">${s.confirm?"Pulsa otra vez para borrar":"Borrar de mi equipo"}</button>`:""}`;
   }
   if(s.kind==="place"){
-    h=`<h3>Lugar</h3><input class="search" id="plq" placeholder="Busca un pueblo, ciudad, parque…" value="${esc(s.q||"")}" autocomplete="off" enterkeyhint="search">
-    <button class="big sec2" data-pgps style="margin:10px 0 4px;display:flex;align-items:center;justify-content:center;gap:8px">${svg("compass",1.8)} Usar mi ubicación</button>
-    <div id="plres">${placeResults()}</div><button class="big" style="margin-top:12px" data-act="close">Cancelar</button>`;
+    h=`<div class="pl-hd"><div class="pl-top"><h3>Lugar</h3><button class="dlink" data-act="close">Cancelar</button></div><input class="search" id="plq" placeholder="Busca un pueblo, ciudad, parque…" value="${esc(s.q||"")}" autocomplete="off" enterkeyhint="search"><button class="big sec2 pl-gps" id="plgps" data-pgps${(s.q||"").trim().length>=2?" hidden":""}>${svg("compass",1.8)} Usar mi ubicación</button></div><div class="pl-bd"><div id="plres">${placeResults()}</div></div>`;
   }
   if(s.kind==="trip"){
     const t=tripNow();
@@ -3257,8 +3262,12 @@ function renderSheet(){
     <button class="big sec2 danger" style="margin-top:10px" data-act="delout">Borrar salida</button>
     <button class="big" style="margin-top:10px" data-act="close">Listo</button>`;
   }
-  sheetEl.innerHTML=`<div class="sheet-bg" data-bg><div class="sheet"><div class="grab"></div>${h}</div></div>`; deEmoji(sheetEl);
+  const isPl=s.kind==="place";
+  sheetEl.innerHTML=`<div class="sheet-bg${isPl?" pl-bg":""}" data-bg><div class="sheet${isPl?" pl-sh":""}">${isPl?"":`<div class="grab"></div>`}${h}</div></div>`; deEmoji(sheetEl); if(isPl) vvSync();
 }
+function vvSync(){ const bg=sheetEl.querySelector(".sheet-bg.pl-bg"); if(!bg) return; const vv=window.visualViewport;
+  if(vv){ const hh=Math.round(vv.height)+"px"; bg.style.setProperty("--vvh",hh); bg.style.top=Math.round(vv.offsetTop)+"px"; bg.style.bottom="auto"; bg.style.height=hh; } }
+if(window.visualViewport){ window.visualViewport.addEventListener("resize",vvSync); window.visualViewport.addEventListener("scroll",vvSync); }
 const val=id=>{const e=document.getElementById(id);return e?e.value:"";};
 sheetEl.addEventListener("change",e=>{ if((e.target.id==="f_cat"||e.target.id==="f_etype")&&sheetState&&sheetState.kind==="item"){ sheetState.draft={...(sheetState.draft||{}),name:val("f_name"),w:numv("f_w"),qty:numv("f_qty"),note:val("f_note"),cat:val("f_cat")}; if(e.target.id==="f_etype") sheetState.draft.etype=e.target.value; else delete sheetState.draft.etype; renderSheet(); } });
 const numv=id=>{const v=val(id);return v===""?undefined:Number(v);};

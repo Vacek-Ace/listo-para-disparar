@@ -619,13 +619,13 @@ html,body{font-family:Inter,system-ui,sans-serif;background-color:var(--bg);back
 .lzt-l{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .lz-time .whl-h{align-items:flex-end;min-height:38px}
 .lz-time .lzt-r{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-.lz-tabs{border:0;border-radius:0;background:transparent;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 0}
+.lz-tabs{border:0;border-radius:0;background:transparent;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 0}
 .lz-tabs button{all:unset;cursor:pointer;box-sizing:border-box;padding:8px 4px;border-radius:10px;text-align:center;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .lz-tabs button svg{width:13px;height:13px;flex:none}
 .lz-tabs button.on{background:var(--ink);color:var(--card)}
 .lz-tabs button.on svg{color:#e3a84f}
 @media (prefers-color-scheme:dark){.lz-tabs button.on{background:var(--ink);color:#0c0c0d}.lz-tabs button.on svg{color:var(--accent)}}
-.lz-swt{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;padding:4px 0 10px}
+.lz-swt{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;padding:5px 0 12px}
 .lz-swt i{width:2px;height:5px;border-radius:1px;background:var(--line);display:block;transition:height .15s,background .15s}
 .lz-swt i.on{height:7px;background:var(--accent)}
 .lz-hero{background:var(--ink);color:var(--card);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
@@ -908,7 +908,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.3.83";
+const APPV="1.3.84";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }

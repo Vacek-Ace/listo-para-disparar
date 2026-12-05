@@ -1061,7 +1061,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.31";
+const APPV="1.4.32";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2862,7 +2862,7 @@ function vPortada(){
   }
   h+=`<button class="pt-card" data-nav="luz"><div class="pt-ch"><b>Luz ahora</b><span>${esc(pl.name)} ›</span></div><div class="pt-lr"><div class="pt-lp"><b>${esc(st[0])}</b><small>${esc(st[1]||"Ver sol, atmósfera y noche")}</small></div>${deg!=null||tot!=null?`<div class="pt-ln">${deg!=null?`<div>${deg}°<span>temp</span></div>`:""}${tot!=null?`<div>${tot} %<span>nubes</span></div>`:""}</div>`:""}</div></button>`;
   const qo=S.quick||{items:{},bag:null,loaded:{}}, qc=outingContent(qo), qks=Object.keys(qc), qdn=qks.filter(k=>qo.loaded&&qo.loaded[k]).length, qbag=qo.bag&&inv(qo.bag);
-  h+=`<div class="pt-card" data-nav="bag"><div class="pt-ch"><b>Tu mochila</b><span>${qks.length?`${qdn} de ${qks.length} revisado`:"vacía"}</span></div><div class="pt-mr"><b>${kg(weightOf(qc))}</b><span class="mbag">${esc(qbag?qbag.name:"Sin bolsa")}</span></div><div class="pt-ma"><button data-nav="bag">Abrir mochila</button><button class="dk" data-act="portmw">✦ Asistente</button></div></div>`;
+  h+=`<div class="pt-card" data-act="portbag"><div class="pt-ch"><b>Tu mochila</b><span>${qks.length?`${qdn} de ${qks.length} revisado`:"vacía"}</span></div><div class="pt-mr"><b>${kg(weightOf(qc))}</b><span class="mbag">${esc(qbag?qbag.name:"Sin bolsa")}</span></div><div class="pt-ma"><button data-act="portbag">Abrir mochila</button><button class="dk" data-act="portmw">✦ Asistente</button></div></div>`;
   const ownCnt=S.inv.filter(x=>!x.radar).length, radCnt=S.inv.filter(x=>x.radar).length;
   h+=`<div class="pt-q2"><button class="pt-qb" data-nav="sweet">${svg("target",1.9)}<div><b>Óptica</b><small>Hiperfocal · ND</small></div></button><button class="pt-qb" data-nav="inv">${svg("nav_gear",1.9)}<div><b>Equipo</b><small>${ownCnt} piezas${radCnt?` · ${radCnt} radar`:""}</small></div></button></div>`;
   return h+`</div><div class="dock"><div class="in">${navTabs("portada")}</div></div>`;
@@ -4210,6 +4210,7 @@ app.addEventListener("click",e=>{
   const a=d.act;
   const openMw=()=>{ snap(); const prev=S.quick?JSON.parse(JSON.stringify(S.quick)):null; if(prev&&(Object.keys(prev.items).length||prev.bag)) S.lastQuick=prev; mw={step:0,A:{temas:[],...MW_DEF},sel:{swap:{}},prev,qo:{_mw:1,items:{},bag:null,ctx:S.quick&&S.quick.ctx?{...S.quick.ctx}:undefined,cond:S.quick&&S.quick.cond?{...S.quick.cond}:undefined}}; mwApply(); persist(); };
   if(a==="gdcon") return gdConnect();
+  if(a==="portbag"){ if(mw){ mw=null; dropMwH(); } return go("outing",{quick:1,step:PAGES.length-1,from:null}); }
   if(a==="portmw"){ openMw(); mwH=false; return go("outing",{quick:1,step:0}); }
   if(a==="hoy"){ return go("hoy",{trip:d.id}); }
   if(a==="hoybagopen"){ return go("outing",{trip:d.tid,out:d.id,quick:0,step:10,from:"bag"}); }

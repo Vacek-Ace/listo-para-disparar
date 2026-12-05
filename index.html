@@ -894,6 +894,7 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .dof-bar{margin:12px 0 4px}
 /* hoy */
 .hoyb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:4px 0 12px;border-color:var(--lz-gold)!important}.hoyb>svg{width:30px;height:30px;color:var(--lz-gold);flex:none}.hoyb b{font-family:var(--serif);font-size:16px}.hoyb .chev{margin-left:auto;color:var(--muted);font-size:22px}
+.hoyb-empty{margin:4px 0 12px;border-color:var(--lz-gold)!important;padding:12px 14px}.hoyb-empty .hb-top{display:flex;align-items:center;gap:12px}.hoyb-empty .hb-top>svg{width:28px;height:28px;color:var(--lz-gold);flex:none}.hoyb-empty b{font-family:var(--serif);font-size:16px}.hoyb-empty .pt-ma{margin-top:10px}.hoyb-empty .pt-ma.one{grid-template-columns:1fr}
 /* mochila desde arriba */
 .bagtop{width:100%;height:auto;margin-top:10px;color:var(--ink)}
 .mfb{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;border:1.5px solid currentColor;border-radius:4px;padding:1px 5px;color:var(--ink);opacity:.75}.mfb.two{top:32px}
@@ -1025,6 +1026,7 @@ const TYPES={
  montana:{ic:"⛰️",name:"Montaña / paisaje",desc:"Paisaje, rutas y miradores"},
  fauna:{ic:"🎯",name:"Fauna / aves",desc:"Teleobjetivo, naturaleza y acción"},
  ciudad:{ic:"🏙️",name:"Ciudad / calle",desc:"Arquitectura, calle e interiores"},
+ street:{ic:"📷",name:"Street",desc:"Callejera, discreta y ligera con fijos luminosos"},
  noche:{ic:"🌙",name:"Noche / estrellas",desc:"Estrellas, nocturna y poca luz"},
  costa:{ic:"🌊",name:"Costa / playa",desc:"Acantilados, agua sedosa y playa"},
  social:{ic:"⚡",name:"Retrato / eventos",desc:"Personas, interior y flash"},
@@ -1038,6 +1040,8 @@ const TPL={
  fauna:{bag:"ul22",items:{r7:1,rf100400:1,s50120:1,mb67:1,f67uv:1,sr_bat:2,ugreen:1,lenspen:1,gamuzas:2,perilla_s:1,correa_negra:1,falcam_clip:1,falcam_base:1}},
  // Ciudad / calle: 17-40 f/1.8 (cubre día, interiores y anochecer) + 50-120, CPL y Black Mist en bandolera 9 L
  ciudad:{bag:"ul9",items:{r7:1,s1740:1,s50120:1,mb67:1,f67cpl:1,f67bm:1,est_peq:1,sr_bat:1,ugreen:1,lenspen:1,gamuzas:1,correa_negra:1}},
+ // Street: cámara discreta con 30 f/1.4 y 50 f/1.8, muñequera y 1 batería de repuesto en bandolera 6 L
+ street:{bag:"ul6",items:{r7:1,s30:1,rf50:1,sr_bat:1,lenspen:1,gamuzas:1,muneca:1}},
  // Noche / estrellas: 17-40 f/1.8 (angular luminoso) + 30 f/1.4, trípode grande, linterna, 2 baterías y correa negra
  noche:{bag:"pgy16",items:{r7:1,s1740:1,s30:1,ko234:1,sr_bat:2,lenspen:1,gamuzas:1,correa_negra:1,rf05b:1}},
  // Costa / playa: zooms ligeros con CPL, ND64, ND1000 y UV contra arena/salitre, trípode grande, correa verde y bolsa zip
@@ -1057,7 +1061,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.28";
+const APPV="1.4.29";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1088,7 +1092,7 @@ const tIc=id=>TYPES[id]?.ic||tplGet(id)?.ic||"🎒";
 const PROF0={dist:"mixto",luz:"dia",peso:"normal",fauna:false,larga:true,aves:false};
 const profBase=type=>({...PROF0,...(type==="noche"?{luz:"noche"}:{})});
 const DIST_LBL={
- ciudad:["Calles estrechas","Mixto","Grandes distancias"], ligera:["De cerca","Mixto","De lejos"],
+ ciudad:["Calles estrechas","Mixto","Grandes distancias"], street:["Solo 30 mm","30 y 50 mm","Con tele ligero"], ligera:["De cerca","Mixto","De lejos"],
  noche:["De cerca","Mixto","Paisaje nocturno"], costa:["Calas y rocas","Mixto","Playas abiertas"],
  fauna:["Fauna y paisaje","Mixto","Solo tele"], social:["Interiores","Mixto","Retrato tele"],
  montana:null, creativa:null };
@@ -1104,6 +1108,7 @@ function applyProfile(o,type,p){
   const setLenses=ids=>{ lensIds().forEach(k=>delete it[k]); ids.filter(has).forEach(k=>it[k]=1); };
   const d=p.dist;
   if(type==="ciudad") setLenses(d==="cerca"?["s1740"]:d==="lejos"?["s1740","s50120","rf100400"]:["s1740","s50120"]);
+  if(type==="street") setLenses(d==="cerca"?["s30"]:d==="lejos"?["s30","s50120"]:["s30","rf50"]);
   if(type==="ligera") setLenses(d==="cerca"?["s30"]:d==="lejos"?["s1850","s50120"]:["s1850"]);
   if(type==="noche")  setLenses(d==="cerca"?["s1740","s30"]:d==="lejos"?["s1740","s50120"]:["s1740","s30"]);
   if(type==="costa")  setLenses(d==="cerca"?["s1850","s30"]:["s1850","s50120"]);
@@ -1262,6 +1267,7 @@ function normalize(){
   if(!S.radarMig3){ S.radarMig3=1; const map={s1018:/10-18/,t1770:/17-70/,rf100500:/100-500/}; Object.keys(map).forEach(id=>{ const d=INV0.find(i=>i.id===id); if(!d) return; let xs=S.inv.filter(x=>x.cat==="Objetivos"&&(x.id===id||(x.radar&&map[id].test((x.short||"")+" "+(x.name||""))))); if(!xs.length&&d.radar){ S.inv.push(JSON.parse(JSON.stringify(d))); xs=[inv(id)]; } xs.forEach(x=>{ delete x.nosharp; ["best","weak","apC","apE","rank","tip","src","seal","thread","ap"].forEach(k=>{ if(d[k]!=null) x[k]=d[k]; }); const c=CLOSE0[id]; if(c){ x.mfd=c[0]; x.mfdT=c[1]; x.mag=c[2]; } const pr=PRICE0[id]; if(pr&&x.radar){ x.price=String(pr[0]); x.rnote=pr[1]; } }); }); }
   if(!S.tplDescMig){ S.tplDescMig=1; const OLD={montana:"18-50, 50-120 y 100-400",ciudad:"Dos zooms y el 30",noche:"30 f/1.4 y 50 f/1.8",costa:"Zooms, ND y UV",ligera:"Solo el 18-50",creativa:"60 macro y 35 tilt"}; (S.templates||[]).forEach(tp=>{ if(OLD[tp.id]&&tp.desc===OLD[tp.id]&&TYPES[tp.id]) tp.desc=TYPES[tp.id].desc; }); }
   if(!S.tplPackMig2){ S.tplPackMig2=1; const fresh=seedTemplates(); fresh.forEach(ft=>{ const ex=S.templates.find(x=>x.id===ft.id); if(ex){ ex.ic=ft.ic; ex.name=ft.name; ex.desc=ft.desc; ex.bag=ft.bag; ex.items={...ft.items}; } else S.templates.push(ft); }); }
+  if(!S.tplStreetMig){ S.tplStreetMig=1; if(!S.templates.some(x=>x.id==="street")){ const ft=seedTemplates().find(x=>x.id==="street"); if(ft){ const ci=S.templates.findIndex(x=>x.id==="ciudad"); S.templates.splice(ci>=0?ci+1:S.templates.length,0,ft); } } }
   if(!S.wMig3){ S.wMig3=1; const x=inv("anker"); if(x&&(x.w==null||x.w===400||x.w===350)){ x.w=360; delete x.approx; } }
   if(!S.wMig2){ S.wMig2=1; const x=inv("lector"); if(x&&(x.w==null||x.w===60)){ x.w=133; delete x.approx; } }
   if(!S.wMig1){ S.wMig1=1; const W={"ko234":[1500,1241],"vt20":[450,620],"pgy16":[1100,1160],"s1850":[300,300],"s30":[235,285],"ugreen":[200,249],"sr_bat":[80,83],"sr_chg":[110,65],"correa_air":[90,76],"muneca":[30,25],"falcam_clip":[40,86],"anker":[350,400]}; S.inv.forEach(x=>{ const w=W[x.id]; if(w&&(x.w==null||x.w===w[0])){ x.w=w[1]; if(x.id!=="anker") delete x.approx; } }); }
@@ -1344,8 +1350,7 @@ const qObj=()=>mw&&view.screen==="outing"&&view.quick?mw.qo:S.quick;
 function quickCtx(o){ const c=o.ctx||{}, pl=placeOf(c.place), qt=quickTrip(o), w=qt?outWx(qt,{...o,day:0}):null, cd=condOf(null,o);
   const ch=(on,at,tx)=>`<button class="chip sm${on?" on":""}" ${at}>${tx}</button>`;
   const wLbl=c.when==="man"?"Mañana":c.when==="fecha"?(c.date?new Date(c.date+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"}):"Otro día"):c.when==="hoy"?"Hoy":"Cuándo";
-  let h=`<div class="ctx1">${ch(!!pl,'data-act="qplace"',svg("pin",1.8)+(pl?esc(pl.name):"Lugar…"))}${ch(!!c.when,'data-act="qwhencyc"',esc(wLbl))}${ch(cd.wet,'data-act="qcond" data-k="wet"',svg("rain",1.8)+"Lluvia")}${ch(cd.cold,'data-act="qcond" data-k="cold"',svg("snow",1.8)+"Frío")}${ch(cd.dust,'data-act="qcond" data-k="dust"',svg("fog",1.8)+"Polvo")}${c.place||c.when||o.cond?ch(0,'data-act="qclr"',"×"):""}</div>`;
-  if(c.when==="fecha") h+=`<div class="ctx1-x"><button type="button" id="qdate" class="dfbtn qdate" data-cal="single" data-for="qdate">${svg("cal",1.8)}<span>${c.date?esc(calFmt(c.date,1)):"Elegir fecha"}</span></button></div>`;
+  let h=`<div class="ctx1">${ch(!!pl,'data-act="qplace"',svg("pin",1.8)+(pl?esc(pl.name):"Lugar…"))}${ch(!!c.when,'data-act="qwhencyc" data-lp="qwhen" title="Mantén pulsado para elegir día"',svg("cal",1.8)+esc(wLbl))}${ch(cd.wet,'data-act="qcond" data-k="wet"',svg("rain",1.8)+"Lluvia")}${ch(cd.cold,'data-act="qcond" data-k="cold"',svg("snow",1.8)+"Frío")}${ch(cd.dust,'data-act="qcond" data-k="dust"',svg("fog",1.8)+"Polvo")}${c.place||c.when||o.cond?ch(0,'data-act="qclr"',"×"):""}</div>`;
   let n=""; if(qt){ if(w&&w.st==="loading") n="Mirando el tiempo…"; else if(w&&w.st==="ok"&&w.kind==="day") n=`Previsión: ${w.pp?"lluvia "+w.pp+" %":"sin lluvia"}, de ${Math.round(w.lo)} a ${Math.round(w.hi)} °C${w.wg!=null&&w.wg>=30?` · rachas ${w.wg} km/h`:""}.`; else if(w&&w.st==="err") n="No he podido consultar el tiempo."; else n="Aún no hay previsión para ese día."; }
   if(n) h+=`<p class="odw">${esc(n)}</p>`;
   if(o._mw){ if(!n) h+=`<p class="odw">Sirve para el tiempo: con lluvia o frío te añado la funda o una batería. Puedes saltártelo.</p>`; return h; }
@@ -1665,7 +1670,7 @@ refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 4v7h-7"/>',info:'<circ
  compass:'<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
 });
 const EMO={"⛰":"mountain","🏔":"mountain","🏙":"city","🌙":"moon","🌊":"wave","🚶":"walk","🔍":"loupe","✨":"sparkle","↩":"undo","＋":"plus","🎯":"target","⚡":"bolt","💡":"bulb","📏":"ruler","↕":"updown","🌫":"fog","↔":"leftright","🚗":"car","✈":"plane","🚆":"train","🥶":"snow","🌧":"rain","📱":"phone","💻":"laptop","💾":"sd","🔭":"lens","⭕":"filter","🪢":"strap","🦒":"tripod","🧽":"blower","🔦":"torch","🔌":"plug","✅":"check","🧭":"compass","🎒":"bag","📷":"camera"};
-const EMOCOL={"⛰":"#4d7a5a","🏔":"#4d7a5a","🏙":"#3f6a8a","🌙":"#5b5aa0","🌊":"#3f8585","🚶":"#b07a2c","🔍":"#a24d6a","✨":"#c2562f","🎯":"#c2562f","🚗":"#3f6a8a","✈":"#3f6a8a","🚆":"#3f6a8a","🥶":"#4a6f9a","🌧":"#3f8585","📱":"#6b6f75","💻":"#6b6f75","💾":"#6b6f75"};
+const EMOCOL={"⛰":"#4d7a5a","🏔":"#4d7a5a","🏙":"#3f6a8a","📷":"#646c79","🌙":"#5b5aa0","🌊":"#3f8585","🚶":"#b07a2c","🔍":"#a24d6a","✨":"#c2562f","🎯":"#c2562f","🚗":"#3f6a8a","✈":"#3f6a8a","🚆":"#3f6a8a","🥶":"#4a6f9a","🌧":"#3f8585","📱":"#6b6f75","💻":"#6b6f75","💾":"#6b6f75"};
 const EMO_RE=new RegExp("("+Object.keys(EMO).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\uFE0F?","gu");
 const EMO_SEL=".be,.emo,.outing .ic,.opt>span,.rgrid span,.shero b,.sweetbtn .e,.mnt,.mountbar,.sw-s,.sw-src,.pcard .ph span,.ptitle,.sec";
 function deEmoji(root){ if(!root) return; root.querySelectorAll(EMO_SEL).forEach(el=>{ if(el.dataset.de) return; el.dataset.de=1; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const ns=[]; while(w.nextNode()) ns.push(w.currentNode); ns.forEach(n=>{ EMO_RE.lastIndex=0; if(!EMO_RE.test(n.nodeValue)) return; EMO_RE.lastIndex=0; const span=document.createElement("span"); span.innerHTML=esc(n.nodeValue).replace(EMO_RE,(m,k)=>P[EMO[k]]?`<i class="lic"${EMOCOL[k]?` style="--c:${EMOCOL[k]}"`:""}>${svg(EMO[k],1.7)}</i>`:m); n.replaceWith(...span.childNodes); }); }); }
@@ -2370,6 +2375,10 @@ function tripToday(t){ if(!t||!t.start) return null; const pl=placeOf(t.place)||
 function hoyDay(t){ return tripToday(t)||{n:1,date:t.start||todayIn("Europe/Madrid")}; }
 function activeTrip(){ return S.trips.find(t=>tripToday(t)); }
 function hoyBanner(){ const t=activeTrip(); if(!t) return ""; const d=tripToday(t); return `<button class="card hoyb" data-act="hoy" data-id="${esc(t.id)}">${svg("sun",1.8)}<div><b>Hoy · ${esc(t.name)}</b><div class="meta">Día ${d.n} de ${t.days}: luz, cielo y salida del día</div></div><span class="chev">›</span></button>`; }
+function hoyOuting(t,d){ if(!t||!d) return null; const pid=t.plan&&t.plan[d.date]; return (pid&&t.outings.find(x=>x.id===pid))||t.outings.find(o=>whenOf(t,o).some(e=>e.d===d.n-1))||null; }
+function hoyBagBanner(){ const t=activeTrip(); if(!t) return ""; const d=tripToday(t), o=hoyOuting(t,d);
+  if(o){ const c=outingContent(o), bag=o.bag&&inv(o.bag); return `<button class="card hoyb" data-act="hoybagopen" data-tid="${esc(t.id)}" data-id="${esc(o.id)}">${svg("bag",1.8)}<div><b>Mochila de hoy · ${esc(o.name)}</b><div class="meta">${kg(weightOf(c))} · ${esc(bag?bag.name:"Sin bolsa")} · ${esc(t.name)}</div></div><span class="chev">›</span></button>`; }
+  return `<div class="card hoyb-empty"><div class="hb-top">${svg("bag",1.8)}<div><b>Mochila de hoy · ${esc(t.name)}</b><div class="meta">Día ${d.n} de ${t.days} · sin salida asignada</div></div></div><div class="pt-ma${t.outings.length?"":" one"}">${t.outings.length?`<button data-act="hoybagpick" data-id="${esc(t.id)}">Asignar salida</button>`:""}<button class="dk" data-act="hoybagnew" data-id="${esc(t.id)}">Nueva para hoy</button></div></div>`; }
 /* ===== Modo Hoy: arco del sol ===== */
 function durTxt(ms){ const m=Math.max(0,Math.round(ms/6e4)); const h=Math.floor(m/60), r=m%60; return h?`${h} h${r?" "+r+" min":""}`:`${r} min`; }
 function hoyHero(pl,date,t,d){ const L=dayLight(date,pl), tz=pl.tz, now=Date.now(), isToday=date===todayIn(tz);
@@ -2835,7 +2844,7 @@ function vPortada(){
   }
   h+=`<button class="pt-card" data-nav="luz"><div class="pt-ch"><b>Luz ahora</b><span>${esc(pl.name)} ›</span></div><div class="pt-lr"><div class="pt-lp"><b>${esc(st[0])}</b><small>${esc(st[1]||"Ver sol, atmósfera y noche")}</small></div>${deg!=null||tot!=null?`<div class="pt-ln">${deg!=null?`<div>${deg}°<span>temp</span></div>`:""}${tot!=null?`<div>${tot} %<span>nubes</span></div>`:""}</div>`:""}</div></button>`;
   const qo=S.quick||{items:{},bag:null,loaded:{}}, qc=outingContent(qo), qks=Object.keys(qc), qdn=qks.filter(k=>qo.loaded&&qo.loaded[k]).length, qbag=qo.bag&&inv(qo.bag);
-  h+=`<div class="pt-card"><div class="pt-ch"><b>Tu mochila</b><span>${qks.length?`${qdn} de ${qks.length} revisado`:"vacía"}</span></div><div class="pt-mr"><b>${kg(weightOf(qc))}</b><span class="mbag">${esc(qbag?qbag.name:"Sin bolsa")}</span></div><div class="pt-ma"><button data-nav="bag">Abrir mochila</button><button class="dk" data-act="portmw">✦ Asistente</button></div></div>`;
+  h+=`<div class="pt-card" data-nav="bag"><div class="pt-ch"><b>Tu mochila</b><span>${qks.length?`${qdn} de ${qks.length} revisado`:"vacía"}</span></div><div class="pt-mr"><b>${kg(weightOf(qc))}</b><span class="mbag">${esc(qbag?qbag.name:"Sin bolsa")}</span></div><div class="pt-ma"><button data-nav="bag">Abrir mochila</button><button class="dk" data-act="portmw">✦ Asistente</button></div></div>`;
   const ownCnt=S.inv.filter(x=>!x.radar).length, radCnt=S.inv.filter(x=>x.radar).length;
   h+=`<div class="pt-q2"><button class="pt-qb" data-nav="sweet">${svg("target",1.9)}<div><b>Óptica</b><small>Hiperfocal · ND</small></div></button><button class="pt-qb" data-nav="inv">${svg("nav_gear",1.9)}<div><b>Equipo</b><small>${ownCnt} piezas${radCnt?` · ${radCnt} radar`:""}</small></div></button></div>`;
   return h+`</div><div class="dock"><div class="in">${navTabs("portada")}</div></div>`;
@@ -2878,22 +2887,42 @@ const lensAp=x=>x.ap||(+(/f\/([\d.]+)/.exec(x.sub||"")||[])[1])||9;
 const lensNm=x=>(x.name.split(/\s+(?:DC|DG|DN|IS|STM|USM)\b|\s*\|/)[0]||x.short||x.name).trim();
 const mwCam=()=>CAM()||S.inv.find(x=>x.cat==="Cámara"&&!x.radar);
 const ownL=()=>{ const c=mwCam(), mt=c&&c.mount; return S.inv.filter(x=>x.cat==="Objetivos"&&!x.radar&&(!x.mount||!mt||x.mount===mt)); };
-function tScore(x,t){ const f=focalOf(x)||[0,0], ap=lensAp(x), man=/manual/i.test(x.sub||""), macro=(x.mag||0)>=.5||/macro/i.test(x.name);
+function lensHasNd(x){ if(!x||!x.thread) return false; const nds=S.inv.filter(f=>f.cat==="Filtros"&&!f.ring&&!f.mbase&&!f.radar&&filtKind(f).kind==="nd"&&filtKind(f).op>=.45);
+  return nds.some(f=>f.size===x.thread||S.inv.some(r=>r.ring&&!r.radar&&r.from===x.thread&&r.size===f.size)); }
+function tScore(x,t){ const f=focalOf(x)||[0,0], ap=lensAp(x), man=/manual/i.test(x.sub||""), macro=(x.mag||0)>=.5||/macro/i.test(x.name), zm=f[1]>f[0];
   let s=0;
-  if(t==="paisaje") s=f[0]<=18?3:f[0]<=24?2:f[0]<=35?1:0;
-  if(t==="calle"){ s=f[0]<=30&&f[1]>=28?3:f[0]<=35&&f[1]>=24?2:0; if(s&&f[1]>f[0]) s+=.3; }
-  if(t==="personas") s=f[1]>=30&&f[0]<=60?(ap<=1.8?3:ap<=2.8?1.5:.5):0;
-  if(t==="fauna") s=f[1]>=300?3:f[1]>=120?1:0;
-  if(t==="macro") s=macro?3:0;
-  if(t==="noche") s=ap<=1.4?3:ap<=1.8?2.5:ap<=2.8?1:0;
-  if(t==="agua") s=f[0]<=24?2:f[0]<=50?1:0;
+  if(t==="paisaje") s=f[0]<=18?(3+(ap<=1.8?.35:0)+(x.rank===1?.1:0)):f[0]<=24?2.2:f[0]<=35?1:f[0]<=70&&f[1]>=100&&ap<=2.8?1.2:0;
+  if(t==="calle"){ s=f[0]<=24&&f[1]>=35?(3.4+(ap<=1.8?.4:0)):f[0]>=24&&f[0]<=35&&!zm?2.8:f[0]<=35&&f[1]>=24?2:0; }
+  if(t==="personas") s=f[0]<=70&&f[1]>=85&&ap<=2.8?3.4:f[0]>=30&&f[1]<=85&&ap<=1.8?3:f[0]<=24&&f[1]>=35&&ap<=1.8?2.9:f[0]<=24&&f[1]>=50&&ap<=2.8?1.8:0;
+  if(t==="fauna") s=f[1]>=300?3.5:f[1]>=120?1.5:0;
+  if(t==="macro") s=macro?3.5:0;
+  if(t==="noche") s=f[0]<=24&&ap<=1.8?3.8:f[0]<=35&&ap<=1.4?3.2:ap<=1.8?2.2:f[0]<=24&&ap<=2.8?1.5:ap<=2.8?.8:0;
+  if(t==="agua") s=(f[0]<=24?2.8:f[0]<=35?1.2:0)+(f[0]<=24&&lensHasNd(x)?1.2:0);
   if(man&&t!=="macro") s*=.3; if(macro&&t!=="macro") s*=.5;
   return s; }
 function mwLenses(A){ const T=A.temas, L=ownL(); if(!T.length) return {set:[],by:{},miss:[]};
-  const n=A.nl==="uno"?1:A.nl==="dos"?2:Math.min(4,T.length);
+  const n=A.nl==="uno"?1:A.nl==="dos"?2:Math.min(4,Math.max(T.length,A.peso==="todo"?2:1));
+  const cd=mw&&mw.qo?condOf(null,mw.qo):{};
+  const rel=x=>T.some(t=>tScore(x,t)>0);
   const ev=set=>{ let s=0; T.forEach(t=>{ const m=Math.max(...set.map(x=>tScore(x,t))); s+=m>0?m*2:-8; });
-    const ap=Math.min(...set.map(lensAp)); if(A.luz==="noche") s+=ap<=1.8?2.5:ap<=2.8?.5:0; if(A.luz==="tarde") s+=ap<=1.8?1:0;
-    const W=set.reduce((a,x)=>a+x.w,0); s-=W/(A.peso==="ligero"?200:A.peso==="normal"?450:1500); s-=set.length*(A.peso==="todo"?.2:.7); return s; };
+    const ap=Math.min(...set.map(lensAp)), onlyAgua=T.length===1&&T[0]==="agua";
+    if(A.luz==="noche"&&!onlyAgua) s+=ap<=1.4?2.8:ap<=1.8?2.4:ap<=2.8?.5:0;
+    if(A.luz==="tarde"&&!onlyAgua) s+=ap<=1.8?1.1:0;
+    if(A.peso!=="ligero") s+=set.filter(rel).reduce((a,x)=>a+(x.rank===1?.45:x.rank===2?.25:0),0)*(A.peso==="todo"?1.1:.75);
+    if(cd.wet||cd.dust) s+=set.filter(rel).reduce((a,x)=>a+((x.seal||0)>=3?.5:(x.seal||0)>=2?.3:0),0);
+    // penalizar dos zooms que se solapan casi enteros (ej. 17-40 y 18-50)
+    for(let i=0;i<set.length;i++) for(let j=i+1;j<set.length;j++){
+      const fa=focalOf(set[i])||[0,0], fb=focalOf(set[j])||[0,0];
+      if(fa[1]>fa[0]&&fb[1]>fb[0]){ const ov=Math.min(fa[1],fb[1])-Math.max(fa[0],fb[0]), sp=Math.min(fa[1]-fa[0],fb[1]-fb[0]); if(sp>0&&ov/sp>=.65) s-=2.5; }
+    }
+    if(A.peso==="todo"&&set.length>=2){
+      const hasW=set.some(x=>(focalOf(x)||[99])[0]<=24), hasT=set.some(x=>{ const f=focalOf(x)||[0,0]; return f[1]>=100&&f[1]<300&&lensAp(x)<=2.8; });
+      const hasF=set.some(x=>lensAp(x)<=1.4&&!/manual/i.test(x.sub||""));
+      if(hasW&&hasT&&T.some(t=>["paisaje","calle","personas","agua"].includes(t))) s+=1.2;
+      if(hasW&&hasF&&T.includes("noche")) s+=1.2;
+      if(T.includes("fauna")&&hasT&&set.some(x=>(focalOf(x)||[0,0])[1]>=300)) s+=1.0;
+    }
+    const W=set.reduce((a,x)=>a+x.w,0); s-=W/(A.peso==="ligero"?210:A.peso==="normal"?650:2200); s-=set.length*(A.peso==="ligero"?.9:A.peso==="normal"?.65:.5); return s; };
   let best=null; const go=(i,cur)=>{ if(cur.length){ const sc=ev(cur); if(!best||sc>best.sc+1e-9) best={sc,set:[...cur]}; } if(cur.length>=n) return; for(let j=i;j<L.length;j++){ cur.push(L[j]); go(j+1,cur); cur.pop(); } };
   go(0,[]); let set=best?best.set.map(x=>x.id):[];
   // cambios del usuario
@@ -2904,7 +2933,7 @@ function mwAlts(k,set,topics){ const x=inv(k); return ownL().filter(y=>y.id!==k&
   .sort((a,b)=>(topics||[]).reduce((s,t)=>s+tScore(b,t)-tScore(a,t),0)||Math.abs(a.w-x.w)-Math.abs(b.w-x.w)).slice(0,3); }
 function mwBuild(A){ A=A||mw.A; const sel=mw.sel, o={id:"mw",items:{},bag:null}, it=o.items, tag={}, notes=[];
   const cam=mwCam(); if(cam) it[cam.id]=1;
-  const LL=mwLenses(A); LL.set.forEach(k=>{ it[k]=1; tag[k]=(LL.by[k]||[]).map(t=>MW_TN[t]).join(" y "); });
+  const LL=mwLenses(A); LL.set.forEach(k=>{ it[k]=1; const x=inv(k), f=focalOf(x)||[0,0]; tag[k]=(LL.by[k]||[]).map(t=>MW_TN[t]).join(" y ")||(f[1]>=100?"Tele de apoyo":lensAp(x)<=1.4?"Luminoso de apoyo":"Apoyo"); });
   const T=A.temas, th=LL.set.map(k=>inv(k).thread).filter(Boolean);
   // filtros
   const need=[]; if(T.includes("paisaje")||T.includes("agua")) need.push("cpl"); if(T.includes("agua")) need.push("nd"); if(T.includes("calle")&&(A.luz!=="dia"||T.includes("noche"))) need.push("bm");
@@ -3298,7 +3327,7 @@ function vOuting(){
   const st=Math.max(0,Math.min(PAGES.length-1,view.step)), P=PAGES[st];
   const H=outingHints(t,o); view._hints=H;
   let h=q?bar("Mochila")
-    :bar(o.name,t.name,back(view.from==="hoy"?"hoy":view.from==="wiz"?"wiz":"trip"),view.from==="wiz"?"":`<button class="ib" data-act="outset" aria-label="Opciones de la salida">${svg("more",2.6)}</button>`);
+    :bar(o.name,t.name,back(view.from==="hoy"?"hoy":view.from==="wiz"?"wiz":view.from==="bag"?"bag":"trip"),view.from==="wiz"?"":`<button class="ib" data-act="outset" aria-label="Opciones de la salida">${svg("more",2.6)}</button>`);
   if(!q&&t&&view.from!=="wiz"&&(t.start||(t.days||1)>1||tripPlaces(t).length)){ const E=whenOf(t,o), one=E.length===1?E[0]:null, pl=one?placeOf(one.p||t.place):null;
     h+=`<button class="odl" data-act="outset">${svg("nav_trips",1.8)}<span>${one?(one.d!=null?esc(dayLbl(t,one.d)):"Cualquier día"):esc(whenTxt(t,o))}</span>${pl?`${svg("pin",1.8)}<span>${esc(pl.name)}</span>`:""}${wxChip(outWx(t,o))}<em>Cambiar</em></button>`; }
   // pasos: tarjeta superior en flujo natural tanto en asistente como en edición
@@ -3315,7 +3344,7 @@ function vOuting(){
   if(P.k==="inicio"){
     const hasLast=!!(q&&S.lastQuick&&(Object.keys(S.lastQuick.items).length||S.lastQuick.bag));
     const lastSub=hasLast?((S.lastQuick.bag&&inv(S.lastQuick.bag)?inv(S.lastQuick.bag).name.replace(/^(Bandolera|Mochila) /,"")+" · ":"")+Object.keys(S.lastQuick.items).map(inv).filter(x=>x&&x.cat==="Objetivos").length+" obj."):"";
-    h+=hoyBanner()+(q?quickCtx(o):"");
+    h+=(q?hoyBagBanner()+quickCtx(o):"");
     if(S.templates.length){
       h+=`<div class="sec in-sec"><span class="sd">Mis mochilas</span><span class="in-acts">${S.templates.length>4?`<button data-act="tplsrh">${view.tplSrh?"Cerrar":"Buscar"}</button>`:""}<button data-act="tpls">Editar</button></span></div>`;
       if(view.tplSrh&&S.templates.length>4) h+=`<input type="search" class="search tplq" id="tplq" placeholder="Buscar mochila…" autocomplete="lpd-off" enterkeyhint="search">`;
@@ -3676,8 +3705,12 @@ function renderSheet(){
     <button class="big sec2 danger" style="margin-top:10px" data-act="deltrip">Borrar viaje</button>
     <button class="big" style="margin-top:10px" data-act="close">Listo</button>`;
   }
+  if(s.kind==="hoybagpick"){
+    const tt=findTrip(s.trip)||activeTrip();
+    h=`<h3>Mochila para hoy</h3><p class="note" style="margin-top:0">Elige una salida de ${esc(tt?tt.name:"tu viaje")} para llevar hoy, o configura una nueva.</p><div style="margin-top:10px">${(tt&&tt.outings||[]).map(o=>{ const c=outingContent(o), ls=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>x.short).join(" · "); return `<button class="card outing" data-hoyassign="${esc(o.id)}"><div class="ic">${esc(o.ic||tIc(o.type))}</div><div class="main"><b>${esc(o.name)}</b><div class="meta">${esc(o.bag&&inv(o.bag)?inv(o.bag).name:"Sin bolsa")} · ${kg(weightOf(c))}</div><div class="meta">${esc(ls||"Sin objetivos")}</div></div><span class="chev">›</span></button>`; }).join("")}</div><button class="big sec2" style="margin-top:10px" data-act="hoybagnew" data-id="${esc(tt?tt.id:"")}">＋ Nueva salida para hoy</button><button class="big" style="margin-top:10px" data-act="close">Cancelar</button>`;
+  }
   if(s.kind==="addout"){
-    h=`<h3>Nueva salida</h3><div class="sec" style="margin-top:4px"><span class="sd">Por tipo de salida</span></div><div class="opts grid2">${Object.entries(TYPES).map(([k,v])=>`<button class="opt" data-newout="type:${k}"><span>${v.ic}</span><div>${esc(v.name)}<small>${esc(v.desc)}</small></div></button>`).join("")}</div>${S.templates.length?`<div class="sec"><span class="sd">Desde mis mochilas</span></div><div class="opts grid2">${S.templates.map(v=>`<button class="opt" data-newout="${esc(v.id)}"><span>${esc(v.ic)}</span><div>${esc(v.name)}<small>${esc(v.desc||"")}</small></div></button>`).join("")}</div>`:""}<div class="opts" style="margin-top:12px"><button class="opt" data-newout="__empty"><span>✨</span><div>Vacía<small>Solo la cámara</small></div></button></div>`;
+    h=`<h3>${s.forToday?"Nueva salida para hoy":"Nueva salida"}</h3><div class="sec" style="margin-top:4px"><span class="sd">Por tipo de salida</span></div><div class="opts grid2">${Object.entries(TYPES).map(([k,v])=>`<button class="opt" data-newout="type:${k}"><span>${v.ic}</span><div>${esc(v.name)}<small>${esc(v.desc)}</small></div></button>`).join("")}</div>${S.templates.length?`<div class="sec"><span class="sd">Desde mis mochilas</span></div><div class="opts grid2">${S.templates.map(v=>`<button class="opt" data-newout="${esc(v.id)}"><span>${esc(v.ic)}</span><div>${esc(v.name)}<small>${esc(v.desc||"")}</small></div></button>`).join("")}</div>`:""}<div class="opts" style="margin-top:12px"><button class="opt" data-newout="__empty"><span>✨</span><div>Vacía<small>Solo la cámara</small></div></button></div>`;
   }
   if(s.kind==="quick"){
     h=`<h3>Mochila</h3><div class="sec">Añadir como salida de un viaje</div>${S.trips.length?S.trips.map(t=>`<button class="card outing" data-copyto="${esc(t.id)}"><div class="ic">🧭</div><div class="main"><b>${esc(t.name)}</b><div class="meta">${esc(tripSub(t))}</div></div><span class="chev">›</span></button>`).join(""):`<p class="note">Aún no tienes viajes.</p>`}
@@ -3868,7 +3901,7 @@ function openCal(mode,forWhat,focus){
   const td=calToday();
   let val="", start="", end="";
   if(forWhat==="luz") val=luz.date||td;
-  else if(forWhat==="qdate"){ const o=qObj(); val=(o&&o.ctx&&o.ctx.date)||td; }
+  else if(forWhat==="qdate"){ const o=qObj(), c=o&&o.ctx||{}; const pl=placeOf(c.place), t0=todayIn(pl?pl.tz:"Europe/Madrid"); val=c.when==="fecha"&&c.date?c.date:c.when==="man"?addDays(t0,1):t0; }
   else if(forWhat==="wiz"){ if(wiz){ start=wiz.start||""; end=start?dAdd(start,(wiz.days||1)-1):""; } }
   else if(forWhat==="trip"){ const t=tripNow(); if(t){ const ne=document.getElementById("t_name"); if(ne) t.name=ne.value.trim()||t.name; start=t.start||""; end=start?dAdd(start,(t.days||1)-1):""; } }
   const ref=(mode==="range"?(focus==="end"&&end?end:start):val)||td;
@@ -3923,7 +3956,7 @@ function calApply(){
   if(!calState) return;
   const s=calState;
   if(s.for==="luz"&&s.val){ luz.date=s.val; closeCal(); view.keepScroll=true; return render(); }
-  if(s.for==="qdate"&&s.val){ const o=qObj(); if(o){ o.ctx={...(o.ctx||{}),date:s.val}; if(mw) mwApply(); } closeCal(); persist(); view.keepScroll=true; return render(); }
+  if(s.for==="qdate"&&s.val){ const o=qObj(); if(o){ const pl=placeOf(o.ctx&&o.ctx.place), t0=todayIn(pl?pl.tz:"Europe/Madrid"), tm=addDays(t0,1), when=s.val===t0?"hoy":s.val===tm?"man":"fecha"; o.ctx={...(o.ctx||{}),when,date:when==="fecha"?s.val:undefined}; if(mw) mwApply(); } closeCal(); persist(); view.keepScroll=true; return render(); }
   if(s.for==="wiz"){
     if(s.start){
       wiz.start=s.start;
@@ -4085,18 +4118,18 @@ app.addEventListener("click",e=>{
     view.keepScroll=true; return render(); }
   if(d.evedel){ snap(); t.eve=t.eve.filter(x=>x.id!==d.evedel); toast("Tarea quitada",1); view.keepScroll=true; return commit(); }
   if(d.eve){ const x=t.eve.find(y=>y.id===d.eve); if(x) x.done=!x.done; view.keepScroll=true; return commit(); }
-  if(d.step!=null&&d.step!==""){ const n=+d.step; if(n<0) return; if(n>=PAGES.length){ return go("prep"); } return gotoStep(n); }
+  if(d.step!=null&&d.step!==""){ const n=+d.step; if(n<0) return; if(mw){ if(!mw.A.temas.length&&mw.prev) S.quick=mw.prev; mw=null; persist(); } if(n>=PAGES.length){ return go("prep"); } return gotoStep(n); }
   if(d.jump){ const el=document.getElementById("sw-"+d.jump); if(el) window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-130,behavior:"smooth"}); return; }
   if(d.info) return openSheet({kind:"lens",id:d.info});
-  if(d.cell){ const [st,id]=d.cell.split("|"); const same=view.step===+st; if(!same) gotoStep(+st);
+  if(d.cell){ const [st,id]=d.cell.split("|"); if(mw){ if(!mw.A.temas.length&&mw.prev) S.quick=mw.prev; mw=null; persist(); } const same=view.step===+st; if(!same) gotoStep(+st); else render();
     setTimeout(()=>{ const el=id?app.querySelector(`[data-tog="${CSS.escape(id)}"]`):app.querySelector(".tiles .tile:not(.on)"); if(!el) return; const top=el.getBoundingClientRect().top+window.scrollY-250; window.scrollTo({top:Math.max(0,top),behavior:"smooth"}); el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); },same?0:60); return; }
   if(d.prof){ const [key,field,raw]=d.prof.split("|"); const v=raw==="true"?true:raw==="false"?false:raw;
     if(key.startsWith("w:")){ const ty=key.slice(2); wiz.prof=wiz.prof||{}; wiz.prof[ty]={...profBase(ty),...(wiz.prof[ty]||{}),[field]:v}; (wiz.outs||[]).forEach(e=>{ if(e.type===ty) e.edit=null; }); view.keepScroll=true; return render(); } }
   if(d.col){ S.ui.col[d.col]=!S.ui.col[d.col]; view.keepScroll=true; return commit(); }
   if(d.pick){ const [w,k]=d.pick.split("|"); view["cmp"+w]=k; view.keepScroll=true; return render(); }
-  if(d.nav){ if(d.nav==="bag") return go("outing",{quick:1,step:null,from:null}); return go(d.nav,{optFrom:null,luzFrom:null}); }
+  if(d.nav){ if(d.nav==="bag"){ mw=null; return go("outing",{quick:1,step:null,from:null}); } return go(d.nav,{optFrom:null,luzFrom:null}); }
   if(d.tpl){ snap(); const O=outNow(); const n=makeOuting(d.tpl,"Mi mochila"); O.type=d.tpl; O.bag=n.bag; O.items=n.items; O.loaded={}; O.mounted=null; O.tpl=d.tpl; O.tplSig=sigOf(O); toast((tplGet(d.tpl)?.name||"Mochila").split(" /")[0]+" cargada",1); persist(); return gotoStep(1); }
-  if(d.go){ if(d.go==="outing"&&view.quick) return go("outing",{quick:1}); if(d.go==="outing"&&view.out) return go("outing",{quick:0}); return go(d.go,{quick:0}); }
+  if(d.go){ if(d.go==="bag"){ mw=null; return go("outing",{quick:1,step:0,from:null}); } if(d.go==="outing"&&view.quick) return go("outing",{quick:1}); if(d.go==="outing"&&view.out) return go("outing",{quick:0}); return go(d.go,{quick:0}); }
   if(d.trip) return go("trip",{trip:d.trip,tab:"salidas",quick:0});
   if(d.tab){ view.tab=d.tab; view.baseAll=false; window.scrollTo(0,0); return render(); }
   if(d.out) return go("outing",{out:d.out,quick:0,step:1});
@@ -4125,9 +4158,13 @@ app.addEventListener("click",e=>{
   if(d.wxapply==="tripview"){ const t=tripNow(); const A=tripSugAll(t), sg=A.any?{cold:A.cold.length>0,rain:A.rain.length>0}:null; if(sg){ if(sg.cold) t.cold=true; if(sg.rain) t.rain=true; toast("Marcado según el tiempo"); view.keepScroll=true; return commit(); } return; }
   if(d.we){ wiz.edit=d.we; view.keepScroll=true; return render(); }
   const a=d.act;
+  const openMw=()=>{ snap(); const prev=S.quick?JSON.parse(JSON.stringify(S.quick)):null; if(prev&&(Object.keys(prev.items).length||prev.bag)) S.lastQuick=prev; mw={step:0,A:{temas:[],...MW_DEF},sel:{swap:{}},prev,qo:{_mw:1,items:{},bag:null,ctx:S.quick&&S.quick.ctx?{...S.quick.ctx}:undefined,cond:S.quick&&S.quick.cond?{...S.quick.cond}:undefined}}; mwApply(); persist(); };
   if(a==="gdcon") return gdConnect();
-  if(a==="portmw"){ go("outing",{quick:1,step:0}); const btn=document.querySelector('[data-act="mwiz"]'); if(btn) btn.click(); return; }
+  if(a==="portmw"){ openMw(); return go("outing",{quick:1,step:0}); }
   if(a==="hoy"){ return go("hoy",{trip:d.id}); }
+  if(a==="hoybagopen"){ return go("outing",{trip:d.tid,out:d.id,quick:0,step:10,from:"bag"}); }
+  if(a==="hoybagpick"){ return openSheet({kind:"hoybagpick",trip:d.id}); }
+  if(a==="hoybagnew"){ return openSheet({kind:"addout",forToday:d.id}); }
   if(a==="hoyout"){ const t=findTrip(view.trip)||activeTrip(); t.plan=t.plan||{}; delete t.plan.undefined; t.plan[hoyDay(t).date]=d.id; view.hoyPl=null; view.keepScroll=true; return commit(); }
   if(a==="hoyopen"||a==="hoyprep"){ const t=findTrip(view.trip)||activeTrip(); return go(a==="hoyopen"?"outing":"prep",{trip:t.id,out:d.id,quick:0,step:a==="hoyopen"?10:view.step,from:"hoy",prepFrom:a==="hoyprep"?"hoy":null}); }
   if(a==="hoyopt"){ const t=findTrip(view.trip)||activeTrip(); if(d.id){ luz.dof={...(luz.dof||{}),lens:d.id,f:null,n:null}; luz.dofScroll=null; } go("sweet",{optFrom:{hoy:1,trip:t&&t.id}}); if(d.sec) setTimeout(()=>{ const el=document.getElementById("opt-"+d.sec); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },120); return; }
@@ -4167,7 +4204,7 @@ app.addEventListener("click",e=>{
   if(a==="wizback"){ if(wiz.step===0) return go("home"); wiz.step--; window.scrollTo(0,0); return render(); }
   if(a==="wrmpl"){ const nmEl=document.getElementById("wname"); if(nmEl) wiz.name=nmEl.value.trim(); if(d.id===wiz.place){ const xs=wiz.xplaces||[]; wiz.place=xs[0]; wiz.xplaces=xs.slice(1); } else wiz.xplaces=(wiz.xplaces||[]).filter(x=>x!==d.id); return render(); }
   if(a==="wbtog"){ wiz.bq=wiz.bq||{}; if(wiz.off) delete wiz.off[d.id]; const raw=wizRaw(wizPreview()), x=inv(d.id), max=Math.max(1,x?.qty||1), cur=wiz.bq[d.id]!=null?wiz.bq[d.id]:(raw[d.id]||0); wiz.bq[d.id]=cur>=max?0:cur+1; view.keepScroll=true; return render(); }
-  if(a==="mwiz"){ snap(); const prev=S.quick?JSON.parse(JSON.stringify(S.quick)):null; if(prev&&(Object.keys(prev.items).length||prev.bag)) S.lastQuick=prev; mw={step:0,A:{temas:[],...MW_DEF},sel:{swap:{}},prev,qo:{_mw:1,items:{},bag:null,ctx:S.quick&&S.quick.ctx?{...S.quick.ctx}:undefined,cond:S.quick&&S.quick.cond?{...S.quick.cond}:undefined}}; mwApply(); persist(); window.scrollTo(0,0); return render(); }
+  if(a==="mwiz"){ openMw(); window.scrollTo(0,0); return render(); }
   if(a==="mwnext"){ if(!mw.A.temas.length) return; if(mw.step<MW_STEPS.length-1){ mw.step++; window.scrollTo(0,0); return render(); } mw=null; persist(); toast("Mochila lista"); return gotoStep(PAGES.length-1); }
   if(a==="mwfin"){ if(!mw.A.temas.length) return; mw=null; persist(); toast("Mochila lista"); return gotoStep(PAGES.length-1); }
   if(a==="mwsave"){ if(!mw.A.temas.length) return; mw=null; persist(); gotoStep(PAGES.length-1); return openSheet({kind:"tpl"}); }
@@ -4176,7 +4213,7 @@ app.addEventListener("click",e=>{
   if(a==="qgps"){ if(!navigator.geolocation) return toast("Sin acceso a la ubicación"); toast("Buscando tu ubicación…"); navigator.geolocation.getCurrentPosition(pos=>{ const la=pos.coords.latitude, lo=pos.coords.longitude; setPlace({for:"quick"},{id:"gps"+la.toFixed(2)+lo.toFixed(2),name:"Mi ubicación",sub:la.toFixed(3)+", "+lo.toFixed(3),lat:la,lon:lo,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Madrid"}); },()=>toast("No se pudo obtener la ubicación"),{timeout:10000}); return; }
   if(a==="qplace") return openSheet({kind:"place",for:"quick"});
   if(a==="qwhen"){ const o=qObj(); o.ctx={...(o.ctx||{}),when:d.v}; if(d.v==="fecha"&&!o.ctx.date){ const pl=placeOf(o.ctx.place); o.ctx.date=addDays(todayIn(pl?pl.tz:"Europe/Madrid"),2); } if(mw) mwApply(); persist(); view.keepScroll=true; return render(); }
-  if(a==="qwhencyc"){ const o=qObj(), cur=(o.ctx||{}).when, nx=cur==="hoy"?"man":cur==="man"?"fecha":cur==="fecha"?undefined:"hoy"; o.ctx={...(o.ctx||{}),when:nx}; if(nx==="fecha"&&!o.ctx.date){ const pl=placeOf(o.ctx.place); o.ctx.date=addDays(todayIn(pl?pl.tz:"Europe/Madrid"),2); } if(mw) mwApply(); persist(); view.keepScroll=true; return render(); }
+  if(a==="qwhencyc"){ const o=qObj(), cur=(o.ctx||{}).when, nx=cur==="hoy"?"man":cur==="man"||cur==="fecha"?undefined:"hoy"; o.ctx={...(o.ctx||{}),when:nx,date:nx==="fecha"?(o.ctx&&o.ctx.date):undefined}; if(mw) mwApply(); persist(); view.keepScroll=true; return render(); }
   if(a==="tplsrh"){ view.tplSrh=!view.tplSrh; view.keepScroll=true; render(); if(view.tplSrh){ const i=document.getElementById("tplq"); i&&i.focus(); } return; }
   if(a==="qcond"){ const o=qObj(), cd=condOf(null,o); o.cond={...(o.cond||{}),[d.k]:!cd[d.k]}; if(mw) mwApply(); persist(); view.keepScroll=true; return render(); }
   if(a==="qwx"){ const o=S.quick, p=quickPlan(o)[+d.j]; if(p){ wxDo(o,p); persist(); view.keepScroll=true; render(); } return; }
@@ -4299,10 +4336,13 @@ sheetEl.addEventListener("click",e=>{
   if(d.prof){ const [key,field,raw]=d.prof.split("|"); const v=raw==="true"?true:raw==="false"?false:raw; s.prof={...profBase(outNow().type),...(s.prof||outNow().prof||{}),[field]:v}; return renderSheet(); }
   if(d.setmount){ const o=outNow(); o.mounted=d.setmount; closeSheet(); toast(inv(d.setmount).short+" montado"); view.keepScroll=true; return commit(); }
   if(d.edittpl) return openSheet({kind:"tpl",id:d.edittpl});
-  if(d.newout==="__empty"){ const o={id:nid(),name:"Salida",type:null,bag:null,items:{},loaded:{}}; t.outings.push(o); closeSheet(); persist(); return go("outing",{out:o.id,quick:0}); }
-  if(d.newout){ const o=d.newout.startsWith("type:")?makeTypeOuting(d.newout.slice(5)):Object.assign(makeOuting(d.newout),{ic:tIc(d.newout)}); if(t.rain&&o.bag==="pgy16") o.items.rain_pgy=1; t.outings.push(o); closeSheet(); persist(); return go("outing",{out:o.id,quick:0}); }
+  if(d.hoyassign&&s&&s.kind==="hoybagpick"){ const tt=findTrip(s.trip)||activeTrip(), d0=tt&&tripToday(tt); if(tt&&d0){ tt.plan=tt.plan||{}; tt.plan[d0.date]=d.hoyassign; closeSheet(); persist(); toast("Salida asignada a hoy"); return go("outing",{trip:tt.id,out:d.hoyassign,quick:0,step:10,from:"bag"}); } return closeSheet(); }
+  if(d.newout){ const tt=s&&s.forToday?findTrip(s.forToday):t; const o=d.newout==="__empty"?{id:nid(),name:"Salida",type:null,bag:null,items:{},loaded:{}}:d.newout.startsWith("type:")?makeTypeOuting(d.newout.slice(5)):Object.assign(makeOuting(d.newout),{ic:tIc(d.newout)}); if(tt.rain&&o.bag==="pgy16") o.items.rain_pgy=1;
+    if(s&&s.forToday){ const d0=tripToday(tt); if(d0){ o.when=[{d:d0.n-1,p:null}]; tt.plan=tt.plan||{}; tt.plan[d0.date]=o.id; } }
+    tt.outings.push(o); const ft=s&&s.forToday; closeSheet(); persist(); return go("outing",{trip:tt.id,out:o.id,quick:0,step:1,from:ft?"bag":null}); }
   const a=d.act;
   if(a&&placeActs(a,d)!==false) return;
+  if(a==="hoybagnew") return openSheet({kind:"addout",forToday:d.id||(s&&s.trip)});
   if(a==="reprof"){ const o=outNow(); snap(); const n=makeTypeOuting(o.type,s.prof||o.prof); o.items=n.items; o.bag=n.bag; o.prof=n.prof; o.mounted=null; o.loaded={}; o.name=val("o_name").trim()||o.name; closeSheet(); toast("Salida rehecha",1); return commit(); }
   if(a==="sharpall"){ const id=sheetState&&sheetState.id; closeSheet(); if(id){ luz.dof={...(luz.dof||{}),lens:id,f:null,n:null}; luz.dofScroll=null; } return go("sweet",{optFrom:optSnap()}); }
   if(a==="tripdel"){ snap(); const name=findTrip(s.id).name; S.trips=S.trips.filter(x=>x.id!==s.id); closeSheet(); toast("«"+name+"» borrado",1); return commit(); }
@@ -4312,7 +4352,7 @@ sheetEl.addEventListener("click",e=>{
   if(a==="bkrestore"){ const v=(document.getElementById("bk_in")||{}).value||""; if(!v.trim()) return toast("Pega primero el texto"); importText(v); return; }
   if(a==="tagsave"){ (async()=>{ try{ const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null; if(!dl){ const a=document.createElement("a"); a.href=s.src; a.download="etiqueta-mochila.png"; document.body.appendChild(a); a.click(); a.remove(); return toast("Etiqueta guardada"); } const blob=await (await fetch(s.src)).blob(); await dl.save({filename:"etiqueta-mochila.png",data:blob}); }catch(e){ toast("No se ha guardado"); } })(); return; }
   if(a==="tagshare"){ fetch(s.src).then(r=>r.blob()).then(b=>{ const f=new File([b],"etiqueta-mochila.png",{type:"image/png"}); const data={files:[f],title:"Mi mochila"}; if(navigator.canShare&&navigator.canShare(data)) return navigator.share(data); return navigator.share({title:"Mi mochila",text:"Etiqueta de la mochila"}); }).catch(()=>{}); return; }
-  if(a==="close"){ if(s.kind==="lcpick"){ closeSheet(); return; } if(s.kind==="radar"){ const x=inv(s.id); if(x){ x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; } closeSheet(); view.keepScroll=true; return commit(); } if(["quick","tpls","tripmenu","outmenu","lens","sharp","tagimg","exptxt","imptxt","place","tripcfl","maladd"].includes(s.kind)){ closeSheet(); return; } if(s.kind==="trip"){ t.name=val("t_name").trim()||t.name; } if(s.kind==="out"){ const o=outNow(); o.name=val("o_name").trim()||o.name; } closeSheet(); return commit(); }
+  if(a==="close"){ if(s.kind==="lcpick"){ closeSheet(); return; } if(s.kind==="radar"){ const x=inv(s.id); if(x){ x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; } closeSheet(); view.keepScroll=true; return commit(); } if(["quick","tpls","tripmenu","outmenu","lens","sharp","tagimg","exptxt","imptxt","place","tripcfl","maladd","hoybagpick","addout"].includes(s.kind)){ closeSheet(); return; } if(s.kind==="trip"){ t.name=val("t_name").trim()||t.name; } if(s.kind==="out"){ const o=outNow(); o.name=val("o_name").trim()||o.name; } closeSheet(); return commit(); }
   if(a==="savetpl2"||a==="savetpl3") return openSheet({kind:"tpl",src:"q"});
   if(a==="outtpl") return openSheet({kind:"tpl",src:"o"});
   if(a==="tagimg2"){ closeSheet(); setTimeout(()=>{ const b=document.createElement("button"); b.dataset.act="tagimg"; b.hidden=true; app.appendChild(b); b.click(); b.remove(); },250); return; }
@@ -4376,6 +4416,7 @@ app.addEventListener("pointerdown",e=>{ lpFired=false; const b=e.target.closest(
     if(b.dataset.lp==="tpl") openSheet({kind:"tpl",id:b.dataset.tpl});
     if(b.dataset.lp==="trip") openSheet({kind:"tripmenu",id:b.dataset.trip});
     if(b.dataset.lp==="out"){ view.out=b.dataset.out; view.quick=0; openSheet({kind:"outmenu",id:b.dataset.out}); }
+    if(b.dataset.lp==="qwhen") openCal("single","qdate");
   },480); });
 ["pointerup","pointercancel","pointerleave"].forEach(ev=>app.addEventListener(ev,()=>{ clearTimeout(lpTimer); if(lpFired&&ev!=="pointerleave") lpSwallow=Date.now()+700; }));
 let lpSwallow=0;

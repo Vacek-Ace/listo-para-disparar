@@ -888,6 +888,17 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 /* cielo */
 .sky{margin-top:10px}.sky-v{display:grid;grid-template-columns:78px 1fr;gap:0 8px;padding:7px 0;border-bottom:1px dashed var(--line)}.sky-v span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);grid-row:span 2;align-self:center}.sky-v b{font-size:14px}.sky-v small{color:var(--muted);font-size:12px}
 .sky-v.fire b{color:var(--accent)}.sky-v.clear b{color:var(--lz-blue)}.sky-v.rain b{color:var(--lz-blue)}.sky-v.grey b{color:var(--muted)}
+.wxh-svg{width:100%;height:auto;display:block;margin-top:6px}
+.wxh-strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -14px 0;padding:2px 14px 4px;-webkit-overflow-scrolling:touch}
+.wxh-strip::-webkit-scrollbar{display:none}
+.wxh-c{flex:none;width:54px;border:1px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:2px}
+.wxh-c.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.wxh-c .wh-h{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.wxh-c.on .wh-h{color:var(--accent);font-weight:700}
+.wxh-c .wh-t{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink)}
+.wxh-c .wh-w{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
+.wxh-c .wh-r{font-family:var(--mono);font-size:9.5px;color:var(--lz-blue);font-weight:600;min-height:12px}
+.wxh-c .wh-c{font-family:var(--mono);font-size:9.5px;color:var(--muted);opacity:.75}
 /* enfoque */
 .dof-r{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px}.dof-r .subl{margin:0}.dof-r input{accent-color:var(--accent);width:100%}.dof-r b{font-family:var(--mono);font-size:13px;min-width:52px;text-align:right}
 .dof-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.dof-g .subl{margin:0 0 4px;display:block}.dof .lz-step b{font-size:17px;min-width:58px}
@@ -1061,7 +1072,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.32";
+const APPV="1.4.33";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2278,8 +2289,8 @@ function wxGet(pl,date){ const k=`${pl.lat.toFixed(2)},${pl.lon.toFixed(2)}|${da
   const dd=dayDiff(date,todayIn(pl.tz)); const cached=wxLoad()[k];
   if(dd>15||dd<-1){ return wx[k]=cached?{...cached,st:"ok",old:1}:{st:"far"}; }
   wx[k]={st:"loading",...(cached||{})}; if(cached) wx[k].st="ok", wx[k].stale=1;
-  const url=`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation_probability,wind_speed_10m,wind_gusts_10m,temperature_2m,dew_point_2m&timezone=auto&start_date=${date}&end_date=${date}`;
-  fetch(url).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ const H=j.hourly; const v={t:Date.now(),low:H.cloud_cover_low,mid:H.cloud_cover_mid,high:H.cloud_cover_high,tot:H.cloud_cover,rain:H.precipitation_probability,wind:H.wind_speed_10m,gust:H.wind_gusts_10m,temp:H.temperature_2m,dew:H.dew_point_2m}; wx[k]={...v,st:"ok"}; wxSave(k,v); if(["luz","hoy","portada"].includes(view.screen)){ view.keepScroll=true; render(); } })
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,apparent_temperature,dew_point_2m,relative_humidity_2m,visibility&timezone=auto&start_date=${date}&end_date=${date}`;
+  fetch(url).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ const H=j.hourly; const v={t:Date.now(),low:H.cloud_cover_low,mid:H.cloud_cover_mid,high:H.cloud_cover_high,tot:H.cloud_cover,rain:H.precipitation_probability,mm:H.precipitation,wind:H.wind_speed_10m,gust:H.wind_gusts_10m,wdir:H.wind_direction_10m,temp:H.temperature_2m,feel:H.apparent_temperature,dew:H.dew_point_2m,hum:H.relative_humidity_2m,vis:H.visibility}; wx[k]={...v,st:"ok"}; wxSave(k,v); if(["luz","hoy","portada"].includes(view.screen)){ view.keepScroll=true; render(); } })
    .catch(()=>{ wx[k]=cached?{...cached,st:"ok",stale:1}:{st:"err"}; if(["luz","hoy","portada"].includes(view.screen)){ view.keepScroll=true; render(); } });
   return wx[k]; }
 const hourOf=(ms,tz)=>ms==null?null:+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:tz}).format(new Date(ms));
@@ -2292,31 +2303,58 @@ function skyVerdict(w,h0,h1){ if(h0==null||h1==null) return null; const rng=[]; 
   if(tot<15) return ["clear","Despejado","luz limpia, sin nubes que se tiñan"];
   return ["mix","Nubes variables",`${Math.round(tot)} % de cielo cubierto`]; }
 function metPill(ts,stale,err){ const ag=ts?ageTxt(ts):""; const tx=err?"Reintentar":stale&&ts?`Guardada · ${ag}`:ts?(ag==="ahora"?"Actualizado":ag):"Consultando…"; return `<button class="lz-ref" data-act="metref" aria-label="Actualizar datos del tiempo">${svg("refresh",2)}<span>${tx}</span></button>`; }
+function wxHourlyCard(pl,date,L,tm){ const w=wxGet(pl,date); if(!Array.isArray(w.temp)||!w.temp.length) return "";
+  const tz=pl.tz, hr=Math.min(23,Math.max(0,Math.floor(minsIn(tz,tm)/60)));
+  const ts=w.temp.map(v=>v==null?0:v), lo=Math.min(...ts), hi=Math.max(...ts), span=Math.max(4,hi-lo);
+  const X=h=>14+(h/23)*272, Y=v=>46-((v-lo)/span)*32;
+  const pts=ts.map((v,h)=>`${X(h).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+  const area=`M ${X(0).toFixed(1)},52 L ${pts.replace(/ /g," L ")} L ${X(23).toFixed(1)},52 Z`;
+  let g=`<svg viewBox="0 0 300 66" class="wxh-svg">`;
+  g+=`<path d="${area}" fill="var(--accent)" opacity=".10"/>`;
+  [[L.rise,"↑"],[L.set,"↓"]].forEach(([ms,sym])=>{ const hh=hourOf(ms,tz); if(hh==null) return; const mm=+new Intl.DateTimeFormat("en-GB",{minute:"2-digit",timeZone:tz}).format(new Date(ms)); const x=X(hh+mm/60); g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="6" y2="52" stroke="var(--lz-gold)" stroke-width="1.5" stroke-dasharray="2 2"/><text x="${x.toFixed(1)}" y="63" font-size="8.5" text-anchor="middle" style="fill:var(--lz-gold)" font-weight="700">${sym}</text>`; });
+  g+=`<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const mi=minsIn(tz,tm), cx=X(mi/60), cy=Y(ts[hr]);
+  g+=`<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="6" y2="52" stroke="var(--accent)" stroke-width="1.5" opacity=".45"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5" fill="var(--accent)"/>`;
+  [0,6,12,18].forEach(h=>{ g+=`<text x="${X(h).toFixed(1)}" y="63" font-size="8" text-anchor="middle" fill="currentColor" opacity=".45" font-family="JetBrains Mono,monospace">${String(h).padStart(2,"0")}</text>`; });
+  g+=`</svg>`;
+  const cells=ts.map((t,h)=>{ const rn=Math.round(w.rain?.[h]??0), mm=w.mm?.[h]??0, ws=Array.isArray(w.wind)&&w.wind[h]!=null?Math.round(w.wind[h]):null, wd=Array.isArray(w.wdir)&&w.wdir[h]!=null?AZN(w.wdir[h]):"";
+    const rTxt=mm>=0.1?`${mm.toFixed(1).replace(".",",")} mm`:rn>=15?`${rn} %`:"";
+    return `<button type="button" class="wxh-c${h===hr?" on":""}" data-act="lzh" data-v="${h}"><span class="wh-h">${String(h).padStart(2,"0")} h</span><span class="wh-t">${Math.round(t)}°</span><span class="wh-r">${rTxt||"·"}</span><span class="wh-w">${ws!=null?`${ws}${wd?" "+wd:""}`:"—"}</span></button>`; }).join("");
+  return `<div class="card lz-card"><div class="lz-h"><b>Hora a hora</b><span class="meta">mín ${Math.round(lo)}° · máx ${Math.round(hi)}°</span></div>${g}<div class="wxh-strip" id="wxhstrip">${cells}</div></div>`; }
 function wxCard(pl,date,L,compact,tm){ const w=wxGet(pl,date);
   if(w.st==="far") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Atmósfera</b></div><p class="sw-s">La previsión llega hasta 16 días vista. Vuelve más cerca de la fecha.</p></div>`;
   if(w.st==="err") return compact?"":`<div class="card lz-card"><div class="lz-h"><b>Atmósfera</b></div><p class="sw-s">No he podido consultar la previsión. Hace falta conexión; vuelve a intentarlo en un rato.</p></div>`;
   if(w.st==="loading"&&!w.tot) return `<div class="card lz-card"><div class="lz-h"><b>Atmósfera</b><span class="meta">consultando…</span></div></div>`;
-  const tz=pl.tz, vA=skyVerdict(w,hourOf(L.blueAm,tz),hourOf(L.goldAmE,tz)), vP=skyVerdict(w,hourOf(L.goldPmS,tz),hourOf(L.bluePmE,tz));
+  const tz=pl.tz, hr=tm!=null?Math.min(23,Math.max(0,Math.floor(minsIn(tz,tm)/60))):12;
+  const vA=skyVerdict(w,hourOf(L.blueAm,tz),hourOf(L.goldAmE,tz)), vP=skyVerdict(w,hourOf(L.goldPmS,tz),hourOf(L.bluePmE,tz));
   let vDew=null; if(Array.isArray(w.temp)&&Array.isArray(w.dew)){ const hR=hourOf(L.rise,tz); if(hR!=null){ const hs=[Math.max(0,hR-1),hR].filter(h=>w.temp[h]!=null&&w.dew[h]!=null); if(hs.length){ const sp=Math.min(...hs.map(h=>w.temp[h]-w.dew[h])), ws=Math.min(...hs.map(h=>w.wind?.[h]??0)); if(sp<=1.5&&ws<=15) vDew=["grey","Posible niebla y rocío","al amanecer: ojo a la condensación en lente o filtros"]; else if(sp<=2.5&&ws<=18) vDew=["mix","Riesgo de rocío","al amanecer: ten gamuzas a mano para la lente"]; } } }
   const vrow=(lab,v)=>v?`<div class="sky-v ${v[0]}"><span>${lab}</span><b>${esc(v[1])}</b><small>${esc(v[2])}</small></div>`:"";
   const hasW=Array.isArray(w.wind), svgH=hasW?83:70, lnY=hasW?67:54, txY=hasW?79:66;
-  let vWind=null; if(hasW){ const mW=Math.round(Math.max(...w.wind.map(x=>x||0))), mG=Array.isArray(w.gust)?Math.round(Math.max(...w.gust.map(x=>x||0))):0;
-    const nums=`máx. ${mW} km/h${mG>=mW+8?` · rachas ${mG} km/h`:""}`;
+  let vWind=null; if(hasW){ let mW=0, mWi=0; w.wind.forEach((x,i)=>{ if((x||0)>mW){ mW=x||0; mWi=i; } }); mW=Math.round(mW); const mG=Array.isArray(w.gust)?Math.round(Math.max(...w.gust.map(x=>x||0))):0;
+    const dir=Array.isArray(w.wdir)&&w.wdir[mWi]!=null?" "+AZN(w.wdir[mWi]):"";
+    const nums=`máx. ${mW} km/h${dir}${mG>=mW+8?` · rachas ${mG} km/h`:""}`;
     if(mW>=30||mG>=45) vWind=["rain","Fuerte",`${nums} · ojo al trípode y a cambiar de objetivo`];
     else if(mW>=18||mG>=30) vWind=["grey","Moderado",`${nums} · hojas en movimiento, trípode firme`];
     else if(mW>=8||mG>=18) vWind=["mix","Brisa suave",`${nums} · sin problema para trípode`];
     else vWind=["clear","Calma",`${nums} · ideal para reflejos y larga exposición`]; }
+  let vRain=null; if(Array.isArray(w.mm)){ const totMm=w.mm.reduce((a,x)=>a+(x||0),0), maxR=Math.round(Math.max(...(w.rain||[0]).map(x=>x||0)));
+    if(totMm>=0.2||maxR>=40) vRain=[totMm>=3||maxR>=65?"rain":"mix",totMm>=0.2?`${totMm.toFixed(1).replace(".",",")} mm en el día`:"Lluvia posible",`probabilidad máx. ${maxR} %`]; }
+  let vAir=null; { const hum=Array.isArray(w.hum)&&w.hum[hr]!=null?Math.round(w.hum[hr]):null, visM=Array.isArray(w.vis)&&w.vis[hr]!=null?w.vis[hr]:null;
+    if(hum!=null||visM!=null){ const visKm=visM!=null?visM/1000:null;
+      const vTxt=visKm==null?"":visKm<2?"Niebla densa":visKm<8?"Bruma / poca visibilidad":visKm<18?"Visibilidad media":"Aire limpio";
+      const det=[visKm!=null?`visibilidad ${visKm>=10?Math.round(visKm):visKm.toFixed(1).replace(".",",")} km`:"",hum!=null?`humedad ${hum} %`:""].filter(Boolean).join(" · ");
+      vAir=[visKm!=null&&visKm<5?"grey":"clear",vTxt||`Humedad ${hum} %`,det]; } }
   let g=`<svg viewBox="0 0 300 ${svgH}" class="sw sky">`; const rows=[["Altas",w.high],["Medias",w.mid],["Bajas",w.low],["Lluvia",w.rain]]; if(hasW) rows.push(["Viento",w.wind]);
   rows.forEach(([lab,a],r)=>{ const y=2+r*13; g+=`<text x="0" y="${y+9}" font-size="8" fill="currentColor" opacity=".55" font-family="JetBrains Mono,monospace">${lab.toUpperCase()}</text>`;
     for(let h=0;h<24;h++){ const raw=a?.[h]??0, v=r===4?Math.min(1,raw/35):raw/100, col=r===3?"var(--lz-blue)":r===4?"var(--warn)":"var(--ink)";
-      const tip=r===4?`${String(h).padStart(2,"0")}:00 · Viento|${Math.round(raw)} km/h${w.gust&&w.gust[h]!=null?` (rachas de ${Math.round(w.gust[h])} km/h)`:""}`:`${String(h).padStart(2,"0")}:00 · ${lab}|${Math.round(v*100)} %${r===3?" de probabilidad de lluvia":" del cielo cubierto"}`;
+      const tip=r===4?`${String(h).padStart(2,"0")}:00 · Viento|${Math.round(raw)} km/h${w.wdir&&w.wdir[h]!=null?" "+AZN(w.wdir[h]):""}${w.gust&&w.gust[h]!=null?` (rachas de ${Math.round(w.gust[h])} km/h)`:""}`:`${String(h).padStart(2,"0")}:00 · ${lab}|${Math.round(v*100)} %${r===3?` de probabilidad de lluvia${w.mm&&w.mm[h]>=0.1?` · ${w.mm[h].toFixed(1).replace(".",",")} mm`:""}`:" del cielo cubierto"}`;
       g+=`<rect x="${48+h*10.5}" y="${y}" width="9.5" height="11" rx="1.5" style="fill:${col}" opacity="${(0.08+v*(r===3?.9:r===4?.88:.75)).toFixed(2)}" data-tip="${esc(tip)}"/>`; } });
   [[L.rise,"↑"],[L.set,"↓"]].forEach(([ms,sym])=>{ const hh=hourOf(ms,tz); if(hh==null) return; const mm=+new Intl.DateTimeFormat("en-GB",{minute:"2-digit",timeZone:tz}).format(new Date(ms)); const x=48+(hh+mm/60)*10.5; g+=`<line x1="${x}" x2="${x}" y1="0" y2="${lnY}" stroke="var(--lz-gold)" stroke-width="2" pointer-events="none"/><text x="${x}" y="${txY}" font-size="9" text-anchor="middle" style="fill:var(--lz-gold)" font-weight="700">${sym}</text>`; });
   if(tm!=null){ const mi=minsIn(tz,tm), x=48+(mi/60)*10.5; g+=`<line x1="${x}" x2="${x}" y1="0" y2="${lnY}" stroke="var(--accent)" stroke-width="2.5" pointer-events="none"/>`; }
   [0,6,12,18].forEach(hr=>{ g+=`<text x="${48+hr*10.5}" y="${txY}" font-size="8" fill="currentColor" opacity=".45" font-family="JetBrains Mono,monospace">${String(hr).padStart(2,"0")}</text>`; });
   g+=`</svg>`;
   if(compact) return `${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}`;
-  return `<div class="card lz-card"><div class="lz-h"><b>Atmósfera</b></div>${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}${vrow("Viento",vWind)}${vrow("Rocío",vDew)}${g}</div>`; }
+  return `<div class="card lz-card"><div class="lz-h"><b>Atmósfera</b></div>${vrow("Amanecer",vA)}${vrow("Atardecer",vP)}${vrow("Viento",vWind)}${vrow("Lluvia",vRain)}${vrow("Aire",vAir)}${vrow("Rocío",vDew)}${g}</div>`; }
 
 /* ===== Hiperfocal y profundidad de campo ===== */
 const COC=0.019, DISTS=[0.12,0.15,0.2,0.25,0.3,0.4,0.5,0.75,1,1.5,2,3,5,7,10,15,20,30,50,100,Infinity];
@@ -2582,7 +2620,7 @@ function vLuz(){
     h+=`<div class="lz-time"><div class="whl-h"><span class="lzt-l">${tab==="atm"?luzRefPill(pl):""}<span class="subl">Hora</span></span><span class="lzt-r"><b class="whl-v" id="lzhm">${hhmm(tm,pl.tz)}</b><button class="lzt-now${live?" on":""}" data-act="lznow" id="lznow">Ahora</button></span></div><div class="whl-w"><div class="whl-s lzw" id="lzw" data-i="${Math.round(Math.min(1435,mins)/5)}" style="--iw:9px"><div class="whl-t">${tk}</div></div></div></div>`; }
   const tabs=[["sol","sun","Sol"],["atm","cloud","Atmósfera"],["noche","moon","Noche"]];
   h+=`<div class="lz-tabs">${tabs.map(([k,ic,n])=>`<button class="${tab===k?"on":""}" data-act="lztab" data-v="${k}">${svg(ic,2)}${n}</button>`).join("")}</div><div class="lz-swt">${tabs.map(([k])=>`<i class="${tab===k?"on":""}"></i>`).join("")}</div>`;
-  h+=`<div id="lzcards" class="page ${view.dir||""}">${luzCards(pl)}</div>`; requestAnimationFrame(()=>{ const b=document.querySelector(".bar"); if(b) document.documentElement.style.setProperty("--barh",b.offsetHeight+"px"); lzwBind(); });
+  h+=`<div id="lzcards" class="page ${view.dir||""}">${luzCards(pl)}</div>`; requestAnimationFrame(()=>{ const b=document.querySelector(".bar"); if(b) document.documentElement.style.setProperty("--barh",b.offsetHeight+"px"); lzwBind(); const ws=document.getElementById("wxhstrip"), on=ws&&ws.querySelector(".wxh-c.on"); if(ws&&on) ws.scrollLeft=Math.max(0,on.offsetLeft-ws.clientWidth/2+on.offsetWidth/2); });
   h+=`</div><div class="dock"><div class="in">${navTabs("luz")}</div></div>`;
   return h;
 }
@@ -2641,16 +2679,23 @@ function luzCards(pl){ const ck=pl.id+"|"+pl.lat+"|"+luz.date; if(!luzLC||luzLC.
     let h="";
     if(w.st==="ok"&&w.tot){
       const v=a=>Math.round(a?.[hr]??0), tot=v(w.tot), rn=v(w.rain), hasW=Array.isArray(w.wind), ws=hasW?v(w.wind):null, wg=Array.isArray(w.gust)?v(w.gust):null;
+      const wd=Array.isArray(w.wdir)&&w.wdir[hr]!=null?" "+AZN(w.wdir[hr]):"";
       const deg=Array.isArray(w.temp)&&w.temp[hr]!=null?Math.round(w.temp[hr]):null;
+      const feel=Array.isArray(w.feel)&&w.feel[hr]!=null?Math.round(w.feel[hr]):null;
+      const mm=Array.isArray(w.mm)&&w.mm[hr]!=null?w.mm[hr]:0;
+      const lo=Array.isArray(w.temp)?Math.round(Math.min(...w.temp.filter(x=>x!=null))):null, hi=Array.isArray(w.temp)?Math.round(Math.max(...w.temp.filter(x=>x!=null))):null;
       const skyTxt=tot<15?"Despejado":tot<60?`Nubes ${tot} %`:"Cubierto";
       const td=tideList(pl,luz.date), hasT=td&&td.st==="ok"&&td.items&&td.items.length;
       const T0=hasT?tideData(pl,luz.date):null; let mTxt="—";
       if(T0&&T0.st==="ok"){ const nowStr=new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(tm)).replace(" ","T");
         const nx=T0.ex.map(e=>{ const [hh,mm]=e.t.slice(11,16).split(":").map(Number); let m2=hh*60+mm+Math.round(e.off*60); const d0=e.t.slice(0,10), dd=m2<0?addDays(d0,-1):m2>=1440?addDays(d0,1):d0; m2=(m2+1440)%1440; return {hi:e.hi,at:dd+"T"+String(Math.floor(m2/60)).padStart(2,"0")+":"+String(m2%60).padStart(2,"0")}; }).find(e=>e.at>nowStr);
         if(nx) mTxt=nx.hi?"Sube ↑":"Baja ↓"; }
-      h+=hero(deg!=null?`${deg}° · ${skyTxt}`:skyTxt,rn>=10?`lluvia ${rn} %`:"sin lluvia",[["Nubes",`${tot} %`],["Viento",ws!=null?`${ws} km/h`:"—"],["Rachas",wg!=null?`${wg} km/h`:"—"],hasT?["Marea",mTxt]:["Lluvia",`${rn} %`]]);
+      const subR=mm>=0.1?`${mm.toFixed(1).replace(".",",")} mm · ${rn} %`:rn>=10?`lluvia ${rn} %`:lo!=null&&hi!=null?`${lo}° / ${hi}°`:"sin lluvia";
+      const c1=feel!=null&&deg!=null&&Math.abs(feel-deg)>=2?["Sensación",`${feel}°`]:lo!=null&&hi!=null?["Mín / Máx",`${lo}° / ${hi}°`]:["Nubes",`${tot} %`];
+      const c4=hasT?["Marea",mTxt]:["Lluvia",mm>=0.1?`${mm.toFixed(1).replace(".",",")} mm`:`${rn} %`];
+      h+=hero(deg!=null?`${deg}° · ${skyTxt}`:skyTxt,subR,[c1,["Viento",ws!=null?`${ws} km/h${wd}`:"—"],["Rachas",wg!=null?`${wg} km/h`:"—"],c4]);
     }
-    return h+wxCard(pl,luz.date,L,false,tm)+tideCard(pl,luz.date,tm);
+    return h+wxHourlyCard(pl,luz.date,L,tm)+wxCard(pl,luz.date,L,false,tm)+tideCard(pl,luz.date,tm);
   }
   // noche
   const mf=mo.f, lit=Math.round(mo.ill*100), r=14, cx=18, k=Math.cos(2*Math.PI*mf), npf=bestAstroLens();
@@ -4141,7 +4186,7 @@ let swX=null, swY=null;
     if(go2){ [wx,tid,dly,clim].forEach(o=>Object.keys(o).forEach(k=>delete o[k])); toast("Actualizando datos del tiempo…"); view.keepScroll=true; render(); } };
   document.addEventListener("touchend",end); document.addEventListener("touchcancel",end);
 })();
-document.addEventListener("touchstart",e=>{ const tx=e.touches[0].clientX; if(tx<28||tx>window.innerWidth-28||!["outing","luz","trip","inv"].includes(view.screen)||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1,.whl-s,#drawer,#help,#calbg")) { swX=null; return; } swX=tx; swY=e.touches[0].clientY; },{passive:true});
+document.addEventListener("touchstart",e=>{ const tx=e.touches[0].clientX; if(tx<28||tx>window.innerWidth-28||!["outing","luz","trip","inv"].includes(view.screen)||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1,.whl-s,.wxh-strip,#drawer,#help,#calbg")) { swX=null; return; } swX=tx; swY=e.touches[0].clientY; },{passive:true});
 document.addEventListener("touchend",e=>{ if(swX==null) return; const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; swX=null; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){ lpFired=false; clearTimeout(lpTimer); if(view.screen==="luz"){ const T=["sol","atm","noche"], ci=T.indexOf(luz.tab||"sol"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ luz.tab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; view.keepScroll=true; render(); view.dir=""; } } else if(view.screen==="trip"){ const T=["salidas","base","maleta","vispera"], ci=T.indexOf(view.tab||"salidas"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.tab=T[ni]; view.baseAll=false; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else if(view.screen==="inv"){ const T=["own","radar"], ci=T.indexOf(view.invTab==="radar"?"radar":"own"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.invTab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else gotoStep(view.step+(dx<0?1:-1)); } },{passive:true});
 function cycle(map,id){ const ci=(view.screen==="outing")?camInside(map)[id]:null; const max=Math.max(0,(inv(id).qty||1)-(ci?ci.q:0)); if(!max){ delete map[id]; return; } const q=map[id]||0; if(q>=max) delete map[id]; else map[id]=q+1; }
 
@@ -4239,6 +4284,7 @@ app.addEventListener("click",e=>{
   if(a==="help") return openHelp();
   if(a==="resall"){ view.resAll=!view.resAll; view.keepScroll=true; return render(); }
   if(a==="lznow"){ const pl=luzPlace(); luz.date=todayIn(pl.tz); luz.t=null; view.keepScroll=true; return render(); }
+  if(a==="lzh"){ const h=Math.max(0,Math.min(23,+d.v||0)); luz.t=h*60; lzwSet(h*12); luzRefresh(); return; }
   if(a==="lztab"){ const T=["sol","atm","noche"], ci=T.indexOf(luz.tab||"sol"), ni=T.indexOf(d.v); if(ni!==ci){ luz.tab=d.v; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=ni>ci?"r":"l"; view.keepScroll=true; render(); view.dir=""; } return; }
   if(a==="npfpick") return openSheet({kind:"npf"});
   if(a==="metref"||a==="dlyref"){ [wx,tid,dly,clim].forEach(o=>Object.keys(o).forEach(k=>delete o[k])); toast("Actualizando datos del tiempo…"); view.keepScroll=true; return render(); }
@@ -4328,7 +4374,7 @@ app.addEventListener("change",e=>{ const id=e.target.id; if(e.target.dataset&&e.
 app.addEventListener("change",e=>{ if(e.target.id==="impfile"){ const f=e.target.files&&e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>importText(String(r.result)); r.onerror=()=>toast("No he podido leer el archivo"); r.readAsText(f); return; }
   const k=e.target.dataset&&e.target.dataset.lz; if(!k) return; if(k==="place"){ luz.place=e.target.value; luz.manual=true; }
   if(k==="dof_lens"){ luz.dof={...(luz.dof||{}),lens:e.target.value,f:null,n:null}; } if(k==="dof_f"){ luz.dof.f=Number(e.target.value); } if(k.startsWith("dof")){ view.keepScroll=true; } if(k==="date"&&e.target.value){ luz.date=e.target.value; } render(); });
-function luzRefresh(){ const pl=luzPlace(), tm=luzT(pl), c=document.getElementById("lzcards"); if(!c) return; c.innerHTML=luzCards(pl); const hm=document.getElementById("lzhm"); if(hm) hm.textContent=hhmm(tm,pl.tz); const nb=document.getElementById("lznow"); if(nb) nb.classList.toggle("on",luzLive(pl)); }
+function luzRefresh(){ const pl=luzPlace(), tm=luzT(pl), c=document.getElementById("lzcards"); if(!c) return; c.innerHTML=luzCards(pl); const hm=document.getElementById("lzhm"); if(hm) hm.textContent=hhmm(tm,pl.tz); const nb=document.getElementById("lznow"); if(nb) nb.classList.toggle("on",luzLive(pl)); const ws=document.getElementById("wxhstrip"), on=ws&&ws.querySelector(".wxh-c.on"); if(ws&&on) ws.scrollLeft=Math.max(0,on.offsetLeft-ws.clientWidth/2+on.offsetWidth/2); }
 setInterval(()=>{ if(view.screen!=="luz"||document.hidden||!document.getElementById("lzcards")) return; const pl=luzPlace(); if(!luzLive(pl)) return; lzwSet(Math.round(Math.min(1435,minsIn(pl.tz,Date.now()))/5)); luzRefresh(); },30000);
 let dockHide=false, lastY=0, upAcc=0, downAcc=0;
 window.addEventListener("scroll",()=>{ const y=Math.max(0,window.scrollY), dy=y-lastY; lastY=y;

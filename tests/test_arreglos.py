@@ -177,6 +177,16 @@ with sync_playwright() as p:
   ok("atrás en Mochila paso 10 -> Inicio", pg.evaluate("view.screen==='outing' && view.quick===1 && view.step===0"))
   pg.go_back(); W(300)
   ok("atrás en Mochila Inicio -> Portada", pg.evaluate("view.screen==='portada'"))
+  # viaje en curso: la tarjeta de arriba es la de hoy y el sitio de la salida de hoy
+  pg.goto(APP); pg.wait_for_timeout(600)
+  pg.evaluate("""(()=>{ S.places=[{id:'gs',name:'Saliencia',lat:43.07,lon:-6.1,tz:'Europe/Madrid'},{id:'gg',name:'Gijón',lat:43.54,lon:-5.66,tz:'Europe/Madrid'},...S.places]; const td=todayIn('Europe/Madrid');
+     const t=newTrip({name:'Hoy',days:5,transport:'coche',types:['montana'],cold:true,edit:'tablet',place:'gg',xplaces:['gs'],start:dAdd(td,-3)});
+     t.outings[0].name='Lagos'; t.outings[0].when=[{d:3,p:'gs'}]; S.trips.unshift(t); go('trip',{trip:t.id,tab:'salidas'}); })()"""); pg.wait_for_timeout(500)
+  card=pg.locator('.lz-mini').first.inner_text()
+  ok("tarjeta del viaje con hoy y su sitio", "Hoy" in card and "Saliencia" in card and "Lagos" in card, card)
+  ok("cabecera Hoy en Salidas", pg.locator('.dayh.now').count()==1)
+  g=pg.evaluate("""(()=>{ const gap=(a,b)=>Math.round(b.getBoundingClientRect().top-a.getBoundingClientRect().bottom); const add=document.querySelector('[data-act="addout"]'), o=document.querySelector('.osg'); return o?[gap(add.previousElementSibling,add),gap(o.previousElementSibling,o)]:null; })()""")
+  ok("aviso con el mismo hueco que + Añadir salida", g and g[0]==g[1], g)
   ok("sin errores", not errs, errs)
   print("\n".join(R))
   import sys; sys.exit(1 if any(r.startswith('FAIL') for r in R) else 0)

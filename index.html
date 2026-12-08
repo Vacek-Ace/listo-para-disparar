@@ -947,7 +947,8 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .dres{text-align:center;margin:12px 0 0;color:var(--muted);font-size:14px;border:1.5px dashed var(--line);border-radius:12px;padding:10px}.dres b{display:block;font-family:"JetBrains Mono",monospace;font-size:24px;color:var(--ink);font-weight:500}
 .owx{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;color:var(--muted);vertical-align:2px}.owx svg{width:13px;height:13px}.owx.wet{color:#3d6a94}
 .dayh{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 2px 6px}
-.osg{margin:-6px 4px 12px;padding:8px 12px 6px;border:1.5px dashed var(--line);border-top:0;border-radius:0 0 12px 12px;font-size:13.5px}.osg-r{display:flex;align-items:center;gap:8px;padding:3px 0}.osg-r span{flex:1}.osg-r button{all:unset;cursor:pointer;color:var(--accent);font-weight:600;font-size:13.5px}.osg-r.rm span{color:var(--muted)}.osg-n{font-size:12px;color:var(--muted);padding:2px 0 2px}
+.dayh.now{color:var(--accent);font-weight:700}
+.osg{margin:0 0 12px;padding:8px 12px 6px;border:1.5px dashed var(--line);border-radius:12px;font-size:13.5px}.osg-r{display:flex;align-items:center;gap:8px;padding:3px 0}.osg-r span{flex:1}.osg-r button{all:unset;cursor:pointer;color:var(--accent);font-weight:600;font-size:13.5px}.osg-r.rm span{color:var(--muted)}.osg-n{font-size:12px;color:var(--muted);padding:2px 0 2px}
 .bintro{font-size:14px;color:var(--muted);border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;margin:4px 0 6px;line-height:1.45}.bintro b{color:var(--ink)}
 .chip.bout{display:inline-flex;align-items:stretch;padding:0;background:rgba(80,70,50,.08);border-style:dashed;border-color:var(--line);overflow:hidden}.chip.bout .bw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 10px;color:var(--muted)}.chip.bout em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-left:4px}
 .chip.bout .bsp{all:unset;cursor:pointer;padding:0 12px;border-left:1px solid var(--line);color:var(--accent);font-weight:700;display:flex;align-items:center}
@@ -1072,7 +1073,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.33";
+const APPV="1.4.34";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2071,6 +2072,11 @@ function outWx(t,o){ if(!t||!t.start||!o) return null; const E=whenOf(t,o); if(E
   const R=E.map(e=>({e,w:outWx1(t,o,e)})); if(R.some(r=>r.w&&r.w.st==="loading")) return {st:"loading"}; const ok=R.filter(r=>r.w&&r.w.st==="ok"); if(!ok.length) return R[0].w;
   const wet=ok.filter(r=>r.w.rain);
   return {st:"ok",kind:ok.every(r=>r.w.kind==="day")?"day":"all",multi:true,rain:wet.length>0,cold:ok.some(r=>r.w.cold),pp:Math.max(...ok.map(r=>r.w.pp||0)),lo:Math.min(...ok.map(r=>r.w.lo??99)),hi:Math.max(...ok.map(r=>r.w.hi??-99)),rd:wet.length,n:ok.length,wetAt:wet.map(r=>whenLbl(t,r.e).replace(" · "," en "))}; }
+function tripFocus(t){ const pl0=placeOf(t.place); if(!pl0) return null; const today=todayIn(pl0.tz), nd=t.days||1;
+  let idx=null; if(t.start){ const k=dDiff(t.start,today); idx=k>=0&&k<nd?k:k<0?0:null; }
+  const dt=idx!=null?dAdd(t.start,idx):(t.start||today), now=!!t.start&&dt===today;
+  let o=null, pid=null; if(idx!=null) for(const x of t.outings){ const e=whenOf(t,x).find(e=>e.d===idx); if(e){ o=x; pid=e.p||t.place; break; } }
+  return {dt,idx,now,o,pid:pid||t.place}; }
 function outWx1(t,o,e){ if(!t||!t.start||!o) return null; const pid=e.p||t.place; if(!pid||!placeOf(pid)) return null; const dy=e.d, D=placeDaily(pid,t.start,t.days||1), P=v=>v.pp||0;
   if(D&&D.st==="ok"){ if(dy!=null){ const v=D.m[addDays(t.start,dy)]; if(v) return {st:"ok",kind:"day",rain:P(v)>=50,cold:v.lo<=2,pp:P(v),lo:v.lo,hi:v.hi,wg:v.wg!=null?Math.round(v.wg):null}; }
     else { const vs=Object.values(D.m); if(vs.length){ const rd=vs.filter(v=>P(v)>=50).length; return {st:"ok",kind:"all",rain:rd>0,cold:vs.some(v=>v.lo<=2),rd,n:vs.length}; } } }
@@ -3237,7 +3243,10 @@ function vTrip(){
   const prevSc=navStack.length&&navStack[navStack.length-1].screen==="portada"?"portada":"home";
   let h=bar(t.name,tripSub(t),back(prevSc),`<button class="ib" data-act="tripset" aria-label="Ajustes del viaje">${svg("cog",2)}</button>`)+`<div class="pad${view.dir?" slide-"+view.dir:""}">`;
   if(tab==="salidas"){
-    if(t.place&&placeOf(t.place)){ const pl=placeOf(t.place), dt=t.start||todayIn(pl.tz), L=dayLight(dt,pl); h+=`<button class="card lz-mini" data-act="lzluz">${svg("sun",1.8)}<div><b>${esc(pl.name)}${t.start?" · "+new Date(dt+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"}):""}</b><div class="meta">Sale ${hhmm(L.rise,pl.tz)} · se pone ${hhmm(L.set,pl.tz)} · dorada desde ${hhmm(L.goldPmS,pl.tz)}</div></div><span class="chev">›</span></button>`; }
+    if(t.place&&placeOf(t.place)){ const F=tripFocus(t), pl=placeOf(F.pid), dt=F.dt, L=dayLight(dt,pl);
+      const w=F.idx!=null?outWx1(t,F.o||{},{d:F.idx,p:F.pid}):null, wt=w&&w.st==="ok"&&w.kind==="day"?`${Math.round(w.hi)}° / ${Math.round(w.lo)}° · ${w.pp?"lluvia "+w.pp+" %":"sin lluvia"}`:"";
+      const dl=t.start?(F.now?"Hoy, ":"")+new Date(dt+"T12:00:00").toLocaleDateString("es-ES",{weekday:F.now?undefined:"short",day:"numeric",month:"short"}):"";
+      h+=`<button class="card lz-mini" data-act="lzluz">${svg("sun",1.8)}<div><b>${esc(pl.name)}${dl?" · "+esc(dl):""}</b><div class="meta">${F.o?esc(F.o.name)+(wt?" · "+wt:"")+"<br>":wt?wt+"<br>":""}Sale ${hhmm(L.rise,pl.tz)} · se pone ${hhmm(L.set,pl.tz)} · dorada desde ${hhmm(L.goldPmS,pl.tz)}</div></div><span class="chev">›</span></button>`; }
     else h+=`<button class="lnk" data-act="tripset" style="margin:4px 0 6px">${svg("sun",1.8)} Añade lugar y fecha para ver la luz y el tiempo</button>`;
     if(t.start) h+=wxPlacesCard(t);
     { const plans=t.outings.map(o=>[o,wxPlan(t,o)]).filter(([,p])=>p.length), nA=plans.reduce((s,[,p])=>s+p.filter(x=>x.op==="add").length,0), nR=plans.reduce((s,[,p])=>s+p.filter(x=>x.op==="rm").length,0);
@@ -3248,7 +3257,7 @@ function vTrip(){
       if(byDay) L.sort((a,b)=>(a.d??99)-(b.d??99)||a.i-b.i);
       let last;
       L.forEach(({o,d,first,ds})=>{
-        if(byDay&&d!==last){ last=d; h+=`<div class="dayh">${d==null?"Sin día":esc(dayLbl(t,d,true))}</div>`; }
+        if(byDay&&d!==last){ last=d; const isT=d!=null&&t.start&&dAdd(t.start,d)===todayIn((placeOf(t.place)||{tz:"Europe/Madrid"}).tz); h+=`<div class="dayh${isT?" now":""}">${d==null?"Sin día":(isT?"Hoy · ":"")+esc(dayLbl(t,d,true))}</div>`; }
         const ed=whenOf(t,o).filter(e=>e.d===d), wc=byDay&&ed.length===1?outWx1(t,o,ed[0]):outWx(t,o);
         const c=outingContent(o); const ls=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>x.short).join(" · ");
       h+=`<button class="card outing" data-out="${esc(o.id)}" data-lp="out"><div class="ic">${esc(o.ic||tIc(o.type))}</div><div class="main"><b>${esc(o.name)}</b>${wxChip(wc)}<div class="meta">${esc(o.bag?inv(o.bag).name:"Sin bolsa")} · ${kg(weightOf(c))}</div><div class="meta">${esc(ls||"Sin objetivos")}</div>${(()=>{ const ps=[...new Set(whenOf(t,o).filter(e=>(!byDay||e.d===d)&&e.p&&e.p!==t.place).map(e=>placeOf(e.p).name))], oth=byDay?ds.filter(x=>x!==d&&x!=null):[]; return (ps.length?`<div class="meta o-pl">${svg("pin",1.8)} ${esc(ps.join(", "))}</div>`:"")+(oth.length?`<div class="meta">También ${esc(oth.map(x=>dayLbl(t,x)).join(", "))}</div>`:""); })()}${o.prof?`<div class="meta" style="color:var(--accent);font-weight:600">${esc(profSummary(o.type,o.prof))}</div>`:""}</div><span class="chev">›</span></button>`; 
@@ -3432,7 +3441,7 @@ function vOuting(){
   if(P.k==="camara"||P.k==="obj"||P.k==="filt"){
     const ttl={camara:"¿Qué cámara llevas?",obj:"¿Qué objetivos?",filt:"¿Filtros?"}[P.k];
     let conds=""; if(P.k==="obj"&&!q){ const cd=condOf(t,o); conds=`<div class="conds"><span>Condiciones</span><button class="chip sm${cd.wet?" on":""}" data-act="condwet">${svg("rain",1.8)} Lluvia</button><button class="chip sm${cd.dust?" on":""}" data-act="conddust">${svg("fog",1.8)} Polvo o arena</button></div>`; }
-    let wxo=""; if(P.k==="obj"&&t&&t.start){ const pid=outPlace(t,o), pl=placeOf(pid); if(pl){ const L=dayLight(t.start,pl), wl=wxLine(t,pid); wxo=`<button class="card lz-mini wx-o" data-act="lzout">${svg("sun",1.8)}<div><b>${esc(pl.name)}</b><div class="meta">${wl?esc(wl.replace(/^Previsión: /,"").replace(/^Lo normal esas fechas: /,"Normal: ")):"Sale "+hhmm(L.rise,pl.tz)+" · se pone "+hhmm(L.set,pl.tz)}</div></div><span class="chev">›</span></button>`; } }
+    let wxo=""; if(P.k==="obj"&&t&&t.start){ const pid=outPlace(t,o), pl=placeOf(pid); if(pl){ const od=oDay(t,o), odt=od!=null?dAdd(t.start,od):t.start, L=dayLight(odt,pl), ww=od!=null?outWx1(t,o,{d:od,p:pid}):null, wl=ww&&ww.st==="ok"&&ww.kind==="day"?`${new Date(odt+"T12:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"numeric"})}: ${Math.round(ww.hi)}° / ${Math.round(ww.lo)}° · ${ww.pp?"lluvia "+ww.pp+" %":"sin lluvia"}`:wxLine(t,pid); wxo=`<button class="card lz-mini wx-o" data-act="lzout">${svg("sun",1.8)}<div><b>${esc(pl.name)}</b><div class="meta">${wl?esc(wl.replace(/^Previsión: /,"").replace(/^Lo normal esas fechas: /,"Normal: ")):"Sale "+hhmm(L.rise,pl.tz)+" · se pone "+hhmm(L.set,pl.tz)}</div></div><span class="chev">›</span></button>`; } }
     h+=`<div class="ptitle">${ttl}</div>${wxo}${conds}${hintsHtml}`;
     if(P.k==="camara"){
       h+=chipEditor(o.items,["Cámara"],"pg").replace(/^<div class="sec"[^>]*>.*?<\/div>/,"");
@@ -4293,8 +4302,8 @@ app.addEventListener("click",e=>{
   if(a==="dofh"){ const D=luz.dof, L=inv(D.lens)||optSel(), sn=sensorFor(SX(L)); D.d=Math.ceil(dofOf(D.f,D.n,1,sn.coc).H*10)/10; view.keepScroll=true; return render(); }
   if(a==="compass"){ if(S.ui.compass){ S.ui.compass=false; compassHd=null; view.keepScroll=true; return render(); } const go2=()=>{ S.ui.compass=true; compassStart(); view.keepScroll=true; render(); }; if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){ DeviceOrientationEvent.requestPermission().then(r=>r==="granted"?go2():toast("Sin permiso para la brújula")).catch(()=>toast("Sin permiso para la brújula")); } else if(typeof DeviceOrientationEvent!=="undefined") go2(); else toast("Este móvil no tiene brújula"); return; }
   if(a==="hoypl"){ view.hoyPl=d.id; view.keepScroll=true; return render(); }
-  if(a==="lzout"){ const t=tripNow(), o=outNow(); if(t){ luz.place=outPlace(t,o); luz.manual=true; if(t.start) luz.date=t.start; } return go("luz",{luzFrom:t?{trip:t.id,tab:view.tab}:null}); }
-  if(a==="lzluz"){ const t=tripNow(); if(t&&t.place){ luz.place=t.place; luz.manual=true; if(t.start) luz.date=t.start; } return go("luz",{luzFrom:t?{trip:t.id,tab:view.tab}:null}); }
+  if(a==="lzout"){ const t=tripNow(), o=outNow(); if(t){ luz.place=outPlace(t,o); luz.manual=true; if(t.start){ const od=oDay(t,o); luz.date=od!=null?dAdd(t.start,od):t.start; } } return go("luz",{luzFrom:t?{trip:t.id,tab:view.tab}:null}); }
+  if(a==="lzluz"){ const t=tripNow(); if(t&&t.place){ const F=tripFocus(t); luz.place=F?F.pid:t.place; luz.manual=true; if(t.start) luz.date=F?F.dt:t.start; } return go("luz",{luzFrom:t?{trip:t.id,tab:view.tab}:null}); }
   if(a==="lzgps"){ return luzAutoGps(true); }
   if(a==="condwet"||a==="conddust"){ const o=outNow(); const t=view.quick?null:tripNow(); const cd=condOf(t,o); const k=a==="condwet"?"wet":"dust"; o.cond={...(o.cond||{}),[k]:!cd[k]}; view.keepScroll=true; return commit(); }
   if(a==="newtrip"){ wiz={step:0,name:"",days:3,transport:"coche",types:[],outs:[],cold:false,rain:false,edit:"tablet",wxAuto:1}; return go("wiz"); }

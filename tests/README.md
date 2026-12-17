@@ -1,6 +1,6 @@
 # Pruebas
 
-Pruebas de extremo a extremo con Playwright: abren `index.html` en un Chromium sin ventana, como un móvil, y comprueban los flujos principales (asistentes de viaje y de mochila, salidas con días y lugares, tiempo simulado, botón Atrás, etiqueta…). No necesitan internet: la previsión se simula.
+Pruebas de extremo a extremo con Playwright: abren `index.html` en un Chromium sin ventana, como un móvil, y comprueban los flujos principales (asistentes de viaje y de mochila, salidas con días y lugares, planes de foto con semáforo, modo campo, fotos y Calendar simulado, tiempo simulado, botón Atrás, etiqueta…). No necesitan internet: la previsión se simula.
 
 ```
 pip install playwright

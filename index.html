@@ -962,6 +962,82 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .chip.bout{display:inline-flex;align-items:stretch;padding:0;background:rgba(80,70,50,.08);border-style:dashed;border-color:var(--line);overflow:hidden}.chip.bout .bw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 10px;color:var(--muted)}.chip.bout em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-left:4px}
 .chip.bout .bsp{all:unset;cursor:pointer;padding:0 12px;border-left:1px solid var(--line);color:var(--accent);font-weight:700;display:flex;align-items:center}
 .chip em{font-style:normal}
+/* ===== Planes de foto ===== */
+.pn-seg{margin:6px 0 2px}
+.pn-tabs{margin:8px 0 0;position:sticky;top:calc(env(safe-area-inset-top) + 58px);z-index:5}
+.pn-tabs button{padding:9px 2px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pn-t{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.25;overflow-wrap:anywhere;min-width:0}
+.pn-pc{display:block;width:100%;text-align:left;margin-bottom:12px;color:var(--ink)}
+.pn-pch{display:flex;align-items:flex-start;gap:10px}.pn-pch .pn-t{flex:1}.pn-pch .chev{color:var(--muted);font-size:22px;line-height:1}
+.pn-ln{display:flex;align-items:center;gap:6px;margin-top:6px;min-width:0}.pn-ln svg{width:15px;height:15px;flex:none}.pn-ln span{min-width:0;overflow-wrap:anywhere}
+.pn-nx{margin-top:8px;font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+.pn-pcf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pn-dots{display:flex;gap:5px;align-items:center}
+.pn-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.pn-dot.ok{background:var(--ok)}.pn-dot.mid{background:#d97706}.pn-dot.bad{background:var(--danger)}.pn-dot.off{opacity:.35}
+.pn-empty{margin:20px 0}
+.pn-hint{margin-top:14px;border-left:4px solid var(--accent)}.pn-hint p{margin:6px 0 10px}
+.pn-kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:0;font-size:14.5px}
+.pn-kv dt{color:var(--muted);font-weight:600}.pn-kv dd{margin:0;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.pn-kv dd small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
+.pn-kv.sm{font-size:13.5px;margin-top:10px;gap:5px 12px}.pn-kv.lg{font-size:16px;gap:10px 14px}
+.pn-p{margin:8px 0 0;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.pn-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pn-btn{border:0;background:var(--chip);color:var(--ink);border-radius:12px;padding:9px 12px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;max-width:100%;text-align:left;line-height:1.2;cursor:pointer}
+.pn-btn svg{width:16px;height:16px;flex:none}.pn-btn.pri{background:var(--ink);color:var(--card)}.pn-btn.danger{color:var(--danger)}.pn-btn.sm{padding:6px 10px;font-size:12.5px;flex:none}
+.pn-ok{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--ok)}.pn-ok svg{width:15px;height:15px}
+.pn-comp{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;aspect-ratio:3/2;border:1px solid var(--line);max-width:100%}
+.pn-comp.v{aspect-ratio:2/3;max-width:220px;margin:0 auto}
+.pn-cb{display:flex;align-items:center;justify-content:center;padding:4px 8px;text-align:center;font-size:12.5px;font-weight:700;min-height:26px}
+.pn-cb span{overflow-wrap:anywhere}
+.pn-cb.t{background:linear-gradient(#cfe3f7,#e7f0f9);color:#2b4a68}.pn-cb.m{background:#d9dbe6;color:#2f3241;border-top:1px dashed #8a8fa6;border-bottom:1px dashed #8a8fa6}.pn-cb.b{background:#dfe8d6;color:#3b4d2c}
+.pn-rules{margin:0;padding-left:20px;display:grid;gap:7px;font-size:14.5px;line-height:1.45}.pn-rules li{overflow-wrap:anywhere}
+.pn-ses{margin-top:14px}
+.pn-sh{display:flex;align-items:flex-start;gap:8px}.pn-shl{flex:1;min-width:0}.pn-shl .meta{display:block;margin-top:2px}
+.pn-more{flex:none;margin:-6px -8px 0 0}
+.pn-stc{flex:none;display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--chip);color:var(--muted);white-space:nowrap;margin-top:2px}
+.pn-stc.planificada{background:var(--soft);color:var(--accent)}.pn-stc.hecha{background:var(--ok-soft);color:var(--ok)}
+.pn-date{margin:12px 0 10px}.pn-date input{min-height:46px}
+.pn-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pn-tm{background:var(--chip);border-radius:14px;padding:9px 11px;min-width:0}
+.pn-tm small{display:block;color:var(--muted);font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-tm b{display:block;font-size:clamp(15px,4.8vw,18px);font-variant-numeric:tabular-nums;line-height:1.25}
+.pn-tm.hi{background:var(--ink);color:var(--card)}.pn-tm.hi small{color:inherit;opacity:.75}
+.pn-dir{margin:10px 0 0;font-size:14px;line-height:1.4}.pn-dir b{display:block}.pn-dir span{color:var(--muted);font-size:13px}
+.pn-verd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;text-align:left;border:0;border-radius:14px;padding:10px 12px;margin-top:10px;background:var(--chip);color:var(--ink);font-size:14px}
+.pn-verd span{flex-basis:100%;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.pn-verd.ok{background:var(--ok-soft)}.pn-verd.bad{background:var(--warn-soft)}
+.pn-day{margin-bottom:10px}.pn-day.off{opacity:.62}.pn-day.sel{box-shadow:0 0 0 2px var(--accent),var(--sh)}
+.pn-dh{display:flex;align-items:center;gap:10px}.pn-dhl{flex:1;min-width:0}.pn-dhl b{display:block;text-transform:capitalize}.pn-dhl .meta{display:block}
+.pn-lv{flex:none;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--chip);white-space:nowrap}
+.pn-lv.ok{background:var(--ok-soft);color:var(--ok)}.pn-lv.mid{background:#fef3c7;color:#92400e}.pn-lv.bad{background:var(--warn-soft);color:var(--warn)}
+.pn-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin-top:10px}
+.pn-ci{background:var(--chip);border-radius:10px;padding:6px 8px;min-width:0;border-left:3px solid var(--line)}
+.pn-ci small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.2;overflow-wrap:anywhere}.pn-ci b{font-size:14px;white-space:nowrap}
+.pn-ci.ok{border-left-color:var(--ok)}.pn-ci.mid{border-left-color:#d97706}.pn-ci.bad{border-left-color:var(--danger)}
+.pn-selp{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-weight:700;color:var(--accent);font-size:14px}.pn-selp svg{width:16px;height:16px}
+.pn-note{margin-top:10px}
+.pn-ck{align-items:flex-start}.pn-ck .nm{overflow-wrap:anywhere;font-weight:500;line-height:1.4}
+.pn-tick{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);background:transparent;display:grid;place-items:center;padding:0;color:var(--card)}
+.pn-tick.on{background:var(--ok);border-color:var(--ok)}.pn-tick svg{width:16px;height:16px}
+.pn-log{display:block;width:100%;text-align:left;color:var(--ink);margin-bottom:12px}
+.pn-phs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pn-ph{border:0;padding:0;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--sh);text-align:left;color:var(--ink)}
+.pn-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--chip)}
+.pn-ph span{display:block;padding:6px 9px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-phv{max-height:60vh;overflow:auto;border-radius:12px;background:#000;-webkit-overflow-scrolling:touch}
+.pn-phv img{display:block;width:100%;height:auto}.pn-phv.real img{width:auto;max-width:none}
+.pn-plb{display:flex;align-items:center;gap:10px;width:100%;margin-top:5px;padding:11px 13px;border-radius:14px;border:0;background:var(--card);box-shadow:var(--sh);color:var(--ink);text-align:left;font-size:15px}
+.pn-plb svg{width:18px;height:18px;flex:none;color:var(--accent)}.pn-plb>span:not(.chev){flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}.pn-plb small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}.pn-plb .chev{color:var(--muted)}
+.pn-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field textarea{display:block;width:100%;margin-top:5px;padding:12px 13px;border-radius:14px;border:0;background:var(--card);box-shadow:var(--sh);font-size:15px;color:var(--ink);font-family:inherit;line-height:1.45;resize:vertical;min-height:90px}
+.sheet select{width:100%;padding:12px 13px;border-radius:14px;border:0;background:var(--card);box-shadow:var(--sh);font-size:15px;color:var(--ink)}
+.field input,.field select,.field textarea{min-width:0;max-width:100%}
+.pn-sw{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-weight:600;font-size:14.5px}.pn-sw input{width:20px;height:20px;accent-color:var(--accent)}
+.pn-cd{text-align:center;margin-top:12px;margin-bottom:12px}.pn-cd small{display:block;color:var(--muted);font-weight:600;text-transform:capitalize}.pn-cd b{display:block;font-size:28px;font-family:var(--serif);margin:4px 0}.pn-cd span{color:var(--muted);font-size:14px}
+.pn-port .pn-pt b{display:block;font-size:16px;overflow-wrap:anywhere}.pn-port .pn-pt small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+html.nightred .big.sec2{color:var(--ink)}
+.field textarea,.pn-plb{border:var(--bd)!important;box-shadow:none!important;border-radius:var(--r)}.field textarea{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -1082,7 +1158,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.4.35";
+const APPV="1.5.0";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1260,6 +1336,7 @@ function defaults(){
 function normalize(){
   if(!S||S.v!==2||!Array.isArray(S.inv)||!Array.isArray(S.trips)){ defaults(); }
   if(!Array.isArray(S.places)) S.places=[];
+  plNorm();
   const NEWF={est_peq:{name:"Estuche filtros K&F (4)",cap:4,holds:{filters:1}},est_grande:{name:"Estuche filtros grande (10)",cap:10,holds:{filters:1}},sr_chg:{cap:2,holds:{bats:1},note:"Lleva dentro 2 baterías"},lector:{cap:4,holds:{sd:1},note:"Caben 4 tarjetas SD"},estuche:{holds:{cats:["Limpieza","Sujeción"]},note:"Sujeción y limpieza"}};
   const VOL={s1850:1,s50120:1,s1740:1.5,s30:1,rf50:.5,tt35:.5,a60:.5,rf100400:2}, OLDS={pgy16:[5,6.5],ul22:[7,8.5],ul9:[3,5],ul6:[2,3.5]}, OLDS2={pgy16:[4,6.5],ul22:[6,8.5],ul9:[2.5,5],ul6:[1,3.5]};
   S.inv.forEach(x=>{ if(x.cat==="Objetivos"&&x.vol==null){ x.vol=VOL[x.id]??volGuess(x); delete x.slots; } if(OLDS[x.id]&&x.slots===OLDS[x.id][0]) x.slots=OLDS[x.id][1]; if(OLDS2[x.id]&&x.slots===OLDS2[x.id][0]) x.slots=OLDS2[x.id][1]; if(x.id==="r7"&&x.vol==null) x.vol=1.5; });
@@ -1986,6 +2063,7 @@ function plSearch(){ const s=sheetState; if(!s||s.kind!=="place") return; const 
       s.res=(j.results||[]).map(r=>({id:"g"+r.id,name:r.name,sub:[r.admin2&&r.admin2!==r.name?r.admin2:"",r.admin1,r.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(", "),lat:r.latitude,lon:r.longitude,tz:r.timezone||"Europe/Madrid"})); s.st="ok"; upd(); })
     .catch(()=>{ if(my!==plSeq||sheetState!==s) return; s.res=[]; s.st="err"; upd(); }); },350); }
 function setPlace(s,p){ const c={id:p.id,name:p.name,sub:p.sub||"",lat:p.lat,lon:p.lon,tz:p.tz}; S.places=[c,...S.places.filter(x=>x.id!==c.id)].slice(0,30);
+  if(s.for==="plan") return plSetPlace(s,c);
   if(s.for==="luz"){ luz.place=c.id; luz.manual=!/^gps/.test(c.id); closeSheet(); persist(); view.keepScroll=true; return render(); }
   if(s.for==="wiz"){ const nmEl=document.getElementById("wname"); if(nmEl) wiz.name=nmEl.value.trim(); if(wiz.place&&placeOf(wiz.place)&&c.id!==wiz.place){ wiz.xplaces=[...(wiz.xplaces||[]).filter(x=>x!==c.id),c.id]; } else wiz.place=c.id; closeSheet(); persist(); return render(); }
   if(s.for==="quick"){ const qo=qObj(); qo.ctx={...(qo.ctx||{}),place:c.id,when:(qo.ctx||{}).when||"hoy"}; closeSheet(); if(mw) mwApply(); persist(); view.keepScroll=true; return render(); }
@@ -2572,7 +2650,7 @@ async function doExport(){ const txt=backupJSON(); const blob=new Blob([txt],{ty
   try{ const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=backupName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); toast("Copia exportada"); }catch(e){ openSheet({kind:"exptxt"}); } }
 function importText(txt){ let d; try{ d=JSON.parse(txt); }catch(e){ return toast("Ese archivo no es una copia válida"); }
   const data=d&&d.datos?d.datos:d; if(!data||!Array.isArray(data.inv)||!data.inv.length) return toast("Ese archivo no es una copia de esta app");
-  snap(); S=data; normalize(); persist(); closeSheet(); toast(`Copia restaurada: ${S.inv.length} piezas, ${(S.trips||[]).length} viajes`,1); render(); }
+  snap(); S=data; normalize(); persist(); closeSheet(); if(d&&d.fotos) phImport(d.fotos); toast(`Copia restaurada: ${S.inv.length} piezas, ${(S.trips||[]).length} viajes`,1); render(); }
 /* Etiqueta de equipaje */
 function tagData(o,t,c){ const bag=o.bag&&inv(o.bag); const cam=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Cámara")[0]; const m=mountedOf(o);
   const lenses=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Objetivos").sort((a,b)=>((focalOf(a)||[0])[0])-((focalOf(b)||[0])[0]));
@@ -2827,7 +2905,7 @@ function ndCard(L){
   return h; }
 /* ================= Vistas ================= */
 const app=document.getElementById("app");
-const MAINTAB=()=>["home","luz","sweet","inv"].includes(view.screen)||(view.screen==="outing"&&view.quick);
+const MAINTAB=()=>["home","plans","luz","sweet","inv"].includes(view.screen)||(view.screen==="outing"&&view.quick);
 function bar(title,sub,left,right){ if(!left&&(MAINTAB()||view.screen==="portada")) left=`<button class="ib mnu-b" data-act="drawer" aria-label="Menú">${svg("menu",2.2)}</button>`; if(MAINTAB()) right=(right||"")+`<button class="ib hlp-b" data-act="help" aria-label="Cómo funciona esta pantalla">i</button>`; return `<div class="bar${view.screen==="portada"?" pt-bar":""}">${left||""}<h1>${esc(title)}${sub?`<span class="sub">${esc(sub)}</span>`:""}</h1>${right||""}</div>`; }
 const back=to=>`<button class="ib" data-go="${to}" aria-label="Atrás">${svg("back",2.4)}</button>`;
 function tripSub(t){ return `${t.days} día${t.days>1?"s":""} · ${({coche:"coche",avion:"avión",tren:"tren/bus"})[t.transport]}${t.cold?" · frío":""}${t.rain?" · lluvia":""}${t.dust?" · polvo":""}`; }
@@ -2945,7 +3023,7 @@ async function gdSync(loud){
     if(f){
       const remTxt=await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.text());
       try{ const rem=JSON.parse(remTxt); const rTs=rem.updatedAt||new Date(f.modifiedTime).getTime()||0, lTs=S.updatedAt||0;
-        if(rTs>lTs+2000&&rem.data&&rem.data.inv){ S=rem.data; S.updatedAt=rTs; migrate(); localStorage.setItem("equipoR7v2",JSON.stringify(S)); if(loud) toast("Datos restaurados desde Drive"); }
+        if(rTs>lTs+2000&&rem.data&&rem.data.inv){ S=rem.data; S.updatedAt=rTs; normalize(); localStorage.setItem("equipoR7v2",JSON.stringify(S)); if(loud) toast("Datos restaurados desde Drive"); }
       }catch(_){}
     }
     S.updatedAt=Date.now();
@@ -2955,7 +3033,7 @@ async function gdSync(loud){
     const upUrl=f?`https://www.googleapis.com/upload/drive/v3/files/${f.id}?uploadType=multipart`:`https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
     const res=await fetch(upUrl,{method:f?"PATCH":"POST",headers:{Authorization:"Bearer "+tk,"Content-Type":"multipart/related; boundary="+bnd},body:mp});
     if(!res.ok) throw 0;
-    const saved=await res.json(); const g2=gdLoad(); g2.fileId=saved.id||g2.fileId; g2.lastSync=Date.now(); gdSave(g2);
+    const saved=await res.json(); const g2=gdLoad(); g2.fileId=saved.id||g2.fileId; g2.lastSync=Date.now(); gdSave(g2); phUpPending().catch(function(){});
     gdBusy=false; if(loud) toast("Guardado en "+(g2.folderPath||"Drive › Listo para disparar")); render();
   }catch(e){ gdBusy=false; if(loud) toast("No se pudo sincronizar con Drive"); render(); }
 }
@@ -2985,6 +3063,7 @@ function vPortada(){
       h+=`<button class="pt-hero" data-act="newtrip"><div class="pt-ht"><span>Viajes</span><em>Planificador</em></div><b>Prepara tu próximo viaje</b><div class="pt-hs">Salidas por día, maleta y previsión del tiempo</div><div class="pt-hf"><span class="st">Paso a paso</span><span class="act">Nuevo viaje ›</span></div></button>`;
     }
   }
+  h+=plPortada();
   h+=`<button class="pt-card" data-nav="luz"><div class="pt-ch"><b>Luz ahora</b><span>${esc(pl.name)} ›</span></div><div class="pt-lr"><div class="pt-lp"><b>${esc(st[0])}</b><small>${esc(st[1]||"Ver sol, atmósfera y noche")}</small></div>${deg!=null||tot!=null?`<div class="pt-ln">${deg!=null?`<div>${deg}°<span>temp</span></div>`:""}${tot!=null?`<div>${tot} %<span>nubes</span></div>`:""}</div>`:""}</div></button>`;
   const qo=S.quick||{items:{},bag:null,loaded:{}}, qc=outingContent(qo), qks=Object.keys(qc), qdn=qks.filter(k=>qo.loaded&&qo.loaded[k]).length, qbag=qo.bag&&inv(qo.bag);
   h+=`<div class="pt-card" data-act="portbag"><div class="pt-ch"><b>Tu mochila</b><span>${qks.length?`${qdn} de ${qks.length} revisado`:"vacía"}</span></div><div class="pt-mr"><b>${kg(weightOf(qc))}</b><span class="mbag">${esc(qbag?qbag.name:"Sin bolsa")}</span></div><div class="pt-ma"><button data-act="portbag">Abrir mochila</button><button class="dk" data-act="portmw">✦ Asistente</button></div></div>`;
@@ -2995,7 +3074,7 @@ function vPortada(){
 
 function vHome(){
   let h=bar("Viajes","Planifica por días y salidas");
-  h+=`<div class="pad">${hoyBanner()}<div class="sec">Mis viajes</div>`;
+  h+=`<div class="pad">${plSeg("home")}${hoyBanner()}<div class="sec">Mis viajes</div>`;
   S.trips.forEach(t=>{ const m=suitcase(t); const tot=Object.keys(m).length, done=Object.keys(m).filter(k=>t.packed[k]).length;
     const pl=placeOf(t.place), MES=["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
     let stamp=""; if(t.start){ const a=new Date(t.start+"T12:00:00Z"), b=new Date(a.getTime()+(t.days-1)*864e5); stamp=a.getUTCMonth()===b.getUTCMonth()?`${a.getUTCDate()}–${b.getUTCDate()} ${MES[a.getUTCMonth()]}`:`${a.getUTCDate()} ${MES[a.getUTCMonth()]} – ${b.getUTCDate()} ${MES[b.getUTCMonth()]}`; if(t.days===1) stamp=`${a.getUTCDate()} ${MES[a.getUTCMonth()]}`; stamp+=` '${String(a.getUTCFullYear()).slice(2)}`; }
@@ -3755,7 +3834,7 @@ let navStack=[], popSkip=0, hDepth=0, sheetH=false, drawerH=false, helpH=false, 
 function navPush(){ if(spareH){ spareH=false; return; } try{ history.pushState({lpd:Date.now()},""); hDepth++; }catch(e){} }
 function dropH(){ spareH=true; setTimeout(()=>{ if(spareH){ spareH=false; if(hDepth>0){ popSkip++; try{ history.back(); }catch(e){ popSkip--; } } } },0); }
 function openSheet(s){ if(!sheetH){ navPush(); sheetH=true; } sheetState=s; renderSheet(); }
-function closeSheet(fromPop){ sheetState=null; sheetEl.innerHTML=""; if(sheetH){ sheetH=false; if(!fromPop) dropH(); } }
+function closeSheet(fromPop){ const bk=sheetState&&sheetState.kind==="place"&&sheetState.back; if(sheetState&&sheetState.url) try{ URL.revokeObjectURL(sheetState.url); }catch(e){} sheetState=null; sheetEl.innerHTML=""; if(sheetH){ sheetH=false; if(!fromPop) dropH(); } if(bk){ delete bk.field; openSheet(bk); } }
 function malListHtml(m,q){
   q=(q||"").trim().toLowerCase();
   let h="";
@@ -3947,6 +4026,7 @@ function renderSheet(){
     <button class="big sec2 danger" style="margin-top:10px" data-act="delout">Borrar salida</button>
     <button class="big" style="margin-top:10px" data-act="close">Listo</button>`;
   }
+  if(["plnew","pledit","plses","pllog","phview"].includes(s.kind)) h=plSheet(s);
   const isPl=s.kind==="place";
   sheetEl.innerHTML=`<div class="sheet-bg${isPl?" pl-bg":""}" data-bg><div class="sheet${isPl?" pl-sh":""}">${isPl?"":`<div class="grab"></div>`}${h}</div></div>`; deEmoji(sheetEl); noAutofill(sheetEl); if(isPl) vvSync();
 }
@@ -3978,7 +4058,7 @@ function drawerHtml(){ const on=nightOn(), gd=gdLoad();
   <div class="dw-l">Pantalla</div><button class="dw-row${on?" on":""}" data-dw="hc">${svg("moon",1.9)}<span><b>Modo oscuro</b><small>Visor cálido para poca luz</small></span><i class="hcsw"></i></button>
   <div class="dw-l">Mi cámara</div>${CAMS().map(c=>{ const sel=(CAMS().find(x=>x.id===S.ui.optCam)||CAMS().find(x=>!x.radar)||CAMS()[0]).id===c.id; return `<button class="dw-row${sel?" on":""}" data-dw="cam" data-id="${esc(c.id)}">${svg("camera",1.9)}<span><b>${esc(c.name)}</b><small>${esc([c.fmt==="FF"?"Full frame":"APS-C",c.radar?"en el radar":""].filter(Boolean).join(" · "))}</small></span><i class="dw-ck">${sel?svg("check",2.4):""}</i></button>`; }).join("")}<p class="dw-n">Para Óptica, el paso universal y la nitidez. Cada mochila usa la cámara que lleve.</p>
   <div class="dw-l">Tus cosas</div><button class="dw-row" data-dw="tpls">${svg("bag",1.9)}<span><b>Mis mochilas</b><small>${S.templates.length} mochila${S.templates.length===1?"":"s"} guardada${S.templates.length===1?"":"s"}</small></span><span class="chev">›</span></button><button class="dw-row" data-dw="places">${svg("pin",1.9)}<span><b>Lugares guardados</b><small>${(S.places||[]).length} de 30</small></span><span class="chev">›</span></button>
-  <div class="dw-l">Copia de seguridad</div><button class="dw-row" data-dw="exp">${svg("download",1.9)}<span><b>Exportar</b><small>Guarda un archivo con todo</small></span></button><button class="dw-row" data-dw="imp">${svg("upload",1.9)}<span><b>Importar</b><small>Carga un archivo exportado</small></span></button>
+  <div class="dw-l">Copia de seguridad</div><button class="dw-row" data-dw="exp">${svg("download",1.9)}<span><b>Exportar</b><small>Guarda un archivo con todo</small></span></button><button class="dw-row" data-dw="imp">${svg("upload",1.9)}<span><b>Importar</b><small>Carga un archivo exportado</small></span></button><button class="dw-row" data-dw="expph">${svg("download",1.9)}<span><b>Exportar con fotos</b><small>Incluye las fotos de referencia a resolución completa</small></span></button>
   <div class="dw-ln"><button class="lnk" data-dw="exptxt">Copiar como texto</button> · <button class="lnk" data-dw="imptxt">Pegar una copia</button></div>
   <input type="file" id="impfile" accept=".json,application/json" hidden>
   <div class="dw-l">La app</div><button class="dw-row" data-dw="upd">${svg("refresh",1.9)}<span><b>Buscar actualización</b><small>Versión ${APPV}</small></span></button>
@@ -3996,6 +4076,11 @@ const HELP={
   ["Incongruencias y duplicados","Si entre salidas llevas dos trípodes, dos correas, varias bolsas o más filtros de los que caben en el estuche, la app te avisa para unificarlo en un toque."],
   ["Maleta y añadir sobre la marcha","En Maleta ves todo junto, agrupado por categorías. Si te falta algo mientras haces la maleta, usa «+ Añadir algo a la maleta» para asignarlo a Alojamiento o a cualquier salida."],
   ["Previsión y Hoy","Tiempo de cada lugar día a día (con rachas de viento y mareas en costa). Durante el viaje, el modo Hoy junta luz, tiempo, mochila del día y accesos a Hiperfocal y Filtros ND."]],d:[["Tiempo y mareas","Open-Meteo. Más allá de 16 días, la media de esas fechas en los tres últimos años."]]},
+ plans:{t:"Planes de foto",i:"Planifica una foto o una serie: lugar, sujeto, reglas fijas y sesiones. La app calcula a qué hora salir con la luz real de cada día.",c:[
+  ["Sesiones","Cada sesión tiene su ventana de fechas (por ejemplo, invierno). Elige el día y verás hora de salida, llegada, luz y ventana de disparo, y cómo le da el sol al sujeto."],
+  ["Comprobar","Semáforo de los próximos 7 días con visibilidad, nubes bajas, nubes en cumbres, rachas y nieve. Toca «Elegir» para fijar el día de una sesión."],
+  ["Modo campo","El día de la salida: cuenta atrás, ajustes en grande, reglas para marcar, fijar la posición del trípode y fotos de referencia a resolución completa."],
+  ["Calendar","«Añadir a Calendar» crea un evento en un calendario propio de la app con aviso la noche antes y antes de salir. «Abrir en Google Calendar» lo crea a mano, sin permisos."]],d:[["Luz","Calculada en el móvil."],["Previsión","Open-Meteo: visibilidad, nubes, viento y nieve. La visibilidad es un modelo, no una medida."],["Guardado","Los planes van en la copia de seguridad y en Drive. Las fotos, a resolución completa en el móvil y como archivos en tu carpeta de Drive."]]},
  luz:{t:"Escena",i:"Lo que pasa en un lugar el día y la hora que elijas. Desliza o usa el selector para cambiar entre Sol, Atmósfera y Noche.",c:[
   ["Hora","Gira la rueda para ver otro momento. La franja de colores marca la luz del día y «Ahora» vuelve al momento actual."],
   ["Sol","Estado de la luz, salida, puesta, altura, acimut, fases del día y brújula en vivo (toca la brújula para orientar con el móvil)."],
@@ -4029,6 +4114,7 @@ function openDrawer(){ if(!drawerH){ navPush(); drawerH=true; } let d=document.g
       if(k==="gdout"){ gdLogout(); d.innerHTML=drawerHtml(); d.classList.add("open"); return; }
       if(k==="hc"){ const on=nightOn(); S.ui.night=on?"off":"on"; view.keepScroll=true; commit(); d.innerHTML=drawerHtml(); d.classList.add("open"); return; }
       if(k==="exp"){ doExport(); return; }
+      if(k==="expph"){ plExportPhotos(); return; }
       if(k==="cam"){ S.ui.optCam=b.dataset.id; view.keepScroll=true; commit(); d.innerHTML=drawerHtml(); d.classList.add("open"); return; }
       if(k==="tpls"||k==="places"||k==="about"){ closeDrawer(); return openSheet({kind:k}); }
       if(k==="upd"){ toast("Buscando…"); lpdUpd(true); return; }
@@ -4206,15 +4292,16 @@ function applyNight(){ const on=nightOn(), off=S.ui.night==="off";
 function render(){
   if((view.screen==="outing"||view.screen==="prep")&&!outNow()) view={screen:"trip",trip:view.trip};
   if(view.screen==="trip"&&!tripNow()) view={screen:"home"};
+  if((view.screen==="plan"||view.screen==="campo")&&!plNow()) view={screen:"plans"};
   if(!["outing","prep","cmp"].includes(view.screen)) view.quick=0;
-  const f={portada:vPortada,home:vHome,wiz:vWiz,trip:vTrip,outing:vOuting,prep:vPrep,inv:vInv,cmp:vCmp,sweet:vOpt,luz:vLuz,hoy:vHoy,lcmp:vLcmp}[view.screen]||vPortada;
+  const f={portada:vPortada,home:vHome,wiz:vWiz,trip:vTrip,outing:vOuting,prep:vPrep,inv:vInv,cmp:vCmp,sweet:vOpt,luz:vLuz,hoy:vHoy,lcmp:vLcmp,plans:vPlans,plan:vPlan,campo:vCampo}[view.screen]||vPortada;
   const y=window.scrollY, _st0=document.getElementById("steps"), _sx=_st0?_st0.scrollLeft:null; app.innerHTML=f(); deEmoji(app); noAutofill(app); app.classList.toggle("tall",view.screen==="trip"); app.classList.toggle("pg",view.screen==="outing"&&!!view.quick); document.documentElement.classList.toggle("luz-ptr",view.screen==="luz"); document.body.classList.toggle("luz-ptr",view.screen==="luz"); if(_sx!=null){ const _st1=document.getElementById("steps"); if(_st1) _st1.scrollLeft=_sx; } if(view.keepScroll){ window.scrollTo(0,y); lastY=window.scrollY; } else { dockHide=false; upAcc=0; downAcc=0; lastY=0; } view.keepScroll=false;
   { const dk=document.querySelector(".dock"); if(dk) dk.classList.toggle("hide",dockHide); }
   applyNight();
   if(view.optFx){ view.optFx=0; document.querySelectorAll('#app .pad > .card').forEach((c,i)=>{ c.style.animation=`optin .28s ease ${i*0.04}s both`; }); }
   if(view.screen==="wiz"&&WSTEPS[wiz.step]==="name"){ const i=document.getElementById("wname"); i&&setTimeout(()=>i.focus(),50); }
 }
-const NAVORD=["portada","outing","home","trip","hoy","luz","sweet","lcmp","inv","wiz","prep","cmp"];
+const NAVORD=["portada","outing","home","plans","plan","campo","trip","hoy","luz","sweet","lcmp","inv","wiz","prep","cmp"];
 function optSnap(){ return view.screen==="outing"?{trip:view.trip,out:view.out,quick:view.quick,step:view.step,from:view.from}:(view.screen==="sweet"||view.screen==="lcmp")?view.optFrom:null; }
 function sameView(a,b){ if(!a||!b||a.screen!==b.screen) return false; if(a.screen==="outing") return !!a.quick===!!b.quick&&(a.quick||a.out===b.out); if(a.screen==="trip") return a.trip===b.trip; return true; }
 function go(screen,extra){ const ex=extra||{}; const prev=view.screen;
@@ -4255,7 +4342,7 @@ function gotoStep(n){ n=Math.max(0,Math.min(PAGES.length-1,n)); if(n===view.step
 let swX=null, swY=null;
 /* Deslizar hacia abajo para cerrar hojas */
 (()=>{ let y0=null, dy=0, sh=null, ok=false;
-  sheetEl.addEventListener("touchstart",e=>{ sh=e.target.closest(".sheet"); if(!sh) return; const onGrab=e.touches[0].clientY-sh.getBoundingClientRect().top<44; const sc=e.target.closest("#malres,.pl-bd,#gdlist"); ok=onGrab||(sh.scrollTop<=0&&(!sc||sc.scrollTop<=0)); if(sc&&!onGrab) ok=false; if(e.target.closest("input,select,textarea")&&!onGrab) ok=false; y0=e.touches[0].clientY; dy=0; sh.style.transition="none"; },{passive:true});
+  sheetEl.addEventListener("touchstart",e=>{ sh=e.target.closest(".sheet"); if(!sh) return; const onGrab=e.touches[0].clientY-sh.getBoundingClientRect().top<44; const sc=e.target.closest("#malres,.pl-bd,#gdlist,.pn-phv"); ok=onGrab||(sh.scrollTop<=0&&(!sc||sc.scrollTop<=0)); if(sc&&!onGrab) ok=false; if(e.target.closest("input,select,textarea")&&!onGrab) ok=false; y0=e.touches[0].clientY; dy=0; sh.style.transition="none"; },{passive:true});
   sheetEl.addEventListener("touchmove",e=>{ if(!sh||y0==null||!ok) return; dy=e.touches[0].clientY-y0; if(dy<0){ dy=0; sh.style.transform=""; return; } if(sh.scrollTop>0&&dy<8){ ok=false; return; } sh.style.transform=`translateY(${dy}px)`; const bg=sh.parentElement; if(bg) bg.style.background=`rgba(0,0,0,${Math.max(0,.4-dy/600)})`; if(dy>6&&e.cancelable) e.preventDefault(); },{passive:false});
   const end=()=>{ if(!sh) return; const s0=sh; s0.style.transition="transform .2s ease"; if(ok&&dy>90){ s0.style.transform="translateY(100%)"; setTimeout(()=>{ const bg=s0.parentElement; if(bg) bg.click(); if(sheetState) closeSheet(); },180); } else { s0.style.transform=""; const bg=s0.parentElement; if(bg) bg.style.background=""; } sh=null; y0=null; dy=0; };
   sheetEl.addEventListener("touchend",end); sheetEl.addEventListener("touchcancel",end);
@@ -4619,10 +4706,384 @@ setInterval(()=>{ if(view.screen==="hoy"&&!sheetState&&document.visibilityState=
 document.addEventListener("click",e=>{ if(lpSwallow>Date.now()){ lpSwallow=0; lpFired=false; e.preventDefault(); e.stopPropagation(); } },true);
 app.addEventListener("pointermove",e=>{ if(lpStart&&Math.hypot(e.clientX-lpStart[0],e.clientY-lpStart[1])>10) clearTimeout(lpTimer); });
 app.addEventListener("contextmenu",e=>{ if(e.target.closest("[data-lp]")) e.preventDefault(); });
+/* ===== Planes de foto: series y sesiones planificadas ===== */
+const PL_MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const PL_LIGHT={amanecer:"Amanecer",atardecer:"Atardecer",azulam:"Hora azul de la mañana",azulpm:"Hora azul de la tarde"};
+const PL_LIGHTS={amanecer:"Amanecer",atardecer:"Atardecer",azulam:"Azul mañana",azulpm:"Azul tarde"};
+const PL_ST={pendiente:"Pendiente",planificada:"Planificada",hecha:"Hecha"};
+const PL_ORI=["Horizontal","Vertical","Por decidir"];
+const PL_THR={vis:50,low:20,ridge:30,gust:25,snow:10};
+const plPad=n=>String(n).padStart(2,"0");
+function plSeed(){ const tz="Europe/Madrid";
+  return {id:"pl_almodovar",name:"Serie 4 estaciones · Cerro Almodóvar",kind:"serie",
+    spot:{name:"Cerro Almodóvar",sub:"Cornisa NO, a 20–30 m del vértice",lat:40.3950,lon:-3.5960,tz},
+    from:{name:"Casa",sub:"Calle Rincón de la Solana, 6 · Vicálvaro",lat:null,lon:null,tz},
+    walkMin:41,setupMin:15,light:"amanecer",win:[-10,75],
+    subject:{name:"Cuatro Torres + Caleido",lat:40.4775,lon:-3.6880,az:315},
+    ridge:{name:"Puerto de Navacerrada",sub:"Para nubes en cumbres y nieve",lat:40.7856,lon:-4.0108,tz},
+    gear:{body:"r7",lens:"rf100400",focal:"300–350 mm (fíjala en invierno)",orient:"Por decidir"},
+    params:{n:"f/8 fijo",s:"1/640–1/800 (con viento 1/1000–1/1250)",iso:"100–400 (100–200 con sol directo)",ev:"−0,3 a −0,7 EV con nieve, o AEB ±1",focus:"Puntual en la Torre de Cristal o la Torre Cepsa"},
+    comp:{top:30,mid:50,bot:20,txt:"Abajo, trama urbana y vegetación del cerro sin cortar la base de las torres. Centro: torres y cumbres. Arriba: cielo y nubes."},
+    rules:["Misma focal en toda la serie: 300–350 mm, o hasta 400 mm dejando margen","RAW sin pérdidas y cebras de altas luces activadas","En trípode: estabilización desactivada y retardo de 2 s o mando","No cerrar más de f/8: a 32,5 MP la difracción se nota","Primera sesión: probar 250, 300 y 350–400 mm y las dos orientaciones","Fijar el GPS y hacer las dos fotos de referencia (suelo y horizonte)"],
+    route:"Por la Calle de la Dehesa de Vicálvaro hasta el acceso este del cerro (2,8 km, unos 41 min). Sube por la senda de tierra hasta el vértice geodésico (cilindro blanco) y avanza 20–30 m al noroeste hasta la cornisa. Muévete 10–15 m por el borde hasta librar tendidos y torretas. No te pongas detrás, junto a los pinos. En otoño e invierno lleva frontal.",
+    checks:[{txt:"Webcams de Navacerrada, Cotos o Valdesquí: nieve en La Maliciosa y Bola del Mundo",url:""},{txt:"Satélite: este despejado y cumbres sin nubes de retención",url:"https://www.aemet.es/es/eltiempo/observacion/satelite"},{txt:"Radar de lluvia",url:"https://www.aemet.es/es/eltiempo/observacion/radar"},{txt:"Baterías cargadas, tarjetas vacías y frontal",url:""}],
+    thr:{...PL_THR},rem:{eve:"21:00",before:15},ref:{fix:null,photos:[]},
+    sessions:[
+      {id:"inv",label:"Invierno",from:"12-01",to:"02-28",snow:true,status:"pendiente",date:null},
+      {id:"pri",label:"Primavera",from:"04-01",to:"05-31",snow:true,status:"pendiente",date:null},
+      {id:"ver",label:"Verano",from:"06-01",to:"07-31",snow:false,status:"pendiente",date:null},
+      {id:"oto",label:"Otoño",from:"10-01",to:"11-30",snow:false,status:"pendiente",date:null}]}; }
+function plBlank(name,kind,light){ const pl=luzPlace(), tz=pl.tz||"Europe/Madrid", td=todayIn(tz);
+  const p={id:"pl"+nid(),name:name||"Nuevo plan",kind,spot:{name:pl.name,sub:"",lat:pl.lat,lon:pl.lon,tz},from:{name:"Casa",sub:"",lat:null,lon:null,tz},walkMin:20,setupMin:10,light:light||"amanecer",win:light==="atardecer"?[-75,10]:[-10,60],
+    subject:{name:"",lat:null,lon:null,az:null},ridge:null,gear:{body:"",lens:"",focal:"",orient:"Por decidir"},params:{n:"",s:"",iso:"",ev:"",focus:""},comp:{top:30,mid:50,bot:20,txt:""},rules:[],route:"",checks:[],thr:{...PL_THR},rem:{eve:"21:00",before:15},ref:{fix:null,photos:[]},sessions:[]};
+  const cam=S.inv.find(x=>x.cat==="Cámara"&&!x.radar); if(cam) p.gear.body=cam.id;
+  if(kind==="serie") p.sessions=[["inv","Invierno","12-01","02-28",true],["pri","Primavera","03-21","06-20",false],["ver","Verano","06-21","09-22",false],["oto","Otoño","09-23","11-30",false]].map(([id,label,from,to,snow])=>({id,label,from,to,snow,status:"pendiente",date:null}));
+  else p.sessions=[{id:nid(),label:"Sesión",from:td.slice(5),to:addDays(td,60).slice(5),snow:false,status:"pendiente",date:null}];
+  return p; }
+function plFix(p){ p.id=p.id||"pl"+nid(); p.name=p.name||"Plan"; p.kind=p.kind||"serie";
+  p.spot=p.spot||{name:"Sin lugar",lat:null,lon:null,tz:"Europe/Madrid"}; p.spot.tz=p.spot.tz||"Europe/Madrid";
+  p.from=p.from||{name:"Casa",lat:null,lon:null}; p.walkMin=+p.walkMin||0; p.setupMin=+p.setupMin||0; p.light=PL_LIGHT[p.light]?p.light:"amanecer";
+  if(!Array.isArray(p.win)||p.win.length!==2) p.win=[-10,60]; p.win=p.win.map(x=>+x||0); if(p.win[1]<=p.win[0]) p.win[1]=p.win[0]+30;
+  p.subject=p.subject||{name:""}; p.gear=p.gear||{}; p.params=p.params||{}; p.comp=p.comp||{top:30,mid:50,bot:20,txt:""};
+  p.rules=Array.isArray(p.rules)?p.rules:[]; p.checks=Array.isArray(p.checks)?p.checks:[]; p.thr={...PL_THR,...(p.thr||{})}; p.rem={eve:"21:00",before:15,...(p.rem||{})};
+  p.ref=p.ref||{}; p.ref.photos=Array.isArray(p.ref.photos)?p.ref.photos:[]; p.route=p.route||"";
+  p.sessions=Array.isArray(p.sessions)?p.sessions:[]; p.sessions.forEach(s=>{ s.id=s.id||nid(); s.status=PL_ST[s.status]?s.status:"pendiente"; s.from=s.from||"01-01"; s.to=s.to||"12-31"; s.ticks=s.ticks||{}; });
+  return p; }
+function plNorm(){ if(!Array.isArray(S.plans)) S.plans=[]; if(!S.planSeed){ S.planSeed=1; if(!S.plans.some(p=>p.id==="pl_almodovar")) S.plans.push(plSeed()); } S.plans.forEach(plFix); }
+const plNow=()=>(S.plans||[]).find(p=>p.id===view.plan);
+const plSes=(p,id)=>p&&p.sessions.find(s=>s.id===id);
+const plHasPt=x=>x&&x.lat!=null&&x.lon!=null&&isFinite(x.lat)&&isFinite(x.lon);
+/* fechas */
+function plDateTxt(d,wd){ if(!d) return ""; return new Date(d+"T12:00:00").toLocaleDateString("es-ES",{weekday:wd===false?undefined:"short",day:"numeric",month:"short"}); }
+function plMd(md){ const [m,d]=md.split("-").map(Number); return `${d} ${PL_MES[m-1]||"?"}`; }
+function plValid(y,md){ let [m,d]=md.split("-").map(Number); m=Math.max(1,Math.min(12,m||1)); const last=new Date(Date.UTC(y,m,0)).getUTCDate(); d=Math.max(1,Math.min(last,d||1)); return `${y}-${plPad(m)}-${plPad(d)}`; }
+function plWin(s,today){ const y=+today.slice(0,4), wrap=s.to<s.from; for(const yy of [y-1,y,y+1]){ const a=plValid(yy,s.from), b=plValid(wrap?yy+1:yy,s.to); if(b>=today) return {a,b,now:a<=today}; } return {a:plValid(y+1,s.from),b:plValid(wrap?y+2:y+1,s.to),now:false}; }
+function plInWin(s,date){ const md=date.slice(5); return s.to<s.from?(md>=s.from||md<=s.to):(md>=s.from&&md<=s.to); }
+/* geometría y luz */
+function plBear(a,b){ const R=Math.PI/180, f1=a.lat*R, f2=b.lat*R, dl=(b.lon-a.lon)*R; const y=Math.sin(dl)*Math.cos(f2), x=Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl); return (Math.atan2(y,x)/R+360)%360; }
+function plKm(a,b){ const R=Math.PI/180, dlat=(b.lat-a.lat)*R, dlon=(b.lon-a.lon)*R, h=Math.sin(dlat/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin(dlon/2)**2; return 12742*Math.asin(Math.sqrt(h)); }
+function plSubj(p){ const s=p.subject||{}; if(plHasPt(s)&&plHasPt(p.spot)) return {az:plBear(p.spot,s),km:plKm(p.spot,s)}; return {az:s.az!=null&&s.az!==""&&isFinite(s.az)?+s.az:null,km:s.km!=null&&isFinite(s.km)?+s.km:null}; }
+function plTimes(p,date){ const pl=p.spot; if(!plHasPt(pl)||!date) return null; const L=dayLight(date,pl);
+  const anc={amanecer:L.rise,atardecer:L.set,azulam:L.blueAm,azulpm:L.bluePmE}[p.light]; if(anc==null) return null;
+  const w0=anc+p.win[0]*6e4, w1=anc+p.win[1]*6e4, arrive=w0-p.setupMin*6e4, leave=arrive-p.walkMin*6e4, mid=(w0+w1)/2;
+  const sp=sunPos(mid,pl.lat,pl.lon); return {L,anc,w0,w1,arrive,leave,mid,sunAz:sp.az,sunAlt:sp.alt,rise:L.rise,set:L.set}; }
+function plDir(p,T){ const sj=plSubj(p); if(!T) return null; const sAz=Math.round(T.sunAz); if(sj.az==null) return {t:`Sol al ${AZN(sAz)} (${sAz}°)`,s:"Indica el sujeto para saber cómo le da la luz"};
+  const d=Math.abs(((T.sunAz-sj.az)%360+540)%360-180); // ángulo entre el sol y el sujeto vistos desde el punto: 180 = sol a la espalda
+  const k=d>=135?["Frontal","El sol queda a tu espalda e ilumina el sujeto de frente"]:d>=75?["Lateral","El sol entra de lado y marca el relieve"]:d>=35?["Contraluz lateral","El sol queda medio delante: cuidado con destellos"]:["Contraluz","El sol queda detrás del sujeto: siluetas"];
+  return {t:`${k[0]} · sol al ${AZN(sAz)} (${sAz}°)`,s:k[1]}; }
+/* próxima sesión */
+function plNext(p){ const td=todayIn(p.spot.tz); const xs=p.sessions.filter(s=>s.status!=="hecha");
+  const dated=xs.filter(s=>s.date&&s.date>=td).sort((a,b)=>a.date<b.date?-1:1); if(dated.length) return {s:dated[0],date:dated[0].date};
+  const w=xs.map(s=>({s,w:plWin(s,td)})).sort((a,b)=>a.w.a<b.w.a?-1:1)[0]; return w?{s:w.s,win:w.w}:null; }
+function plUpcoming(){ let best=null; (S.plans||[]).forEach(p=>{ const td=todayIn(p.spot.tz); p.sessions.forEach(s=>{ if(s.status==="hecha"||!s.date||s.date<td||dayDiff(s.date,td)>7) return; if(!best||s.date<best.s.date) best={p,s}; }); }); return best; }
+/* ===== Semáforo de condiciones (Open-Meteo) ===== */
+let plWxM={};
+function plWxKey(p){ return [p.spot.lat,p.spot.lon,p.ridge&&p.ridge.lat,p.ridge&&p.ridge.lon].map(x=>x==null||x===""?"-":(+x).toFixed(2)).join(","); }
+function plWxCache(){ try{ return JSON.parse(localStorage.getItem("equipoR7plwx")||"{}"); }catch(e){ return {}; } }
+function plWx(p){ if(!plHasPt(p.spot)) return {st:"nopt"}; const k=plWxKey(p), c=plWxM[k];
+  if(c&&(c.st==="loading"||(c.st==="err"&&Date.now()-c.t<6e4)||(c.st==="ok"&&Date.now()-c.t<36e5))) return c;
+  const lc=plWxCache()[k]; if(lc&&Date.now()-lc.t<36e5&&!c) return plWxM[k]={...lc,st:"ok"};
+  const old=c&&c.st==="ok"?c:(lc?{...lc,st:"ok"}:null);
+  plWxM[k]={...(old||{}),st:old?"ok":"loading",t:old?old.t:Date.now(),busy:1};
+  const base="https://api.open-meteo.com/v1/forecast?timezone=auto&past_days=1&forecast_days=7";
+  const u1=`${base}&latitude=${p.spot.lat}&longitude=${p.spot.lon}&hourly=visibility,cloud_cover_low,wind_gusts_10m,wind_speed_10m,wind_direction_10m,precipitation`;
+  const rg=plHasPt(p.ridge)?p.ridge:null;
+  const u2=rg?`${base}&latitude=${rg.lat}&longitude=${rg.lon}&hourly=cloud_cover_low,snow_depth`:null;
+  const get=u=>fetch(u).then(r=>{ if(!r.ok) throw 0; return r.json(); });
+  Promise.all([get(u1),u2?get(u2):Promise.resolve(null)]).then(([a,b])=>{ const H=a.hourly||{}, R=b&&b.hourly||{};
+      const v={t:Date.now(),time:H.time||[],vis:H.visibility||[],low:H.cloud_cover_low||[],gust:H.wind_gusts_10m||[],wspd:H.wind_speed_10m||[],wdir:H.wind_direction_10m||[],pr:H.precipitation||[],rtime:R.time||[],rlow:R.cloud_cover_low||[],snow:R.snow_depth||[]};
+      plWxM[k]={...v,st:"ok"}; try{ const all=plWxCache(); all[k]=v; const ks=Object.keys(all).sort((x,y)=>all[y].t-all[x].t); ks.slice(6).forEach(z=>delete all[z]); localStorage.setItem("equipoR7plwx",JSON.stringify(all)); }catch(e){}
+      if(["plans","plan","campo","portada"].includes(view.screen)){ view.keepScroll=true; render(); } })
+    .catch(()=>{ plWxM[k]=old?{...old,stale:1}:{st:"err",t:Date.now()}; if(["plans","plan","campo"].includes(view.screen)){ view.keepScroll=true; render(); } });
+  return plWxM[k]; }
+function plLvl(v,ok,bad,higher){ if(v==null||!isFinite(v)) return null; return higher?(v>=ok?"ok":v>bad?"mid":"bad"):(v<ok?"ok":v<=bad?"mid":"bad"); }
+function plEval(p,s,date,W){ if(!W||W.st!=="ok"||!W.time||!W.time.length) return null; const T=plTimes(p,date); if(!T) return null;
+  const hr=hourOf(T.mid,p.spot.tz), key=`${date}T${plPad(hr)}:00`, i=W.time.indexOf(key); if(i<0) return null; const th=p.thr, out=[];
+  const vis=W.vis[i]!=null?W.vis[i]/1000:null; out.push({k:"vis",n:"Visibilidad",v:vis==null?"—":`${Math.round(vis)} km`,l:plLvl(vis,th.vis,th.vis/2,true)});
+  const low=W.low[i]; out.push({k:"low",n:"Nubes bajas aquí",v:low==null?"—":`${Math.round(low)} %`,l:plLvl(low,th.low,Math.max(th.low+1,50))});
+  const gust=Math.max(W.gust[i]??-1,W.gust[i+1]??-1); out.push({k:"gust",n:"Rachas",v:gust<0?"—":`${Math.round(gust)} km/h`,l:gust<0?null:plLvl(gust,th.gust,th.gust+5)});
+  if(W.rtime&&W.rtime.length){ const j=W.rtime.indexOf(key); if(j>=0){ const rl=W.rlow[j]; out.push({k:"ridge",n:"Nubes en cumbres",v:rl==null?"—":`${Math.round(rl)} %`,l:plLvl(rl,th.ridge,Math.max(th.ridge+1,60))});
+      if(s&&s.snow){ const sn=W.snow[j]!=null?W.snow[j]*100:null; out.push({k:"snow",n:"Nieve en cumbres",v:sn==null?"—":`${Math.round(sn)} cm`,l:sn==null?null:sn>=th.snow?"ok":sn>=1?"mid":"bad"}); } } }
+  let wash=false; for(let k=Math.max(0,i-24);k<i;k++){ if((W.pr[k]||0)>=0.3) wash=true; const wd=W.wdir[k]; if(wd!=null&&(wd>=280||wd<=30)&&(W.wspd[k]||0)>=15) wash=true; }
+  const ls=out.map(x=>x.l).filter(Boolean); const lvl=!ls.length?null:ls.includes("bad")?"bad":ls.filter(x=>x==="mid").length>=2?"mid":ls.includes("mid")?(wash?"ok":"mid"):"ok";
+  return {lvl,items:out,wash,T}; }
+const PL_LV={ok:"Merece la pena",mid:"Dudoso",bad:"Mejor otro día"};
+function plDays(p,W){ const td=todayIn(p.spot.tz), out=[]; for(let n=0;n<7;n++){ const d=addDays(td,n); const s=p.sessions.find(x=>x.status!=="hecha"&&plInWin(x,d))||null; const e=plEval(p,s,d,W); out.push({d,s,e}); } return out; }
+function plDotsHtml(p){ const W=plWx(p); if(W.st!=="ok") return ""; const D=plDays(p,W); return `<div class="pn-dots" aria-label="Próximos 7 días">${D.map(x=>`<i class="pn-dot ${x.e&&x.e.lvl||""}${x.s?"":" off"}" title="${esc(plDateTxt(x.d))}"></i>`).join("")}</div>`; }
+/* ===== Pantallas ===== */
+function plSeg(on){ return `<div class="seg pn-seg" role="tablist"><button class="${on==="home"?"on":""}" data-pa="seg" data-k="home">Viajes</button><button class="${on==="plans"?"on":""}" data-pa="seg" data-k="plans">Planes de foto</button></div>`; }
+function plNextTxt(p){ const n=plNext(p); if(!n) return p.sessions.length?"Serie completada":"Sin sesiones"; if(n.date){ const T=plTimes(p,n.date); return `${n.s.label} · ${plDateTxt(n.date)}${T?` · sal a las ${hhmm(T.leave,p.spot.tz)}`:""}`; }
+  return `${n.s.label} · ${n.win.now?"ventana abierta hasta el "+plDateTxt(n.win.b,false):"desde el "+plDateTxt(n.win.a,false)}`; }
+function vPlans(){ let h=bar("Planes de foto","Series y sesiones con su luz")+`<div class="pad">${plSeg("plans")}`;
+  if(!S.plans.length) h+=`<div class="empty-st pn-empty">${svg("cal",1.6)}<b>Aún no tienes planes</b><span>Un plan junta lugar, sujeto, reglas y sesiones, y calcula a qué hora salir.</span></div>`;
+  S.plans.forEach(p=>{ const done=p.sessions.filter(s=>s.status==="hecha").length;
+    h+=`<button class="card pn-pc" data-pa="open" data-id="${esc(p.id)}"><div class="pn-pch"><b class="pn-t">${esc(p.name)}</b><span class="chev">›</span></div><div class="meta pn-ln">${svg("pin",1.8)}<span>${esc(p.spot.name||"Sin lugar")}${p.subject&&p.subject.name?" → "+esc(p.subject.name):""}</span></div><div class="pn-nx">${esc(plNextTxt(p))}</div><div class="pn-pcf"><span class="meta">${p.sessions.length?`${done} de ${p.sessions.length} hecha${p.sessions.length===1?"":"s"}`:"Sin sesiones"}</span>${plDotsHtml(p)}</div></button>`; });
+  h+=`<button class="big" data-pa="new" style="margin-top:6px">Nuevo plan</button></div>`;
+  return h+`<div class="dock"><div class="in">${navTabs("home")}</div></div>`; }
+const PL_TABS=[["plan","Plan"],["ses","Sesiones"],["chk","Comprobar"],["log","Registro"]];
+function vPlan(){ const p=plNow(), tab=view.ptab||"plan";
+  let h=bar(p.name,p.spot.name||"",`<button class="ib" data-go="plans" aria-label="Atrás">${svg("back",2.4)}</button>`,`<button class="ib" data-pa="edit" aria-label="Editar plan">${svg("cog",2)}</button>`);
+  h+=`<div class="pad"><div class="seg pn-tabs" role="tablist">${PL_TABS.map(([k,n])=>`<button class="${tab===k?"on":""}" data-pa="tab" data-k="${k}">${n}</button>`).join("")}</div>`;
+  h+=({plan:plTabPlan,ses:plTabSes,chk:plTabChk,log:plTabLog}[tab]||plTabPlan)(p);
+  return h+`<input type="file" id="phfile" accept="image/*" hidden></div>`; }
+function plTabPlan(p){ const sj=plSubj(p), body=inv(p.gear.body), lens=inv(p.gear.lens); let h="";
+  if(!plHasPt(p.spot)||!p.subject.name) h+=`<div class="card pn-hint"><b>Completa el plan</b><p class="meta">Falta ${[!plHasPt(p.spot)&&"el lugar",!p.subject.name&&"el sujeto"].filter(Boolean).join(" y ")}. Con eso la app calcula horarios y dirección de la luz.</p><button class="pn-btn pri" data-pa="edit">Editar plan</button></div>`;
+  h+=`<div class="sec">Lugar y sujeto</div><div class="card"><dl class="pn-kv"><dt>Disparo</dt><dd>${esc(p.spot.name||"—")}${p.spot.sub?`<small>${esc(p.spot.sub)}</small>`:""}</dd><dt>Salida</dt><dd>${esc(p.from.name||"—")}${p.from.sub?`<small>${esc(p.from.sub)}</small>`:""}</dd><dt>A pie</dt><dd>${p.walkMin} min + ${p.setupMin} min para montar</dd><dt>Sujeto</dt><dd>${esc(p.subject.name||"—")}${sj.az!=null?`<small>${Math.round(sj.az)}° (${AZN(sj.az)})${sj.km!=null?` · ${fmtKm(sj.km)}`:""}</small>`:""}</dd><dt>Luz</dt><dd>${esc(PL_LIGHT[p.light])}<small>de ${plOff(p.win[0])} a ${plOff(p.win[1])}</small></dd></dl>
+    <div class="pn-acts">${plMapsBtn(p)}${p.ref.fix?`<span class="pn-ok">${svg("check",2.2)} Posición fijada ±${Math.round(p.ref.fix.acc||0)} m</span>`:""}</div></div>`;
+  if(p.route) h+=`<div class="sec">Cómo llegar</div><div class="card"><p class="pn-p">${esc(p.route)}</p></div>`;
+  h+=`<div class="sec">Equipo y ajustes</div><div class="card"><dl class="pn-kv"><dt>Cámara</dt><dd>${esc(body?body.name:"—")}</dd><dt>Objetivo</dt><dd>${esc(lens?lens.name:"—")}</dd><dt>Focal</dt><dd>${esc(p.gear.focal||"—")}</dd><dt>Formato</dt><dd>${esc(p.gear.orient||"—")}</dd>${[["Diafragma","n"],["Velocidad","s"],["ISO","iso"],["Exposición","ev"],["Enfoque","focus"]].filter(([,k])=>p.params[k]).map(([n,k])=>`<dt>${n}</dt><dd>${esc(p.params[k])}</dd>`).join("")}</dl>
+    <div class="pn-acts">${body||lens?`<button class="pn-btn" data-pa="bag">${svg("nav_bag",2)} Preparar mochila</button>`:""}<button class="pn-btn" data-pa="dof">${svg("target",2)} Ver en Óptica</button></div></div>`;
+  h+=`<div class="sec">Composición</div><div class="card">${plCompHtml(p)}${p.comp.txt?`<p class="pn-p" style="margin-top:10px">${esc(p.comp.txt)}</p>`:""}</div>`;
+  if(p.rules.length) h+=`<div class="sec">Reglas fijas</div><div class="card"><ul class="pn-rules">${p.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`;
+  h+=`<div class="sec">Fotos de referencia<span class="n">${p.ref.photos.length}</span></div>${plPhotosHtml(p)}`;
+  return h; }
+function fmtKm(k){ return k>=10?`${Math.round(k*10)/10} km`.replace(".",","):`${(Math.round(k*100)/100).toString().replace(".",",")} km`; }
+function plOff(m){ const p=m===0?"en punto":`${Math.abs(m)} min ${m<0?"antes":"después"}`; return p; }
+function plMapsBtn(p){ if(!plHasPt(p.spot)) return ""; const dest=`${p.spot.lat},${p.spot.lon}`; const org=plHasPt(p.from)?`${p.from.lat},${p.from.lon}`:(p.from.sub||"");
+  const u=`https://www.google.com/maps/dir/?api=1${org?`&origin=${encodeURIComponent(org)}`:""}&destination=${encodeURIComponent(dest)}&travelmode=walking`;
+  return `<a class="pn-btn" href="${esc(u)}" target="_blank" rel="noopener">${svg("walk",2)} Ruta a pie</a>`; }
+function plCompHtml(p){ const c=p.comp, tot=(+c.top||0)+(+c.mid||0)+(+c.bot||0)||100, f=x=>Math.max(8,(+x||0)/tot*100);
+  return `<div class="pn-comp${/vert/i.test(p.gear.orient||"")?" v":""}"><div class="pn-cb t" style="flex:${f(c.top)}"><span>Cielo · ${+c.top||0} %</span></div><div class="pn-cb m" style="flex:${f(c.mid)}"><span>${esc(p.subject.name||"Sujeto")} · ${+c.mid||0} %</span></div><div class="pn-cb b" style="flex:${f(c.bot)}"><span>Primer plano · ${+c.bot||0} %</span></div></div>`; }
+function plTimesHtml(p,date){ const T=plTimes(p,date); if(!T) return `<p class="meta">Añade el lugar del plan para calcular los horarios.</p>`; const tz=p.spot.tz, D=plDir(p,T);
+  return `<div class="pn-times"><div class="pn-tm hi"><small>Sal de ${esc(p.from.name||"casa")}</small><b>${hhmm(T.leave,tz)}</b></div><div class="pn-tm"><small>Llega y monta</small><b>${hhmm(T.arrive,tz)}</b></div><div class="pn-tm"><small>${esc(PL_LIGHTS[p.light])}</small><b>${hhmm(T.anc,tz)}</b></div><div class="pn-tm"><small>Ventana de disparo</small><b>${hhmm(T.w0,tz)}–<wbr>${hhmm(T.w1,tz)}</b></div></div>${D?`<p class="pn-dir"><b>${esc(D.t)}</b><span>${esc(D.s)}</span></p>`:""}`; }
+function plTabSes(p){ let h=""; const td=todayIn(p.spot.tz), W=plWx(p);
+  if(!p.sessions.length) h+=`<p class="meta" style="margin:18px 0 6px">Sin sesiones todavía.</p>`;
+  p.sessions.forEach(s=>{ const w=plWin(s,td), e=s.date&&s.date>=td&&dayDiff(s.date,td)<7?plEval(p,s,s.date,W):null;
+    h+=`<div class="card pn-ses" data-sid="${esc(s.id)}"><div class="pn-sh"><div class="pn-shl"><b class="pn-t">${esc(s.label)}</b><span class="meta">${plMd(s.from)} – ${plMd(s.to)}</span></div><span class="pn-stc ${s.status}">${PL_ST[s.status]}</span><button class="ib pn-more" data-pa="ses" data-sid="${esc(s.id)}" aria-label="Editar sesión">${svg("more",2.2)}</button></div>`;
+    h+=`<label class="field pn-date">Día de la sesión<input type="date" data-pchg="date" data-sid="${esc(s.id)}" value="${esc(s.date||"")}" min="${s.status==="hecha"?"":w.a}" max="${s.status==="hecha"?"":w.b}"></label>`;
+    if(s.date){ h+=plTimesHtml(p,s.date); if(e&&e.lvl) h+=`<button class="pn-verd ${e.lvl}" data-pa="tab" data-k="chk"><i class="pn-dot ${e.lvl}"></i><b>${PL_LV[e.lvl]}</b><span>${e.items.map(x=>x.v).join(" · ")}</span></button>`; }
+    else h+=`<p class="meta pn-p">${w.now?`Ventana abierta hasta el ${plDateTxt(w.b,false)}.`:`La ventana abre el ${plDateTxt(w.a,false)}.`} Mira «Comprobar» para elegir día.</p>`;
+    h+=`<div class="pn-acts">`;
+    if(s.date&&s.status!=="hecha"){ h+=`<button class="pn-btn pri" data-pa="campo" data-sid="${esc(s.id)}">${svg("camera",2)} Modo campo</button>`;
+      h+=s.cal?`<button class="pn-btn" data-pa="calsync" data-sid="${esc(s.id)}">${svg("cal",2)} ${s.calDirty?"Actualizar en Calendar":"En Calendar ✓"}</button>`:`<button class="pn-btn" data-pa="calsync" data-sid="${esc(s.id)}">${svg("cal",2)} Añadir a Calendar</button>`;
+      h+=`<a class="pn-btn" href="${esc(calLink(p,s))}" target="_blank" rel="noopener" data-pa="callink">${svg("upload",2)} Abrir en Google Calendar</a>`; }
+    h+=`<button class="pn-btn" data-pa="log" data-sid="${esc(s.id)}">${svg("check",2)} ${s.status==="hecha"?"Ver registro":"Registrar salida"}</button></div></div>`; });
+  h+=`<button class="big sec2" data-pa="addses" style="margin-top:14px">Añadir sesión</button>`;
+  return h; }
+function plTabChk(p){ let h=""; const W=plWx(p);
+  h+=`<div class="sec">Próximos 7 días<span class="n">${W.st==="ok"&&W.t?esc(ageTxt(W.t)):""}</span></div>`;
+  if(W.st==="nopt") h+=`<p class="meta">Añade el lugar del plan para ver la previsión.</p>`;
+  else if(W.st==="loading") h+=`<div class="card"><p class="meta">Descargando la previsión…</p></div>`;
+  else if(W.st==="err") h+=`<div class="card"><p class="meta">Sin conexión con Open-Meteo. Vuelve a intentarlo con internet.</p><div class="pn-acts"><button class="pn-btn" data-pa="wxre">${svg("refresh",2)} Reintentar</button></div></div>`;
+  else { plDays(p,W).forEach(({d,s,e})=>{ const T=plTimes(p,d), tz=p.spot.tz, sel=s&&s.date===d;
+      h+=`<div class="card pn-day${s?"":" off"}${sel?" sel":""}"><div class="pn-dh"><i class="pn-dot ${e&&e.lvl||""}"></i><div class="pn-dhl"><b>${esc(plDateTxt(d))}</b><span class="meta">${T?`${esc(PL_LIGHTS[p.light])} ${hhmm(T.anc,tz)} · sal ${hhmm(T.leave,tz)}`:""}</span></div>${e&&e.lvl?`<span class="pn-lv ${e.lvl}">${PL_LV[e.lvl]}</span>`:""}</div>`;
+      if(e) h+=`<div class="pn-chips">${e.items.map(x=>`<span class="pn-ci ${x.l||""}"><small>${esc(x.n)}</small><b>${esc(x.v)}</b></span>`).join("")}${e.wash?`<span class="pn-ci ok"><small>Atmósfera</small><b>Lavada</b></span>`:""}</div>`;
+      else h+=`<p class="meta pn-p">Sin datos para esa hora.</p>`;
+      h+=s?(sel?`<p class="pn-selp">${svg("check",2.2)} Elegido para ${esc(s.label)}</p>`:`<div class="pn-acts"><button class="pn-btn" data-pa="pick" data-sid="${esc(s.id)}" data-d="${d}">Elegir para ${esc(s.label)}</button></div>`):`<p class="meta pn-p">Fuera de la ventana de tus sesiones.</p>`;
+      h+=`</div>`; });
+    h+=`<p class="note pn-note">Open-Meteo calcula la visibilidad con un modelo: el verde significa que merece la pena mirar la webcam, no que la salida esté garantizada.</p>`; }
+  const sTk=plTickSes(p);
+  if(p.checks.length){ h+=`<div class="sec">Antes de salir</div><div class="card list">${p.checks.map((c,i)=>{ const on=sTk&&sTk.ticks[i]; return `<div class="row pn-ck${on?" done":""}"><button class="pn-tick${on?" on":""}" data-pa="tick" data-i="${i}" aria-label="Marcar">${on?svg("check",2.6):""}</button><div class="main"><div class="nm">${esc(c.txt)}</div></div>${c.url?`<a class="pn-btn sm" href="${esc(c.url)}" target="_blank" rel="noopener">Abrir</a>`:""}</div>`; }).join("")}</div>${sTk?`<p class="note pn-note">Las marcas se guardan en la sesión de ${esc(sTk.label)}.</p>`:""}`; }
+  return h; }
+function plTickSes(p){ const n=plNext(p); return n?n.s:null; }
+function plTabLog(p){ let h=`<div class="sec">Salidas</div>`; const xs=p.sessions;
+  if(!xs.length) return h+`<p class="meta">Sin sesiones.</p>`;
+  xs.forEach(s=>{ const L=s.log;
+    h+=`<button class="card pn-log" data-pa="log" data-sid="${esc(s.id)}"><div class="pn-sh"><div class="pn-shl"><b class="pn-t">${esc(s.label)}</b><span class="meta">${L&&L.date?esc(plDateTxt(L.date)):s.date?esc(plDateTxt(s.date)):"Sin fecha"}</span></div><span class="pn-stc ${s.status}">${PL_ST[s.status]}</span></div>`;
+    if(L) h+=`<dl class="pn-kv sm">${[["Focal",L.focal],["Formato",L.orient],["Ajustes",[L.n,L.s,L.iso&&("ISO "+L.iso)].filter(Boolean).join(" · ")],["Meteo",L.meteo],["Notas",L.notes]].filter(([,v])=>v).map(([n,v])=>`<dt>${n}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+    else h+=`<p class="meta pn-p">Sin registro. Toca para apuntar focal, ajustes y notas.</p>`;
+    h+=`</button>`; });
+  return h; }
+function plPhotosHtml(p){ const P=p.ref.photos; const K=[["suelo","Suelo: patas del trípode"],["horizonte","Horizonte: perspectiva"]];
+  let h=`<div class="pn-phs">${P.map(ph=>`<button class="pn-ph" data-pa="phview" data-ph="${esc(ph.id)}"><img src="${esc(ph.thumb)}" alt="${esc(ph.kind)}"><span>${esc(ph.kind==="suelo"?"Suelo":ph.kind==="horizonte"?"Horizonte":"Referencia")}${ph.drive?"":" · solo aquí"}</span></button>`).join("")}</div>`;
+  h+=`<div class="pn-acts">${K.map(([k,n])=>`<button class="pn-btn" data-pa="phadd" data-k="${k}">${svg("plus",2.2)} ${n}</button>`).join("")}</div>`;
+  if(P.length) h+=`<p class="note pn-note">Se guardan a resolución completa en este móvil${gdLoad().email?" y en tu carpeta de Drive":". Conecta Drive para tenerlas también allí"}.</p>`;
+  return h; }
+/* Modo campo */
+function vCampo(){ const p=plNow(), s=plSes(p,view.ses)||plNext(p)&&plNext(p).s; if(!s) return vPlan();
+  const tz=p.spot.tz, date=s.date||todayIn(tz), T=plTimes(p,date), now=Date.now();
+  let h=bar("Modo campo",`${s.label} · ${plDateTxt(date)}`,`<button class="ib" data-go="plan" aria-label="Atrás">${svg("back",2.4)}</button>`)+`<div class="pad pn-campo">`;
+  if(T){ const steps=[[T.leave,"Salir"],[T.arrive,"Montar"],[T.w0,"Empieza la ventana"],[T.w1,"Acaba la ventana"]]; const nx=steps.find(x=>x[0]>now);
+    h+=`<div class="card pn-cd"><small>${esc(plDateTxt(date))}</small>${nx?`<b>${esc(nx[1])} ${plLeft(nx[0]-now)}</b><span>a las ${hhmm(nx[0],tz)}</span>`:`<b>Sesión terminada</b><span>Guarda el registro mientras lo recuerdas</span>`}</div>${plTimesHtml(p,date)}`; }
+  const e=plEval(p,s,date,plWx(p)); if(e&&e.lvl) h+=`<div class="pn-verd ${e.lvl}"><i class="pn-dot ${e.lvl}"></i><b>${PL_LV[e.lvl]}</b><span>${e.items.map(x=>`${x.n.toLowerCase()} ${x.v}`).join(" · ")}</span></div>`;
+  h+=`<div class="sec">Ajustes</div><div class="card"><dl class="pn-kv lg"><dt>Focal</dt><dd>${esc(p.gear.focal||"—")}</dd>${[["Diafragma","n"],["Velocidad","s"],["ISO","iso"],["Exposición","ev"],["Enfoque","focus"]].filter(([,k])=>p.params[k]).map(([n,k])=>`<dt>${n}</dt><dd>${esc(p.params[k])}</dd>`).join("")}</dl></div>`;
+  if(p.rules.length) h+=`<div class="sec">Reglas</div><div class="card list">${p.rules.map((r,i)=>{ const on=s.ticks&&s.ticks["r"+i]; return `<div class="row pn-ck${on?" done":""}"><button class="pn-tick${on?" on":""}" data-pa="rtick" data-i="${i}" data-sid="${esc(s.id)}" aria-label="Marcar">${on?svg("check",2.6):""}</button><div class="main"><div class="nm">${esc(r)}</div></div></div>`; }).join("")}</div>`;
+  h+=`<div class="sec">Posición y referencias</div><div class="card"><div class="pn-acts" style="margin-top:0"><button class="pn-btn pri" data-pa="fix">${svg("pin",2)} Fijar posición aquí</button>${plMapsBtn(p)}</div>${p.ref.fix?`<p class="meta pn-p">Fijada el ${esc(plDateTxt(new Date(p.ref.fix.t).toLocaleDateString("en-CA"),false))} con ±${Math.round(p.ref.fix.acc||0)} m.</p>`:`<p class="meta pn-p">Cuando tengas el encuadre limpio, fija aquí el punto del trípode.</p>`}</div>${plPhotosHtml(p)}`;
+  h+=`<button class="big" data-pa="log" data-sid="${esc(s.id)}" style="margin-top:18px">Guardar registro</button>`;
+  return h+`<input type="file" id="phfile" accept="image/*" hidden></div>`; }
+function plLeft(ms){ const h=ms/36e5; if(h>=36) return `en ${Math.round(h/24)} días`; return `en ${durTxt(ms)}`; }
+setInterval(()=>{ if(view.screen==="campo"&&!sheetState&&document.visibilityState==="visible"){ view.keepScroll=true; render(); } },30000);
+/* Portada */
+function plPortada(){ const u=plUpcoming(); if(!u) return ""; const {p,s}=u, T=plTimes(p,s.date), td=todayIn(p.spot.tz), dd=dayDiff(s.date,td);
+  return `<button class="pt-card pn-port" data-pa="${dd===0?"campo":"open"}" data-id="${esc(p.id)}" data-sid="${esc(s.id)}"><div class="pt-ch"><b>Próxima foto</b><span>${dd===0?"hoy":dd===1?"mañana":esc(plDateTxt(s.date))} ›</span></div><div class="pn-pt"><b>${esc(p.subject.name||p.name)} · ${esc(s.label)}</b><small>${T?`Sal a las ${hhmm(T.leave,p.spot.tz)} · ${esc(PL_LIGHTS[p.light].toLowerCase())} ${hhmm(T.anc,p.spot.tz)}`:esc(p.spot.name)}</small></div></button>`; }
+/* ===== Hojas ===== */
+const plGet=(o,path)=>path.split(".").reduce((a,k)=>a==null?a:a[k],o);
+function plSet(o,path,v){ const ks=path.split("."); let a=o; ks.slice(0,-1).forEach(k=>{ if(a[k]==null||typeof a[k]!=="object") a[k]={}; a=a[k]; }); a[ks[ks.length-1]]=v; }
+function plHarvest(){ const s=sheetState; if(!s||!s.draft) return; sheetEl.querySelectorAll("[data-f]").forEach(el=>{ plSet(s.draft,el.dataset.f,el.value); }); }
+function plF(label,path,d,type,extra){ const v=plGet(d,path); return `<label class="field">${label}<input data-f="${path}"${type?` type="${type}"`:""} ${extra||""} value="${esc(v??"")}"></label>`; }
+function plTA(label,path,d,ph){ const v=plGet(d,path); return `<label class="field">${label}<textarea data-f="${path}" rows="5"${ph?` placeholder="${esc(ph)}"`:""}>${esc(v??"")}</textarea></label>`; }
+function plPlBtn(label,field,pt,opt){ return `<div class="field">${label}<button type="button" class="pn-plb" data-pa="pickpl" data-field="${field}">${svg("pin",1.9)}<span>${pt&&pt.name?esc(pt.name):"Elegir lugar"}${pt&&pt.sub?`<small>${esc(pt.sub)}</small>`:""}</span><span class="chev">›</span></button>${opt&&pt?`<button type="button" class="lnk" data-pa="clrpl" data-field="${field}">Quitar</button>`:""}</div>`; }
+function plMdSel(id,md){ const [m,d]=(md||"01-01").split("-").map(Number); return `<div class="two"><select data-md="${id}" data-part="d" aria-label="Día">${Array.from({length:31},(_,i)=>`<option value="${i+1}"${i+1===d?" selected":""}>${i+1}</option>`).join("")}</select><select data-md="${id}" data-part="m" aria-label="Mes">${PL_MES.map((n,i)=>`<option value="${i+1}"${i+1===m?" selected":""}>${n}</option>`).join("")}</select></div>`; }
+function plReadMd(id){ const d=sheetEl.querySelector(`[data-md="${id}"][data-part="d"]`), m=sheetEl.querySelector(`[data-md="${id}"][data-part="m"]`); if(!d||!m) return null; const mm=+m.value, last=new Date(Date.UTC(2001,mm,0)).getUTCDate(); return `${plPad(mm)}-${plPad(Math.min(+d.value,mm===2?29:last))}`; }
+function plSheet(s){ let h="";
+  if(s.kind==="plnew"){ const d=s.draft;
+    h=`<h3>Nuevo plan</h3>${plF("Nombre","name",d,"text",'placeholder="Ej. Faro al atardecer"')}<div class="sec">Tipo</div><div class="chips">${[["serie","Serie de 4 estaciones"],["unica","Una sesión"]].map(([k,n])=>`<button class="chip${d.kind===k?" on":""}" data-pa="dset" data-f2="kind" data-v="${k}">${n}</button>`).join("")}</div>
+      <div class="sec">Luz que buscas</div><div class="chips">${Object.entries(PL_LIGHTS).map(([k,n])=>`<button class="chip${d.light===k?" on":""}" data-pa="dset" data-f2="light" data-v="${k}">${n}</button>`).join("")}</div>
+      <p class="note">Empieza con el lugar de Escena (${esc(luzPlace().name)}). Luego lo cambias en Editar plan.</p><button class="big" data-pa="create" style="margin-top:14px">Crear plan</button>`; }
+  if(s.kind==="pledit"){ const d=s.draft, L=Object.entries(PL_LIGHTS), cams=S.inv.filter(x=>x.cat==="Cámara"&&!x.radar), lenses=S.inv.filter(x=>x.cat==="Objetivos"&&!x.radar);
+    h=`<h3>Editar plan</h3>${plF("Nombre","name",d)}
+    <div class="sec">Lugares</div>${plPlBtn("Punto de disparo","spot",d.spot)}${plPlBtn("Desde dónde sales","from",d.from)}<div class="two">${plF("Minutos a pie","walkMin",d,"number",'inputmode="numeric" min="0"')}${plF("Minutos para montar","setupMin",d,"number",'inputmode="numeric" min="0"')}</div>
+    <div class="sec">Sujeto</div>${plF("Qué fotografías","subject.name",d,"text",'placeholder="Ej. Cuatro Torres"')}${plPlBtn("Dónde está (para calcular el rumbo)","subject",plHasPt(d.subject)?{name:d.subject.pname||d.subject.name||"Sujeto",sub:`${(+d.subject.lat).toFixed(3)}, ${(+d.subject.lon).toFixed(3)}`}:null,true)}${plHasPt(d.subject)?"":plF("O su rumbo desde el punto (grados)","subject.az",d,"number",'inputmode="decimal" min="0" max="360"')}
+    <div class="sec">Luz</div><div class="chips">${L.map(([k,n])=>`<button class="chip${d.light===k?" on":""}" data-pa="dset" data-f2="light" data-v="${k}">${n}</button>`).join("")}</div><div class="two" style="margin-top:12px">${plF("Ventana desde (min)","win.0",d,"number",'inputmode="numeric"')}${plF("Hasta (min)","win.1",d,"number",'inputmode="numeric"')}</div><p class="wxs-n">Minutos respecto a la hora de la luz elegida. Negativo es antes.</p>
+    <div class="sec">Equipo</div><div class="two"><label class="field">Cámara<select data-f="gear.body"><option value="">—</option>${cams.map(x=>`<option value="${esc(x.id)}"${d.gear.body===x.id?" selected":""}>${esc(x.short||x.name)}</option>`).join("")}</select></label><label class="field">Objetivo<select data-f="gear.lens"><option value="">—</option>${lenses.map(x=>`<option value="${esc(x.id)}"${d.gear.lens===x.id?" selected":""}>${esc(x.short||x.name)}</option>`).join("")}</select></label></div>${plF("Focal","gear.focal",d)}<div class="field">Formato<div class="chips" style="margin-top:6px">${PL_ORI.map(o=>`<button class="chip${d.gear.orient===o?" on":""}" data-pa="dset" data-f2="gear.orient" data-v="${o}">${o}</button>`).join("")}</div></div>
+    <div class="sec">Ajustes</div><div class="two">${plF("Diafragma","params.n",d)}${plF("ISO","params.iso",d)}</div>${plF("Velocidad","params.s",d)}${plF("Exposición","params.ev",d)}${plF("Enfoque","params.focus",d)}
+    <div class="sec">Composición</div><div class="two pn-three">${plF("Cielo %","comp.top",d,"number",'inputmode="numeric"')}${plF("Sujeto %","comp.mid",d,"number",'inputmode="numeric"')}${plF("Abajo %","comp.bot",d,"number",'inputmode="numeric"')}</div>${plTA("Notas de encuadre","comp.txt",d)}
+    ${plTA("Reglas fijas (una por línea)","rulesTxt",d)}${plTA("Cómo llegar","route",d)}${plTA("Comprobaciones antes de salir (una por línea; añade | y un enlace)","checksTxt",d,"Webcam de Navacerrada | https://…")}
+    <div class="sec">Semáforo</div>${plPlBtn("Segundo punto para nubes en cumbres y nieve","ridge",d.ridge,true)}<div class="two">${plF("Visibilidad mínima (km)","thr.vis",d,"number",'inputmode="numeric"')}${plF("Rachas máximas (km/h)","thr.gust",d,"number",'inputmode="numeric"')}</div><div class="two">${plF("Nubes bajas aquí (%)","thr.low",d,"number",'inputmode="numeric"')}${plF("Nubes en cumbres (%)","thr.ridge",d,"number",'inputmode="numeric"')}</div>
+    <div class="sec">Avisos de Calendar</div><div class="two">${plF("La noche antes a las","rem.eve",d,"time")}${plF("Minutos antes de salir","rem.before",d,"number",'inputmode="numeric" min="0"')}</div>
+    <div style="margin-top:18px;display:grid;gap:10px"><button class="big sec2" data-pa="dup">Duplicar plan</button><button class="big sec2 danger" data-pa="del">Borrar plan</button></div>
+    <button class="big" style="margin-top:10px" data-pa="save">Guardar</button>`; }
+  if(s.kind==="plses"){ const p=plNow(), x=s.draft;
+    h=`<h3>${s.isNew?"Nueva sesión":"Sesión"}</h3>${plF("Nombre","label",x,"text",'placeholder="Ej. Invierno"')}<div class="field">Ventana desde${plMdSel("from",x.from)}</div><div class="field">Hasta${plMdSel("to",x.to)}</div>
+      <div class="chips" style="margin:6px 0 4px"><button class="chip${x.snow?" on":""}" data-pa="dset" data-f2="snow" data-v="${x.snow?"":"1"}">Comprobar nieve en cumbres</button></div>
+      <label class="field" style="margin-top:12px">Estado<select data-f="status">${Object.entries(PL_ST).map(([k,n])=>`<option value="${k}"${x.status===k?" selected":""}>${n}</option>`).join("")}</select></label>
+      ${s.isNew?"":`<button class="big sec2 danger" style="margin-top:14px" data-pa="delses">Borrar sesión</button>`}<button class="big" style="margin-top:10px" data-pa="saveses">Guardar</button>`; }
+  if(s.kind==="pllog"){ const x=s.draft;
+    h=`<h3>Registro · ${esc(s.label)}</h3>${plF("Fecha","date",x,"date")}<div class="two">${plF("Focal","focal",x)}<label class="field">Formato<select data-f="orient">${["","Horizontal","Vertical"].map(o=>`<option value="${o}"${x.orient===o?" selected":""}>${o||"—"}</option>`).join("")}</select></label></div><div class="two pn-three">${plF("Diafragma","n",x)}${plF("Velocidad","s",x)}${plF("ISO","iso",x,"text",'inputmode="numeric"')}</div>${plTA("Condiciones meteo y nieve","meteo",x)}${plTA("Notas de encuadre y edición","notes",x)}
+      <label class="pn-sw"><input type="checkbox" data-f="doneTxt" value="1"${x.doneTxt!=="0"?" checked":""}> Marcar la sesión como hecha</label>
+      ${s.had?`<button class="big sec2 danger" style="margin-top:14px" data-pa="dellog">Borrar registro</button>`:""}<button class="big" style="margin-top:10px" data-pa="savelog">Guardar registro</button>`; }
+  if(s.kind==="phview"){ const p=plNow(), ph=p&&p.ref.photos.find(x=>x.id===s.ph); if(!ph) return `<h3>Foto</h3><p class="meta">Esta foto ya no existe.</p>`;
+    const st=s.st||"loading", info=[ph.w&&ph.h?`${ph.w} × ${ph.h}`:"",ph.size?`${(ph.size/1048576).toFixed(1).replace(".",",")} MB`:"",ph.drive?"en Drive":"solo en este móvil"].filter(Boolean).join(" · ");
+    h=`<h3>${ph.kind==="suelo"?"Suelo":ph.kind==="horizonte"?"Horizonte":"Referencia"}</h3><div class="pn-phv${s.real?" real":""}" id="phv"><img id="phimg" src="${esc(s.url||ph.thumb)}" alt=""></div><p class="meta pn-p">${esc(info)}${st==="loading"?" · cargando a resolución completa…":st==="thumb"?" · no está en este móvil: se ve la miniatura":""}</p>
+      <div class="pn-acts">${s.url?`<button class="pn-btn" data-pa="phreal">${s.real?"Ajustar a la pantalla":"Ver a tamaño real"}</button>`:""}${!ph.drive&&gdLoad().email?`<button class="pn-btn" data-pa="phup">${svg("upload",2)} Subir a Drive</button>`:""}<button class="pn-btn danger" data-pa="phdel">Borrar</button></div><button class="big" style="margin-top:14px" data-pa="close">Cerrar</button>`; }
+  return h; }
+/* ===== Fotos a resolución completa (IndexedDB + Drive) ===== */
+let phDbP=null;
+function phDb(){ return phDbP||(phDbP=new Promise((ok,no)=>{ const r=indexedDB.open("lpd-fotos",1); r.onupgradeneeded=()=>r.result.createObjectStore("f"); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); })); }
+async function phPut(id,blob){ const db=await phDb(); return new Promise((ok,no)=>{ const tx=db.transaction("f","readwrite"); tx.objectStore("f").put(blob,id); tx.oncomplete=()=>ok(); tx.onerror=()=>no(tx.error); }); }
+async function phGet(id){ const db=await phDb(); return new Promise((ok,no)=>{ const r=db.transaction("f").objectStore("f").get(id); r.onsuccess=()=>ok(r.result||null); r.onerror=()=>no(r.error); }); }
+async function phDel(id){ const db=await phDb(); return new Promise(ok=>{ const tx=db.transaction("f","readwrite"); tx.objectStore("f").delete(id); tx.oncomplete=()=>ok(); tx.onerror=()=>ok(); }); }
+async function phThumb(blob){ let src, w, h; try{ src=await createImageBitmap(blob,{imageOrientation:"from-image"}); w=src.width; h=src.height; }
+  catch(e){ src=await new Promise((ok,no)=>{ const im=new Image(), u=URL.createObjectURL(blob); im.onload=()=>{ URL.revokeObjectURL(u); ok(im); }; im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error("img")); }; im.src=u; }); w=src.naturalWidth; h=src.naturalHeight; }
+  const k=Math.min(1,640/Math.max(w,h)), c=document.createElement("canvas"); c.width=Math.max(1,Math.round(w*k)); c.height=Math.max(1,Math.round(h*k)); c.getContext("2d").drawImage(src,0,0,c.width,c.height); if(src.close) src.close();
+  return {thumb:c.toDataURL("image/jpeg",.72),w,h}; }
+let phKind=null;
+async function phAdd(file){ const p=plNow(); if(!p||!file) return; if(!/^image\//.test(file.type||"image/")) return toast("Ese archivo no es una imagen");
+  toast("Guardando foto…"); try{ const id="ph"+nid()+nid(), t=await phThumb(file); await phPut(id,file);
+    const ph={id,kind:phKind||"ref",thumb:t.thumb,w:t.w,h:t.h,size:file.size,type:file.type||"image/jpeg",name:file.name||"",t:Date.now(),drive:null};
+    p.ref.photos.push(ph); persist(); view.keepScroll=true; render(); toast("Foto guardada a resolución completa");
+    if(gdLoad().email&&navigator.onLine) phUpload(p,ph).catch(()=>{}); }
+  catch(e){ toast("No he podido guardar la foto"); } }
+async function phUpload(p,ph,loud){ const blob=await phGet(ph.id); if(!blob) return false; const tk=(gdToken&&Date.now()<gdExp)?gdToken:await gdAuth(""); const fid=await gdFolder(tk);
+  const ext=(ph.type||"image/jpeg").split("/")[1].replace("jpeg","jpg"), meta=JSON.stringify({name:`foto-${(p.name||"plan").replace(/[^\wáéíóúñü ·-]/gi,"").slice(0,40)}-${ph.kind}-${ph.id}.${ext}`,parents:[fid]}), bnd="lpd_ph_"+Date.now();
+  const body=new Blob([`--${bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bnd}\r\nContent-Type: ${ph.type||"image/jpeg"}\r\n\r\n`,blob,`\r\n--${bnd}--`]);
+  const r=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tk,"Content-Type":"multipart/related; boundary="+bnd},body});
+  if(!r.ok) throw new Error("up"); const j=await r.json(); ph.drive=j.id; persist(); if(["plan","campo"].includes(view.screen)){ view.keepScroll=true; render(); } if(sheetState&&sheetState.kind==="phview") renderSheet(); if(loud) toast("Foto subida a Drive"); return true; }
+async function phUpPending(){ for(const p of S.plans||[]) for(const ph of p.ref.photos) if(!ph.drive){ try{ await phUpload(p,ph); }catch(e){ return; } } }
+async function phOpen(id){ const p=plNow(); const ph=p&&p.ref.photos.find(x=>x.id===id); if(!ph) return; openSheet({kind:"phview",ph:id,st:"loading"});
+  let blob=await phGet(id).catch(()=>null);
+  if(!blob&&ph.drive&&gdLoad().email&&navigator.onLine){ try{ const tk=(gdToken&&Date.now()<gdExp)?gdToken:await gdAuth(""); const r=await fetch(`https://www.googleapis.com/drive/v3/files/${ph.drive}?alt=media`,{headers:{Authorization:"Bearer "+tk}}); if(r.ok){ blob=await r.blob(); await phPut(id,blob); } }catch(e){} }
+  const s=sheetState; if(!s||s.kind!=="phview"||s.ph!==id) return;
+  if(blob){ if(s.url) URL.revokeObjectURL(s.url); s.url=URL.createObjectURL(blob); s.st="ok"; } else s.st="thumb"; renderSheet(); }
+function blobToData(b){ return new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result)); r.onerror=()=>no(r.error); r.readAsDataURL(b); }); }
+async function plExportPhotos(){ const all=(S.plans||[]).flatMap(p=>p.ref.photos); toast(all.length?"Preparando copia con fotos…":"No hay fotos de referencia: exporto la copia normal");
+  const fotos={}; for(const ph of all){ const b=await phGet(ph.id).catch(()=>null); if(b) fotos[ph.id]=await blobToData(b); }
+  const txt=JSON.stringify({app:"equipo-r7",formato:1,exportado:new Date().toISOString(),datos:S,fotos}), blob=new Blob([txt],{type:"application/json"}), name=backupName().replace(".json","-con-fotos.json");
+  try{ const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null; if(dl){ await dl.save({filename:name,data:blob}); return toast(`Copia con ${Object.keys(fotos).length} fotos exportada`); } }catch(e){ if(e&&/declin|cancel|abort/i.test(String(e.code||e.message||e))) return toast("Exportación cancelada"); }
+  try{ const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),8000); toast(`Copia con ${Object.keys(fotos).length} fotos exportada`); }catch(e){ toast("No se pudo exportar"); } }
+async function phImport(fotos){ let n=0; for(const [id,du] of Object.entries(fotos||{})){ try{ const b=await (await fetch(du)).blob(); await phPut(id,b); n++; }catch(e){} } if(n) toast(`${n} foto${n===1?"":"s"} de referencia restaurada${n===1?"":"s"}`); }
+/* ===== Google Calendar (solo el calendario propio de la app) ===== */
+const CAL_SCOPE="https://www.googleapis.com/auth/calendar.app.created";
+let calTok=null, calExp=0, calCl=null;
+async function calAuth(){ if(calTok&&Date.now()<calExp) return calTok; const cid=gdCid(); if(!cid) throw new Error("nocid"); if(!navigator.onLine) throw new Error("offline"); await gdScript();
+  return new Promise((ok,no)=>{ if(!calCl) calCl=google.accounts.oauth2.initTokenClient({client_id:cid,scope:CAL_SCOPE,callback:()=>{}});
+    calCl.callback=r=>{ if(r.error) return no(new Error(r.error)); calTok=r.access_token; calExp=Date.now()+((r.expires_in||3500)-60)*1000; ok(calTok); };
+    try{ calCl.error_callback=e=>no(new Error((e&&e.type)||"cancel")); }catch(_){}
+    calCl.requestAccessToken({prompt:""}); }); }
+async function calApi(tk,method,path,body){ const r=await fetch("https://www.googleapis.com/calendar/v3"+path,{method,headers:{Authorization:"Bearer "+tk,...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+  if(r.status===204) return {}; const j=await r.json().catch(()=>({})); if(!r.ok){ const er=j.error||{}, e=new Error(er.message||("HTTP "+r.status)); e.status=r.status; e.reason=(er.errors&&er.errors[0]&&er.errors[0].reason)||er.status||""; throw e; } return j; }
+async function calEnsure(tk){ if(S.calId){ try{ await calApi(tk,"GET","/calendars/"+encodeURIComponent(S.calId)); return S.calId; }catch(e){ if(![404,410].includes(e.status)) throw e; } }
+  const c=await calApi(tk,"POST","/calendars",{summary:"Listo para disparar",description:"Sesiones de foto planificadas en la app Listo para disparar",timeZone:"Europe/Madrid"}); S.calId=c.id; persist(); return c.id; }
+function calTxt(p,s){ const T=plTimes(p,s.date), tz=p.spot.tz, D=plDir(p,T);
+  const lines=[`${p.name} · ${s.label}`,"",T?`Salir: ${hhmm(T.leave,tz)} · ${PL_LIGHTS[p.light]}: ${hhmm(T.anc,tz)} · Ventana: ${hhmm(T.w0,tz)}–${hhmm(T.w1,tz)}`:"",D?D.t:"",p.gear.focal?`Focal: ${p.gear.focal}`:"",[p.params.n,p.params.s,p.params.iso&&"ISO "+p.params.iso].filter(Boolean).join(" · "),"",...p.checks.map(c=>"☐ "+c.txt),"",`Modo campo: ${location.origin}${location.pathname}#campo=${p.id}~${s.id}`];
+  return {sum:`Foto · ${p.subject.name||p.name} · ${s.label}`,desc:lines.filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n"),loc:plHasPt(p.spot)?`${p.spot.name} (${(+p.spot.lat).toFixed(5)}, ${(+p.spot.lon).toFixed(5)})`:p.spot.name||""}; }
+function calLink(p,s){ const T=plTimes(p,s.date); if(!T) return "https://calendar.google.com/calendar/r"; const f=ms=>new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""), x=calTxt(p,s);
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(x.sum)}&dates=${f(T.leave)}/${f(T.w1)}&details=${encodeURIComponent(x.desc)}&location=${encodeURIComponent(x.loc)}`; }
+function calBody(p,s){ const T=plTimes(p,s.date), tz=p.spot.tz, x=calTxt(p,s); const [Y,M,D]=s.date.split("-").map(Number); let m0=Date.UTC(Y,M-1,D); m0-=tzOff(tz,m0)*6e4;
+  const [eh,em]=String(p.rem.eve||"21:00").split(":").map(Number), eve=m0-864e5+((eh||21)*60+(em||0))*6e4, ov=[];
+  const mEve=Math.round((T.leave-eve)/6e4); if(mEve>0&&mEve<=40320) ov.push({method:"popup",minutes:mEve}); const b=Math.max(0,Math.min(40320,+p.rem.before||0)); if(b>0||!ov.length) ov.push({method:"popup",minutes:b});
+  return {summary:x.sum,description:x.desc,location:x.loc,start:{dateTime:new Date(T.leave).toISOString(),timeZone:tz},end:{dateTime:new Date(T.w1).toISOString(),timeZone:tz},reminders:{useDefault:false,overrides:ov.slice(0,5)}}; }
+function calErr(e){ const m=String(e&&e.message||e); if(/popup_closed|cancel|access_denied|popup_failed/i.test(m)) return toast("No se ha dado permiso para Calendar");
+  if(m==="offline") return toast("Sin conexión"); if(m==="nocid") return openSheet({kind:"gdsetup"});
+  if(e&&(e.reason==="accessNotConfigured"||/has not been used|is disabled|not been enabled/i.test(m))) return toast("Calendar no está activado en tu proyecto de Google. Usa «Abrir en Google Calendar»");
+  if(e&&(e.status===403||e.status===401)) return toast("Google no ha dejado usar Calendar. Usa «Abrir en Google Calendar»");
+  toast("No se pudo añadir a Calendar"); }
+async function calSync(p,s,quiet){ if(!s.date) return; try{ const tk=await calAuth(), cid=await calEnsure(tk), body=calBody(p,s);
+    if(s.cal){ try{ await calApi(tk,"PATCH",`/calendars/${encodeURIComponent(cid)}/events/${encodeURIComponent(s.cal)}`,body); }catch(e){ if([404,410].includes(e.status)) s.cal=null; else throw e; } }
+    if(!s.cal){ const ev=await calApi(tk,"POST",`/calendars/${encodeURIComponent(cid)}/events`,body); s.cal=ev.id; }
+    s.calDirty=false; persist(); view.keepScroll=true; render(); if(!quiet) toast("En tu Google Calendar, con avisos"); }
+  catch(e){ if(!quiet) calErr(e); else { s.calDirty=true; persist(); view.keepScroll=true; render(); } } }
+async function calDel(s){ if(!s||!s.cal) return; const id=s.cal; s.cal=null; s.calDirty=false; persist(); if(!S.calId) return;
+  try{ const tk=(calTok&&Date.now()<calExp)?calTok:await calAuth(); await calApi(tk,"DELETE",`/calendars/${encodeURIComponent(S.calId)}/events/${encodeURIComponent(id)}`); }catch(e){ if(![404,410].includes(e.status)) toast("No he podido borrar el evento de Calendar: bórralo a mano"); } }
+/* ===== Acciones ===== */
+function plSetDate(p,s,d){ const prev=s.date; s.date=d||null; if(s.date&&s.status==="pendiente") s.status="planificada"; if(!s.date&&s.status==="planificada") s.status="pendiente"; s.ticks={};
+  persist(); view.keepScroll=true; render();
+  if(s.cal&&s.date&&s.date!==prev){ if(calTok&&Date.now()<calExp) calSync(p,s,true); else { s.calDirty=true; persist(); render(); toast("Toca «Actualizar en Calendar» para mover el aviso"); } }
+  else if(s.cal&&!s.date) calDel(s).then(()=>{ view.keepScroll=true; render(); });
+  else if(s.date) toast(`${s.label}: ${plDateTxt(s.date)}`); }
+function plDraftPlan(p){ const d=JSON.parse(JSON.stringify(p)); d.rulesTxt=p.rules.join("\n"); d.checksTxt=p.checks.map(c=>c.url?`${c.txt} | ${c.url}`:c.txt).join("\n"); return d; }
+function plApplyDraft(p,d){ const num=(v,def)=>{ const n=parseFloat(String(v).replace(",",".")); return isFinite(n)?n:def; };
+  p.name=(d.name||"").trim()||p.name; p.spot=d.spot; p.from=d.from; p.ridge=d.ridge||null; p.walkMin=Math.max(0,Math.round(num(d.walkMin,0))); p.setupMin=Math.max(0,Math.round(num(d.setupMin,0))); p.light=d.light;
+  p.win=[Math.round(num(d.win[0],-10)),Math.round(num(d.win[1],60))]; p.subject={...d.subject,name:(d.subject.name||"").trim()}; if(!plHasPt(p.subject)){ const a=num(d.subject.az,null); p.subject.az=a==null?null:((a%360)+360)%360; p.subject.lat=null; p.subject.lon=null; }
+  p.gear={...d.gear}; p.params={...d.params}; p.comp={top:num(d.comp.top,30),mid:num(d.comp.mid,50),bot:num(d.comp.bot,20),txt:d.comp.txt||""};
+  p.rules=String(d.rulesTxt||"").split("\n").map(x=>x.trim()).filter(Boolean); p.route=(d.route||"").trim();
+  p.checks=String(d.checksTxt||"").split("\n").map(x=>x.trim()).filter(Boolean).map(l=>{ const i=l.lastIndexOf("|"); const u=i>=0?l.slice(i+1).trim():""; return /^https?:\/\//i.test(u)?{txt:l.slice(0,i).trim(),url:u}:{txt:l,url:""}; });
+  p.thr={vis:num(d.thr.vis,50),gust:num(d.thr.gust,25),low:num(d.thr.low,20),ridge:num(d.thr.ridge,30),snow:num(d.thr.snow,10)}; p.rem={eve:/^\d{1,2}:\d{2}$/.test(d.rem.eve||"")?d.rem.eve:"21:00",before:Math.max(0,Math.round(num(d.rem.before,15)))}; plFix(p); }
+function plSetPlace(s,c){ const st=s.back; if(!st) return closeSheet(); const pt={name:c.name,sub:c.sub||"",lat:c.lat,lon:c.lon,tz:c.tz||"Europe/Madrid"};
+  if(st.field==="subject"){ st.draft.subject={...st.draft.subject,lat:c.lat,lon:c.lon,pname:c.name}; if(!(st.draft.subject.name||"").trim()) st.draft.subject.name=c.name; }
+  else st.draft[st.field]=pt; delete st.field; openSheet(st); }
+async function plAct(a,d,inSheet){ const p=plNow(), s=sheetState;
+  if(a==="seg"){ if(view.screen===d.k) return; view.screen=d.k; window.scrollTo(0,0); return render(); }
+  if(a==="new") return openSheet({kind:"plnew",draft:{name:"",kind:"serie",light:"amanecer"}});
+  if(a==="open"){ const tab=d.sid?"ses":"plan"; return go("plan",{plan:d.id,ptab:tab}); }
+  if(a==="tab"){ if(view.ptab===d.k) return; view.ptab=d.k; window.scrollTo(0,0); return render(); }
+  if(a==="campo"){ if(d.id) view.plan=d.id; return go("campo",{plan:d.id||view.plan,ses:d.sid}); }
+  if(a==="wxre"){ const k=plWxKey(p); delete plWxM[k]; try{ const all=plWxCache(); delete all[k]; localStorage.setItem("equipoR7plwx",JSON.stringify(all)); }catch(e){} view.keepScroll=true; return render(); }
+  if(a==="edit") return openSheet({kind:"pledit",draft:plDraftPlan(p)});
+  if(a==="ses"){ const x=plSes(p,d.sid); return openSheet({kind:"plses",sid:x.id,draft:{...x}}); }
+  if(a==="addses"){ const td=todayIn(p.spot.tz); return openSheet({kind:"plses",isNew:1,draft:{id:nid(),label:`Sesión ${p.sessions.length+1}`,from:td.slice(5),to:addDays(td,30).slice(5),snow:false,status:"pendiente",date:null,ticks:{}}}); }
+  if(a==="log"){ const x=plSes(p,d.sid); const L=x.log||{date:x.date||todayIn(p.spot.tz),focal:p.gear.focal&&/^\d+\s?mm$/i.test(p.gear.focal)?p.gear.focal:"",orient:/Horiz|Vert/.test(p.gear.orient)?p.gear.orient:"",n:((String(p.params.n||"").match(/f\/\d+(?:[.,]\d)?/)||[""])[0]),s:"",iso:"",meteo:"",notes:""}; return openSheet({kind:"pllog",sid:x.id,label:x.label,had:!!x.log,draft:{...L,doneTxt:"1"}}); }
+  if(a==="pick"){ const x=plSes(p,d.sid); return plSetDate(p,x,d.d); }
+  if(a==="calsync"){ const x=plSes(p,d.sid); toast("Conectando con Google Calendar…"); return calSync(p,x); }
+  if(a==="bag"){ const ids=[p.gear.body,p.gear.lens].filter(id=>id&&inv(id)); if(!ids.length) return toast("El plan no tiene equipo"); if(typeof freshStart==="function"&&!S.quick) freshStart(); const q=S.quick; ids.forEach(id=>{ if(!q.items[id]) q.items[id]=1; }); persist(); toast(`${ids.map(id=>inv(id).short||inv(id).name).join(" y ")} en tu mochila`); return go("outing",{quick:1,step:null,from:null}); }
+  if(a==="dof"){ const L=inv(p.gear.lens); if(L&&focalOf(L)){ luz.dof=luz.dof||{}; luz.dof.lens=L.id; luz.dofScroll=null; const m=String(p.gear.focal||"").match(/\d+/); const fr=focalOf(L); if(m) luz.dof.f=Math.max(fr[0],Math.min(fr[1]||fr[0],+m[0])); const n=String(p.params.n||"").match(/(\d+(?:[.,]\d+)?)/); if(n) luz.dof.n=parseFloat(n[1].replace(",",".")); } return go("sweet",{optFrom:null}); }
+  if(a==="tick"||a==="rtick"){ const x=a==="rtick"?plSes(p,d.sid):plTickSes(p); if(!x) return; x.ticks=x.ticks||{}; const k=a==="rtick"?"r"+d.i:d.i; if(x.ticks[k]) delete x.ticks[k]; else x.ticks[k]=1; persist(); view.keepScroll=true; return render(); }
+  if(a==="fix"){ if(!navigator.geolocation) return toast("Sin acceso a la ubicación"); toast("Buscando tu posición…");
+    return navigator.geolocation.getCurrentPosition(pos=>{ const c=pos.coords; p.ref.fix={lat:c.latitude,lon:c.longitude,acc:c.accuracy,t:Date.now()}; p.spot={...p.spot,lat:c.latitude,lon:c.longitude,sub:"Posición fijada en el sitio"}; persist(); view.keepScroll=true; render(); toast(`Posición fijada (±${Math.round(c.accuracy)} m)`); },()=>toast("No se pudo obtener la posición"),{enableHighAccuracy:true,timeout:15000,maximumAge:0}); }
+  if(a==="phadd"){ phKind=d.k; const f=document.getElementById("phfile"); if(f){ f.value=""; f.click(); } return; }
+  if(a==="phview") return phOpen(d.ph);
+  /* hojas */
+  if(!s) return;
+  if(a==="close"){ if(s.url) URL.revokeObjectURL(s.url); return closeSheet(); }
+  if(a==="dset"){ plHarvest(); plSet(s.draft,d.f2,d.f2==="snow"?!!d.v:d.v); return renderSheet(); }
+  if(a==="create"){ plHarvest(); const x=plBlank((s.draft.name||"").trim(),s.draft.kind,s.draft.light); plFix(x); S.plans.push(x); persist(); closeSheet(); return go("plan",{plan:x.id,ptab:"plan"}); }
+  if(a==="pickpl"){ plHarvest(); s.field=d.field; return openSheet({kind:"place",for:"plan",q:"",back:s}); }
+  if(a==="clrpl"){ plHarvest(); if(d.field==="subject") s.draft.subject={...s.draft.subject,lat:null,lon:null,pname:null}; else s.draft[d.field]=d.field==="ridge"?null:{name:"",lat:null,lon:null,tz:"Europe/Madrid"}; return renderSheet(); }
+  if(a==="save"){ plHarvest(); plApplyDraft(p,s.draft); persist(); closeSheet(); view.keepScroll=true; render(); return toast("Plan guardado"); }
+  if(a==="dup"){ const c=JSON.parse(JSON.stringify(p)); c.id="pl"+nid(); c.name=p.name+" (copia)"; c.ref={fix:null,photos:[]}; c.sessions.forEach(x=>{ x.id=nid(); x.date=null; x.status="pendiente"; delete x.log; delete x.cal; delete x.calDirty; x.ticks={}; }); S.plans.push(c); persist(); closeSheet(); toast("Plan duplicado"); return go("plan",{plan:c.id,ptab:"plan"}); }
+  if(a==="del"){ if(!confirm(`¿Borrar «${p.name}»? Se borran sus sesiones, registros y fotos de referencia de este móvil.`)) return; const evs=p.sessions.filter(x=>x.cal); S.plans=S.plans.filter(x=>x.id!==p.id); p.ref.photos.forEach(ph=>phDel(ph.id)); persist(); closeSheet(); evs.forEach(x=>calDel(x)); toast("Plan borrado"); return go("plans"); }
+  if(a==="saveses"){ plHarvest(); const x=s.draft; x.label=(x.label||"").trim()||"Sesión"; x.from=plReadMd("from")||x.from; x.to=plReadMd("to")||x.to;
+    if(x.date&&!plInWin(x,x.date)&&x.status!=="hecha"){ x.date=null; if(x.status==="planificada") x.status="pendiente"; }
+    if(s.isNew) p.sessions.push(x); else { const i=p.sessions.findIndex(y=>y.id===s.sid); const old=p.sessions[i]; if(old.cal&&!x.date){ calDel(old); x.cal=null; } p.sessions[i]={...old,...x}; }
+    persist(); closeSheet(); view.ptab="ses"; view.keepScroll=true; return render(); }
+  if(a==="delses"){ const x=plSes(p,s.sid); if(!confirm(`¿Borrar la sesión «${x.label}» y su registro?`)) return; if(x.cal) calDel(x); p.sessions=p.sessions.filter(y=>y.id!==x.id); persist(); closeSheet(); view.keepScroll=true; return render(); }
+  if(a==="savelog"){ plHarvest(); const x=plSes(p,s.sid), L={...s.draft}; const done=sheetEl.querySelector('[data-f="doneTxt"]'); const isDone=done?done.checked:true; delete L.doneTxt; x.log=L; if(isDone){ x.status="hecha"; if(L.date) x.date=L.date; } persist(); closeSheet(); toast("Registro guardado"); if(view.screen==="campo") return go("plan",{plan:p.id,ptab:"log"}); view.keepScroll=true; return render(); }
+  if(a==="dellog"){ const x=plSes(p,s.sid); delete x.log; if(x.status==="hecha") x.status=x.date?"planificada":"pendiente"; persist(); closeSheet(); view.keepScroll=true; return render(); }
+  if(a==="phreal"){ s.real=!s.real; return renderSheet(); }
+  if(a==="phup"){ const ph=p.ref.photos.find(x=>x.id===s.ph); toast("Subiendo a Drive…"); return phUpload(p,ph,true).catch(()=>toast("No se pudo subir a Drive")); }
+  if(a==="phdel"){ const ph=p.ref.photos.find(x=>x.id===s.ph); if(!ph||!confirm("¿Borrar esta foto de referencia de la app?")) return; p.ref.photos=p.ref.photos.filter(x=>x.id!==ph.id); phDel(ph.id); if(s.url) URL.revokeObjectURL(s.url); persist(); closeSheet(); view.keepScroll=true; render(); return toast(ph.drive?"Borrada de la app (sigue en tu Drive)":"Foto borrada"); }
+}
+app.addEventListener("click",e=>{ const b=e.target.closest("[data-pa]"); if(!b||!app.contains(b)) return; if(b.tagName==="A"){ return; } e.preventDefault(); plAct(b.dataset.pa,b.dataset,false); });
+sheetEl.addEventListener("click",e=>{ const b=e.target.closest("[data-pa]"); if(!b) return; if(b.tagName==="A") return; e.preventDefault(); e.stopPropagation(); plAct(b.dataset.pa,b.dataset,true); });
+app.addEventListener("change",e=>{ const t=e.target; if(t.id==="phfile"){ const f=t.files&&t.files[0]; if(f) phAdd(f); return; }
+  if(t.dataset&&t.dataset.pchg==="date"){ const p=plNow(), s=plSes(p,t.dataset.sid); if(p&&s) plSetDate(p,s,t.value); } });
+window.addEventListener("hashchange",()=>plHash());
+function plHash(){ const m=/^#campo=([^~]+)~(.+)$/.exec(location.hash||""); if(!m) return; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} const p=(S.plans||[]).find(x=>x.id===decodeURIComponent(m[1])); if(!p) return; const s=plSes(p,decodeURIComponent(m[2])); view.plan=p.id; go("campo",{plan:p.id,ses:s?s.id:null}); }
+
 /* ================= Arranque ================= */
 try{ const x=localStorage.getItem("equipoR7v2"); if(x) S=JSON.parse(x); }catch(e){}
 function freshStart(){ if(S.quick&&S.quick.mt&&Date.now()-S.quick.mt<12*3600e3&&(Object.keys(S.quick.items).length||S.quick.bag)) return; if(S.quick&&(Object.keys(S.quick.items).length||S.quick.bag)){ S.lastQuick=JSON.parse(JSON.stringify(S.quick)); } S.quick={id:nid(),name:"Mi mochila",type:null,bag:null,items:{},loaded:{},tpl:"empty"}; view.step=0; }
-normalize(); freshStart(); render();
+normalize(); freshStart(); render(); plHash();
 </script>
 <script>if("serviceWorker" in navigator&&window.isSecureContext) navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>

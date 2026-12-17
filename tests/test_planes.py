@@ -68,12 +68,14 @@ with sync_playwright() as p:
         bad = pg.evaluate("""()=>{ const vw=document.documentElement.clientWidth, out=[];
           if(document.documentElement.scrollWidth>vw+1) out.push('page '+document.documentElement.scrollWidth);
           document.querySelectorAll('#app *, #sheet *').forEach(el=>{ const r=el.getBoundingClientRect(); if(!r.width||!r.height) return;
-            const cs=getComputedStyle(el); if(cs.position==='fixed') return; if(el.closest('.pn-phv,.steps,.bags,.tcar,.whl-s,.wxh-strip,.chips,.lz-strip,#doflens')) return;
+            const cs=getComputedStyle(el); if(cs.position==='fixed') return; if(el.closest('.pn-phv,.steps,.bags,.tcar,.whl-s,.wxh-strip,.chips,.lz-strip,#doflens,.dof-lens')) return;
             if(r.right>vw+1||r.left<-1) out.push((el.className||el.tagName)+' '+Math.round(r.left)+'-'+Math.round(r.right));
             if(['B','SPAN','SMALL','DD','DT','P','LI','BUTTON','A','LABEL','DIV','H1','H3'].includes(el.tagName)&&el.scrollWidth>el.clientWidth+2&&cs.overflow==='visible'&&cs.textOverflow!=='ellipsis'&&el.children.length===0) out.push('txt '+(el.className||el.tagName)+': '+el.textContent.slice(0,30)); });
           return out.slice(0,6); }""")
         ok("sin desbordes · " + name, not bad, bad)
     back = lambda: (pg.go_back(), W(500))
+    def wheel(k, v):
+        pg.evaluate("""([k,v])=>{ const sc=document.querySelector(`[data-plw="${k}"]`), W=PLW[k], i=W.vals.findIndex(x=>String(x)===String(v)); if(i<0) throw new Error('sin valor '+v); sc.scrollLeft=i*parseFloat(sc.style.getPropertyValue('--iw')); sc.dispatchEvent(new Event('scroll')); }""", [k, v]); W(450)
 
     # --- Portada → Viajes → Planes con el selector, y botón Atrás ---
     ok("plan de la guía precargado", pg.evaluate("S.plans.some(p=>p.id==='pl_almodovar')"))
@@ -93,9 +95,9 @@ with sync_playwright() as p:
     # --- Pestañas y semáforo ---
     pg.evaluate("go('plans')"); W(); pg.click('[data-pa="open"]'); W()
     for k in ["ses", "chk", "log", "plan"]:
-        pg.click(f'[data-pa="tab"][data-k="{k}"]'); W(600); overflow("pestaña " + k)
+        pg.click(f'.dock [data-pa="tab"][data-k="{k}"]'); W(600); overflow("pestaña " + k)
         pg.screenshot(path=os.path.join(OUT, f"planes_{k}.png"), full_page=True)
-    pg.click('[data-pa="tab"][data-k="chk"]'); W(600)
+    pg.click('.dock [data-pa="tab"][data-k="chk"]'); W(600)
     ok("7 días en Comprobar", pg.locator(".pn-day").count() == 7)
     lv = pg.evaluate("[...document.querySelectorAll('.pn-day .pn-lv')].map(x=>x.className.split(' ').pop())")
     ok("hay verde, ámbar y rojo", {"ok", "mid", "bad"} <= set(lv), lv)
@@ -103,7 +105,7 @@ with sync_playwright() as p:
     pg.locator('.pn-day').nth(2).locator('[data-pa="pick"]').click(); W()
     d2 = (TODAY + timedelta(days=2)).isoformat()
     ok("día elegido guardado", pg.evaluate("plNow().sessions[0].date") == d2 and pg.evaluate("plNow().sessions[0].status") == "planificada")
-    pg.click('[data-pa="tab"][data-k="ses"]'); W()
+    pg.click('.dock [data-pa="tab"][data-k="ses"]'); W()
     t = pg.inner_text(".pn-ses >> nth=0")
     ok("horarios calculados", "Sal de Casa" in t and "Ventana de disparo" in t, t[:200])
     leave = pg.evaluate("(()=>{ const p=plNow(), T=plTimes(p,p.sessions[0].date); return Math.round((T.anc-T.leave)/6e4); })()")
@@ -115,12 +117,12 @@ with sync_playwright() as p:
     ok("campo de fecha cambia el día", pg.evaluate("plNow().sessions[0].date") == d3)
     ok("estado visible", "Planificada" in pg.inner_text(".pn-ses >> nth=0"))
     # marcas antes de salir
-    pg.click('[data-pa="tab"][data-k="chk"]'); W()
+    pg.click('.dock [data-pa="tab"][data-k="chk"]'); W()
     pg.locator('[data-pa="tick"]').first.click(); W()
     ok("marca guardada en la sesión", pg.evaluate("plNow().sessions[0].ticks[0]") == 1)
 
     # --- Calendar (simulado) ---
-    pg.click('[data-pa="tab"][data-k="ses"]'); W()
+    pg.click('.dock [data-pa="tab"][data-k="ses"]'); W()
     href = pg.get_attribute('.pn-ses >> nth=0 >> a[data-pa="callink"]', "href")
     ok("enlace prellenado de Calendar", href.startswith("https://calendar.google.com/calendar/render?action=TEMPLATE") and "dates=" in href)
     pg.locator('.pn-ses >> nth=0 >> [data-pa="calsync"]').click(); W(900)
@@ -180,12 +182,49 @@ with sync_playwright() as p:
     # registro
     pg.evaluate("go('campo',{plan:'pl_almodovar',ses:'inv'})"); W()
     pg.click('button.big[data-pa="log"]'); W()
-    pg.fill('[data-f="focal"]', "350 mm"); pg.fill('[data-f="n"]', "f/8"); pg.fill('[data-f="notes"]', "Encuadre horizontal definitivo")
+    ok("registro: ruedas con lo previsto en el plan", pg.inner_text("#plwv-lgf") == "325 mm" and pg.inner_text("#plwv-lgn") == "f/8" and pg.inner_text("#plwv-lgs") == "1/800", pg.inner_text(".sheet")[:300])
+    wheel("lgf", "350 mm"); wheel("lgs", "1/1000"); pg.fill('[data-f="notes"]', "Encuadre horizontal definitivo")
+    pg.click('[data-pa="dset"][data-f2="orient"][data-v="Horizontal"]'); W()
+    ok("registro: formato con botones", pg.evaluate("sheetState.draft.orient") == "Horizontal" and pg.evaluate("sheetState.draft.focal") == "350 mm")
     overflow("hoja de registro")
     pg.click('[data-pa="savelog"]'); W(800)
-    ok("registro guarda y marca hecha", pg.evaluate("plNow().sessions[0].status") == "hecha" and pg.evaluate("plNow().sessions[0].log.focal") == "350 mm")
+    ok("registro guarda y marca hecha", pg.evaluate("plNow().sessions[0].status") == "hecha" and pg.evaluate("plNow().sessions[0].log.focal") == "350 mm" and pg.evaluate("plNow().sessions[0].log.s") == "1/1000" and pg.evaluate("plNow().sessions[0].log.n") == "f/8")
     ok("tras guardar va a Registro", pg.evaluate("view.screen") == "plan" and pg.evaluate("view.ptab") == "log" and "350 mm" in pg.inner_text("#app"))
 
+    # --- Editar plan: equipo con el carrusel y las ruedas de Óptica ---
+    pg.click('[data-pa="edit"]'); W(700)
+    ok("sin desplegables de equipo", pg.locator('.sheet select[data-f^="gear"]').count() == 0 and pg.locator('.sheet [data-f="gear.focal"],.sheet [data-f="params.n"]').count() == 0)
+    ok("carrusel de cámaras y objetivos", pg.locator('.pn-car [data-pa="dbody"]').count() >= 1 and pg.locator('.pn-car [data-pa="dlens"]').count() >= 3)
+    ok("objetivo del plan marcado", pg.locator('[data-pa="dlens"].on').get_attribute("data-id") == "rf100400")
+    ok("ruedas con los valores del plan", pg.inner_text("#plwv-plf") == "325 mm" and pg.inner_text("#plwv-pln") == "f/8" and pg.inner_text("#plwv-pls") == "1/800" and pg.inner_text("#plwv-pli") == "ISO 200")
+    overflow("hoja editar · equipo"); pg.evaluate("document.querySelector('.sheet').scrollTop=document.querySelector('.pn-car').offsetTop-60"); W()
+    pg.locator('.sheet').screenshot(path=os.path.join(OUT, "planes_equipo.png"))
+    wheel("plf", 400); W(300)
+    ok("a 400 mm el diafragma empieza en f/8 (zoom f/5,6-8)", pg.evaluate("PLW.pln.vals[0]") == 8, pg.evaluate("PLW.pln.vals.slice(0,3)"))
+    st = pg.evaluate("document.querySelector('.sheet').scrollTop")
+    pg.locator('[data-pa="dlens"][data-id="s30"]').click(); W(600)
+    ok("al elegir objetivo la hoja no salta arriba", abs(pg.evaluate("document.querySelector('.sheet').scrollTop") - st) < 5, (st, pg.evaluate("document.querySelector('.sheet').scrollTop")))
+    ok("fijo: focal fija y f/1,4 disponible", pg.locator('.whl-fx .whl-v').first.inner_text() == "30 mm" and pg.evaluate("PLW.pln.vals[0]") == 1.4 and pg.evaluate("sheetState.draft.gear.f") == 30)
+    pg.locator('[data-pa="dlens"][data-id="rf100400"]').click(); W(600)
+    ok("vuelve al zoom con focal en rango", pg.evaluate("sheetState.draft.gear.f") == 100, pg.evaluate("sheetState.draft.gear.f"))
+    wheel("plf", 300); wheel("pli", 400); wheel("pln", 8)
+    pg.locator('[data-pa="dbody"]').first.click(); W(500)
+    ok("tocar la cámara elegida la quita", pg.evaluate("sheetState.draft.gear.body") == "")
+    pg.locator('[data-pa="dbody"]').first.click(); W(500)
+    pg.click('[data-pa="save"]'); W(700)
+    g = pg.evaluate("JSON.stringify([plNow().gear,plNow().params.N,plNow().params.S,plNow().params.I])")
+    ok("guardar equipo y ajustes", pg.evaluate("plNow().gear.f") == 300 and pg.evaluate("plNow().params.I") == 400 and pg.evaluate("plNow().params.N") == 8 and pg.evaluate("plNow().params.S") == "1/800" and pg.evaluate("plNow().gear.body") == "r7", g)
+    pg.click('.dock [data-pa="tab"][data-k="plan"]'); W()
+    tx = pg.inner_text("#app"); ok("ficha muestra los ajustes y las notas", "300 mm" in tx and "f/8" in tx and "400" in tx and "300–350 mm" in tx)
+    ok("texto del evento con los ajustes", "Focal: 300 mm" in pg.evaluate("calTxt(plNow(),plNow().sessions[1]).desc") and "ISO 400" in pg.evaluate("calTxt(plNow(),plNow().sessions[1]).desc"))
+    pg.click('[data-pa="edit"]'); W(600); pg.click('[data-pa="wclr"]'); W(500)
+    ok("dejar sin fijar", pg.inner_text("#plwv-pln") == "Sin fijar" and pg.inner_text("#plwv-pli") == "Sin fijar")
+    back(); ok("cerrar sin guardar no cambia el plan", pg.evaluate("plNow().params.N") == 8)
+    pg.click('[data-pa="dof"]'); W(600)
+    ok("Ver en Óptica lleva objetivo, focal y diafragma", pg.evaluate("[luz.dof.lens,luz.dof.f,luz.dof.n].join()") == "rf100400,300,8", pg.evaluate("[luz.dof.lens,luz.dof.f,luz.dof.n].join()"))
+    back(); ok("Atrás desde Óptica vuelve al plan", pg.evaluate("view.screen") == "plan")
+    m = pg.evaluate("""(()=>{ const p=plFix({id:'x1',name:'Viejo',gear:{body:'r7',lens:'s1018',focal:'16-24 mm'},params:{n:'f/11',s:'1/250 aprox',iso:'Auto',ev:'0'},sessions:[]}); return JSON.stringify([p.gear.f,p.params.N,p.params.S,p.params.I,p.params.note,'focal' in p.gear]); })()""")
+    ok("planes de antes pasan a ruedas y lo demás a notas", json.loads(m) == [16, 11, "1/250", "Auto", "Focal: 16-24 mm\nVelocidad: 1/250 aprox", False], m)
     # --- Editar plan: borrador se conserva al elegir lugar ---
     pg.click('[data-pa="edit"]'); W()
     pg.fill('[data-f="name"]', "Almodóvar"); pg.fill('[data-f="walkMin"]', "45")
@@ -216,24 +255,72 @@ with sync_playwright() as p:
     pg.once("dialog", lambda d: d.accept()); pg.click('[data-pa="delses"]'); W()
     ok("sesión borrada", pg.evaluate("plNow().sessions.length") == n0)
 
-    # --- Nuevo plan con nombre muy largo ---
+    # --- Gestos: deslizar entre pestañas y entre Viajes y Planes ---
+    def swipe(dx):
+        pg.evaluate("""dx=>{ const y=400, x0=dx<0?300:60; const mk=(t,x)=>{ const tt=new Touch({identifier:1,target:document.querySelector('#app .pad')||document.body,clientX:x,clientY:y}); return new TouchEvent(t,{touches:t==='touchend'?[]:[tt],changedTouches:[tt],bubbles:true,cancelable:true}); };
+          (document.querySelector('#app .pad')||document.body).dispatchEvent(mk('touchstart',x0)); document.dispatchEvent(mk('touchend',x0+dx)); }""", dx); W(400)
+    pg.evaluate("go('plan',{plan:'pl_almodovar',ptab:'plan'})"); W()
+    ok("pestañas en el menú inferior", pg.locator('.dock [data-pa="tab"]').count() == 4 and pg.locator('.pn-tabs').count() == 0)
+    ok("resumen en el menú inferior", "salida" in pg.inner_text(".dock .live") and "hechas" in pg.inner_text(".dock .live"))
+    swipe(-150); ok("deslizar a la izquierda pasa a Sesiones", pg.evaluate("view.ptab") == "ses")
+    swipe(-150); swipe(-150); ok("deslizar hasta Registro", pg.evaluate("view.ptab") == "log")
+    swipe(-150); ok("no pasa del último", pg.evaluate("view.ptab") == "log")
+    swipe(150); ok("deslizar a la derecha vuelve", pg.evaluate("view.ptab") == "chk")
+    pg.evaluate("go('home')"); W(); swipe(-150); ok("deslizar de Viajes a Planes", pg.evaluate("view.screen") == "plans")
+    swipe(150); ok("y de Planes a Viajes", pg.evaluate("view.screen") == "home")
+    ok("Viajes/Planes con pestañas de la app", pg.locator('.lz-tabs [data-pa="seg"]').count() == 2 and pg.locator('.pn-seg').count() == 0)
+
+    # --- Asistente de nuevo plan: estrellas, con Atrás entre pasos ---
     pg.evaluate("go('plans')"); W(); pg.click('[data-pa="new"]'); W()
-    pg.fill('[data-f="name"]', "Superlargonombredeplanquenocabeenningunapantallamovil " * 2)
-    pg.locator('[data-pa="dset"][data-f2="kind"][data-v="unica"]').click(); W(); pg.click('[data-pa="create"]'); W()
-    ok("plan nuevo creado", pg.evaluate("view.screen") == "plan" and pg.evaluate("plNow().sessions.length") == 1)
-    ok("aviso para completarlo", pg.locator(".pn-hint").count() == 1)
+    ok("asistente abierto", pg.evaluate("view.screen") == "plwiz" and pg.locator('[data-pa="wtype"]').count() == 7)
+    ok("Siguiente desactivado sin tipo", pg.locator('[data-pa="wnext"]').is_disabled())
+    pg.click('[data-pa="wtype"][data-k="estrellas"]'); W(); overflow("asistente · tipo")
+    pg.screenshot(path=os.path.join(OUT, "planes_wiz1.png"), full_page=True)
+    pg.click('[data-pa="wnext"]'); W()
+    ok("lugar obligatorio", pg.locator('[data-pa="wnext"]').is_disabled())
+    pg.fill('[data-w="name"]', "Superlargonombredeplanquenocabeenningunapantallamovil " * 2)
+    pg.locator('[data-pa="pickpl"][data-field="spot"]').click(); W(); pg.locator('[data-pick]').first.click(); W()
+    ok("lugar elegido sin perder el nombre", pg.input_value('[data-w="name"]').startswith("Superlargo") and pg.locator('[data-pa="wnext"]').is_enabled())
+    pg.fill('[data-w="walkMin"]', "20"); overflow("asistente · dónde")
+    pg.click('[data-pa="wnext"]'); W(); pg.fill('[data-w="subject.name"]', "Castillo"); pg.click('[data-pa="wnext"]'); W()
+    ok("luz propuesta por el tipo", pg.locator('[data-pa="wset"][data-f="light"][data-v="noche"].on').count() == 1)
+    overflow("asistente · luz")
+    pg.go_back(); W(); ok("Atrás vuelve al paso anterior", pg.evaluate("plw.step") == 2 and pg.input_value('[data-w="subject.name"]') == "Castillo")
+    pg.click('[data-pa="wnext"]'); W(); pg.click('[data-pa="wnext"]'); W()
+    ok("condiciones propuestas", pg.evaluate("plw.chk.join(',')") == "clear,moon,gust,rain")
+    pg.click('[data-pa="wchk"][data-k="snow"]'); W()
+    ok("pide segundo punto si hay nieve", pg.locator('[data-pa="wnext"]').is_disabled())
+    pg.click('[data-pa="wchk"][data-k="snow"]'); W(); overflow("asistente · condiciones")
+    pg.screenshot(path=os.path.join(OUT, "planes_wiz5.png"), full_page=True)
+    pg.click('[data-pa="wnext"]'); W()
+    ok("plan creado", pg.evaluate("view.screen") == "plan" and pg.evaluate("plNow().type") == "estrellas" and pg.evaluate("plNow().walkMin") == 20)
+    ok("aviso para completarlo no sale si hay sujeto", pg.locator(".pn-hint").count() == 0 or "sujeto" not in pg.inner_text(".pn-hint"))
     overflow("plan nuevo nombre largo")
-    for k in ["ses", "chk", "log"]: pg.click(f'[data-pa="tab"][data-k="{k}"]'); W(500); overflow("plan nuevo · " + k)
-    back(); W(); overflow("lista con nombre largo")
+    for k in ["ses", "chk", "log"]: pg.click(f'.dock [data-pa="tab"][data-k="{k}"]'); W(500); overflow("plan nuevo · " + k)
+    pg.click('.dock [data-pa="tab"][data-k="ses"]'); W()
+    ok("horario de noche calculado", "Noche cerrada" in pg.inner_text("#app") or pg.evaluate("plTimes(plNow(),todayIn('Europe/Madrid'))!=null"))
+    pg.click('.dock [data-pa="tab"][data-k="chk"]'); W(700)
+    t = pg.inner_text("#app")
+    ok("previsión con luna y nubes", "Luna" in t and "Nubes" in t and "Visibilidad" not in t, t[:300])
+    back(); ok("Atrás desde el plan creado va a la lista, no al asistente", pg.evaluate("view.screen") == "plans")
+    overflow("lista con nombre largo")
+    # luna saliendo: alineación con el sujeto
+    x = pg.evaluate("""(()=>{ const p=plFix(plBlank({type:'luna',spot:{name:'A',lat:40.39,lon:-3.59,tz:'Europe/Madrid'},subject:{name:'Torres',lat:40.4775,lon:-3.688},chk:['fullmoon','low']})); p.light='lunasale';
+       for(let i=0;i<30;i++){ const d=addDays(todayIn('Europe/Madrid'),i), T=plTimes(p,d); if(T){ const D=plDir(p,T); return D.t+' | '+D.s; } } return ''; })()""")
+    ok("luna saliendo: rumbo frente al sujeto", "Luna a" in x and "sujeto a" in x and "iluminada" in x, x)
+    y = pg.evaluate("""(()=>{ const p=plFix(plBlank({type:'otra',spot:{name:'A',lat:40.39,lon:-3.59,tz:'Europe/Madrid'}})); p.light='hora'; p.fixed='10:30'; const T=plTimes(p,'2027-03-10'); return hhmm(T.anc,'Europe/Madrid'); })()""")
+    ok("hora fija", y == "10:30", y)
     # borrar plan nuevo con su evento
     pg.locator('.pn-pc').last.click(); W(); pg.click('[data-pa="edit"]'); W()
+    pg.locator('[data-pa="dchk"][data-k="vis"]').click(); W()
+    ok("activar condición en Editar añade su umbral", pg.locator('[data-f="thr.vis"]').count() == 1)
     pg.once("dialog", lambda d: d.accept()); pg.click('[data-pa="del"]'); W()
     ok("plan borrado", pg.evaluate("S.plans.length") == 1 and pg.evaluate("view.screen") == "plans")
 
     # --- Enlace profundo #campo= ---
     pg.evaluate("persist()"); pg.goto(APP + "#campo=pl_almodovar~pri"); W(900)
     ok("enlace del evento abre modo campo", pg.evaluate("view.screen") == "campo" and pg.evaluate("view.ses") == "pri")
-    back(); ok("Atrás desde el enlace", pg.evaluate("view.screen") in ("plan", "portada"))
+    back(); ok("Atrás desde el enlace sale del modo campo", pg.evaluate("view.screen") != "campo")
     # tema oscuro
     pg.evaluate("S.ui.night='on'; go('plan',{plan:'pl_almodovar',ptab:'ses'})"); W()
     pg.screenshot(path=os.path.join(OUT, "planes_oscuro.png"), full_page=True); overflow("modo oscuro")

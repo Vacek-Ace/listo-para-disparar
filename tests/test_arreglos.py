@@ -7,7 +7,7 @@ OUT = os.environ.get("LPD_OUT", tempfile.gettempdir())
 R=[]
 def ok(n,c,x=""): R.append(("OK " if c else "FAIL")+" "+n+(" · "+str(x) if not c else ""))
 with sync_playwright() as p:
-  b=p.chromium.launch(); ctx=b.new_context(viewport={"width":390,"height":844},accept_downloads=True); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
+  b=p.chromium.launch(); ctx=b.new_context(viewport={"width":390,"height":844},accept_downloads=True,timezone_id="Europe/Madrid"); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
   online={"v":True}
   def fc(route):
     if not online["v"]: return route.abort()

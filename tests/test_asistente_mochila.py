@@ -6,7 +6,9 @@ import os, pathlib, tempfile
 APP = pathlib.Path(os.environ.get("LPD_APP", pathlib.Path(__file__).resolve().parent.parent / "index.html")).resolve().as_uri()
 OUT = os.environ.get("LPD_OUT", tempfile.gettempdir())
 def fc(route):
-  q=parse_qs(urlparse(route.request.url).query); a=date.fromisoformat(q['start_date'][0]); b=date.fromisoformat(q['end_date'][0])
+  q=parse_qs(urlparse(route.request.url).query)
+  if 'start_date' not in q: return route.fulfill(status=200,content_type='application/json',body=json.dumps({'hourly':{'time':[]}}))  # previsión por horas de los planes de foto
+  a=date.fromisoformat(q['start_date'][0]); b=date.fromisoformat(q['end_date'][0])
   ds=[]; d=a
   while d<=b: ds.append(d); d+=timedelta(days=1)
   route.fulfill(status=200,content_type="application/json",body=json.dumps({"daily":{"time":[x.isoformat() for x in ds],"temperature_2m_min":[1]*len(ds),"temperature_2m_max":[9]*len(ds),"precipitation_probability_max":[85]*len(ds),"wind_gusts_10m_max":[44]*len(ds)}}))

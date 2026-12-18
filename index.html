@@ -1162,8 +1162,8 @@ button.pn-mon{cursor:pointer;padding:12px 0}
 /* mapa */
 .pn-mapb{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
 .pn-map{position:relative;overflow:hidden;border-radius:14px;background:var(--chip);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;height:190px;user-select:none;-webkit-user-select:none;isolation:isolate}
-.pn-map.live{height:min(56vh,520px);touch-action:none;margin-top:10px;cursor:grab}
-.pn-map.live:active{cursor:grabbing}
+.pn-map.pn-mlive{height:min(56vh,520px);touch-action:none;margin-top:10px;cursor:grab}
+.pn-map.pn-mlive:active{cursor:grabbing}
 .pn-mly{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
 .pn-mly img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .pn-mly img.err{opacity:0}
@@ -1266,6 +1266,24 @@ html.nightred .pn-mly img{filter:grayscale(1) brightness(.45)}
 .pn-cday>p.meta{padding:2px 0}
 .bar h1:has(.pn-bsub){min-width:0;flex:1}
 .pn-bsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Mapa: aviso de colocar punto y anillo del punto activo */
+.pn-mhint{position:absolute;left:8px;top:8px;right:56px;z-index:2;pointer-events:none;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--ink);color:var(--card);font-size:13.5px;font-weight:600;line-height:1.3;box-shadow:var(--sh)}
+.pn-mhint svg{width:18px;height:18px;flex:0 0 auto}
+.pn-msvg .spm circle.ring,.pn-msvg .sjm circle.ring{fill:none;stroke:#c2562f;stroke-width:2.6;animation:pnRing 1.5s ease-out infinite}
+.pn-msvg .sjm circle.ring{stroke:#1c1c1f}
+html.nightred .pn-msvg .sjm circle.ring{stroke:#ebe6dc}
+@keyframes pnRing{0%{opacity:.95;r:11px}100%{opacity:0;r:28px}}
+@media (prefers-reduced-motion:reduce){.pn-msvg circle.ring{animation:none}}
+/* Escena: mapa de luz en «Dirección» */
+.lzm .lz-h{margin-bottom:8px}
+.lz-dseg{margin:0;flex:0 0 auto}
+.lz-dseg button{padding:6px 12px;font-size:13px}
+.lz-mapb{margin:0 0 10px}
+.lz-mslot{height:230px;margin:0 0 10px;border-radius:14px;background:var(--chip)}
+.lzm-l{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+@media (max-width:399px){.lzm-l{grid-template-columns:1fr}}
+.lz-dseg button{flex:0 0 auto;overflow:visible;text-overflow:clip}
 </style>
 </head>
 <body>
@@ -1386,7 +1404,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.6.0";
+const APPV="1.6.1";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -3044,7 +3062,7 @@ function luzCards(pl){ const ck=pl.id+"|"+pl.lat+"|"+luz.date; if(!luzLC||luzLC.
   return h; }
 
 /* ===== Dirección del sol y la luna ===== */
-function dirCard(pl,L,tm){ const tz=pl.tz, a=L.m0, b=L.m0+864e5;
+function dirCardC(pl,L,tm){ const tz=pl.tz, a=L.m0, b=L.m0+864e5;
   const sr=L.rise!=null?{t:L.rise,az:sunPos(L.rise,pl.lat,pl.lon).az}:null, ss=L.set!=null?{t:L.set,az:sunPos(L.set,pl.lat,pl.lon).az}:null;
   const mc=crossings(moonPos,a,b,pl.lat,pl.lon,0.133), mr=mc.find(x=>x.up), ms=mc.find(x=>!x.up);
   const W=220, C=W/2, R0=86, P=(az,r)=>[C+r*Math.sin(az*RAD),C-r*Math.cos(az*RAD)];
@@ -4786,7 +4804,7 @@ app.addEventListener("change",e=>{ const id=e.target.id; if(e.target.dataset&&e.
 app.addEventListener("change",e=>{ if(e.target.id==="impfile"){ const f=e.target.files&&e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>importText(String(r.result)); r.onerror=()=>toast("No he podido leer el archivo"); r.readAsText(f); return; }
   const k=e.target.dataset&&e.target.dataset.lz; if(!k) return; if(k==="place"){ luz.place=e.target.value; luz.manual=true; }
   if(k==="dof_lens"){ luz.dof={...(luz.dof||{}),lens:e.target.value,f:null,n:null}; } if(k==="dof_f"){ luz.dof.f=Number(e.target.value); } if(k.startsWith("dof")){ view.keepScroll=true; } if(k==="date"&&e.target.value){ luz.date=e.target.value; } render(); });
-function luzRefresh(){ const pl=luzPlace(), tm=luzT(pl), c=document.getElementById("lzcards"); if(!c) return; c.innerHTML=luzCards(pl); const hm=document.getElementById("lzhm"); if(hm) hm.textContent=hhmm(tm,pl.tz); const nb=document.getElementById("lznow"); if(nb) nb.classList.toggle("on",luzLive(pl)); const ws=document.getElementById("wxhstrip"), on=ws&&ws.querySelector(".wxh-c.on"); if(ws&&on) ws.scrollLeft=Math.max(0,on.offsetLeft-ws.clientWidth/2+on.offsetWidth/2); }
+function luzRefresh(){ const pl=luzPlace(), tm=luzT(pl), c=document.getElementById("lzcards"); if(!c) return; if(typeof plLzAfter==="function") plLzReuse=1; c.innerHTML=luzCards(pl); if(typeof plLzAfter==="function") plLzAfter(); const hm=document.getElementById("lzhm"); if(hm) hm.textContent=hhmm(tm,pl.tz); const nb=document.getElementById("lznow"); if(nb) nb.classList.toggle("on",luzLive(pl)); const ws=document.getElementById("wxhstrip"), on=ws&&ws.querySelector(".wxh-c.on"); if(ws&&on) ws.scrollLeft=Math.max(0,on.offsetLeft-ws.clientWidth/2+on.offsetWidth/2); }
 setInterval(()=>{ if(view.screen!=="luz"||document.hidden||!document.getElementById("lzcards")) return; const pl=luzPlace(); if(!luzLive(pl)) return; lzwSet(Math.round(Math.min(1435,minsIn(pl.tz,Date.now()))/5)); luzRefresh(); },30000);
 let dockHide=false, lastY=0, upAcc=0, downAcc=0;
 window.addEventListener("scroll",()=>{ const y=Math.max(0,window.scrollY), dy=y-lastY; lastY=y;
@@ -4998,7 +5016,7 @@ function plFix(p){ p.id=p.id||"pl"+nid(); p.name=p.name||"Plan"; p.kind=p.kind||
   p.blocks=p.blocks.filter((k,i,a)=>PL_BLK[k]&&a.indexOf(k)===i); plFix2(p); plFix3(p); plFix4(p);
   return p; }
 function plNorm(){ if(!Array.isArray(S.plans)) S.plans=[]; if(!Array.isArray(S.plTpl)) S.plTpl=[]; if(!S.planSeed){ S.planSeed=1; if(!S.plans.some(p=>p.id==="pl_almodovar")) S.plans.push(plSeed()); } if(!S.planM4){ S.planM4=1; const a=S.plans.find(p=>p.id==="pl_almodovar"); if(a&&!a.blocks.includes("mapa")) a.blocks.splice(a.blocks.indexOf("sujeto")+1,0,"mapa"); } S.plans.forEach(plFix); }
-const plNow=()=>(S.plans||[]).find(p=>p.id===view.plan);
+const plNow=()=>view.plan==="lz"&&typeof plLzPlan==="function"?plLzPlan():(S.plans||[]).find(p=>p.id===view.plan);
 const plSes=(p,id)=>p&&p.sessions.find(s=>s.id===id);
 const plHasPt=x=>x&&x.lat!=null&&x.lon!=null&&isFinite(x.lat)&&isFinite(x.lon);
 /* fechas */
@@ -5011,7 +5029,7 @@ function plInWin(s,date){ const md=date.slice(5); return s.to<s.from?(md>=s.from
 function plBear(a,b){ const R=Math.PI/180, f1=a.lat*R, f2=b.lat*R, dl=(b.lon-a.lon)*R; const y=Math.sin(dl)*Math.cos(f2), x=Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl); return (Math.atan2(y,x)/R+360)%360; }
 function plKm(a,b){ const R=Math.PI/180, dlat=(b.lat-a.lat)*R, dlon=(b.lon-a.lon)*R, h=Math.sin(dlat/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin(dlon/2)**2; return 12742*Math.asin(Math.sqrt(h)); }
 function plSubj(p){ const s=p.subject||{}; if(!plHas(p,"sujeto")) return {az:null,km:null}; if(plHasPt(s)&&plHasPt(p.spot)) return {az:plBear(p.spot,s),km:plKm(p.spot,s)}; return {az:s.az!=null&&s.az!==""&&isFinite(s.az)?+s.az:null,km:s.km!=null&&isFinite(s.km)?+s.km:null}; }
-function plTimes(p,date){ const pl=p.spot; if(!plHasPt(pl)||!date) return null; const L=dayLight(date,pl);
+function plTimes(p,date){ if(p.id==="lz") return null; const pl=p.spot; if(!plHasPt(pl)||!date) return null; const L=dayLight(date,pl);
   const anc=plAnchor(p,date,L); if(anc==null) return null;
   const w0=anc+p.win[0]*6e4, w1=anc+p.win[1]*6e4, arrive=w0-(plHas(p,"llegar")?p.setupMin:0)*6e4, leave=arrive-(plHas(p,"llegar")?p.walkMin:0)*6e4, mid=(w0+w1)/2;
   const sp=sunPos(mid,pl.lat,pl.lon), mp=moonPos(/^luna/.test(p.light)?anc:mid,pl.lat,pl.lon), mo=moonOf(mid);
@@ -6215,10 +6233,12 @@ function plMapInit(p,W,H,live){ const P=plMapPts(p), T=PL_TILES[p.map.layer]||PL
   let z=Math.min(T.max,P.length>1?17:15); for(;z>3;z--){ const xs=P.map(q=>plWX(q.lon,z)), ys=P.map(q=>plWY(q.lat,z)); if(Math.max(...xs)-Math.min(...xs)<=W*0.72&&Math.max(...ys)-Math.min(...ys)<=H*0.66) break; }
   const xs=P.map(q=>plWX(q.lon,z)), ys=P.map(q=>plWY(q.lat,z)); return {z,cx:(Math.max(...xs)+Math.min(...xs))/2,cy:(Math.max(...ys)+Math.min(...ys))/2}; }
 function plMapHtml(p,o){ o=o||{}; const T=PL_TILES[p.map.layer]||PL_TILES.osm;
-  return `<div class="pn-map${o.live?" live":""}" data-pid="${esc(p.id)}" data-d="${esc(o.date)}"${o.h?` style="height:${o.h}px"`:""}><div class="pn-mly"></div>${o.live?`<div class="pn-mctl"><button type="button" class="ib" data-pa="mz" data-v="1" aria-label="Acercar">${svg("plus",2.4)}</button><button type="button" class="ib" data-pa="mz" data-v="-1" aria-label="Alejar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button type="button" class="ib" data-pa="mfit" aria-label="Ver todo el plan">${plSvg("target",2)}</button></div>`:""}<div class="pn-mat">${T.at}</div></div>`; }
+  return `<div class="pn-map${o.live?" pn-mlive":""}" data-pid="${esc(p.id)}" data-d="${esc(o.date)}"${o.h?` style="height:${o.h}px"`:""}><div class="pn-mly"></div>${o.hint?`<div class="pn-mhint" role="status">${o.hint}</div>`:""}${o.live?`<div class="pn-mctl"><button type="button" class="ib" data-pa="mz" data-v="1" aria-label="Acercar">${svg("plus",2.4)}</button><button type="button" class="ib" data-pa="mz" data-v="-1" aria-label="Alejar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button type="button" class="ib" data-pa="mfit" aria-label="Ver todo el plan">${plSvg("target",2)}</button></div>`:""}<div class="pn-mat">${T.at}</div></div>`; }
+/* El mapa de Escena usa un plan de mentira con id "lz" */
+function plMapP(id){ return id==="lz"&&typeof plLzPlan==="function"?plLzPlan():(S.plans||[]).find(x=>x.id===id); }
 /* Dibuja teselas y capas sobre un contenedor ya montado */
-function plMapDraw(el){ const p=(S.plans||[]).find(x=>x.id===el.dataset.pid); if(!p) return; plMapFix(p); const W=el.clientWidth, H=el.clientHeight; if(!W||!H) return;
-  const live=el.classList.contains("live"); if(!el._m) el._m=plMapInit(p,W,H,live); const m=el._m, T=PL_TILES[p.map.layer]||PL_TILES.osm; m.z=Math.max(3,Math.min(T.max,m.z));
+function plMapDraw(el){ const p=plMapP(el.dataset.pid); if(!p) return; plMapFix(p); const W=el.clientWidth, H=el.clientHeight; if(!W||!H) return;
+  const live=el.classList.contains("pn-mlive"); if(!el._m) el._m=plMapInit(p,W,H,live); const m=el._m, T=PL_TILES[p.map.layer]||PL_TILES.osm; m.z=Math.max(3,Math.min(T.max,m.z));
   const n=Math.pow(2,m.z), x0=m.cx-W/2, y0=m.cy-H/2, tu=(typeof S.plTiles==="object"&&S.plTiles&&S.plTiles[p.map.layer])||T.u; let h="";
   for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+H)/256);ty++){ if(ty<0||ty>=n) continue; for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+W)/256);tx++){ const wx=((tx%n)+n)%n, u=tu.replace("{z}",m.z).replace("{x}",wx).replace("{y}",ty).replace("{s}","abc"[(wx+ty)%3]);
     h+=`<img src="${esc(u)}" alt="" draggable="false" style="left:${tx*256-x0}px;top:${ty*256-y0}px" onerror="this.classList.add('err')">`; } }
@@ -6245,8 +6265,8 @@ function plMapSvg(p,date,m,W,H,live){ if(!plHasPt(p.spot)) return ""; const pl=p
   /* cursor: sol y luna a la hora elegida */
   g+=`<g class="pn-mcur">${plMapCur(p,date,sx,sy,W,H)}</g>`;
   if(A){ const [ax,ay]=plMapPx(m,W,H,A.P.lat,A.P.lon); g+=`<g class="alt" transform="translate(${f(ax)} ${f(ay)})"><circle r="9"/><text y="4">B</text></g>`; }
-  if(plHas(p,"sujeto")&&plHasPt(p.subject)){ const [jx,jy]=plMapPx(m,W,H,+p.subject.lat,+p.subject.lon); g+=`<g class="sjm" transform="translate(${f(jx)} ${f(jy)})"><circle r="8"/><circle r="3"/></g>`; }
-  g+=`<g class="spm" transform="translate(${f(sx)} ${f(sy)})"><circle r="11"/><path d="M-5.5 -2.5h2.2l1.2-1.8h4.2l1.2 1.8h2.2v6.6h-11z"/><circle r="1.9" cy="0.6"/></g>`;
+  if(plHas(p,"sujeto")&&plHasPt(p.subject)){ const [jx,jy]=plMapPx(m,W,H,+p.subject.lat,+p.subject.lon); g+=`<g class="sjm" transform="translate(${f(jx)} ${f(jy)})"><circle r="8"/><circle r="3"/>${live&&view.mmode==="subj"?'<circle class="ring" r="14"/>':""}</g>`; }
+  g+=`<g class="spm" transform="translate(${f(sx)} ${f(sy)})"><circle r="11"/><path d="M-5.5 -2.5h2.2l1.2-1.8h4.2l1.2 1.8h2.2v6.6h-11z"/><circle r="1.9" cy="0.6"/>${live&&view.mmode==="spot"?'<circle class="ring" r="16"/>':""}</g>`;
   return g+`</svg>`; }
 function plMapCur(p,date,sx,sy,W,H){ const t=plCurDef(p,date), pl=p.spot, D=Math.hypot(W,H), f=v=>v.toFixed(1), out=[]; const s=plSunApp(t,pl.lat,pl.lon), mo=plMoonApp(t,pl.lat,pl.lon), il=Math.round(moonOf(t).ill*100);
   const one=(az,cls,lab)=>{ const dx=Math.sin(az*PL_D2R), dy=-Math.cos(az*PL_D2R), lr=Math.min(W,H)*0.36; let lx=sx+dx*lr, ly=sy+dy*lr; const lw=Math.min(W-8,Math.round(lab.length*6.6+16)), hw=lw/2; lx=Math.max(hw+2,Math.min(W-hw-2,lx)); ly=Math.max(14,Math.min(H-26,ly));
@@ -6254,40 +6274,49 @@ function plMapCur(p,date,sx,sy,W,H){ const t=plCurDef(p,date), pl=p.spot, D=Math
   if(s.alt>-6) out.push(one(s.az,"sun cur",`Sol ${Math.round(s.alt)}°`));
   if(mo.alt>-1) out.push(one(mo.az,"moon cur",`Luna ${il} %`));
   return out.join(""); }
-function plMapTick(p,date,t){ document.querySelectorAll(`.pn-map[data-pid="${CSS.escape(p.id)}"][data-d="${date}"]`).forEach(el=>{ const m=el._m, g=el.querySelector(".pn-mcur"); if(!m||!g) return; const W=el.clientWidth, H=el.clientHeight, [sx,sy]=plMapPx(m,W,H,+p.spot.lat,+p.spot.lon); g.innerHTML=plMapCur(p,date,sx,sy,W,H); }); }
+function plMapTick(p,date,t){ if(p.id==="lz"&&view.screen==="plmap"&&typeof luz==="object"){ luz.date=date; luz.t=Math.min(1435,Math.round(minsIn(p.spot.tz,t)/5)*5); } document.querySelectorAll(`.pn-map[data-pid="${CSS.escape(p.id)}"][data-d="${date}"]`).forEach(el=>{ const m=el._m, g=el.querySelector(".pn-mcur"); if(!m||!g) return; const W=el.clientWidth, H=el.clientHeight, [sx,sy]=plMapPx(m,W,H,+p.spot.lat,+p.spot.lon); g.innerHTML=plMapCur(p,date,sx,sy,W,H); }); }
 function plMapBind(root){ (root||document).querySelectorAll(".pn-map").forEach(el=>{ if(!el.dataset.drawn){ el.dataset.drawn="1"; plMapDraw(el); } }); }
-function plMapSave(el){ const p=(S.plans||[]).find(x=>x.id===el.dataset.pid), m=el._m; if(!p||!m||!el.classList.contains("live")) return; p.map.z=m.z; p.map.lat=plWLat(m.cy,m.z); p.map.lon=plWLon(m.cx,m.z); persist(); }
+function plMapSave(el){ const p=plMapP(el.dataset.pid), m=el._m; if(!p||!m||!el.classList.contains("pn-mlive")) return; p.map.z=m.z; p.map.lat=plWLat(m.cy,m.z); p.map.lon=plWLon(m.cx,m.z); persist(); }
 /* Gestos: arrastrar, pellizcar, rueda y tocar para colocar un punto */
 (()=>{ let G=null; const rel=(el,e)=>{ const r=el.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
   const apply=()=>{ if(!G) return; const ly=G.el.querySelector(".pn-mly"), pts=[...G.pts.values()];
+    if(G.mk){ const q=pts[0]; G.dx=q.x-q.x0; G.dy=q.y-q.y0; if(Math.hypot(G.dx,G.dy)>4) G.moved=true; const g=G.el.querySelector(G.mk==="spot"?".spm":".sjm"); if(g) g.setAttribute("transform",`translate(${(G.bx+G.dx).toFixed(1)} ${(G.by+G.dy).toFixed(1)})`); return; }
     if(pts.length>=2&&G.d0){ const a=pts[0],b=pts[1], d=Math.hypot(a.x-b.x,a.y-b.y), mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2}, s=Math.max(0.25,Math.min(8,d/G.d0)); G.s=s; G.mid=mid; ly.style.transform=`translate(${mid.x-s*G.mid0.x}px,${mid.y-s*G.mid0.y}px) scale(${s})`; }
     else if(pts.length===1){ const q=pts[0]; G.dx=q.x-q.x0; G.dy=q.y-q.y0; if(Math.hypot(G.dx,G.dy)>6) G.moved=true; ly.style.transform=`translate(${G.dx}px,${G.dy}px)`; } };
-  const finish=()=>{ if(!G) return; const el=G.el, m=el._m, W=el.clientWidth, H=el.clientHeight, T=PL_TILES[((S.plans||[]).find(x=>x.id===el.dataset.pid)||{map:{}}).map.layer]||PL_TILES.osm;
+  const finish=()=>{ if(!G) return; if(G.mk){ const g=G; G=null; if(g.moved) plMapTap(g.el,{x:g.bx+g.dx,y:g.by+g.dy},g.mk); else if(Date.now()-g.t0<600){ const q=[...g.pts.values()][0]; plMapTap(g.el,{x:q.x,y:q.y}); } return; } const el=G.el, m=el._m, W=el.clientWidth, H=el.clientHeight, T=PL_TILES[(plMapP(el.dataset.pid)||{map:{}}).map.layer]||PL_TILES.osm;
     if(G.s&&G.mid0){ const dz=Math.max(3-m.z,Math.min(T.max-m.z,Math.round(Math.log2(G.s)))), k=Math.pow(2,dz), x0=m.cx-W/2, y0=m.cy-H/2; m.cx=(x0+G.mid0.x)*k-G.mid.x+W/2; m.cy=(y0+G.mid0.y)*k-G.mid.y+H/2; m.z+=dz; }
     else if(G.moved){ m.cx-=G.dx; m.cy-=G.dy; }
     else if(G.tap&&Date.now()-G.t0<600){ plMapTap(el,G.tap); G=null; return; }
     G=null; plMapDraw(el); plMapSave(el); };
-  app.addEventListener("pointerdown",e=>{ const el=e.target.closest(".pn-map.live"); if(!el||e.target.closest(".pn-mctl,.pn-mat")) return; e.preventDefault(); try{ el.setPointerCapture(e.pointerId); }catch(_){}
-    if(G&&G.el!==el) G=null; const q=rel(el,e); if(!G) G={el,pts:new Map(),t0:Date.now(),tap:q};
+  app.addEventListener("pointerdown",e=>{ const el=e.target.closest(".pn-map.pn-mlive"); if(!el||e.target.closest(".pn-mctl,.pn-mat")) return; e.preventDefault(); try{ el.setPointerCapture(e.pointerId); }catch(_){}
+    if(G&&G.el!==el) G=null; const q=rel(el,e); if(G&&G.mk) return;
+    if(!G){ const mk=plMapHit(el,q); if(mk){ G={el,pts:new Map([[e.pointerId,{x:q.x,y:q.y,x0:q.x,y0:q.y}]]),t0:Date.now(),tap:null,mk:mk.k,bx:mk.x,by:mk.y,dx:0,dy:0}; return; } }
+    if(!G) G={el,pts:new Map(),t0:Date.now(),tap:q};
     if(G.pts.size>=1&&!G.d0){ /* segundo dedo: empieza el pellizco desde la posición actual */ const ly=el.querySelector(".pn-mly"); if(G.moved){ el._m.cx-=G.dx; el._m.cy-=G.dy; plMapDraw(el); } ly.style.transform=""; G.moved=false; G.tap=null; const a=[...G.pts.values()][0]; a.x0=a.x; a.y0=a.y; G.d0=Math.max(10,Math.hypot(a.x-q.x,a.y-q.y)); G.mid0={x:(a.x+q.x)/2,y:(a.y+q.y)/2}; }
     G.pts.set(e.pointerId,{x:q.x,y:q.y,x0:q.x,y0:q.y}); });
   app.addEventListener("pointermove",e=>{ if(!G||!G.pts.has(e.pointerId)) return; const q=rel(G.el,e), o=G.pts.get(e.pointerId); o.x=q.x; o.y=q.y; if(Math.hypot(o.x-o.x0,o.y-o.y0)>6) G.tap=null; apply(); });
   const up=e=>{ if(!G||!G.pts.has(e.pointerId)) return; finish(); };
   app.addEventListener("pointerup",up); app.addEventListener("pointercancel",up);
-  app.addEventListener("wheel",e=>{ const el=e.target.closest(".pn-map.live"); if(!el||!el._m) return; e.preventDefault(); const m=el._m, W=el.clientWidth, H=el.clientHeight, q=rel(el,e), p=(S.plans||[]).find(x=>x.id===el.dataset.pid), T=PL_TILES[p&&p.map.layer]||PL_TILES.osm, dz=e.deltaY<0?1:-1; if(m.z+dz<3||m.z+dz>T.max) return; const k=Math.pow(2,dz), x0=m.cx-W/2, y0=m.cy-H/2; m.cx=(x0+q.x)*k-q.x+W/2; m.cy=(y0+q.y)*k-q.y+H/2; m.z+=dz; plMapDraw(el); plMapSave(el); },{passive:false}); })();
-function plMapTap(el,q){ const p=(S.plans||[]).find(x=>x.id===el.dataset.pid), md=view.mmode||"pan"; if(!p||md==="pan") return; const m=el._m, W=el.clientWidth, H=el.clientHeight, lat=plWLat(m.cy-H/2+q.y,m.z), lon=plWLon(m.cx-W/2+q.x,m.z), sub=`${lat.toFixed(5)}, ${lon.toFixed(5)}`;
-  if(md==="spot"){ p.spot={...p.spot,name:p.spot.name&&!/^Punto del mapa/.test(p.spot.name)?p.spot.name:"Punto del mapa",sub,lat,lon,tz:p.spot.tz||"Europe/Madrid"}; if(p.align) p.align.terr=null; toast("Punto de disparo movido"); }
-  if(md==="subj"){ if(!plHas(p,"sujeto")) p.blocks.unshift("sujeto"); p.subject={...p.subject,lat,lon,pname:"Punto del mapa",name:(p.subject.name||"").trim()||"Sujeto"}; if(p.align) p.align.terr=null; toast("Sujeto colocado"); }
+  app.addEventListener("wheel",e=>{ const el=e.target.closest(".pn-map.pn-mlive"); if(!el||!el._m) return; e.preventDefault(); const m=el._m, W=el.clientWidth, H=el.clientHeight, q=rel(el,e), p=plMapP(el.dataset.pid), T=PL_TILES[p&&p.map.layer]||PL_TILES.osm, dz=e.deltaY<0?1:-1; if(m.z+dz<3||m.z+dz>T.max) return; const k=Math.pow(2,dz), x0=m.cx-W/2, y0=m.cy-H/2; m.cx=(x0+q.x)*k-q.x+W/2; m.cy=(y0+q.y)*k-q.y+H/2; m.z+=dz; plMapDraw(el); plMapSave(el); },{passive:false}); })();
+/* ¿Ha empezado el gesto encima de la cámara o del sujeto? Entonces se arrastra el punto */
+function plMapHit(el,q){ const p=plMapP(el.dataset.pid), m=el._m, md=view.mmode||"pan"; if(!p||!m||!plHasPt(p.spot)||md==="pan") return null; const W=el.clientWidth, H=el.clientHeight, R=28, out=[];
+  if(md==="spot"){ const [sx,sy]=plMapPx(m,W,H,+p.spot.lat,+p.spot.lon); out.push({k:"spot",x:sx,y:sy,d:Math.hypot(q.x-sx,q.y-sy)}); }
+  if(md==="subj"&&plHas(p,"sujeto")&&plHasPt(p.subject)){ const [jx,jy]=plMapPx(m,W,H,+p.subject.lat,+p.subject.lon); out.push({k:"subj",x:jx,y:jy,d:Math.hypot(q.x-jx,q.y-jy)}); }
+  const b=out.filter(o=>o.d<=R).sort((a,b)=>a.d-b.d)[0]; return b||null; }
+function plMapTap(el,q,kind){ const p=plMapP(el.dataset.pid), md=kind||view.mmode||"pan"; if(!p||md==="pan") return; snap(); const m=el._m, W=el.clientWidth, H=el.clientHeight, lat=plWLat(m.cy-H/2+q.y,m.z), lon=plWLon(m.cx-W/2+q.x,m.z), sub=`${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+  if(md==="spot"){ p.spot={...p.spot,name:p.spot.name&&!/^Punto del mapa/.test(p.spot.name)?p.spot.name:"Punto del mapa",sub,lat,lon,tz:p.spot.tz||"Europe/Madrid"}; if(p.align) p.align.terr=null; toast("Punto de disparo movido",true); }
+  if(md==="aim"){ p.map.az=Math.round(plBear(p.spot,{lat,lon})); toast(`Abanico hacia el ${AZN(p.map.az)} (${p.map.az}°)`,true); }
+  if(md==="subj"){ if(!plHas(p,"sujeto")) p.blocks.unshift("sujeto"); p.subject={...p.subject,lat,lon,pname:"Punto del mapa",name:(p.subject.name||"").trim()||"Sujeto"}; if(p.align) p.align.terr=null; toast("Sujeto colocado",true); }
   plMapSave(el); persist(); view.keepScroll=true; render(); }
 /* Ficha del bloque: vista previa fija */
 function plMapCard(p){ if(!plHasPt(p.spot)) return `<p class="meta">Necesita el lugar del plan.</p>`; const d=plDayRef(p), fv=plFovOf(p); requestAnimationFrame(()=>plMapBind(app));
   return `<button type="button" class="pn-mapb" data-pa="map" aria-label="Abrir el mapa de luz">${plMapHtml(p,{date:d,h:190})}</button><p class="meta pn-p">${esc(plDateTxt(d))}: salida y puesta del sol y de la luna${plHas(p,"sujeto")&&plSubj(p).az!=null?", rumbo al sujeto":""}${fv?` y encuadre con ${fv.f} mm`:""}.</p><div class="pn-acts"><button class="pn-btn" data-pa="map">${plSvg("map",2)} Abrir el mapa</button></div>`; }
 /* Pantalla completa */
-function vPlMap(){ const p=plNow(); plMapFix(p); const tz=p.spot.tz, date=view.mdate||plDayRef(p), md=view.mmode||"pan", fv=plFovOf(p), sj=plSubj(p), RS=plHasPt(p.spot)?plMapRiseSet(p,date):{};
-  let h=bar("Mapa de luz",p.name,`<button class="ib" data-go="plan" aria-label="Atrás">${svg("back",2.4)}</button>`,`<button class="ib" data-pa="kmz" aria-label="Exportar a Google Earth">${svg("download",2)}</button>`).replace('<span class="sub">','<span class="sub pn-bsub">')+`<div class="pad pn-mapp">`;
+function vPlMap(){ const p=plNow(); plMapFix(p); const lz=p.id==="lz", tz=p.spot.tz, date=view.mdate||plDayRef(p), md=view.mmode||"pan", fv=plFovOf(p), sj=plSubj(p), RS=plHasPt(p.spot)?plMapRiseSet(p,date):{};
+  let h=bar("Mapa de luz",lz?`Escena · ${p.spot.name||""}`:p.name,`<button class="ib" data-go="${lz?"luz":"plan"}" aria-label="Atrás">${svg("back",2.4)}</button>`,lz?"":`<button class="ib" data-pa="kmz" aria-label="Exportar a Google Earth">${svg("download",2)}</button>`).replace('<span class="sub">','<span class="sub pn-bsub">')+`<div class="pad pn-mapp">`;
   if(!plHasPt(p.spot)) return h+`<div class="card"><p class="meta">El plan no tiene lugar todavía.</p><div class="pn-acts"><button class="pn-btn pri" data-pa="core">${svg("pin",2)} Elegir lugar</button></div></div></div>`;
-  h+=`<div class="seg pn-sg pn-mseg">${[["pan","Mover"],["spot","Disparo"],["subj","Sujeto"]].map(([k,n])=>`<button type="button" class="${md===k?"on":""}" data-pa="mmode" data-k="${k}">${n}</button>`).join("")}</div>`;
-  h+=plMapHtml(p,{date,live:1});
+  h+=`<div class="seg pn-sg pn-mseg">${(lz?[["pan","Explorar"],["aim","Apuntar"]]:[["pan","Explorar"],["spot","Disparo"],["subj","Sujeto"]]).map(([k,n])=>`<button type="button" class="${md===k?"on":""}" data-pa="mmode" data-k="${k}">${n}</button>`).join("")}</div>`;
+  h+=plMapHtml(p,{date,live:1,hint:md==="aim"?`${svg("compass",2)}<span>Toca el mapa hacia donde vas a apuntar la cámara</span>`:md==="spot"?`${svg("pin",2)}<span>Toca el mapa o arrastra la cámara para colocar el trípode</span>`:md==="subj"?`${svg("pin",2)}<span>${plHas(p,"sujeto")&&plHasPt(p.subject)?"Toca el mapa o arrastra el sujeto para colocarlo":"Toca el mapa donde está el sujeto"}</span>`:""});
   h+=`<div class="pn-mbar"><div class="seg pn-sg">${Object.entries(PL_TILES).map(([k,T])=>`<button type="button" class="${p.map.layer===k?"on":""}" data-pa="mlayer" data-k="${k}">${T.n}</button>`).join("")}</div><div class="pn-mday"><button class="ib" data-pa="mday" data-v="-1" aria-label="Día anterior">${svg("back",2.2)}</button><b>${esc(plDateTxt(date))}</b><button class="ib pn-fwd" data-pa="mday" data-v="1" aria-label="Día siguiente">${svg("back",2.2)}</button></div></div>`;
   h+=`<div class="card pn-tlcard">${plTlHtml(p,date)}</div>`;
   const f=t=>t?hhmm(t,tz):"—", az=x=>x?`${Math.round(x.az)}°`:"";
@@ -6297,9 +6326,9 @@ function vPlMap(){ const p=plNow(); plMapFix(p); const tz=p.spot.tz, date=view.m
     ${sj.az!=null?`<div class="row"><i class="pn-lg sj"></i><div class="main"><div class="nm">Sujeto: rumbo ${Math.round(sj.az)}° (${AZN(sj.az)})</div><div class="sub">${sj.km!=null?`a ${fmtKm(sj.km)}`:"sin distancia"}</div></div></div>`:""}
     ${plMapAlt(p)?`<div class="row"><i class="pn-lg alg"></i><div class="main"><div class="nm">B: punto alternativo para la alineación</div><div class="sub">desde la línea discontinua la ${p.align.body==="sol"?"el sol":"luna"} pasa por detrás del sujeto</div></div></div>`:""}
   </div>`;
-  h+=`<div class="sec">Abanico del objetivo</div><div class="card pn-wcard" data-plt="map">${plWheel("pmf","f","Focal",PL_FOC,fv?fv.f:null,30,v=>[10,14,24,35,50,85,135,200,300,400,600].includes(v)?v:null,v=>`${v} mm`)}${plSegHtml("Formato",[["","Del plan"],["Horizontal","Horizontal"],["Vertical","Vertical"]],p.map.or||"","or","mor","k")}<p class="wxs-n" style="margin:4px 0 0">${fv?`Ángulo de visión de ${Math.round(fv.deg)}° en ${fv.vert?"vertical":"horizontal"}${fv.crop>1?` con sensor recortado (×${String(fv.crop).replace(".",",")})`:""}.`:"Elige una focal para ver qué entra en el encuadre."}</p></div>`;
+  h+=`<div class="sec">Abanico del objetivo</div><div class="card pn-wcard" data-plt="map">${plWheel("pmf","f","Focal",PL_FOC,fv?fv.f:null,30,v=>[10,14,24,35,50,85,135,200,300,400,600].includes(v)?v:null,v=>`${v} mm`)}${plSegHtml("Formato",[["","Del plan"],["Horizontal","Horizontal"],["Vertical","Vertical"]],p.map.or||"","or","mor","k")}<p class="wxs-n" style="margin:4px 0 0">${fv?`Ángulo de visión de ${Math.round(fv.deg)}° en ${fv.vert?"vertical":"horizontal"}${fv.crop>1?` con sensor recortado (×${String(fv.crop).replace(".",",")})`:""}.`:"Elige una focal para ver qué entra en el encuadre."}${lz&&fv&&p.map.az==null?" Elige «Apuntar» y toca el mapa para orientarlo.":""}</p></div>`;
   if(PLW.pmf){ const f0=p.map.f; PLW.pmf.after=()=>{ if(p.map.f===f0) return; persist(); view.keepScroll=true; render(); }; }
-  h+=`<p class="note pn-note">${md==="pan"?"Arrastra para moverte y pellizca para acercar. Para colocar el punto de disparo o el sujeto, elige «Disparo» o «Sujeto» arriba y toca el mapa.":md==="spot"?"Toca el mapa donde vas a poner el trípode.":"Toca el mapa donde está el sujeto."}</p>`;
+  h+=`<p class="note pn-note">${lz?"Arrastra el mapa para moverte y pellizca para acercar. Con «Apuntar», toca el mapa para orientar el abanico del objetivo. La hora y el día que elijas aquí se quedan en Escena.":"Arrastra el mapa para moverte y pellizca para acercar. Para cambiar el punto de disparo o el sujeto, elige «Disparo» o «Sujeto» arriba y toca el mapa o arrastra su icono; «Explorar» deja el mapa solo para mirar."}</p>`;
   requestAnimationFrame(()=>{ plMapBind(app); plWhlBind(app); });
   return h+`</div>`; }
 function plWhlScr(sc){ const p=plNow(); if(!p) return null; const t=sc.closest("[data-plt]").dataset.plt; if(t==="map"){ plMapFix(p); return p.map; } if(typeof plWhlScr2==="function") return plWhlScr2(p,t); return null; }
@@ -6308,8 +6337,8 @@ function plAct4map(a,d,p){
   if(a==="mmode"){ view.mmode=d.k; view.keepScroll=true; render(); return true; }
   if(a==="mlayer"){ p.map.layer=d.k; persist(); view.keepScroll=true; render(); return true; }
   if(a==="mor"){ p.map.or=d.v; persist(); view.keepScroll=true; render(); return true; }
-  if(a==="mday"){ view.mdate=addDays(view.mdate||plDayRef(p),+d.v); view.keepScroll=true; render(); return true; }
-  if(a==="mz"||a==="mfit"){ const el=document.querySelector(".pn-map.live"); if(!el||!el._m) return true; const m=el._m, T=PL_TILES[p.map.layer]||PL_TILES.osm;
+  if(a==="mday"){ view.mdate=addDays(view.mdate||plDayRef(p),+d.v); if(p.id==="lz"){ luz.date=view.mdate; } view.keepScroll=true; render(); return true; }
+  if(a==="mz"||a==="mfit"){ const el=document.querySelector(".pn-map.pn-mlive"); if(!el||!el._m) return true; const m=el._m, T=PL_TILES[p.map.layer]||PL_TILES.osm;
     if(a==="mfit"){ el._m=plMapInit(p,el.clientWidth,el.clientHeight,false); } else { const dz=+d.v; if(m.z+dz<3||m.z+dz>T.max) return true; const k=Math.pow(2,dz); m.cx*=k; m.cy*=k; m.z+=dz; }
     plMapDraw(el); plMapSave(el); return true; }
   return false; }
@@ -6581,6 +6610,37 @@ function plAct4cam(a,d,p){
   if(a==="cref"){ view.cref=d.ph; if(!view.cop) view.cop=40; view.keepScroll=true; render(); return true; }
   if(a==="cori"){ DeviceOrientationEvent.requestPermission().then(r=>{ if(r==="granted"){ plCamListen(); toast("Brújula activada"); } else toast("Sin permiso para la brújula"); view.keepScroll=true; render(); }).catch(()=>toast("Sin permiso para la brújula")); return true; }
   return false; }
+/* ===== Escena: el mapa de luz dentro de «Dirección» ===== */
+let plLzP=null, plLzEl=null, plLzReuse=0;
+/* Plan de mentira con el lugar de Escena; el estado del mapa vive en S.ui.lzMap y entra en la copia */
+function plLzPlan(pl){ pl=pl||luzPlace(); const k=(+pl.lat).toFixed(5)+"|"+(+pl.lon).toFixed(5);
+  if(!S.ui.lzMap||typeof S.ui.lzMap!=="object") S.ui.lzMap={layer:"osm",f:null,or:"",z:null,lat:null,lon:null,az:null,k};
+  if(S.ui.lzMap.k!==k) Object.assign(S.ui.lzMap,{z:null,lat:null,lon:null,az:null,k});
+  if(!plLzP||plLzP._k!==k){ const p=plFix(plBlank({type:"otra",name:"Escena",spot:{name:pl.name||"",sub:"",lat:+pl.lat,lon:+pl.lon,tz:pl.tz||"Europe/Madrid"},mode:"dia",light:"atardecer"}));
+    p.id="lz"; p.blocks=["mapa"]; p._k=k; delete p.map;
+    Object.defineProperty(p,"map",{get:()=>S.ui.lzMap,set:v=>{ S.ui.lzMap={...v,k:p._k}; },enumerable:true,configurable:true});
+    plLzP=p; }
+  plLzP.spot.name=pl.name||""; plLzP.spot.tz=pl.tz||"Europe/Madrid"; return plLzP; }
+/* Sustituye a la tarjeta «Dirección» de Escena: mapa de luz o la brújula de siempre */
+function dirCard(pl,L,tm){ const v=S.ui.lzDir==="comp"?"comp":"map";
+  const seg=`<div class="seg pn-sg lz-dseg" role="group" aria-label="Vista">${[["map","Mapa"],["comp","Brújula"]].map(([k,n])=>`<button type="button" class="${v===k?"on":""}" data-pa="lzdir" data-k="${k}">${n}</button>`).join("")}</div>`;
+  if(v==="comp") return dirCardC(pl,L,tm).replace('<b>Dirección</b></div>',`<b>Dirección</b>${seg}</div>`);
+  const tz=pl.tz, a=L.m0, b=L.m0+864e5, P=plLzPlan(pl), d=luz.date; plCurT["lz|"+d]=tm;
+  const sr=L.rise!=null?{t:L.rise,az:sunPos(L.rise,pl.lat,pl.lon).az}:null, ss=L.set!=null?{t:L.set,az:sunPos(L.set,pl.lat,pl.lon).az}:null;
+  const mc=crossings(moonPos,a,b,pl.lat,pl.lon,0.133), mr=mc.find(x=>x.up), ms=mc.find(x=>!x.up);
+  const it=(o,cls,lab)=>o?`<div class="dir-i ${cls}"><i></i><span>${lab}</span><b>${hhmm(o.t,tz)}</b><small>${AZN(o.az)} · ${Math.round(o.az)}°</small></div>`:"";
+  const sN=sunPos(tm,pl.lat,pl.lon), mN=moonPos(tm,pl.lat,pl.lon);
+  const nowIt=`<div class="dir-now">${[["Sol",sN,"su"],["Luna",mN,"mo"]].map(([n,q,c])=>`<span class="${c}"><i></i>${n}: ${q.alt>0?`${AZN(q.az)} · ${Math.round(q.alt)}° de altura`:"bajo el horizonte"}</span>`).join("")}</div>`;
+  const M=S.ui.lzMap, key=[P._k,d,M.layer,M.f,M.or,M.az].join("|"), reuse=plLzReuse&&plLzEl&&plLzEl.dataset.lzk===key;
+  const mp=reuse?`<div class="lz-mslot" data-lzk="${esc(key)}"></div>`:`<button type="button" class="pn-mapb lz-mapb" data-pa="lzmap" data-lzk="${esc(key)}" aria-label="Abrir el mapa de luz en grande">${plMapHtml(P,{date:d,h:230})}</button>`;
+  if(!reuse) requestAnimationFrame(()=>{ plMapBind(app); const e=app.querySelector(".lz-mapb"); if(e) plLzEl=e; });
+  return `<div class="card lz-card dir lzm"><div class="lz-h"><b>Dirección</b>${seg}</div>${mp}<div class="dir-l lzm-l">${it(sr,"su","Sale el sol")+it(ss,"su2","Se pone el sol")+it(mr,"mo","Sale la luna")+it(ms,"mo","Se pone la luna")}</div>${nowIt}<p class="dir-g">Las líneas de trazos son la salida y la puesta; las continuas, el sol y la luna a la hora elegida. Toca el mapa para verlo en grande, con relieve y el abanico del objetivo.</p></div>`; }
+/* Tras refrescar las tarjetas al mover la hora, se recoloca el mismo mapa y solo se mueve la línea */
+function plLzAfter(){ const was=plLzReuse; plLzReuse=0; if(!was) return; const sl=document.querySelector("#lzcards .lz-mslot"); if(!sl||!plLzEl) return; sl.replaceWith(plLzEl); const pl=luzPlace(); plMapTick(plLzPlan(pl),luz.date,luzT(pl)); }
+function plAct4lz(a,d){
+  if(a==="lzdir"){ S.ui.lzDir=d.k==="comp"?"comp":"map"; persist(); if(typeof luzRefresh==="function") luzRefresh(); return true; }
+  if(a==="lzmap"){ const pl=luzPlace(); plCurT["lz|"+luz.date]=luzT(pl); go("plmap",{plan:"lz",mdate:luz.date,mmode:"pan"}); return true; }
+  return false; }
 /* ===== Fase 4: bloques, tipos y enganches ===== */
 Object.assign(PL_BLK,{
   mapa:{n:"Mapa de luz",ic:"map",g:"mom",d:"Mapa con las líneas del sol y la luna, el rumbo al sujeto y lo que entra en el encuadre"},
@@ -6643,6 +6703,7 @@ function plCal4(p,s){ const L=[], tz=p.spot.tz;
 function plAct4(a,d,p,s){
   if(a=="wsky"){ plWizSky(d); return true; }
   if(plAct4cal(a,d)) return true;
+  if(plAct4lz(a,d)) return true;
   if(!p) return false;
   if(a==="map"&&s){ closeSheet(); }
   if(plAct4map(a,d,p)||plAct4route(a,d,p,s)||plAct4cam(a,d,p)) return true;

@@ -1426,7 +1426,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.6.2";
+const APPV="1.6.3";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -5116,7 +5116,7 @@ function plEval(p,s,date,W){ if(!plHas(p,"prev")) return null; if(!W||W.st!=="ok
   const hr=hourOf(T.mid,p.spot.tz), dd=new Intl.DateTimeFormat("en-CA",{timeZone:p.spot.tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(T.mid)), key=`${dd}T${plPad(hr)}:00`, i=W.time.indexOf(key); if(i<0) return null; const th=p.thr, out=[], A=(a,j)=>a&&a[j]!=null?a[j]:null;
   let wash=false; for(let k=Math.max(0,i-24);k<i;k++){ if((W.pr[k]||0)>=0.3) wash=true; const wd=W.wdir[k]; if(wd!=null&&(wd>=280||wd<=30)&&(W.wspd[k]||0)>=15) wash=true; }
   p.chk.forEach(c=>{ const C=PL_CHK[c];
-    if(c==="vis"){ const v=A(W.vis,i); const km=v==null?null:v/1000; out.push({k:c,n:C.n,v:km==null?"—":`${Math.round(km)} km`,l:plLvl(km,th.vis,th.vis/2,true)}); }
+    if(c==="vis"){ const v=A(W.vis,i); const km=v==null?null:v/1000, vt=km==null?"—":km<1?`${Math.round(v)} m`:km<10?`${String(Math.round(km*10)/10).replace(".",",")} km`:`${Math.round(km)} km`; out.push({k:c,n:C.n,v:vt,l:plLvl(km,th.vis,th.vis/2,true)}); }
     if(c==="low"){ const v=A(W.low,i); out.push({k:c,n:"Nubes bajas",v:v==null?"—":`${Math.round(v)} %`,l:plLvl(v,th.low,Math.max(th.low+1,Math.min(90,th.low*2)))}); }
     if(c==="color"){ const v=Math.max(A(W.mid,i)??-1,A(W.high,i)??-1), lw=A(W.low,i)??0; out.push({k:c,n:"Nubes medias y altas",v:v<0?"—":`${Math.round(v)} %`,l:v<0?null:(v>=20&&v<=75&&lw<60)?"ok":(v>=10&&v<=90)?"mid":"bad"}); }
     if(c==="clear"){ const v=A(W.tot,i); out.push({k:c,n:"Nubes",v:v==null?"—":`${Math.round(v)} %`,l:plLvl(v,th.clear,Math.max(th.clear+1,Math.min(90,th.clear*2.5)))}); }
@@ -5183,7 +5183,8 @@ function plTabSes(p){ let h=""; const td=todayIn(p.spot.tz), W=plWx(p);
   h+=`<button class="big sec2" data-pa="addses" style="margin-top:14px">Añadir sesión</button>`;
   return h; }
 function plTabChk(p){ let h=""; const W=plWx(p), age=W.st==="ok"&&W.t?ageTxt(W.t):"";
-  h+=`<div class="sec">Próximos 7 días<span class="n">${age==="ahora"?"Actualizado":esc(age)}</span></div>`;
+  const pill=W.st==="nopt"||!p.chk.length?"":`<button type="button" class="lz-ref" data-pa="wxre" aria-label="Actualizar previsión">${svg("refresh",2)}<span>${W.st==="err"?"Reintentar":W.st==="loading"||W.busy?"Actualizando…":W.stale&&age?`Guardada · ${esc(age)}`:age==="ahora"?"Actualizado":esc(age||"Actualizar")}</span></button>`;
+  h+=`<div class="sec">Próximos 7 días${pill}</div>`;
   if(W.st==="nopt") h+=`<p class="meta">Añade el lugar del plan para ver la previsión.</p>`;
   else if(!p.chk.length) h+=`<div class="card"><p class="meta">No has elegido qué mirar en la previsión.</p><div class="pn-acts"><button class="pn-btn" data-pa="blk" data-k="prev">Elegir condiciones</button></div></div>`;
   else if(W.st==="loading") h+=`<div class="card"><p class="meta">Descargando la previsión…</p></div>`;
@@ -5474,7 +5475,7 @@ async function plAct(a,d,inSheet){ const p=plNow(), s=sheetState; if(plAct2(a,d,
   if(a==="open"){ const tab=d.sid?((S.plans.find(x=>x.id===d.id)||{}).when||{}).mode==="serie"?"ses":"plan":"plan"; return go("plan",{plan:d.id,ptab:tab}); }
   if(a==="tab"){ if(view.ptab===d.k) return; const T=plTabs(p).map(x=>x[0]); view.dir=T.indexOf(d.k)>T.indexOf(view.ptab||"plan")?"r":"l"; view.ptab=d.k; window.scrollTo(0,0); render(); view.dir=""; return; }
   if(a==="campo"){ if(d.id) view.plan=d.id; return go("campo",{plan:d.id||view.plan,ses:d.sid}); }
-  if(a==="wxre"){ const k=plWxKey(p); delete plWxM[k]; try{ const all=plWxCache(); delete all[k]; localStorage.setItem("equipoR7plwx",JSON.stringify(all)); }catch(e){} view.keepScroll=true; return render(); }
+  if(a==="wxre"){ const k=plWxKey(p); delete plWxM[k]; try{ const all=plWxCache(); delete all[k]; localStorage.setItem("equipoR7plwx",JSON.stringify(all)); }catch(e){} toast("Actualizando previsión…"); view.keepScroll=true; return render(); }
   if(a==="core"&&!s) return openSheet({kind:"plcore",draft:plDraftPlan(p)});
   if(a==="edit"&&!s) return openSheet({kind:"plcore",draft:plDraftPlan(p)});
   if(a==="blk"&&!s){ return openSheet({kind:"plblk",k:d.k,draft:plDraftPlan(p)}); }

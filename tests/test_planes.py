@@ -110,6 +110,12 @@ with sync_playwright() as p:
         pg.screenshot(path=os.path.join(OUT, f"planes_{k}.png"), full_page=True)
     pg.click('.dock [data-pa="tab"][data-k="chk"]'); W(600)
     ok("7 días en Comprobar", pg.locator(".pn-day").count() == 7)
+    ok("botón de refresco en Previsión", pg.locator('.sec .lz-ref[data-pa="wxre"]').count() == 1)
+    ok("visibilidad < 1 km en metros y < 10 km con decimal", pg.evaluate("""(()=>{ const p=plNow(), W=plWx(p), d=todayIn(p.spot.tz), T=plTimes(p,d), hr=hourOf(T.mid,p.spot.tz), dd=new Intl.DateTimeFormat('en-CA',{timeZone:p.spot.tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(T.mid)), i=W.time.indexOf(dd+'T'+plPad(hr)+':00');
+      const f=m=>{ const w2={...W,vis:W.vis.slice()}; w2.vis[i]=m; return plEval(p,p.sessions[0],d,w2).items.find(x=>x.k==='vis').v; };
+      return [f(460),f(2900),f(8000),f(47580)].join('|'); })()""") == "460 m|2,9 km|8 km|48 km")
+    pg.click('.sec .lz-ref[data-pa="wxre"]'); W(600)
+    ok("refrescar previsión vuelve a cargar los 7 días", pg.locator(".pn-day").count() == 7)
     lv = pg.evaluate("[...document.querySelectorAll('.pn-day .pn-lv')].map(x=>x.className.split(' ').pop())")
     ok("hay verde, ámbar y rojo", {"ok", "mid", "bad"} <= set(lv), lv)
     ok("nieve solo en sesión con nieve", "Nieve en cumbres" in pg.inner_text("#app"))

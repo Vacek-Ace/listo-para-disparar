@@ -1520,7 +1520,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.7.7";
+const APPV="1.7.8";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -4404,13 +4404,9 @@ function vInvStats(){
     return `<button type="button" class="ex-mc${isSel?" on":""}${isDim?" dim":""}" data-act="exmonth" data-v="${i}"><span class="num">${c||""}</span><span class="barw">${tier!=="raw"&&rw>c?`<i class="rawb" style="height:${hr}%"></i>`:""}<i class="valb" style="height:${c?Math.max(3,hc):0}%"></i></span><span class="lbl">${CAL_MS[(mo||1)-1]||m}</span></button>`;
   }).join("")}</div></div></div>`;
 
-  // 3. Filtro rápido de objetivos
-  const lLbl=!selL.length?"Todos":selL.length===1?(D.lenses.find(x=>x.id===selL[0])?.short_name||"1 objetivo"):`${selL.length} seleccionados`;
-  h+=`<div class="ex-fbar" style="grid-template-columns:1fr"><button type="button" class="ex-fb${selL.length?" on":""}" data-act="exflens"><span><small>Objetivos</small><b>${esc(lLbl)}</b></span><i>▾</i></button></div>`;
-
-  // 4. Ranking de objetivos
+  // 3. Ranking de objetivos (selector directo de uno o varios objetivos)
   const lm=exSt.lmode||"tot";
-  const lmDesc={tot:"Fotos totales con cada objetivo. Toca uno o varios para filtrar.",pm:"Media al mes desde que lo estrenaste.",pd:"Media por cada día que hiciste fotos con él."}[lm];
+  const lmDesc={tot:"Fotos totales. Toca uno o varios para filtrar.",pm:"Media al mes desde que lo estrenaste.",pd:"Media por cada día que hiciste fotos con él."}[lm];
   const lRows=D.lenses.map(l=>{
     const cnt=byLens[l.id]||0, rw=byLensRaw[l.id]||0;
     const bp=rw?Math.round((1-cnt/rw)*100):0;
@@ -4418,7 +4414,7 @@ function vInvStats(){
     return {l,cnt,rw,bp,val};
   }).filter(x=>x.cnt>0||selL.includes(x.l.id)).sort((a,b)=>b.val-a.val);
   const lMax=lRows[0]?lRows[0].val:1, lSum=lRows.reduce((s,x)=>s+x.cnt,0)||1;
-  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Objetivos</h3><div class="ex-seg">${[["tot","Total"],["pm","/mes"],["pd","/día"]].map(([k,lb])=>`<button type="button" class="${lm===k?"on":""}" data-act="exlmode" data-v="${k}">${lb}</button>`).join("")}</div></div><p class="note" style="margin:-4px 0 10px">${lmDesc}</p><div class="ex-bars">${lRows.length?lRows.map(x=>{
+  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Objetivos</h3><div class="ex-seg">${[["tot","Total"],["pm","/mes"],["pd","/día"]].map(([k,lb])=>`<button type="button" class="${lm===k?"on":""}" data-act="exlmode" data-v="${k}">${lb}</button>`).join("")}</div></div><p class="note" style="margin:-4px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>${lmDesc}</span>${selL.length?`<button type="button" class="lnk" data-act="exlens" data-v="all" style="font-size:12px;font-weight:700;white-space:nowrap">Ver todos (${selL.length})</button>`:""}</p><div class="ex-bars">${lRows.length?lRows.map(x=>{
     const pct=Math.round(x.cnt/lSum*100), w=lMax?Math.max(2,Math.round(x.val/lMax*100)):0;
     const vTxt=lm==="tot"?`${exFmt(x.cnt)}<small>${pct}%</small>`:lm==="pm"?`${exFmt(x.val)}/mes`:`${exFmt(x.val)}/día`;
     const mStr=String(Math.round((x.l.months_active||0)*10)/10).replace(".",",");
@@ -4687,16 +4683,6 @@ function renderSheet(){
   if(s.kind==="imptxt"){ h=`<h3>Pegar una copia</h3><p class="note" style="margin-top:0">Pega el texto de una copia. Sustituirá todo lo que hay ahora (podrás deshacerlo justo después).</p><textarea id="bk_in" class="bk-ta" placeholder='{"app":"equipo-r7", …}'></textarea><div style="display:grid;gap:10px;margin-top:12px"><button class="big" data-act="bkrestore">Restaurar</button></div>`; }
   if(s.kind==="eximp"){ h=`<h3>Pegar estadísticas EXIF</h3><p class="note" style="margin-top:0">Pega aquí el JSON con tus estadísticas. Si tienes Google Drive conectado se guardará automáticamente en <code>${EXIF_FILE}</code>.</p><textarea id="ex_in" class="bk-ta" placeholder='{"meta":…,"lenses":…,"cube":…}'></textarea><div style="display:grid;gap:10px;margin-top:12px"><button class="big" data-act="exparse">Cargar estadísticas</button><button class="big sec2" data-act="close">Cancelar</button></div>`; }
   if(s.kind==="exmenu"){ const g=gdLoad(); h=`<h3>Datos de estadísticas</h3><p class="note" style="margin-top:0">Se guardan aparte en <code>${EXIF_FILE}</code> dentro de tu carpeta de copia de Google Drive.</p><div style="display:grid;gap:10px;margin-top:12px"><button class="big sec2" data-act="exfile2">Importar nuevo archivo JSON</button><button class="big sec2" data-act="eximp2">Pegar nuevo JSON</button>${g.email?`<button class="big sec2" data-act="exgsync2">Subir / sincronizar con Drive</button><button class="big sec2" data-act="exgpull2">Descargar desde Drive</button>`:""}<button class="big sec2" data-act="exexp">Exportar archivo JSON</button><button class="big sec2 danger" data-act="exdel">${s.confirm?"Pulsa otra vez para borrar":"Borrar estadísticas locales"}</button><button class="big" data-act="close">Cerrar</button></div>`; }
-  if(s.kind==="exlenses"){
-    const loc=exLoad(), D=loc&&loc.data;
-    if(!D){ closeSheet(); return; }
-    const C=exCube(D), tier=exSt.tier||"u2", selL=exSt.lenses||[], selM=exSt.months||[];
-    const byL={}; for(const r of C.focal){ if(!selM.length||selM.includes(r[1])) byL[r[0]]=(byL[r[0]]||0)+exSum(r,tier); }
-    h=`<h3>Filtrar por objetivos</h3><p class="note" style="margin-top:0">${selL.length?`${selL.length} seleccionado${selL.length===1?"":"s"}. Toca para añadir o quitar.`:`Mostrando todos. Toca uno o varios para filtrar.`}</p><div class="ex-chk-l" id="exchkl">${D.lenses.map(l=>{
-      const on=selL.includes(l.id);
-      return `<button type="button" class="ex-chk${on?" on":""}" data-act="exltog" data-v="${l.id}"><span class="box">${on?svg("check",2.6):""}</span><span class="inf"><b>${esc(l.short_name||l.name)}</b><small>${exFmt(byL[l.id]||0)} fotos</small></span></button>`;
-    }).join("")}</div><div style="display:grid;gap:10px">${selL.length?`<button type="button" class="big sec2" data-act="exlclr">Mostrar todos</button>`:""}<button type="button" class="big" data-act="close">Listo</button></div>`;
-  }
   if(s.kind==="tagimg"){
     h=`<h3>Etiqueta</h3><img class="tagimg" src="${s.src}" alt="Etiqueta de la mochila"><p class="note">Mantén pulsada la imagen para guardarla o compartirla.</p><div style="display:grid;gap:10px;margin-top:12px">${navigator.share?`<button class="big" data-act="tagshare">Compartir</button>`:""}<button class="big sec2" data-act="tagsave">Guardar en el dispositivo</button></div>`;
   }

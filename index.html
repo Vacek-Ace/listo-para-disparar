@@ -910,6 +910,64 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .gd-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gd-row .chev{flex:none;color:var(--muted);font-size:18px;font-weight:400}
 .gd-new{display:flex;gap:8px;margin-bottom:10px}.gd-new input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:var(--bd);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}.gd-new button{all:unset;cursor:pointer;background:var(--ink);color:var(--card);padding:0 14px;border-radius:10px;font-size:13.5px;font-weight:700;white-space:nowrap}
+/* análisis EXIF */
+.ex-hero{padding:16px 16px 14px;margin-bottom:12px}
+.ex-htop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ex-htop .ex-cam{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.ex-htop .ex-rng{font-size:12px;color:var(--muted);margin-top:2px}
+.ex-big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ex-big b{font-family:var(--serif);font-size:32px;line-height:1.05;letter-spacing:-.02em}
+.ex-big span{font-size:13px;color:var(--muted)}
+.ex-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:10px;border-top:var(--bd)}
+.ex-kpis div{min-width:0}.ex-kpis b{display:block;font-family:var(--mono);font-size:14px;font-weight:700}.ex-kpis small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.ex-tiers{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap}
+.ex-tiers button{all:unset;cursor:pointer;font-family:var(--mono);font-size:11px;font-weight:700;padding:5px 9px;border-radius:8px;border:var(--bd);background:var(--bg);color:var(--muted)}
+.ex-tiers button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.ex-drv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:var(--bd);font-size:12px;color:var(--muted)}
+.ex-drv button{all:unset;cursor:pointer;color:var(--accent);font-weight:700;font-size:12px;white-space:nowrap}
+.ex-strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;-webkit-overflow-scrolling:touch}.ex-strip::-webkit-scrollbar{display:none}
+.ex-strip button{all:unset;cursor:pointer;flex:none;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;border:var(--bd);background:var(--card);color:var(--ink);white-space:nowrap}
+.ex-strip button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ex-strip button small{font-family:var(--mono);font-size:10.5px;opacity:.75;margin-left:4px}
+.ex-card{padding:14px 16px;margin-bottom:12px}
+.ex-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ex-ch h3{margin:0;font-family:var(--serif);font-size:16.5px;font-weight:700}
+.ex-seg{display:inline-flex;background:var(--bg);border:var(--bd);border-radius:8px;padding:2px;gap:2px}
+.ex-seg button{all:unset;cursor:pointer;font-family:var(--mono);font-size:10.5px;font-weight:700;padding:4px 7px;border-radius:6px;color:var(--muted);white-space:nowrap}
+.ex-seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ex-bars{display:flex;flex-direction:column;gap:8px}
+.ex-br{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:4px 0}
+.ex-br.stat{cursor:default}
+.ex-br-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:4px}
+.ex-br-t .nm{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-br-t .vl{font-family:var(--mono);font-size:12px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.ex-br-t .vl small{font-weight:500;color:var(--muted);margin-left:4px}
+.ex-trk{height:7px;border-radius:999px;background:var(--bg);overflow:hidden;position:relative}
+.ex-trk i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .25s ease}
+.ex-br.dim{opacity:.42}
+.ex-br.sel .ex-br-t .nm{color:var(--accent)}
+.ex-br-m{font-size:11px;color:var(--muted);margin-top:3px;font-family:var(--mono)}
+.ex-tops{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:var(--bd)}
+.ex-top{font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:8px;background:var(--bg);border:var(--bd);color:var(--ink)}
+.ex-top small{color:var(--muted);margin-left:3px}
+.ex-mgrid{display:grid;align-items:end;gap:5px;height:126px;padding-top:18px}
+.ex-mc{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.ex-mc .barw{width:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.ex-mc .rawb{position:absolute;bottom:0;width:72%;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.ex-mc .valb{position:relative;width:72%;border-radius:4px 4px 0 0;background:var(--accent);min-height:2px;transition:height .25s ease}
+.ex-mc.on .valb{background:var(--ink)}
+.ex-mc.dim{opacity:.38}
+.ex-mc .num{font-family:var(--mono);font-size:9.5px;color:var(--muted);line-height:1}
+.ex-mc .lbl{font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.ex-mc.on .lbl{color:var(--accent)}
+.ex-sum{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.ex-sum b{color:var(--ink);font-family:var(--mono)}
+.ex-empty{text-align:center;padding:24px 18px}
+.ex-empty svg{width:34px;height:34px;color:var(--accent);margin-bottom:8px}
+.ex-empty h3{margin:0 0 6px;font-family:var(--serif);font-size:19px}
+.ex-empty p{margin:0 0 16px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.ex-empty .acts{display:grid;gap:9px}
+html.nightred .ex-tiers button.on{color:#12110f}
 /* enfoque */
 .dof-r{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px}.dof-r .subl{margin:0}.dof-r input{accent-color:var(--accent);width:100%}.dof-r b{font-family:var(--mono);font-size:13px;min-width:52px;text-align:right}
 .dof-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.dof-g .subl{margin:0 0 4px;display:block}.dof .lz-step b{font-size:17px;min-width:58px}
@@ -1426,7 +1484,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.6.3";
+const APPV="1.6.4";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1990,6 +2048,7 @@ const P={
  knife:'<path d="M4 15l9-9 3 3-9 9z"/><path d="M16 9l4-4"/>',
  caseI:'<rect x="4" y="7" width="16" height="11" rx="2"/><path d="M9 7V5h6v2"/>',
  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ chart:'<path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/>',
  rain:'<path d="M4 13a8 8 0 0 1 16 0z"/><path d="M12 13v6a2 2 0 0 0 4 0"/>',
  nav_bag:'<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9 13h6"/>',
  nav_trips:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
@@ -3255,16 +3314,21 @@ async function gdOpenFolderPicker(){
     gdListFolders("root");
   }catch(e){ if(e&&e.message!=="nocid") toast("No se pudo conectar con Google"); }
 }
+async function gdMoveFile(tk,fileId,targetId){
+  if(!fileId) return;
+  const cur=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?fields=id,parents,trashed`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(cur&&cur.id&&!cur.trashed&&!(cur.parents||[]).includes(targetId)){
+    const rm=(cur.parents||[]).join(",");
+    await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?addParents=${encodeURIComponent(targetId)}${rm?`&removeParents=${encodeURIComponent(rm)}`:""}`,{method:"PATCH",headers:{Authorization:"Bearer "+tk}}).catch(()=>{});
+  }
+}
 async function gdPickApply(id,pathStr){
   const g=gdLoad(), prevFid=g.folderId;
   try{
     const tk=await gdEnsureToken(false);
-    if(g.fileId&&prevFid!==id){
-      const cur=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(g.fileId)}?fields=id,parents,trashed`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.ok?r.json():null).catch(()=>null);
-      if(cur&&cur.id&&!cur.trashed&&!(cur.parents||[]).includes(id)){
-        const rm=(cur.parents||[]).join(",");
-        await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(g.fileId)}?addParents=${encodeURIComponent(id)}${rm?`&removeParents=${encodeURIComponent(rm)}`:""}`,{method:"PATCH",headers:{Authorization:"Bearer "+tk}}).catch(()=>{});
-      }
+    if(prevFid!==id){
+      await gdMoveFile(tk,g.fileId,id);
+      await gdMoveFile(tk,g.exifFileId,id);
     }
     g.folderId=id; g.folderPath=pathStr; gdSave(g);
     closeSheet();
@@ -3310,6 +3374,99 @@ async function gdSync(loud){
 }
 function gdLogout(){ try{ if(gdToken&&window.google&&google.accounts&&google.accounts.oauth2) google.accounts.oauth2.revoke(gdToken,()=>{}); }catch(_){} gdToken=null; gdExp=0; localStorage.removeItem("equipoR7gd"); toast("Sesión de Google cerrada"); render(); }
 function gdQueue(){ if(!gdLoad().email||!gdToken||Date.now()>=gdExp) return; clearTimeout(gdTimer); gdTimer=setTimeout(()=>gdSync(false),4000); }
+
+/* ===== Estadísticas EXIF (local + estadisticas-exif.json en Google Drive) ===== */
+const EXIF_KEY="equipoR7exif", EXIF_FILE="estadisticas-exif.json";
+const exSt={tier:"u2",lens:"all",month:"all",eq:false,lmode:"tot"};
+let exCache=null, exBusy=false;
+function exLoad(){ try{ const r=localStorage.getItem(EXIF_KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function exSave(data,updatedAt){ const o={updatedAt:updatedAt||Date.now(),data}; try{ localStorage.setItem(EXIF_KEY,JSON.stringify(o)); }catch(e){} exCache=null; return o; }
+function exClear(){ localStorage.removeItem(EXIF_KEY); exCache=null; exSt.lens="all"; exSt.month="all"; }
+function exParse(txt){
+  let raw; try{ raw=JSON.parse(txt); }catch(e){ throw new Error("El JSON no es válido"); }
+  const d=raw&&raw.data&&raw.data.meta?raw.data:raw;
+  if(!d||!d.meta||!Array.isArray(d.lenses)||!Array.isArray(d.months)||!d.cube||typeof d.cube.focal!=="string") throw new Error("Formato de estadísticas no reconocido");
+  return {data:d,updatedAt:raw.updatedAt||Date.now()};
+}
+function exImportText(txt){
+  try{
+    const parsed=exParse(txt);
+    exSave(parsed.data,parsed.updatedAt);
+    exSt.lens="all"; exSt.month="all";
+    closeSheet(); view.invTab="stats"; render();
+    const g=gdLoad();
+    if(g.email&&navigator.onLine) gdExifSync("push",true);
+    else toast("Estadísticas cargadas");
+  }catch(e){ toast(e.message||"No se pudo leer el JSON"); }
+}
+function exExport(){
+  const loc=exLoad(); if(!loc||!loc.data) return toast("No hay estadísticas cargadas");
+  const blob=new Blob([JSON.stringify(loc.data)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=EXIF_FILE; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500); toast("Archivo exportado");
+}
+async function gdExifSync(mode,loud){
+  const g=gdLoad();
+  if(!g.email){ if(loud) toast("Conecta Google Drive en el menú primero"); return; }
+  if(!gdCid()||!navigator.onLine){ if(loud) toast("Sin conexión"); return; }
+  try{
+    exBusy=true; render();
+    const tk=await gdEnsureToken(false);
+    const fid=await gdFolder(tk);
+    const q=encodeURIComponent(`name='${EXIF_FILE}' and '${fid}' in parents and trashed=false`);
+    const ls=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,modifiedTime)`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.json());
+    const f=(ls.files||[])[0];
+    let loc=exLoad();
+    let remTs=0, remObj=null;
+    if(f){
+      const remTxt=await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.text());
+      try{ remObj=exParse(remTxt); remTs=remObj.updatedAt||new Date(f.modifiedTime).getTime()||0; }catch(_){}
+    }
+    if(mode==="pull"){
+      if(!remObj){ exBusy=false; if(loud) toast("No hay estadísticas guardadas en Drive"); render(); return; }
+      exSave(remObj.data,remTs);
+      const g2=gdLoad(); g2.exifFileId=f.id; g2.exifSync=Date.now(); gdSave(g2);
+      exBusy=false; if(loud) toast("Estadísticas cargadas desde Drive"); render(); return;
+    }
+    const locTs=loc?loc.updatedAt||0:0;
+    if(mode!=="push"&&remObj&&(!loc||remTs>locTs+2000)){
+      loc=exSave(remObj.data,remTs);
+      const g2=gdLoad(); g2.exifFileId=f.id; g2.exifSync=Date.now(); gdSave(g2);
+      exBusy=false; if(loud) toast("Estadísticas restauradas desde Drive"); render(); return;
+    }
+    if(!loc||!loc.data){ exBusy=false; if(loud) toast("No hay estadísticas locales para subir"); render(); return; }
+    loc.updatedAt=Date.now(); exSave(loc.data,loc.updatedAt);
+    const body=JSON.stringify({app:"equipo-r7-exif",v:1,updatedAt:loc.updatedAt,at:new Date().toISOString(),data:loc.data});
+    const meta=JSON.stringify(f?{name:EXIF_FILE}:{name:EXIF_FILE,parents:[fid]});
+    const bnd="lpd_exif_"+Date.now(), mp=`--${bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bnd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bnd}--`;
+    const upUrl=f?`https://www.googleapis.com/upload/drive/v3/files/${f.id}?uploadType=multipart`:`https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+    const res=await fetch(upUrl,{method:f?"PATCH":"POST",headers:{Authorization:"Bearer "+tk,"Content-Type":"multipart/related; boundary="+bnd},body:mp});
+    if(!res.ok) throw 0;
+    const saved=await res.json();
+    const g2=gdLoad(); g2.exifFileId=saved.id||g2.exifFileId; g2.exifSync=Date.now(); gdSave(g2);
+    exBusy=false; if(loud) toast("Estadísticas guardadas en "+(g2.folderPath||"Drive › Listo para disparar")); render();
+  }catch(e){ exBusy=false; if(loud) toast("No se pudo sincronizar las estadísticas"); render(); }
+}
+function exParseRows(str){
+  if(!str) return [];
+  return str.split(";").filter(Boolean).map(r=>{ const p=r.split(","); return [+p[0],+p[1],+p[2],+p[3]||0,+p[4]||0,+p[5]||0,+p[6]||0,+p[7]||0,+p[8]||0]; });
+}
+function exCube(D){
+  if(exCache&&exCache.ref===D) return exCache;
+  exCache={ref:D,focal:exParseRows(D.cube.focal),aperture:exParseRows(D.cube.aperture),iso:exParseRows(D.cube.iso)};
+  return exCache;
+}
+function exSum(r,tier){
+  if(tier==="raw") return r[3]+r[4]+r[5]+r[6]+r[7]+r[8];
+  if(tier==="u1") return r[5]+r[6]+r[7]+r[8];
+  if(tier==="u2") return r[6]+r[7]+r[8];
+  if(tier==="u5") return r[7]+r[8];
+  return r[8];
+}
+function exFmt(n){ return Math.round(n).toLocaleString("es-ES"); }
+function exMonthLbl(ym){ const [y,m]=(ym||"").split("-").map(Number); return (CAL_MS[(m||1)-1]||ym)+""+(y&&y!==new Date().getFullYear()?" '"+String(y).slice(2):""); }
+function exDateShort(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-").map(Number); return `${d} ${CAL_MS[(m||1)-1]||""} ${y}`; }
+
 
 function vPortada(){
   luzAutoGps(false);
@@ -4074,13 +4231,154 @@ function vOpt(){ const lenses=optLenses(); const L=SX(optSel());
   h+=`</div>`;
   return h+`<div class="dock"><div class="in">${navTabs("sweet")}</div></div>`; }
 let invQ="";
+function vInvStats(){
+  const loc=exLoad(), g=gdLoad();
+  if(!loc||!loc.data){
+    return `<div class="card ex-empty">${svg("chart",1.8)}<h3>Análisis de tus fotos</h3><p>Importa tu archivo JSON de estadísticas EXIF para ver qué objetivos, focales, diafragmas e ISOs usas de verdad, filtrando ráfagas y meses.</p><div class="acts"><button class="big" data-act="exfile">Importar archivo JSON</button><button class="big sec2" data-act="eximp">Pegar JSON</button>${g.email?`<button class="big sec2" data-act="exgpull"${exBusy?" disabled style='opacity:.6'":""}>${exBusy?"Buscando en Drive…":"Cargar desde Google Drive"}</button>`:""}</div></div><input type="file" id="exiffile" accept=".json,application/json" hidden>`;
+  }
+  const D=loc.data, C=exCube(D), M=D.meta||{}, crop=M.crop_factor||1.6;
+  const TIERS=[["raw","Bruto"],["u1","≤1s"],["u2","≤2s"],["u5","≤5s"],["u10","≤10s"]];
+  const tier=exSt.tier||"u2", selL=exSt.lens, selM=exSt.month;
+  const fL=r=>selL==="all"||r[0]===selL, fM=r=>selM==="all"||r[1]===selM;
+
+  // Totales y agregados desde cube.focal
+  let curTot=0, rawTot=0;
+  const byLens={}, byLensRaw={}, byMonth={}, byMonthRaw={}, byFocal={};
+  for(const r of C.focal){
+    const n=exSum(r,tier), rw=exSum(r,"raw");
+    if(fM(r)){ byLens[r[0]]=(byLens[r[0]]||0)+n; byLensRaw[r[0]]=(byLensRaw[r[0]]||0)+rw; }
+    if(fL(r)){ byMonth[r[1]]=(byMonth[r[1]]||0)+n; byMonthRaw[r[1]]=(byMonthRaw[r[1]]||0)+rw; }
+    if(fL(r)&&fM(r)){
+      curTot+=n; rawTot+=rw;
+      if(n>0&&r[2]>0) byFocal[r[2]]=(byFocal[r[2]]||0)+n;
+    }
+  }
+  const burstPct=rawTot?Math.round((1-curTot/rawTot)*100):0;
+  const dr=Array.isArray(M.date_range)?`${exDateShort(M.date_range[0])} – ${exDateShort(M.date_range[1])}`:"";
+  const drvTxt=exBusy?"Sincronizando…":g.email?(g.exifSync?`Drive · ${ageTxt(g.exifSync)}`:"Sin subir a Drive"):"Sin conectar a Drive";
+
+  // 1. Hero + selector de ráfagas
+  let h=`<div class="card ex-hero">
+    <div class="ex-htop"><div><div class="ex-cam">${esc(M.camera||"Estadísticas EXIF")}</div>${dr?`<div class="ex-rng">${esc(dr)}${M.total_size_gb?` · ${String(M.total_size_gb).replace(".",",")} GB`:""}</div>`:""}</div><button class="ib sm" data-act="exmenu" aria-label="Opciones de estadísticas">${svg("more",2.2)}</button></div>
+    <div class="ex-big"><b>${exFmt(curTot)}</b><span>${tier==="raw"?"disparos RAW":`fotos únicas (${TIERS.find(x=>x[0]===tier)[1]})`}</span></div>
+    <div class="ex-kpis">
+      <div><b>${exFmt(rawTot)}</b><small>RAW totales</small></div>
+      <div><b>${tier==="raw"?"0 %":burstPct+" %"}</b><small>en ráfagas</small></div>
+      <div><b>${D.lenses.filter(l=>(byLens[l.id]||0)>0).length} / ${D.lenses.length}</b><small>objetivos</small></div>
+    </div>
+    <div class="ex-tiers">${TIERS.map(([k,lb])=>`<button type="button" class="${tier===k?"on":""}" data-act="extier" data-v="${k}">${lb}</button>`).join("")}</div>
+    <div class="ex-drv"><span>${esc(EXIF_FILE)} · ${esc(drvTxt)}</span>${g.email?`<button type="button" data-act="exgsync"${exBusy?" disabled":""}>Sincronizar</button>`:`<button type="button" data-act="gdcon">Conectar Drive</button>`}</div>
+  </div>`;
+
+  // 2. Filtros rápidos (Objetivo + Mes)
+  h+=`<div class="ex-strip"><button type="button" class="${selL==="all"?"on":""}" data-act="exlens" data-v="all">Todos</button>${D.lenses.map(l=>`<button type="button" class="${selL===l.id?"on":""}" data-act="exlens" data-v="${l.id}">${esc(l.short_name||l.name)}<small>${exFmt(byLens[l.id]||0)}</small></button>`).join("")}</div>`;
+  h+=`<div class="ex-strip"><button type="button" class="${selM==="all"?"on":""}" data-act="exmonth" data-v="all">Todos los meses</button>${D.months.map((m,i)=>`<button type="button" class="${selM===i?"on":""}" data-act="exmonth" data-v="${i}">${esc(exMonthLbl(m))}<small>${exFmt(byMonth[i]||0)}</small></button>`).join("")}</div>`;
+
+  // 3. Ranking de objetivos
+  const lm=exSt.lmode||"tot";
+  const lRows=D.lenses.map(l=>{
+    const cnt=byLens[l.id]||0, rw=byLensRaw[l.id]||0;
+    const bp=rw?Math.round((1-cnt/rw)*100):0;
+    const val=lm==="pm"?(l.months_active?cnt/l.months_active:0):lm==="pd"?(l.shoot_days?cnt/l.shoot_days:0):cnt;
+    return {l,cnt,rw,bp,val};
+  }).filter(x=>x.cnt>0||selL===x.l.id).sort((a,b)=>b.val-a.val);
+  const lMax=lRows[0]?lRows[0].val:1, lSum=lRows.reduce((s,x)=>s+x.cnt,0)||1;
+  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Objetivos</h3><div class="ex-seg">${[["tot","Total"],["pm","/mes"],["pd","/día"]].map(([k,lb])=>`<button type="button" class="${lm===k?"on":""}" data-act="exlmode" data-v="${k}">${lb}</button>`).join("")}</div></div><div class="ex-bars">${lRows.length?lRows.map(x=>{
+    const pct=Math.round(x.cnt/lSum*100), w=lMax?Math.max(2,Math.round(x.val/lMax*100)):0;
+    const vTxt=lm==="tot"?exFmt(x.cnt):lm==="pm"?`${exFmt(x.val)}/mes`:`${exFmt(x.val)}/día`;
+    const isSel=selL===x.l.id, isDim=selL!=="all"&&!isSel;
+    return `<button type="button" class="ex-br${isSel?" sel":""}${isDim?" dim":""}" data-act="exlens" data-v="${isSel?"all":x.l.id}"><div class="ex-br-t"><span class="nm">${esc(x.l.short_name||x.l.name)}</span><span class="vl">${vTxt}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div><div class="ex-br-m">${x.l.shoot_days||0} días · ${String(x.l.months_active||0).replace(".",",")} meses${tier!=="raw"?` · ${x.bp}% ráfagas`:""}</div></button>`;
+  }).join(""):`<p class="note" style="margin:0">Sin disparos en este filtro.</p>`}</div></div>`;
+
+  // 4. Mapa de focales
+  const fEntries=Object.entries(byFocal).map(([f,c])=>[+f,c]).sort((a,b)=>b[1]-a[1]);
+  const fTot=fEntries.reduce((s,x)=>s+x[1],0);
+  const BINS=[[1,20,"≤20"],[21,24,"21–24"],[25,30,"25–30"],[31,35,"31–35"],[36,45,"36–45"],[46,55,"46–55"],[56,85,"56–85"],[86,120,"86–120"],[121,200,"121–200"],[201,999,"201–400"]];
+  const binLbl=(a,b,lb)=>exSt.eq?(a===1?`≤${Math.round(20*crop)}`:b===999?`${Math.round(201*crop)}+`:`${Math.round(a*crop)}–${Math.round(b*crop)}`):lb;
+  const fBins=BINS.map(([a,b,lb])=>{
+    let c=0; for(const [fl,cnt] of fEntries) if(fl>=a&&fl<=b) c+=cnt;
+    return {lb:binLbl(a,b,lb)+" mm",c};
+  }).filter(x=>x.c>0);
+  const fMax=Math.max(1,...fBins.map(x=>x.c));
+  const top5=fEntries.slice(0,5);
+  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Focales</h3><div class="ex-seg"><button type="button" class="${!exSt.eq?"on":""}" data-act="exeq" data-v="0">APS-C</button><button type="button" class="${exSt.eq?"on":""}" data-act="exeq" data-v="1">FF ×${String(crop).replace(".",",")}</button></div></div>${fTot?`<div class="ex-bars">${fBins.map(b=>{
+    const pct=Math.round(b.c/fTot*100), w=Math.max(2,Math.round(b.c/fMax*100));
+    return `<div class="ex-br stat"><div class="ex-br-t"><span class="nm">${esc(b.lb)}</span><span class="vl">${exFmt(b.c)}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div></div>`;
+  }).join("")}</div><div class="ex-tops">${top5.map(([fl,c])=>`<span class="ex-top">${exSt.eq?Math.round(fl*crop):fl} mm<small>· ${exFmt(c)}</small></span>`).join("")}</div>`:`<p class="note" style="margin:0">Sin datos de focal (objetivo manual o filtro vacío).</p>`}</div>`;
+
+  // 5. Diafragmas
+  const byAp={};
+  for(const r of C.aperture){
+    if(!fL(r)||!fM(r)) continue;
+    const n=exSum(r,tier), av=D.apertures[r[2]];
+    if(n>0&&av>0) byAp[av]=(byAp[av]||0)+n;
+  }
+  const apArr=Object.entries(byAp).map(([a,c])=>[+a,c]);
+  const apTot=apArr.reduce((s,x)=>s+x[1],0);
+  const apTop=apArr.slice().sort((a,b)=>b[1]-a[1])[0];
+  const apWide=apTot?Math.round(apArr.filter(x=>x[0]<=2.8).reduce((s,x)=>s+x[1],0)/apTot*100):0;
+  const apShut=apTot?Math.round(apArr.filter(x=>x[0]>=5.6).reduce((s,x)=>s+x[1],0)/apTot*100):0;
+  const apShow=apArr.slice().sort((a,b)=>b[1]-a[1]).slice(0,10).sort((a,b)=>a[0]-b[0]);
+  const apMax=Math.max(1,...apShow.map(x=>x[1]));
+  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Diafragmas</h3></div>${apTot?`<div class="ex-sum"><span>Más usado <b>f/${String(apTop[0]).replace(".",",")}</b></span><span>≤f/2,8 <b>${apWide}%</b></span><span>≥f/5,6 <b>${apShut}%</b></span></div><div class="ex-bars">${apShow.map(([av,c])=>{
+    const pct=Math.round(c/apTot*100), w=Math.max(2,Math.round(c/apMax*100));
+    return `<div class="ex-br stat"><div class="ex-br-t"><span class="nm">f/${String(av).replace(".",",")}</span><span class="vl">${exFmt(c)}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div></div>`;
+  }).join("")}</div>`:`<p class="note" style="margin:0">Sin datos de diafragma en este filtro.</p>`}</div>`;
+
+  // 6. ISO
+  const byIso={};
+  for(const r of C.iso){
+    if(!fL(r)||!fM(r)) continue;
+    const n=exSum(r,tier), iv=D.isos[r[2]];
+    if(n>0&&iv>0) byIso[iv]=(byIso[iv]||0)+n;
+  }
+  const isoArr=Object.entries(byIso).map(([v,c])=>[+v,c]).sort((a,b)=>a[0]-b[0]);
+  const isoTot=isoArr.reduce((s,x)=>s+x[1],0);
+  let isoMed=0, acc=0;
+  for(const [v,c] of isoArr){ acc+=c; if(acc>=isoTot/2){ isoMed=v; break; } }
+  const isoLow=isoTot?Math.round(isoArr.filter(x=>x[0]<=400).reduce((s,x)=>s+x[1],0)/isoTot*100):0;
+  const isoHigh=isoTot?Math.round(isoArr.filter(x=>x[0]>=3200).reduce((s,x)=>s+x[1],0)/isoTot*100):0;
+  const IBINS=[[100,100,"100"],[125,200,"125–200"],[250,400,"250–400"],[500,800,"500–800"],[1000,1600,"1000–1600"],[2000,3200,"2000–3200"],[4000,6400,"4000–6400"],[8000,999999,"8000+"]];
+  const iBins=IBINS.map(([a,b,lb])=>{ let c=0; for(const [v,cnt] of isoArr) if(v>=a&&v<=b) c+=cnt; return {lb:"ISO "+lb,c}; }).filter(x=>x.c>0);
+  const iMax=Math.max(1,...iBins.map(x=>x.c));
+  h+=`<div class="card ex-card"><div class="ex-ch"><h3>ISO</h3></div>${isoTot?`<div class="ex-sum"><span>Mediana <b>ISO ${isoMed}</b></span><span>≤400 <b>${isoLow}%</b></span><span>≥3200 <b>${isoHigh}%</b></span></div><div class="ex-bars">${iBins.map(b=>{
+    const pct=Math.round(b.c/isoTot*100), w=Math.max(2,Math.round(b.c/iMax*100));
+    return `<div class="ex-br stat"><div class="ex-br-t"><span class="nm">${b.lb}</span><span class="vl">${exFmt(b.c)}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div></div>`;
+  }).join("")}</div>`:`<p class="note" style="margin:0">Sin datos de ISO en este filtro.</p>`}</div>`;
+
+  // 7. Evolución mensual
+  const mMax=Math.max(1,...D.months.map((_,i)=>tier==="raw"?(byMonth[i]||0):(byMonthRaw[i]||0)));
+  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Evolución mensual</h3><span class="note" style="margin:0">${selM==="all"?"toca un mes":"filtrado"}</span></div><div class="ex-mgrid" style="grid-template-columns:repeat(${D.months.length},1fr)">${D.months.map((m,i)=>{
+    const c=byMonth[i]||0, rw=byMonthRaw[i]||0;
+    const hc=Math.round(c/mMax*100), hr=Math.round(rw/mMax*100);
+    const isSel=selM===i, isDim=selM!=="all"&&!isSel;
+    const [,mo]=m.split("-").map(Number);
+    return `<button type="button" class="ex-mc${isSel?" on":""}${isDim?" dim":""}" data-act="exmonth" data-v="${isSel?"all":i}"><span class="num">${c||""}</span><span class="barw">${tier!=="raw"&&rw>c?`<i class="rawb" style="height:${hr}%"></i>`:""}<i class="valb" style="height:${c?Math.max(3,hc):0}%"></i></span><span class="lbl">${CAL_MS[(mo||1)-1]||m}</span></button>`;
+  }).join("")}</div></div>`;
+
+  // 8. Ritmo de disparo / ráfagas (inter_shot_deltas)
+  if(Array.isArray(D.inter_shot_deltas)&&D.inter_shot_deltas.length){
+    const ds=D.inter_shot_deltas;
+    const dTot=ds.reduce((s,x)=>s+(x.same_focal_lens||0),0)||1;
+    const dMax=Math.max(1,...ds.map(x=>x.same_focal_lens||0));
+    const cutIdx={raw:-1,u1:1,u2:2,u5:5,u10:6}[tier]??2;
+    h+=`<div class="card ex-card"><div class="ex-ch"><h3>Cadencia entre disparos</h3></div><p class="note" style="margin:-4px 0 10px">Mismo objetivo y focal. En tenue, lo que el filtro (${TIERS.find(x=>x[0]===tier)[1]}) agrupa como ráfaga.</p><div class="ex-bars">${ds.map((x,idx)=>{
+      const c=x.same_focal_lens||0, pct=Math.round(c/dTot*100), w=Math.max(2,Math.round(c/dMax*100));
+      return `<div class="ex-br stat${idx<=cutIdx?" dim":""}"><div class="ex-br-t"><span class="nm">${esc(x.bucket)}</span><span class="vl">${exFmt(c)}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div></div>`;
+    }).join("")}</div></div>`;
+  }
+
+  return h+`<input type="file" id="exiffile" accept=".json,application/json" hidden>`;
+}
 function vInv(){
-  const own=S.inv.filter(x=>!x.radar), rad=S.inv.filter(x=>x.radar), tab=view.invTab==="radar"?"radar":"own";
+  const own=S.inv.filter(x=>!x.radar), rad=S.inv.filter(x=>x.radar), tab=["radar","stats"].includes(view.invTab)?view.invTab:"own";
   const pcs=own.reduce((s,x)=>s+(x.qty||1),0), wt=xs=>xs.reduce((s,x)=>s+(x.w||0)*(x.qty||1),0);
-  let h=bar("Mi equipo",`${pcs} piezas · ${kg(wt(own))}`)+`<div class="pad"><div class="lz-tabs t2" style="margin-top:0"><button class="${tab==="own"?"on":""}" data-act="invtab" data-t="own">${svg("nav_gear",1.9)}Tengo</button><button class="${tab==="radar"?"on":""}" data-act="invtab" data-t="radar">${svg("radar",1.9)}En el radar · ${rad.length}</button></div><div class="lz-swt t2"><i class="${tab==="own"?"on":""}"></i><i class="${tab==="radar"?"on":""}"></i></div><div class="${view.dir?"slide-"+view.dir:""}"><input type="search" class="search" id="invq" placeholder="${tab==="own"?"Buscar en tu equipo…":"Buscar en el radar…"}" value="${esc(invQ)}" autocomplete="lpd-off" enterkeyhint="search">`;
+  let h=bar("Mi equipo",`${pcs} piezas · ${kg(wt(own))}`)+`<div class="pad"><div class="lz-tabs" style="margin-top:0"><button class="${tab==="own"?"on":""}" data-act="invtab" data-t="own">${svg("nav_gear",1.9)}Tengo</button><button class="${tab==="radar"?"on":""}" data-act="invtab" data-t="radar">${svg("radar",1.9)}Radar · ${rad.length}</button><button class="${tab==="stats"?"on":""}" data-act="invtab" data-t="stats">${svg("chart",1.9)}Análisis</button></div><div class="lz-swt"><i class="${tab==="own"?"on":""}"></i><i class="${tab==="radar"?"on":""}"></i><i class="${tab==="stats"?"on":""}"></i></div><div class="${view.dir?"slide-"+view.dir:""}">${tab!=="stats"?`<input type="search" class="search" id="invq" placeholder="${tab==="own"?"Buscar en tu equipo…":"Buscar en el radar…"}" value="${esc(invQ)}" autocomplete="lpd-off" enterkeyhint="search">`:""}`;
   const q=invQ.toLowerCase(), hit=x=>!q||x.name.toLowerCase().includes(q);
   const meta=x=>esc([(x.qty||1)>1?x.qty+" unidades":"",x.w?(x.approx?"≈ ":"")+kg(x.w)+((x.qty||1)>1?" cada una":""):"",x.thread?"rosca "+x.thread:"",x.ring?"de "+x.from+" a "+x.size+" mm":"",x.size&&!x.ring?x.size+" mm":"",x.note||""].filter(Boolean).join(" · "));
-  if(tab==="own"){ const op=S.ui.invOpen||(S.ui.invOpen={});
+  if(tab==="stats"){
+    h+=vInvStats();
+  } else if(tab==="own"){ const op=S.ui.invOpen||(S.ui.invOpen={});
     CATS.forEach(cat=>{ const all=own.filter(x=>x.cat===cat), xs=all.filter(hit); if(!xs.length&&(q||!all.length)) return; const open=q?true:!!op[cat];
       h+=`<div class="card drw${open?" open":""}" style="--c:${CATCOL[cat]||"#888"}"><button class="dwh" data-act="invdrw" data-cat="${esc(cat)}" aria-expanded="${open}"><span class="dic">${svg(iconKey({cat,id:"",name:""}),1.8)}</span><b>${esc(cat)}</b><span class="dn">${all.reduce((s,x)=>s+(x.qty||1),0)} · ${kg(wt(all))}</span><span class="dch">›</span></button>`;
       if(!open){ const L=all.slice(0,all.length>9?8:9); h+=`<div class="dstrip" data-act="invdrw" data-cat="${esc(cat)}">${L.map(x=>svg(iconKey(x))).join("")}${all.length>9?`<span>+${all.length-8}</span>`:""}</div>`; }
@@ -4221,6 +4519,8 @@ function renderSheet(){
   }
   if(s.kind==="exptxt"){ h=`<h3>Copia como texto</h3><p class="note" style="margin-top:0">Cópialo y guárdalo en una nota o un correo. Para restaurarlo, usa «Pegar una copia».</p><textarea id="bk_txt" class="bk-ta" readonly>${esc(backupJSON())}</textarea><div style="display:grid;gap:10px;margin-top:12px"><button class="big" data-act="bkcopy">Copiar</button></div>`; }
   if(s.kind==="imptxt"){ h=`<h3>Pegar una copia</h3><p class="note" style="margin-top:0">Pega el texto de una copia. Sustituirá todo lo que hay ahora (podrás deshacerlo justo después).</p><textarea id="bk_in" class="bk-ta" placeholder='{"app":"equipo-r7", …}'></textarea><div style="display:grid;gap:10px;margin-top:12px"><button class="big" data-act="bkrestore">Restaurar</button></div>`; }
+  if(s.kind==="eximp"){ h=`<h3>Pegar estadísticas EXIF</h3><p class="note" style="margin-top:0">Pega aquí el JSON con tus estadísticas. Si tienes Google Drive conectado se guardará automáticamente en <code>${EXIF_FILE}</code>.</p><textarea id="ex_in" class="bk-ta" placeholder='{"meta":…,"lenses":…,"cube":…}'></textarea><div style="display:grid;gap:10px;margin-top:12px"><button class="big" data-act="exparse">Cargar estadísticas</button><button class="big sec2" data-act="close">Cancelar</button></div>`; }
+  if(s.kind==="exmenu"){ const g=gdLoad(); h=`<h3>Datos de estadísticas</h3><p class="note" style="margin-top:0">Se guardan aparte en <code>${EXIF_FILE}</code> dentro de tu carpeta de copia de Google Drive.</p><div style="display:grid;gap:10px;margin-top:12px"><button class="big sec2" data-act="exfile2">Importar nuevo archivo JSON</button><button class="big sec2" data-act="eximp2">Pegar nuevo JSON</button>${g.email?`<button class="big sec2" data-act="exgsync2">Subir / sincronizar con Drive</button><button class="big sec2" data-act="exgpull2">Descargar desde Drive</button>`:""}<button class="big sec2" data-act="exexp">Exportar archivo JSON</button><button class="big sec2 danger" data-act="exdel">${s.confirm?"Pulsa otra vez para borrar":"Borrar estadísticas locales"}</button><button class="big" data-act="close">Cerrar</button></div>`; }
   if(s.kind==="tagimg"){
     h=`<h3>Etiqueta</h3><img class="tagimg" src="${s.src}" alt="Etiqueta de la mochila"><p class="note">Mantén pulsada la imagen para guardarla o compartirla.</p><div style="display:grid;gap:10px;margin-top:12px">${navigator.share?`<button class="big" data-act="tagshare">Compartir</button>`:""}<button class="big sec2" data-act="tagsave">Guardar en el dispositivo</button></div>`;
   }
@@ -4366,10 +4666,11 @@ const HELP={
   ["Nitidez","En qué focales y diafragmas está más fino, en el centro y en las esquinas, y a qué velocidad dispararlo a pulso."],
   ["Enfoque","Elige focal, diafragma y distancia con las ruedas. Te dice desde dónde y hasta dónde sale nítido, con la H marcando la hiperfocal, fotos de apilado y segundos para estrellas sin trazos. Toca la focal o el diafragma para ver el paso universal."],
   ["Exposición con ND","La velocidad que te queda al poner filtros, sumando sus pasos."]],d:[["Nitidez","Pruebas publicadas de cada objetivo con la cámara elegida en el menú o con un sensor igual o más exigente. Al cambiar de cámara cambian los datos. Cada ficha dice su fuente."],["Enfoque","Cálculo óptico estándar con el sensor de la cámara elegida en el menú."]]},
- inv:{t:"Mi equipo",i:"Todo tu material, por categorías. Desliza o usa las pestañas superiores para cambiar entre Tengo y En el radar.",c:[
+ inv:{t:"Mi equipo",i:"Todo tu material, por categorías. Desliza o usa las pestañas superiores para cambiar entre Tengo, Radar y Análisis.",c:[
   ["Cajones","Cada categoría muestra sus piezas en iconos. Tócala para abrirla o cerrarla. El número indica cuántas piezas tiene y lo que pesan."],
   ["Añadir","Dentro de un cajón abierto, «Añadir en…» ya pone la categoría. Toca cualquier pieza para editarla: peso, medidas, cantidad."],
-  ["En el radar","Lo que te gustaría tener, con su precio, para compararlo con lo que ya llevas. Va en su pestaña, aparte de lo que tienes."]],d:[["Precios","Los que apuntas tú en el radar."]]}};
+  ["En el radar","Lo que te gustaría tener, con su precio, para compararlo con lo que ya llevas. Va en su pestaña, aparte de lo que tienes."],
+  ["Análisis","Importa tu JSON de estadísticas EXIF para analizar tus objetivos, focales, diafragmas, ISOs y ráfagas, guardado aparte en Google Drive (estadisticas-exif.json)."]],d:[["Precios","Los que apuntas tú en el radar."],["Estadísticas EXIF","Calculadas a partir del JSON que importes."]]}};
 function helpKey(){ return view.screen==="outing"&&view.quick?"bag":view.screen; }
 function helpHtml(){ const H=HELP[helpKey()]||HELP.home;
   return `<div class="dw-bg" data-hp="close"></div><nav class="dw-p hp-p" role="dialog" aria-label="Cómo funciona"><div class="dw-h"><span><small class="hp-k">Cómo funciona</small><b>${H.t}</b></span><button class="ib" data-hp="close" aria-label="Cerrar">${svg("x",2.4)}</button></div>
@@ -4652,8 +4953,8 @@ let swX=null, swY=null;
     if(go2){ [wx,tid,dly,clim].forEach(o=>Object.keys(o).forEach(k=>delete o[k])); toast("Actualizando datos del tiempo…"); view.keepScroll=true; render(); } };
   document.addEventListener("touchend",end); document.addEventListener("touchcancel",end);
 })();
-document.addEventListener("touchstart",e=>{ const tx=e.touches[0].clientX; if(tx<28||tx>window.innerWidth-28||!["outing","luz","trip","inv"].includes(view.screen)||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1,.whl-s,.wxh-strip,#drawer,#help,#calbg")) { swX=null; return; } swX=tx; swY=e.touches[0].clientY; },{passive:true});
-document.addEventListener("touchend",e=>{ if(swX==null) return; const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; swX=null; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){ lpFired=false; clearTimeout(lpTimer); if(view.screen==="luz"){ const T=["sol","atm","noche"], ci=T.indexOf(luz.tab||"sol"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ luz.tab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; view.keepScroll=true; render(); view.dir=""; } } else if(view.screen==="trip"){ const T=["salidas","base","maleta","vispera"], ci=T.indexOf(view.tab||"salidas"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.tab=T[ni]; view.baseAll=false; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else if(view.screen==="inv"){ const T=["own","radar"], ci=T.indexOf(view.invTab==="radar"?"radar":"own"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.invTab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else gotoStep(view.step+(dx<0?1:-1)); } },{passive:true});
+document.addEventListener("touchstart",e=>{ const tx=e.touches[0].clientX; if(tx<28||tx>window.innerWidth-28||!["outing","luz","trip","inv"].includes(view.screen)||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1,.whl-s,.wxh-strip,.ex-strip,#drawer,#help,#calbg")) { swX=null; return; } swX=tx; swY=e.touches[0].clientY; },{passive:true});
+document.addEventListener("touchend",e=>{ if(swX==null) return; const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; swX=null; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){ lpFired=false; clearTimeout(lpTimer); if(view.screen==="luz"){ const T=["sol","atm","noche"], ci=T.indexOf(luz.tab||"sol"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ luz.tab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; view.keepScroll=true; render(); view.dir=""; } } else if(view.screen==="trip"){ const T=["salidas","base","maleta","vispera"], ci=T.indexOf(view.tab||"salidas"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.tab=T[ni]; view.baseAll=false; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else if(view.screen==="inv"){ const T=["own","radar","stats"], ci=T.indexOf(["radar","stats"].includes(view.invTab)?view.invTab:"own"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.invTab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else gotoStep(view.step+(dx<0?1:-1)); } },{passive:true});
 function cycle(map,id){ const ci=(view.screen==="outing")?camInside(map)[id]:null; const max=Math.max(0,(inv(id).qty||1)-(ci?ci.q:0)); if(!max){ delete map[id]; return; } const q=map[id]||0; if(q>=max) delete map[id]; else map[id]=q+1; }
 
 /* acciones de lugares, comunes a la página y a las hojas */
@@ -4824,7 +5125,17 @@ app.addEventListener("click",e=>{
   if(a==="unpack"){ t.packed={}; return commit(); }
   if(a==="newitem") return openSheet({kind:"item"});
   if(a==="newincat") return openSheet({kind:"item",draft:{cat:d.cat}});
-  if(a==="invtab"){ const cur=view.invTab==="radar"?"radar":"own"; if(d.t!==cur){ view.dir=d.t==="radar"?"r":"l"; view.invTab=d.t; render(); view.dir=""; } return; }
+  if(a==="invtab"){ const T=["own","radar","stats"], cur=T.includes(view.invTab)?view.invTab:"own"; if(d.t!==cur){ view.dir=T.indexOf(d.t)>T.indexOf(cur)?"r":"l"; view.invTab=d.t; render(); view.dir=""; } return; }
+  if(a==="extier"){ exSt.tier=d.v; view.keepScroll=true; return render(); }
+  if(a==="exlens"){ exSt.lens=d.v==="all"?"all":+d.v; view.keepScroll=true; return render(); }
+  if(a==="exmonth"){ exSt.month=d.v==="all"?"all":+d.v; view.keepScroll=true; return render(); }
+  if(a==="exlmode"){ exSt.lmode=d.v; view.keepScroll=true; return render(); }
+  if(a==="exeq"){ exSt.eq=d.v==="1"; view.keepScroll=true; return render(); }
+  if(a==="exmenu") return openSheet({kind:"exmenu"});
+  if(a==="eximp") return openSheet({kind:"eximp"});
+  if(a==="exfile"){ const f=document.getElementById("exiffile"); if(f){ f.value=""; f.click(); } return; }
+  if(a==="exgsync") return gdExifSync("sync",true);
+  if(a==="exgpull") return gdExifSync("pull",true);
   if(a==="invdrw"){ const op=S.ui.invOpen||(S.ui.invOpen={}); op[d.cat]=!op[d.cat]; view.keepScroll=true; persist(); return render(); }
   if(a==="radarnew") return openSheet({kind:"item",draft:{cat:"Objetivos",radar:1}});
   if(d.lcopen){ view.lcOpen=view.lcOpen===d.lcopen?null:d.lcopen; view.keepScroll=true; return render(); }
@@ -4839,6 +5150,7 @@ app.addEventListener("click",e=>{
 });
 app.addEventListener("change",e=>{ const id=e.target.id; if(e.target.dataset&&e.target.dataset.wsel) return whenSel(e.target); if(e.target.dataset&&e.target.dataset.wnm){ const en=(wiz.outs||[]).find(x=>x.k===e.target.dataset.wnm); if(en) en.name=e.target.value.trim()||undefined; view.keepScroll=true; return render(); } if(id==="qdate"){ const o=qObj(); o.ctx={...(o.ctx||{}),date:e.target.value||undefined}; if(mw) mwApply(); persist(); view.keepScroll=true; return render(); } if(id==="wstart"||id==="wend"){ const v=e.target.value; if(id==="wstart"){ wiz.start=v||undefined; } else if(v){ if(!wiz.start) wiz.start=dAdd(v,-(wiz.days-1)); const n=dDiff(wiz.start,v); if(n<0){ toast("La vuelta va después de la ida"); } else wiz.days=Math.min(60,n+1); } return render(); } });
 app.addEventListener("change",e=>{ if(e.target.id==="impfile"){ const f=e.target.files&&e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>importText(String(r.result)); r.onerror=()=>toast("No he podido leer el archivo"); r.readAsText(f); return; }
+  if(e.target.id==="exiffile"){ const f=e.target.files&&e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>exImportText(String(r.result)); r.onerror=()=>toast("No he podido leer el archivo"); r.readAsText(f); return; }
   const k=e.target.dataset&&e.target.dataset.lz; if(!k) return; if(k==="place"){ luz.place=e.target.value; luz.manual=true; }
   if(k==="dof_lens"){ luz.dof={...(luz.dof||{}),lens:e.target.value,f:null,n:null}; } if(k==="dof_f"){ luz.dof.f=Number(e.target.value); } if(k.startsWith("dof")){ view.keepScroll=true; } if(k==="date"&&e.target.value){ luz.date=e.target.value; } render(); });
 function luzRefresh(){ const pl=luzPlace(), tm=luzT(pl), c=document.getElementById("lzcards"); if(!c) return; if(typeof plLzAfter==="function") plLzReuse=1; c.innerHTML=luzCards(pl); if(typeof plLzAfter==="function") plLzAfter(); const hm=document.getElementById("lzhm"); if(hm) hm.textContent=hhmm(tm,pl.tz); const nb=document.getElementById("lznow"); if(nb) nb.classList.toggle("on",luzLive(pl)); const ws=document.getElementById("wxhstrip"), on=ws&&ws.querySelector(".wxh-c.on"); if(ws&&on) ws.scrollLeft=Math.max(0,on.offsetLeft-ws.clientWidth/2+on.offsetWidth/2); }
@@ -4920,9 +5232,16 @@ sheetEl.addEventListener("click",e=>{
   if(a==="tripdup"){ const t0=findTrip(s.id); const c=JSON.parse(JSON.stringify(t0)); c.id=nid(); c.name=t0.name+" (copia)"; c.packed={}; c.outings.forEach(o=>{o.id=nid();o.loaded={};}); if(c.eve) c.eve.forEach(x=>{x.id=nid();x.done=false;}); S.trips.splice(S.trips.indexOf(t0)+1,0,c); closeSheet(); toast("Viaje duplicado"); return commit(); }
   if(a==="bkcopy"){ const ta=document.getElementById("bk_txt"); const txt=ta?ta.value:backupJSON(); (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Copiado")).catch(()=>{ if(ta){ ta.select(); try{ document.execCommand("copy"); toast("Copiado"); }catch(e){ toast("Selecciónalo y cópialo a mano"); } } }); return; }
   if(a==="bkrestore"){ const v=(document.getElementById("bk_in")||{}).value||""; if(!v.trim()) return toast("Pega primero el texto"); importText(v); return; }
+  if(a==="exparse"){ const v=(document.getElementById("ex_in")||{}).value||""; if(!v.trim()) return toast("Pega primero el JSON"); return exImportText(v); }
+  if(a==="exfile2"){ closeSheet(); const f=document.getElementById("exiffile"); if(f){ f.value=""; f.click(); } return; }
+  if(a==="eximp2"){ return openSheet({kind:"eximp"}); }
+  if(a==="exgsync2"){ closeSheet(); return gdExifSync("sync",true); }
+  if(a==="exgpull2"){ closeSheet(); return gdExifSync("pull",true); }
+  if(a==="exexp"){ closeSheet(); return exExport(); }
+  if(a==="exdel"){ if(!s.confirm){ s.confirm=1; return renderSheet(); } exClear(); closeSheet(); toast("Estadísticas borradas"); return render(); }
   if(a==="tagsave"){ (async()=>{ try{ const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null; if(!dl){ const a=document.createElement("a"); a.href=s.src; a.download="etiqueta-mochila.png"; document.body.appendChild(a); a.click(); a.remove(); return toast("Etiqueta guardada"); } const blob=await (await fetch(s.src)).blob(); await dl.save({filename:"etiqueta-mochila.png",data:blob}); }catch(e){ toast("No se ha guardado"); } })(); return; }
   if(a==="tagshare"){ fetch(s.src).then(r=>r.blob()).then(b=>{ const f=new File([b],"etiqueta-mochila.png",{type:"image/png"}); const data={files:[f],title:"Mi mochila"}; if(navigator.canShare&&navigator.canShare(data)) return navigator.share(data); return navigator.share({title:"Mi mochila",text:"Etiqueta de la mochila"}); }).catch(()=>{}); return; }
-  if(a==="close"){ if(s.kind==="lcpick"){ closeSheet(); return; } if(s.kind==="radar"){ const x=inv(s.id); if(x){ x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; } closeSheet(); view.keepScroll=true; return commit(); } if(["quick","tpls","tripmenu","outmenu","lens","sharp","tagimg","exptxt","imptxt","place","tripcfl","maladd","hoybagpick","addout","gdfolder","gdsetup"].includes(s.kind)){ closeSheet(); return; } if(s.kind==="trip"){ t.name=val("t_name").trim()||t.name; } if(s.kind==="out"){ const o=outNow(); o.name=val("o_name").trim()||o.name; } closeSheet(); return commit(); }
+  if(a==="close"){ if(s.kind==="lcpick"){ closeSheet(); return; } if(s.kind==="radar"){ const x=inv(s.id); if(x){ x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; } closeSheet(); view.keepScroll=true; return commit(); } if(["quick","tpls","tripmenu","outmenu","lens","sharp","tagimg","exptxt","imptxt","eximp","exmenu","place","tripcfl","maladd","hoybagpick","addout","gdfolder","gdsetup"].includes(s.kind)){ closeSheet(); return; } if(s.kind==="trip"){ t.name=val("t_name").trim()||t.name; } if(s.kind==="out"){ const o=outNow(); o.name=val("o_name").trim()||o.name; } closeSheet(); return commit(); }
   if(a==="savetpl2"||a==="savetpl3") return openSheet({kind:"tpl",src:"q"});
   if(a==="outtpl") return openSheet({kind:"tpl",src:"o"});
   if(a==="tagimg2"){ closeSheet(); setTimeout(()=>{ const b=document.createElement("button"); b.dataset.act="tagimg"; b.hidden=true; app.appendChild(b); b.click(); b.remove(); },250); return; }

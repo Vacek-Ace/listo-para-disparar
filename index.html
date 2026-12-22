@@ -1520,7 +1520,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.7.5";
+const APPV="1.7.6";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -4422,7 +4422,7 @@ function vInvStats(){
 
   // 3. Ranking de objetivos
   const lm=exSt.lmode||"tot";
-  const lmDesc={tot:"Fotos totales con cada objetivo. Toca uno o varios para filtrar.",pm:"Media mensual (fotos ÷ meses desde que lo estrenaste).",pd:"Media por salida (fotos ÷ días distintos en los que lo usaste)."}[lm];
+  const lmDesc={tot:"Fotos totales con cada objetivo. Toca uno o varios para filtrar.",pm:"Media al mes desde que lo estrenaste.",pd:"Media por cada día que hiciste fotos con él."}[lm];
   const lRows=D.lenses.map(l=>{
     const cnt=byLens[l.id]||0, rw=byLensRaw[l.id]||0;
     const bp=rw?Math.round((1-cnt/rw)*100):0;
@@ -4434,9 +4434,9 @@ function vInvStats(){
     const pct=Math.round(x.cnt/lSum*100), w=lMax?Math.max(2,Math.round(x.val/lMax*100)):0;
     const vTxt=lm==="tot"?`${exFmt(x.cnt)}<small>${pct}%</small>`:lm==="pm"?`${exFmt(x.val)}/mes`:`${exFmt(x.val)}/día`;
     const mStr=String(Math.round((x.l.months_active||0)*10)/10).replace(".",",");
-    const subTxt=lm==="pm"?`${exFmt(x.cnt)} fotos ÷ ${mStr} meses`:lm==="pd"?`${exFmt(x.cnt)} fotos ÷ ${x.l.shoot_days||0} días de uso`:`${x.l.shoot_days||0} días de uso${tier!=="raw"?` · ${x.bp}% de sus RAW en ráfaga`:""}`;
+    const subTxt=lm==="pm"?`${exFmt(x.cnt)} fotos en ${mStr} meses`:lm==="pd"?`${exFmt(x.cnt)} fotos en ${x.l.shoot_days||0} días con fotos`:(tier!=="raw"?`${x.bp}% de sus RAW en ráfaga`:"");
     const isSel=selL.includes(x.l.id), isDim=selL.length>0&&!isSel;
-    return `<button type="button" class="ex-br${isSel?" sel":""}${isDim?" dim":""}" data-act="exlens" data-v="${x.l.id}"><div class="ex-br-t"><span class="nm">${esc(x.l.short_name||x.l.name)}</span><span class="vl">${vTxt}</span></div><div class="ex-trk"><i style="width:${w}%"></i></div><div class="ex-br-m">${subTxt}</div></button>`;
+    return `<button type="button" class="ex-br${isSel?" sel":""}${isDim?" dim":""}" data-act="exlens" data-v="${x.l.id}"><div class="ex-br-t"><span class="nm">${esc(x.l.short_name||x.l.name)}</span><span class="vl">${vTxt}</span></div><div class="ex-trk"><i style="width:${w}%"></i></div>${subTxt?`<div class="ex-br-m">${subTxt}</div>`:""}</button>`;
   }).join(""):`<p class="note" style="margin:0">Sin disparos en este filtro.</p>`}</div></div>`;
 
   // 4. Focales — gráfica de densidad logarítmica interactiva (sin agregación)
@@ -4717,7 +4717,7 @@ function renderSheet(){
     const byL={}; for(const r of C.focal){ if(!hasPer||(r[1]>=m0&&r[1]<=m1)) byL[r[0]]=(byL[r[0]]||0)+exSum(r,tier); }
     h=`<h3>Filtrar por objetivos</h3><p class="note" style="margin-top:0">${selL.length?`${selL.length} seleccionado${selL.length===1?"":"s"}. Toca para añadir o quitar.`:`Mostrando todos. Toca uno o varios para filtrar.`}</p><div class="ex-chk-l" id="exchkl">${D.lenses.map(l=>{
       const on=selL.includes(l.id);
-      return `<button type="button" class="ex-chk${on?" on":""}" data-act="exltog" data-v="${l.id}"><span class="box">${on?svg("check",2.6):""}</span><span class="inf"><b>${esc(l.short_name||l.name)}</b><small>${exFmt(byL[l.id]||0)} fotos · ${l.shoot_days||0} días de uso</small></span></button>`;
+      return `<button type="button" class="ex-chk${on?" on":""}" data-act="exltog" data-v="${l.id}"><span class="box">${on?svg("check",2.6):""}</span><span class="inf"><b>${esc(l.short_name||l.name)}</b><small>${exFmt(byL[l.id]||0)} fotos</small></span></button>`;
     }).join("")}</div><div style="display:grid;gap:10px">${selL.length?`<button type="button" class="big sec2" data-act="exlclr">Mostrar todos</button>`:""}<button type="button" class="big" data-act="close">Listo</button></div>`;
   }
   if(s.kind==="exdates"){

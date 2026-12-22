@@ -773,6 +773,7 @@ html.nightred #calbg{background:rgba(0,0,0,.64)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px}
 .cd{all:unset;cursor:pointer;box-sizing:border-box;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font:500 14px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);border-radius:11px}
 .cd.out{color:var(--muted);opacity:.32}
+.cd:disabled{opacity:.22;pointer-events:none}
 .cd.today{color:var(--accent);font-weight:700}
 .cd.today::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
 .cd.sel,.cd.rs,.cd.re{background:var(--ink);color:var(--card);font-weight:600}
@@ -789,6 +790,7 @@ html.nightred #calbg{background:rgba(0,0,0,.64)}
 .qchip{all:unset;cursor:pointer;box-sizing:border-box;flex:1;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 12.5px/1 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:5px}
 .qchip.pri{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:600;height:40px;font-size:13px}
 .qchip.ghost{flex:0 0 auto;padding:0 16px;color:var(--muted);height:40px;font-size:13px}
+.cal-quick .qchip.ghost{height:38px;padding:0 12px;font-size:12.5px}
 .cal-my{padding:4px 0 6px}
 .cal-yr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:6px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .cal-yr b{font:600 16px/1 var(--mono);color:var(--ink)}
@@ -991,13 +993,18 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .pn-cb{display:flex;align-items:center;justify-content:center;padding:4px 8px;text-align:center;font-size:12.5px;font-weight:700;min-height:26px}
 .pn-cb span{overflow-wrap:anywhere}
 .pn-cb.t{background:linear-gradient(#cfe3f7,#e7f0f9);color:#2b4a68}.pn-cb.m{background:#d9dbe6;color:#2f3241;border-top:1px dashed #8a8fa6;border-bottom:1px dashed #8a8fa6}.pn-cb.b{background:#dfe8d6;color:#3b4d2c}
+html.nightred .pn-cb.t{background:linear-gradient(#243342,#2c3c4c);color:#c2d9ee}
+html.nightred .pn-cb.m{background:#2a2b32;color:#d6d4dc;border-top-color:#505260;border-bottom-color:#505260}
+html.nightred .pn-cb.b{background:#253022;color:#c3d7b4}
+@media (prefers-color-scheme:dark){html:not(.light) .pn-cb.t{background:linear-gradient(#243342,#2c3c4c);color:#c2d9ee}html:not(.light) .pn-cb.m{background:#2a2b32;color:#d6d4dc;border-top-color:#505260;border-bottom-color:#505260}html:not(.light) .pn-cb.b{background:#253022;color:#c3d7b4}}
 .pn-rules{margin:0;padding-left:20px;display:grid;gap:7px;font-size:14.5px;line-height:1.45}.pn-rules li{overflow-wrap:anywhere}
 .pn-ses{margin-top:14px}
 .pn-sh{display:flex;align-items:flex-start;gap:8px}.pn-shl{flex:1;min-width:0}.pn-shl .meta{display:block;margin-top:2px}
 .pn-more{flex:none;margin:-6px -8px 0 0}
 .pn-stc{flex:none;display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--chip);color:var(--muted);white-space:nowrap;margin-top:2px}
 .pn-stc.planificada{background:var(--soft);color:var(--accent)}.pn-stc.hecha{background:var(--ok-soft);color:var(--ok)}
-.pn-date{margin:12px 0 10px}.pn-date input{min-height:46px}
+.two .pn-date{margin:10px 0}.two .dfbtn{min-height:46px;padding:10px 12px;font-size:14px}
+.pn-date{margin:12px 0 10px}.pn-date input{min-height:46px}.pn-date .dfbtn{margin-top:5px}
 .pn-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pn-tm{background:var(--chip);border-radius:14px;padding:9px 11px;min-width:0}
 .pn-tm small{display:block;color:var(--muted);font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1010,7 +1017,9 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .pn-day{margin-bottom:10px}.pn-day.off{opacity:.62}.pn-day.sel{box-shadow:0 0 0 2px var(--accent),var(--sh)}
 .pn-dh{display:flex;align-items:center;gap:10px}.pn-dhl{flex:1;min-width:0}.pn-dhl b{display:block;text-transform:capitalize}.pn-dhl .meta{display:block}
 .pn-lv{flex:none;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--chip);white-space:nowrap}
-.pn-lv.ok{background:var(--ok-soft);color:var(--ok)}.pn-lv.mid{background:#fef3c7;color:#92400e}.pn-lv.bad{background:var(--warn-soft);color:var(--warn)}
+.pn-lv.ok{background:var(--ok-soft);color:var(--ok)}.pn-lv.mid{background:color-mix(in srgb,#d97706 16%,var(--card));color:#92400e}.pn-lv.bad{background:var(--warn-soft);color:var(--warn)}
+html.nightred .pn-lv.mid{background:color-mix(in srgb,#f0a850 18%,var(--card));color:#f0a850}
+@media (prefers-color-scheme:dark){html:not(.light) .pn-lv.mid{background:color-mix(in srgb,#f0a850 18%,var(--card));color:#f0a850}}
 .pn-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin-top:10px}
 .pn-ci{background:var(--chip);border-radius:10px;padding:6px 8px;min-width:0;border-left:3px solid var(--line)}
 .pn-ci small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.2;overflow-wrap:anywhere}.pn-ci b{font-size:14px;white-space:nowrap}
@@ -1034,11 +1043,11 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .sheet select{width:100%;padding:12px 13px;border-radius:14px;border:0;background:var(--card);box-shadow:var(--sh);font-size:15px;color:var(--ink)}
 .field input,.field select,.field textarea{min-width:0;max-width:100%}
 .pn-sw{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-weight:600;font-size:14.5px}.pn-sw input{width:20px;height:20px;accent-color:var(--accent)}
-.pn-cd{text-align:center;margin-top:12px;margin-bottom:12px}.pn-cd small{display:block;color:var(--muted);font-weight:600;text-transform:capitalize}.pn-cd b{display:block;font-size:28px;font-family:var(--serif);margin:4px 0}.pn-cd span{color:var(--muted);font-size:14px}
+.pn-campo .pn-cd{text-align:center;margin-top:12px;margin-bottom:12px}.pn-campo .pn-cd small{display:block;color:var(--muted);font-weight:600;text-transform:capitalize}.pn-campo .pn-cd b{display:block;font-size:28px;font-family:var(--serif);margin:4px 0}.pn-campo .pn-cd span{color:var(--muted);font-size:14px}
 .pn-port .pn-pt b{display:block;font-size:16px;overflow-wrap:anywhere}.pn-port .pn-pt small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 html.nightred .big.sec2{color:var(--ink)}
 .field textarea,.pn-plb{border:var(--bd)!important;box-shadow:none!important;border-radius:var(--r)}.field textarea{margin-bottom:4px}
-.pn-pch .pn-tic{flex:none;width:34px;height:34px;border-radius:11px;background:var(--chip);display:grid;place-items:center;color:var(--accent);margin-top:-3px}.pn-tic svg{width:19px;height:19px}
+.pn-tic{flex:none;width:34px;height:34px;border-radius:11px;background:var(--chip);display:grid;place-items:center;color:var(--accent)}.pn-tic svg{width:19px;height:19px}.pn-pch .pn-tic{margin-top:-3px}
 .pn-cg{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:0 10px}
 .pn-thr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;margin-top:12px;align-items:end}
 .pn-opt .pn-tick{width:28px;height:28px}
@@ -1116,6 +1125,7 @@ button.pn-mon{cursor:pointer;padding:12px 0}
 .pn-lpt{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.pn-lpt .pn-btn{background:var(--card)}.pn-lpt small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 .pn-lpt .lnk{font-size:13px;padding:0;text-align:left}
 .pn-lgi{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:10px;background:var(--chip)}
+.pn-lgb{display:block;width:100%;padding:0;border:0;background:none;margin-top:10px;cursor:pointer}.pn-lgb .pn-lgi{margin-top:0}
 .pn-gpsb{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;font-size:13.5px}.pn-gpsb svg{width:15px;height:15px}
 .pn-cmpc{padding:10px}
 .pn-cmp{position:relative;width:100%;max-height:70vh;border-radius:12px;overflow:hidden;background:var(--chip);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
@@ -1158,7 +1168,8 @@ button.pn-mon{cursor:pointer;padding:12px 0}
 .pn-ecl b{display:block;font-size:15px}.pn-ecl small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .pn-eclsvg{width:64px;height:64px;flex:none}
 .pn-eclsvg .sun{fill:#f5b33b}.pn-eclsvg .moon{fill:#2b2a26}
-@media (prefers-color-scheme:dark){.pn-eclsvg .moon{fill:#0c0c0e;stroke:#3a3a40;stroke-width:1}}
+html.nightred .pn-eclsvg .moon{fill:#0c0c0e;stroke:#3a3a40;stroke-width:1}
+@media (prefers-color-scheme:dark){html:not(.light) .pn-eclsvg .moon{fill:#0c0c0e;stroke:#3a3a40;stroke-width:1}}
 /* mapa */
 .pn-mapb{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
 .pn-map{position:relative;overflow:hidden;border-radius:14px;background:var(--chip);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;height:190px;user-select:none;-webkit-user-select:none;isolation:isolate}
@@ -1199,8 +1210,17 @@ button.pn-mon{cursor:pointer;padding:12px 0}
 .pn-fwd svg{transform:scaleX(-1)}
 .pn-lg{display:inline-block;width:22px;flex:none;border-top:3px dashed var(--muted);margin:0 4px 0 2px;align-self:center}
 .pn-lg.sun{border-color:#f08c00}.pn-lg.moon{border-color:#5b6b84}.pn-lg.sj{border-top-style:dotted;border-color:var(--ink)}.pn-lg.alg{border-color:#d14d72}
-@media (prefers-color-scheme:dark){.pn-mly img{filter:brightness(.78) saturate(.85)}.pn-msvg .sj{stroke:#f4f4f6}.pn-msvg .sjm circle{fill:#1c1c1f;stroke:#f4f4f6}.pn-msvg .sjm circle+circle{fill:#f4f4f6}.pn-msvg .lab rect{fill:rgba(24,24,27,.9)}.pn-msvg .lab.sun text{fill:#fbbf24}.pn-msvg .lab.moon text{fill:#cbd5e1}.pn-msvg .moon{stroke:#9fb0c9}.pn-lg.moon{border-color:#9fb0c9}.pn-mat{background:rgba(20,20,22,.8);color:#ddd}}
-html.nightred .pn-mly img{filter:grayscale(1) brightness(.45)}
+html.nightred .pn-mly img{filter:brightness(.76) saturate(.84) contrast(1.04)}
+html.nightred .pn-msvg .sj{stroke:#ebe6dc}
+html.nightred .pn-msvg .sjm circle{fill:#1b1a17;stroke:#ebe6dc}
+html.nightred .pn-msvg .sjm circle+circle{fill:#ebe6dc}
+html.nightred .pn-msvg .lab rect{fill:rgba(27,26,23,.92)}
+html.nightred .pn-msvg .lab.sun text{fill:#f2ad47}
+html.nightred .pn-msvg .lab.moon text{fill:#cbd5e1}
+html.nightred .pn-msvg .moon{stroke:#9fb0c9}
+html.nightred .pn-lg.moon{border-color:#9fb0c9}
+html.nightred .pn-mat{background:rgba(18,17,15,.84);color:#d8d2c6}
+@media (prefers-color-scheme:dark){html:not(.light) .pn-mly img{filter:brightness(.76) saturate(.84) contrast(1.04)}html:not(.light) .pn-msvg .sj{stroke:#ebe6dc}html:not(.light) .pn-msvg .sjm circle{fill:#1b1a17;stroke:#ebe6dc}html:not(.light) .pn-msvg .sjm circle+circle{fill:#ebe6dc}html:not(.light) .pn-msvg .lab rect{fill:rgba(27,26,23,.92)}html:not(.light) .pn-msvg .lab.sun text{fill:#f2ad47}html:not(.light) .pn-msvg .lab.moon text{fill:#cbd5e1}html:not(.light) .pn-msvg .moon{stroke:#9fb0c9}html:not(.light) .pn-lg.moon{border-color:#9fb0c9}html:not(.light) .pn-mat{background:rgba(18,17,15,.84);color:#d8d2c6}}
 /* calendario */
 .pn-calb{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px 14px;margin-bottom:12px;color:var(--ink)}
 .pn-calb .pn-oppt{flex:1;min-width:0}
@@ -1208,11 +1228,11 @@ html.nightred .pn-mly img{filter:grayscale(1) brightness(.45)}
 .pn-cmh b{font-size:17px;font-weight:800;letter-spacing:-.01em}
 .pn-cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 8px}
 .pn-cwd{text-align:center;font:700 11px/1.6 var(--mono,monospace);color:var(--muted)}
-.pn-cd{position:relative;display:flex;flex-direction:column;align-items:center;min-height:46px;padding:5px 0 4px;border-radius:10px;border:1.5px solid transparent;background:var(--soft,var(--chip));color:var(--ink)}
-.pn-cd span{font-size:13.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
-.pn-cd.td{border-color:var(--accent)}
-.pn-cd.sel{background:var(--ink);color:var(--card)}
-.pn-cd.past{opacity:.42}
+.pn-cgrid .pn-cd{position:relative;display:flex;flex-direction:column;align-items:center;min-height:46px;padding:5px 0 4px;margin:0;border-radius:10px;border:1.5px solid transparent;background:var(--soft,var(--chip));color:var(--ink)}
+.pn-cgrid .pn-cd span{font-size:13.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;color:inherit}
+.pn-cgrid .pn-cd.td{border-color:var(--accent)}
+.pn-cgrid .pn-cd.sel{background:var(--ink);color:var(--card)}
+.pn-cgrid .pn-cd.past{opacity:.42}
 .pn-cdots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:auto;min-height:8px;max-width:100%;padding:0 2px}
 .pn-cdots small{font-size:8.5px;line-height:8px;font-weight:700}
 .pn-cdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
@@ -1233,6 +1253,8 @@ html.nightred .pn-mly img{filter:grayscale(1) brightness(.45)}
 .pn-rst{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px}
 .pn-rst.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
 .pn-rst.mid{color:#b45309;background:rgba(217,119,6,.14)}
+html.nightred .pn-rst.mid{color:#f0a850;background:color-mix(in srgb,#f0a850 18%,transparent)}
+@media (prefers-color-scheme:dark){html:not(.light) .pn-rst.mid{color:#f0a850;background:color-mix(in srgb,#f0a850 18%,transparent)}}
 .pn-rst.bad{color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,transparent)}
 .pn-racc{margin-top:6px}
 .pn-ritem{border-bottom:1px solid var(--line)}
@@ -1404,7 +1426,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.6.1";
+const APPV="1.6.2";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2308,7 +2330,9 @@ function plSearch(){ const s=sheetState; if(!s||s.kind!=="place") return; const 
   plTimer=setTimeout(()=>{ fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=es&format=json`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ if(my!==plSeq||sheetState!==s) return;
       s.res=(j.results||[]).map(r=>({id:"g"+r.id,name:r.name,sub:[r.admin2&&r.admin2!==r.name?r.admin2:"",r.admin1,r.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(", "),lat:r.latitude,lon:r.longitude,tz:r.timezone||"Europe/Madrid"})); s.st="ok"; upd(); })
     .catch(()=>{ if(my!==plSeq||sheetState!==s) return; s.res=[]; s.st="err"; upd(); }); },350); }
-function setPlace(s,p){ const c={id:p.id,name:p.name,sub:p.sub||"",lat:p.lat,lon:p.lon,tz:p.tz}; S.places=[c,...S.places.filter(x=>x.id!==c.id)].slice(0,30);
+function setPlace(s,p){ const c={id:p.id,name:p.name,sub:p.sub||"",lat:p.lat,lon:p.lon,tz:p.tz};
+  if(s.for==="home"){ const sub=c.name==="Mi ubicación"?c.sub:[c.name,c.sub].filter(Boolean).join(" · "); S.home={name:"Casa",sub,lat:c.lat,lon:c.lon,tz:c.tz||"Europe/Madrid"}; closeSheet(); persist(); toast("Casa guardada (se sincroniza con Drive)"); view.keepScroll=true; return render(); }
+  S.places=[c,...S.places.filter(x=>x.id!==c.id)].slice(0,30);
   if(s.for==="plan") return plSetPlace(s,c);
   if(s.for==="luz"){ luz.place=c.id; luz.manual=!/^gps/.test(c.id); closeSheet(); persist(); view.keepScroll=true; return render(); }
   if(s.for==="wiz"){ const nmEl=document.getElementById("wname"); if(nmEl) wiz.name=nmEl.value.trim(); if(wiz.place&&placeOf(wiz.place)&&c.id!==wiz.place){ wiz.xplaces=[...(wiz.xplaces||[]).filter(x=>x!==c.id),c.id]; } else wiz.place=c.id; closeSheet(); persist(); return render(); }
@@ -4081,7 +4105,7 @@ let navStack=[], popSkip=0, hDepth=0, sheetH=false, drawerH=false, helpH=false, 
 function navPush(){ if(spareH){ spareH=false; return; } try{ history.pushState({lpd:Date.now()},""); hDepth++; }catch(e){} }
 function dropH(){ spareH=true; setTimeout(()=>{ if(spareH){ spareH=false; if(hDepth>0){ popSkip++; try{ history.back(); }catch(e){ popSkip--; } } } },0); }
 function openSheet(s){ if(!sheetH){ navPush(); sheetH=true; } sheetState=s; renderSheet(); }
-function closeSheet(fromPop){ const bk=sheetState&&sheetState.kind==="place"&&sheetState.back; if(sheetState&&sheetState.url) try{ URL.revokeObjectURL(sheetState.url); }catch(e){} sheetState=null; sheetEl.innerHTML=""; if(sheetH){ sheetH=false; if(!fromPop) dropH(); } if(bk){ delete bk.field; openSheet(bk); } }
+function closeSheet(fromPop){ const bk=sheetState&&sheetState.kind==="place"&&sheetState.back; if(sheetState&&sheetState.kind==="pllog"&&!sheetState._saved&&sheetState.draft&&sheetState.draft.ph&&sheetState.draft.ph.id!==sheetState.phOrig) phDel(sheetState.draft.ph.id); if(sheetState&&sheetState.url) try{ URL.revokeObjectURL(sheetState.url); }catch(e){} sheetState=null; sheetEl.innerHTML=""; if(sheetH){ sheetH=false; if(!fromPop) dropH(); } if(bk){ delete bk.field; openSheet(bk); } }
 function malListHtml(m,q){
   q=(q||"").trim().toLowerCase();
   let h="";
@@ -4158,7 +4182,7 @@ function renderSheet(){
     h=`<h3>Estrellas sin trazas (NPF)</h3><p class="note" style="margin-top:0">Ordenados de mejor a peor para estrellas (luz × tiempo). Un f/ más abierto recoge mucha más luz aunque aguante algún segundo menos.</p><div class="npf-g">${ls.map(n=>`<button class="npf-c${cur&&cur.x.id===n.x.id?" on":""}" data-npf="${esc(n.x.id)}">${mine.has(n.x.id)?`<i class="dl-in" title="En tu mochila"></i>`:""}${lensArt(n.x)}<span class="ns">máx. ${n.s} s</span><b>${esc(n.x.short||lensNm(n.x))}</b><small>${n.f} mm · f/${String(n.ap).replace(".",",")}</small></button>`).join("")}</div><button class="big" style="margin-top:12px" data-act="close">Cerrar</button>`;
   }
   if(s.kind==="place"){
-    h=`<div class="pl-hd"><div class="pl-top"><h3>Lugar</h3><button class="dlink" data-act="close">Cancelar</button></div><input type="search" class="search" id="plq" placeholder="Busca un pueblo, ciudad, parque…" value="${esc(s.q||"")}" autocomplete="lpd-off" enterkeyhint="search"><button class="big sec2 pl-gps" id="plgps" data-pgps${(s.q||"").trim().length>=2?" hidden":""}>${svg("compass",1.8)} Usar mi ubicación</button></div><div class="pl-bd"><div id="plres">${placeResults()}</div></div>`;
+    h=`<div class="pl-hd"><div class="pl-top"><h3>${s.for==="home"?"Mi casa":"Lugar"}</h3><button class="dlink" data-act="close">Cancelar</button></div><input type="search" class="search" id="plq" placeholder="Busca un pueblo, ciudad, parque…" value="${esc(s.q||"")}" autocomplete="lpd-off" enterkeyhint="search"><button class="big sec2 pl-gps" id="plgps" data-pgps${(s.q||"").trim().length>=2?" hidden":""}>${svg("compass",1.8)} Usar mi ubicación</button>${s.for==="home"&&S.home?`<button class="dlink" data-act="clrhome" style="margin-top:8px">Quitar dirección de casa</button>`:""}</div><div class="pl-bd"><div id="plres">${placeResults()}</div></div>`;
   }
   if(s.kind==="maladd"){
     const t=tripNow(), dest=s.dest&&s.dest.length?s.dest:["base"], m=t?suitcase(t):{};
@@ -4305,7 +4329,7 @@ function drawerHtml(){ const on=nightOn(), gd=gdLoad();
   <div class="dw-l">Google Drive</div>${gd.email?`<button class="dw-row" data-dw="gdsync"${gdBusy?` disabled style="opacity:.75;pointer-events:none"`:""}>${svg("refresh",1.9)}<span><b>${esc(gd.email)}</b><small>${gdBusy?"Sincronizando…":`${esc(gdStateText())} · toca para sincronizar`}</small></span></button><button class="dw-row" data-dw="gdfolder">${svg("folder",1.9)}<span><b>Carpeta de copia</b><small>${esc(gd.folderPath||"Mi unidad › Listo para disparar")}</small></span><span class="chev">›</span></button><div class="dw-ln"><button class="lnk" data-dw="gdout">Cerrar sesión de Google</button></div>`:`<button class="dw-row" data-dw="gdcon">${svg("upload",1.9)}<span><b>Conectar con Google Drive</b><small>Sincroniza equipo, mochilas y viajes</small></span><span class="chev">›</span></button>`}
   <div class="dw-l">Pantalla</div><button class="dw-row${on?" on":""}" data-dw="hc">${svg("moon",1.9)}<span><b>Modo oscuro</b><small>Visor cálido para poca luz</small></span><i class="hcsw"></i></button>
   <div class="dw-l">Mi cámara</div>${CAMS().map(c=>{ const sel=(CAMS().find(x=>x.id===S.ui.optCam)||CAMS().find(x=>!x.radar)||CAMS()[0]).id===c.id; return `<button class="dw-row${sel?" on":""}" data-dw="cam" data-id="${esc(c.id)}">${svg("camera",1.9)}<span><b>${esc(c.name)}</b><small>${esc([c.fmt==="FF"?"Full frame":"APS-C",c.radar?"en el radar":""].filter(Boolean).join(" · "))}</small></span><i class="dw-ck">${sel?svg("check",2.4):""}</i></button>`; }).join("")}<p class="dw-n">Para Óptica, el paso universal y la nitidez. Cada mochila usa la cámara que lleve.</p>
-  <div class="dw-l">Tus cosas</div><button class="dw-row" data-dw="tpls">${svg("bag",1.9)}<span><b>Mis mochilas</b><small>${S.templates.length} mochila${S.templates.length===1?"":"s"} guardada${S.templates.length===1?"":"s"}</small></span><span class="chev">›</span></button><button class="dw-row" data-dw="places">${svg("pin",1.9)}<span><b>Lugares guardados</b><small>${(S.places||[]).length} de 30</small></span><span class="chev">›</span></button>
+  <div class="dw-l">Tus cosas</div><button class="dw-row" data-dw="tpls">${svg("bag",1.9)}<span><b>Mis mochilas</b><small>${S.templates.length} mochila${S.templates.length===1?"":"s"} guardada${S.templates.length===1?"":"s"}</small></span><span class="chev">›</span></button><button class="dw-row" data-dw="places">${svg("pin",1.9)}<span><b>Lugares guardados</b><small>${(S.places||[]).length} de 30</small></span><span class="chev">›</span></button><button class="dw-row" data-dw="home">${svg("pin",1.9)}<span><b>Mi casa</b><small>${S.home?esc(S.home.sub||S.home.name):"Sin definir · se guarda en Drive"}</small></span><span class="chev">›</span></button>
   <div class="dw-l">Copia de seguridad</div><button class="dw-row" data-dw="exp">${svg("download",1.9)}<span><b>Exportar</b><small>Guarda un archivo con todo</small></span></button><button class="dw-row" data-dw="imp">${svg("upload",1.9)}<span><b>Importar</b><small>Carga un archivo exportado</small></span></button><button class="dw-row" data-dw="expph">${svg("download",1.9)}<span><b>Exportar con fotos</b><small>Incluye las fotos de referencia a resolución completa</small></span></button>
   <div class="dw-ln"><button class="lnk" data-dw="exptxt">Copiar como texto</button> · <button class="lnk" data-dw="imptxt">Pegar una copia</button></div>
   <input type="file" id="impfile" accept=".json,application/json" hidden>
@@ -4324,18 +4348,18 @@ const HELP={
   ["Incongruencias y duplicados","Si entre salidas llevas dos trípodes, dos correas, varias bolsas o más filtros de los que caben en el estuche, la app te avisa para unificarlo en un toque."],
   ["Maleta y añadir sobre la marcha","En Maleta ves todo junto, agrupado por categorías. Si te falta algo mientras haces la maleta, usa «+ Añadir algo a la maleta» para asignarlo a Alojamiento o a cualquier salida."],
   ["Previsión y Hoy","Tiempo de cada lugar día a día (con rachas de viento y mareas en costa). Durante el viaje, el modo Hoy junta luz, tiempo, mochila del día y accesos a Hiperfocal y Filtros ND."]],d:[["Tiempo y mareas","Open-Meteo. Más allá de 16 días, la media de esas fechas en los tres últimos años."]]},
- plans:{t:"Planes de foto",i:"Planifica una foto o una serie: lugar, sujeto, reglas fijas y sesiones. La app calcula a qué hora salir con la luz real de cada día.",c:[
-  ["Tipos de plan","Paisaje con luz baja, serie de estaciones, estrellas, luna saliendo, hora azul, niebla u otra foto. Cada tipo propone la luz y qué mirar en la previsión, y todo se puede cambiar."],
-  ["Pestañas","Dentro de un plan, desliza a los lados o usa el menú de abajo para pasar entre Plan, Sesiones, Previsión y Registro. Aquí también puedes deslizar entre Viajes y Planes."],
-  ["Sesiones","Cada sesión tiene su ventana de fechas (por ejemplo, invierno). Elige el día y verás hora de salida, llegada, luz y ventana de disparo, y cómo le da el sol al sujeto."],
-  ["Previsión","Semáforo de los próximos 7 días con las condiciones que elijas: visibilidad, nubes, color en el cielo, viento, lluvia, niebla, luna o nieve. Toca «Elegir» para fijar el día de una sesión."],
-  ["Modo campo","El día de la salida: cuenta atrás, ajustes en grande, reglas para marcar, fijar la posición del trípode y fotos de referencia a resolución completa."],
-  ["Calendar","«Añadir a Calendar» crea un evento en un calendario propio de la app con aviso la noche antes y antes de salir. «Abrir en Google Calendar» lo crea a mano, sin permisos."]],d:[["Luz","Calculada en el móvil."],["Previsión","Open-Meteo: visibilidad, nubes, viento y nieve. La visibilidad es un modelo, no una medida."],["Guardado","Los planes van en la copia de seguridad y en Drive. Las fotos, a resolución completa en el móvil y como archivos en tu carpeta de Drive."]]},
+ plans:{t:"Planes de foto",i:"Planifica cualquier foto o serie por bloques: qué, dónde y cuándo, más lo que necesites en cada caso. Desliza para cambiar entre Viajes y Planes, o entre las pestañas dentro de un plan.",c:[
+  ["Núcleo y bloques","Elige tipo de foto (paisaje, serie, estrellas, luna, alineaciones, eclipses, ruta, costa, tormenta, retrato, fauna, macro, timelapse, auroras, estudio u otra) y modo de cuándo (Un día, Hora fija, Dime qué día, Serie o Idea). Añade, ordena o quita bloques sin perder sus datos."],
+  ["Mapa de luz y alineaciones","Ve sobre mapa o relieve la salida y puesta del sol y la luna, el rumbo al sujeto y el abanico de tu focal. En «Alineación» busca cuándo pasa la luna o el sol detrás del sujeto teniendo en cuenta el relieve y la curvatura terrestre."],
+  ["Calendario y previsión","El Calendario de oportunidades cruza todos tus planes, eclipses y lluvias de estrellas mes a mes. En cada plan, el semáforo de 7 días evalúa visibilidad, nubes, viento, lluvia, niebla, mareas, tormenta, temporada o auroras (Kp)."],
+  ["Ruta, calculadoras y equipo","Encadena paradas con su luz en «Ruta con paradas», calcula timelapse, estelas (NPF) y sombras, y prepara la mochila del plan con material compatible con tu objetivo."],
+  ["Modo campo, cámara y registro","Cuenta atrás, línea del día interactiva, reglas para marcar, GPS del trípode, encuadre con la cámara superponiendo fotos de referencia y registro con lectura EXIF/GPS y comparador de sesiones."],
+  ["Calendar, compartir y Google Earth","Sincroniza avisos con Google Calendar, comparte un plan como archivo, guarda plantillas propias o exporta puntos, rayos y encuadre en KMZ para Google Earth."]],d:[["Sol, luna, eclipses y lluvias","Calculados en el móvil (Meeus, elementos besselianos de la NASA e IMO)."],["Previsión, relieve y mareas","Open-Meteo (previsión horaria, modelo de elevación de 90 m y Marine)."],["Auroras y mapas","NOAA SWPC (índice Kp) y teselas de OpenStreetMap y OpenTopoMap."],["Guardado","Los planes van en la copia de seguridad y en Drive. Las fotos de referencia y registro se guardan a resolución completa en el móvil y en tu carpeta de Drive."]]},
  luz:{t:"Escena",i:"Lo que pasa en un lugar el día y la hora que elijas. Desliza o usa el selector para cambiar entre Sol, Atmósfera y Noche.",c:[
   ["Hora","Gira la rueda para ver otro momento. La franja de colores marca la luz del día y «Ahora» vuelve al momento actual."],
-  ["Sol","Estado de la luz, salida, puesta, altura, acimut, fases del día y brújula en vivo (toca la brújula para orientar con el móvil)."],
-  ["Atmósfera","Temperatura, nubes por capas, lluvia, viento con rachas, riesgo de rocío al amanecer y mareas en costa. Tira hacia abajo o toca la píldora de refresco para actualizar."],
-  ["Noche","Fase lunar, salida y puesta de la luna, próximas luna llena y nueva, ventana sin luna y próximas noches. Toca NPF en la tarjeta oscura para ver el tiempo máximo de estrellas por objetivo."]],d:[["Sol y luna","Calculados en el móvil, sin internet. En valles y montaña el sol se esconde antes tras las cumbres."],["Atmósfera y mareas","Open-Meteo. Las mareas pueden diferir unos minutos de las tablas del puerto."]]},
+  ["Sol y Mapa de luz","Estado de la luz, salida, puesta, altura, acimut, fases del día y tarjeta «Dirección» con mapa de luz interactivo (toca para abrirlo en grande con relieve, línea del día y abanico del objetivo) o brújula en vivo."],
+  ["Atmósfera","Temperatura, sensación, mín/máx, tabla hora a hora, nubes por capas, lluvia, viento con rachas, rocío y mareas en costa. Tira hacia abajo o toca la píldora de refresco para actualizar."],
+  ["Noche","Fase lunar, salida y puesta de la luna, próximas luna llena y nueva, ventana sin luna y próximas noches. Toca NPF en la tarjeta oscura para ver el tiempo máximo de estrellas por objetivo."]],d:[["Sol y luna","Calculados en el móvil, sin internet. En valles y montaña el sol se esconde antes tras las cumbres."],["Atmósfera y mareas","Open-Meteo. Las mareas pueden diferir unos minutos de las tablas del puerto."],["Mapas","Teselas de OpenStreetMap y OpenTopoMap."]]},
  sweet:{t:"Óptica",i:"Cómo rinde cada objetivo y cómo sacarle partido en la toma.",c:[
   ["Objetivos","Elige uno en la fila. Mantén pulsado otro para compararlos. Montura y formato filtran la lista."],
   ["Ficha","Medidas, peso, sellado y dónde rinde mejor."],
@@ -4367,6 +4391,7 @@ function openDrawer(){ if(!drawerH){ navPush(); drawerH=true; } let d=document.g
       if(k==="expph"){ plExportPhotos(); return; }
       if(k==="cam"){ S.ui.optCam=b.dataset.id; view.keepScroll=true; commit(); d.innerHTML=drawerHtml(); d.classList.add("open"); return; }
       if(k==="tpls"||k==="places"||k==="about"){ closeDrawer(); return openSheet({kind:k}); }
+      if(k==="home"){ closeDrawer(); return openSheet({kind:"place",for:"home"}); }
       if(k==="upd"){ toast("Buscando…"); lpdUpd(true); return; }
       if(k==="imp"){ const f=document.getElementById("impfile"); if(f){ f.value=""; f.click(); } return; }
       if(k==="exptxt"||k==="imptxt"){ closeDrawer(); return openSheet({kind:k}); } });
@@ -4387,16 +4412,19 @@ function calMoonDot(y,m,d){
   if(dist(f1,0)<dist(f0,0)&&dist(f1,0)<=dist(f2,0)&&dist(f1,0)<.04) return '<span class="mdot new" title="Luna nueva"></span>';
   return "";
 }
-function openCal(mode,forWhat,focus){
-  const td=calToday();
-  let val="", start="", end="";
+function openCal(mode,forWhat,focus,opts){
+  const td=calToday(), o=opts||{};
+  let val="", start="", end="", min=o.min||"", max=o.max||"", clr=!!o.clr;
   if(forWhat==="luz") val=luz.date||td;
-  else if(forWhat==="qdate"){ const o=qObj(), c=o&&o.ctx||{}; const pl=placeOf(c.place), t0=todayIn(pl?pl.tz:"Europe/Madrid"); val=c.when==="fecha"&&c.date?c.date:c.when==="man"?addDays(t0,1):t0; }
+  else if(forWhat==="qdate"){ const o0=qObj(), c=o0&&o0.ctx||{}; const pl=placeOf(c.place), t0=todayIn(pl?pl.tz:"Europe/Madrid"); val=c.when==="fecha"&&c.date?c.date:c.when==="man"?addDays(t0,1):t0; }
   else if(forWhat==="wiz"){ if(wiz){ start=wiz.start||""; end=start?dAdd(start,(wiz.days||1)-1):""; } }
   else if(forWhat==="trip"){ const t=tripNow(); if(t){ const ne=document.getElementById("t_name"); if(ne) t.name=ne.value.trim()||t.name; start=t.start||""; end=start?dAdd(start,(t.days||1)-1):""; } }
-  const ref=(mode==="range"?(focus==="end"&&end?end:start):val)||td;
+  else if(forWhat==="plses"){ const p=plNow(), s=p&&plSes(p,o.sid); if(s) val=s.date||""; }
+  else if(forWhat==="plsheet"){ if(sheetState&&sheetState.draft){ plHarvest(); val=plGet(sheetState.draft,o.path)||""; } }
+  else if(forWhat==="plwiz"){ if(plw){ plwHarvest(); val=plGet(plw,o.path)||""; } }
+  const ref=(mode==="range"?(focus==="end"&&end?end:start):(val||(min&&min>td?min:td)))||td;
   const [ry,rm]=ref.split("-").map(Number);
-  calState={mode,for:forWhat,y:ry,m:rm-1,val,start,end,focus:focus||"start",pickMY:false,moons:forWhat==="luz"};
+  calState={mode,for:forWhat,y:ry,m:rm-1,val,start,end,focus:focus||"start",pickMY:false,moons:forWhat==="luz"||forWhat.startsWith("pl"),min,max,clr,sid:o.sid||null,path:o.path||null};
   let bg=document.getElementById("calbg");
   if(!bg){
     bg=document.createElement("div"); bg.id="calbg"; document.body.appendChild(bg);
@@ -4411,15 +4439,17 @@ function openCal(mode,forWhat,focus){
       if(a==="yr"){ calState.y+=+v; return renderCal(); }
       if(a==="mo"){ calState.m=+v; calState.pickMY=false; return renderCal(); }
       if(a==="foc"){ calState.focus=v; const tgt=v==="end"?calState.end:calState.start; if(tgt){ const [ty,tm]=tgt.split("-").map(Number); calState.y=ty; calState.m=tm-1; } return renderCal(); }
+      if(a==="clr"){ calState.val=""; return calApply(); }
       if(a==="qk"){
         const n=new Date(), t0=calToday();
         let iso=t0;
         if(v==="tom") iso=dAdd(t0,1);
         else if(v==="wknd"){ const wd=n.getDay(); const add=wd===6?0:wd===0?6:(6-wd); iso=dAdd(t0,add); }
+        if((calState.min&&iso<calState.min)||(calState.max&&iso>calState.max)) return;
         calState.val=iso; return calApply();
       }
       if(a==="day"){
-        if(calState.mode==="single"){ calState.val=v; return calApply(); }
+        if(calState.mode==="single"){ if((calState.min&&v<calState.min)||(calState.max&&v>calState.max)) return; calState.val=v; return calApply(); }
         if(calState.focus==="start"||!calState.start){
           calState.start=v;
           if(calState.end&&calState.end<v) calState.end="";
@@ -4447,6 +4477,9 @@ function calApply(){
   const s=calState;
   if(s.for==="luz"&&s.val){ luz.date=s.val; closeCal(); view.keepScroll=true; return render(); }
   if(s.for==="qdate"&&s.val){ const o=qObj(); if(o){ const pl=placeOf(o.ctx&&o.ctx.place), t0=todayIn(pl?pl.tz:"Europe/Madrid"), tm=addDays(t0,1), when=s.val===t0?"hoy":s.val===tm?"man":"fecha"; o.ctx={...(o.ctx||{}),when,date:when==="fecha"?s.val:undefined}; if(mw) mwApply(); } closeCal(); persist(); view.keepScroll=true; return render(); }
+  if(s.for==="plses"){ const p=plNow(), sx=p&&plSes(p,s.sid), v=s.val||""; closeCal(); if(p&&sx) plSetDate(p,sx,v); return; }
+  if(s.for==="plsheet"){ const path=s.path, v=s.val||""; closeCal(); if(sheetState&&sheetState.draft&&path){ plSet(sheetState.draft,path,v); renderSheet(); } return; }
+  if(s.for==="plwiz"){ const path=s.path, v=s.val||""; closeCal(); if(plw&&path){ plSet(plw,path,v); view.keepScroll=true; render(); } return; }
   if(s.for==="wiz"){
     if(s.start){
       wiz.start=s.start;
@@ -4487,7 +4520,7 @@ function renderCal(){
     const rem=(7-(cells.length%7))%7;
     for(let d=1;d<=rem;d++){ const nm=s.m===11?0:s.m+1, ny=s.m===11?s.y+1:s.y; cells.push({y:ny,m:nm,d,out:true}); }
     cells.forEach(c=>{
-      const iso=calIso(c.y,c.m,c.d), cls=["cd"];
+      const iso=calIso(c.y,c.m,c.d), cls=["cd"], dis=(s.min&&iso<s.min)||(s.max&&iso>s.max);
       if(c.out) cls.push("out");
       if(iso===td) cls.push("today");
       if(s.mode==="single"){
@@ -4499,12 +4532,15 @@ function renderCal(){
         if(rs&&re&&iso>rs&&iso<re) cls.push("in");
       }
       const dot=(s.moons&&!c.out)?calMoonDot(c.y,c.m,c.d):"";
-      h+=`<button type="button" class="${cls.join(" ")}" data-ca="day" data-v="${iso}">${c.d}${dot}</button>`;
+      h+=`<button type="button" class="${cls.join(" ")}" data-ca="day" data-v="${iso}"${dis?" disabled":""}>${c.d}${dot}</button>`;
     });
     h+=`</div>`;
   }
   if(s.mode==="single"){
-    h+=`<div class="cal-quick"><button type="button" class="qchip" data-ca="qk" data-v="today">Hoy</button><button type="button" class="qchip" data-ca="qk" data-v="tom">Mañana</button><button type="button" class="qchip" data-ca="qk" data-v="wknd">Este finde</button></div>`;
+    const n=new Date(), wd=n.getDay(), wk=dAdd(td,wd===6?0:wd===0?6:(6-wd)), tm=dAdd(td,1);
+    const okR=x=>(!s.min||x>=s.min)&&(!s.max||x<=s.max);
+    const qk=`${okR(td)?`<button type="button" class="qchip" data-ca="qk" data-v="today">Hoy</button>`:""}${okR(tm)?`<button type="button" class="qchip" data-ca="qk" data-v="tom">Mañana</button>`:""}${okR(wk)?`<button type="button" class="qchip" data-ca="qk" data-v="wknd">Este finde</button>`:""}${s.clr&&s.val?`<button type="button" class="qchip ghost" data-ca="clr">Quitar</button>`:""}`;
+    if(qk) h+=`<div class="cal-quick">${qk}</div>`;
   } else {
     const lbl=s.start?(s.end&&s.end!==s.start?`Usar ${calFmt(s.start)} - ${calFmt(s.end)}`:`Usar ${calFmt(s.start)}`):"Elige una fecha";
     h+=`<div class="cal-foot"><button type="button" class="qchip ghost" data-ca="close">Cancelar</button><button type="button" class="qchip pri" data-ca="ok"${s.start?"":" disabled style='opacity:.45'"}>${lbl}</button></div>`;
@@ -4627,13 +4663,14 @@ function placeActs(a,d){
   if(a==="rmplace"||a==="clrplaces"){ const used=new Set(); S.trips.forEach(t=>[t.place,...(t.xplaces||[])].forEach(id=>id&&used.add(id))); if(luz.place) used.add(luz.place);
     const out=(S.places||[]).filter(p=>a==="clrplaces"||p.id===d.id); S.placeArch=[...(S.placeArch||[]).filter(x=>!out.some(p=>p.id===x.id)),...out.filter(p=>used.has(p.id))].filter(x=>used.has(x.id));
     S.places=(S.places||[]).filter(p=>!out.some(o=>o.id===p.id)); persist(); if(a==="clrplaces") toast("Lista vaciada"); return renderSheet(); }
+  if(a==="clrhome"){ delete S.home; closeSheet(); persist(); toast("Dirección de casa borrada"); view.keepScroll=true; render(); return true; }
   return false; }
 app.addEventListener("click",e=>{
   if(lpFired&&Date.now()-lpAt<700&&e.target.closest("[data-lp]")){ lpFired=false; e.preventDefault(); return; } lpFired=false;
   if(navigator.vibrate&&e.target.closest("[data-tog],[data-pick],[data-load],[data-pack],[data-bag],[data-tpl]")) try{ navigator.vibrate(8); }catch(_){}
   const b=e.target.closest("[data-cal],[data-wglob],[data-tfix],[data-lcopen],[data-lcrm],[data-radar],[data-wxapply],[data-jump],[data-info],[data-cell],[data-prof],[data-step],[data-col],[data-pick],[data-eve],[data-evedel],[data-nav],[data-tpl],[data-go],[data-trip],[data-act],[data-tab],[data-out],[data-tog],[data-bag],[data-hint],[data-pack],[data-load],[data-edit],[data-wd],[data-wt],[data-wty],[data-ww],[data-we],[data-mwstep],[data-mwtop],[data-mwa],[data-mwx]"); if(!b) return;
   const d=b.dataset; const t=tripNow();
-  if(d.cal) return openCal(d.cal,d.for,d.focus);
+  if(d.cal) return openCal(d.cal,d.for,d.focus,d);
   if(d.tfix){ const [sc,op,arg]=d.tfix.split("|"); return applyTripFix(sc,op,arg); }
   if(d.wglob&&wiz){ const [k,v]=d.wglob.split("|");
     if(k==="peso"){ wiz.peso=v; wiz.prof=wiz.prof||{}; (wiz.types||[]).forEach(ty=>{ wiz.prof[ty]={...profBase(ty),...(wiz.prof[ty]||{}),peso:v}; (wiz.outs||[]).forEach(en=>{ if(en.type===ty) delete en.edit; }); }); }
@@ -4824,7 +4861,7 @@ sheetEl.addEventListener("keydown",e=>{ if(e.target.id==="gdnewin"&&e.key==="Ent
 sheetEl.addEventListener("click",e=>{
   if(e.target.hasAttribute("data-bg")) return closeSheet();
   const b=e.target.closest("button"); if(!b) return; const d=b.dataset, s=sheetState, t=tripNow();
-  if(d.cal) return openCal(d.cal,d.for,d.focus);
+  if(d.cal) return openCal(d.cal,d.for,d.focus,d);
   if(d.tfix){ const [sc,op,arg]=d.tfix.split("|"); return applyTripFix(sc,op,arg); }
   if(d.mdest&&s&&s.kind==="maladd"){ const cur=s.dest&&s.dest.length?[...s.dest]:["base"], i=cur.indexOf(d.mdest); if(i>=0){ cur.splice(i,1); if(!cur.length) cur.push("base"); } else cur.push(d.mdest); s.dest=cur; return renderSheet(); }
   if(d.madd&&s&&s.kind==="maladd"&&t){
@@ -4989,7 +5026,7 @@ function plSeed(){ const tz="Europe/Madrid";
       {id:"oto",label:"Otoño",from:"10-01",to:"11-30",snow:false,status:"pendiente",date:null}]}; }
 function plBlank(w){ const T=PL_TYPES[w.type]||PL_TYPES.otra, pl=w.spot&&plHasPt(w.spot)?w.spot:null, tz=(pl&&pl.tz)||"Europe/Madrid";
   let p={id:"pl"+nid(),type:PL_TYPES[w.type]?w.type:"otra",name:(w.name||"").trim()||T.n,when:{mode:w.mode||T.mode,months:+w.months||3},blocks:[...(w.blocks||T.blocks)],
-    spot:pl?{name:pl.name,sub:pl.sub||"",lat:pl.lat,lon:pl.lon,tz}:{name:"",sub:"",lat:null,lon:null,tz},from:w.from||{name:"Casa",sub:"",lat:null,lon:null,tz},walkMin:+w.walkMin||0,setupMin:+w.setupMin||0,light:w.light||T.light,win:[...T.win],fixed:w.fixed||"08:00",
+    spot:pl?{name:pl.name,sub:pl.sub||"",lat:pl.lat,lon:pl.lon,tz}:{name:"",sub:"",lat:null,lon:null,tz},from:w.from||(S.home?{...S.home}:{name:"Casa",sub:"",lat:null,lon:null,tz}),walkMin:+w.walkMin||0,setupMin:+w.setupMin||0,light:w.light||T.light,win:[...T.win],fixed:w.fixed||"08:00",
     subject:{name:(w.subject&&w.subject.name)||"",lat:w.subject&&w.subject.lat,lon:w.subject&&w.subject.lon,az:null},ridge:w.ridge||null,chk:[...(w.chk||T.chk)],gear:{body:"",lens:"",f:null,orient:"Por decidir"},params:{N:null,S:"",I:null,ev:"",focus:"",note:""},gv:2,
     comp:{top:30,mid:50,bot:20,lt:"Cielo",lm:"Sujeto",lb:"Primer plano",txt:""},rules:[...T.rules],route:"",checks:[],thr:{...PL_THR},rem:{eve:"21:00",before:15},ref:{fix:null,photos:[]},sessions:[]};
   const cam=S.inv.find(x=>x.cat==="Cámara"&&!x.radar); if(cam) p.gear.body=cam.id;
@@ -5029,12 +5066,20 @@ function plInWin(s,date){ const md=date.slice(5); return s.to<s.from?(md>=s.from
 function plBear(a,b){ const R=Math.PI/180, f1=a.lat*R, f2=b.lat*R, dl=(b.lon-a.lon)*R; const y=Math.sin(dl)*Math.cos(f2), x=Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl); return (Math.atan2(y,x)/R+360)%360; }
 function plKm(a,b){ const R=Math.PI/180, dlat=(b.lat-a.lat)*R, dlon=(b.lon-a.lon)*R, h=Math.sin(dlat/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin(dlon/2)**2; return 12742*Math.asin(Math.sqrt(h)); }
 function plSubj(p){ const s=p.subject||{}; if(!plHas(p,"sujeto")) return {az:null,km:null}; if(plHasPt(s)&&plHasPt(p.spot)) return {az:plBear(p.spot,s),km:plKm(p.spot,s)}; return {az:s.az!=null&&s.az!==""&&isFinite(s.az)?+s.az:null,km:s.km!=null&&isFinite(s.km)?+s.km:null}; }
-function plTimes(p,date){ if(p.id==="lz") return null; const pl=p.spot; if(!plHasPt(pl)||!date) return null; const L=dayLight(date,pl);
+function plLocalMs(date,h,m,tz){ const [Y,M,D]=date.split("-").map(Number); let t=Date.UTC(Y,M-1,D,h||0,m||0); const o1=tzOff(tz,t); t-=o1*6e4; const o2=tzOff(tz,t); if(o2!==o1) t-=(o2-o1)*6e4; return t; }
+function plTimes(p,date){ if(p.id==="lz") return null; const pl=p.spot; if(!date) return null;
+  if(!plHasPt(pl)){
+    if(p.light!=="hora") return null;
+    const tz=(pl&&pl.tz)||"Europe/Madrid", [h,m]=String(p.fixed||"08:00").split(":").map(Number);
+    const anc=plLocalMs(date,h,m,tz), w0=anc+p.win[0]*6e4, w1=anc+p.win[1]*6e4, arrive=w0-(plHas(p,"llegar")?p.setupMin:0)*6e4, leave=arrive-(plHas(p,"llegar")?p.walkMin:0)*6e4, mid=(w0+w1)/2;
+    return {L:null,anc,w0,w1,arrive,leave,mid,sunAz:null,sunAlt:null,moonAz:null,moonAlt:null,moonIll:Math.round(moonOf(mid).ill*100),rise:null,set:null};
+  }
+  const L=dayLight(date,pl);
   const anc=plAnchor(p,date,L); if(anc==null) return null;
   const w0=anc+p.win[0]*6e4, w1=anc+p.win[1]*6e4, arrive=w0-(plHas(p,"llegar")?p.setupMin:0)*6e4, leave=arrive-(plHas(p,"llegar")?p.walkMin:0)*6e4, mid=(w0+w1)/2;
   const sp=sunPos(mid,pl.lat,pl.lon), mp=moonPos(/^luna/.test(p.light)?anc:mid,pl.lat,pl.lon), mo=moonOf(mid);
   return {L,anc,w0,w1,arrive,leave,mid,sunAz:sp.az,sunAlt:sp.alt,moonAz:mp.az,moonAlt:mp.alt,moonIll:Math.round(mo.ill*100),rise:L.rise,set:L.set}; }
-function plDir(p,T){ const sj=plSubj(p); if(!T) return null;
+function plDir(p,T){ const sj=plSubj(p); if(!T||T.sunAz==null) return null;
   if(/^luna/.test(p.light)){ const mAz=Math.round(T.moonAz); if(sj.az==null) return {t:`Luna al ${AZN(mAz)} (${mAz}°) · ${T.moonIll} % iluminada`,s:plHas(p,"sujeto")?"Indica dónde está el sujeto para ver la alineación":""};
     const df=Math.round(((mAz-sj.az)%360+540)%360-180); return {t:`Luna a ${mAz}° · sujeto a ${Math.round(sj.az)}°`,s:Math.abs(df)<=2?`Alineada con el sujeto · ${T.moonIll} % iluminada`:`${Math.abs(df)}° a la ${df>0?"derecha":"izquierda"} del sujeto · ${T.moonIll} % iluminada`}; }
   if(p.light==="noche") return {t:`Luna ${T.moonAlt>0?"sobre el horizonte":"bajo el horizonte"} · ${T.moonIll} % iluminada`,s:T.moonAlt>0&&T.moonIll>25?"La luna aclarará el cielo":"Buena noche para estrellas si no hay nubes"};
@@ -5088,11 +5133,11 @@ function plEval(p,s,date,W){ if(!plHas(p,"prev")) return null; if(!W||W.st!=="ok
   return {lvl,items:out,wash:wash&&p.chk.includes("vis"),T}; }
 const PL_LV={ok:"Merece la pena",mid:"Dudoso",bad:"Mejor otro día"};
 function plDays(p,W){ const td=todayIn(p.spot.tz), out=[]; for(let n=0;n<7;n++){ const d=addDays(td,n); const s=p.sessions.find(x=>x.status!=="hecha"&&plInWin(x,d))||null; const e=plEval(p,s,d,W); out.push({d,s,e}); } return out; }
-function plDotsHtml(p){ if(!plHas(p,"prev")) return ""; const W=plWx(p); if(W.st!=="ok") return ""; const D=plDays(p,W); return `<div class="pn-dots" aria-label="Próximos 7 días">${D.map(x=>`<i class="pn-dot ${x.e&&x.e.lvl||""}${x.s?"":" off"}" title="${esc(plDateTxt(x.d))}"></i>`).join("")}</div>`; }
+function plDotsHtml(p){ if(!plHas(p,"prev")) return ""; const W=plWx(p); if(W.st!=="ok") return ""; const D=plDays(p,W); return `<div class="pn-dots" aria-label="Próximos 7 días">${D.map(x=>`<i class="pn-dot ${x.e&&x.e.lvl||""}${x.s||p.when.mode==="idea"?"":" off"}" title="${esc(plDateTxt(x.d))}"></i>`).join("")}</div>`; }
 /* ===== Pantallas ===== */
 function plSeg(on){ return `<div class="lz-tabs t2" style="margin-top:0"><button class="${on==="home"?"on":""}" data-pa="seg" data-k="home">${svg("nav_trips",1.9)}Viajes</button><button class="${on==="plans"?"on":""}" data-pa="seg" data-k="plans">${svg("camera",1.9)}Planes de foto</button></div><div class="lz-swt t2"><i class="${on==="home"?"on":""}"></i><i class="${on==="plans"?"on":""}"></i></div>`; }
 function plNextTxt(p){ const m=p.when.mode, tz=p.spot.tz;
-  if(m==="idea") return "Idea sin fecha";
+  if(m==="idea") return `Luz: ${PL_LIGHTS[p.light].toLowerCase()}`;
   const n=plNext(p); if(!n) return p.sessions.length?(m==="serie"?"Serie completada":"Hecha"):"Sin sesiones";
   if(n.date){ const T=plTimes(p,n.date); return `${m==="serie"?n.s.label+" · ":""}${plDateTxt(n.date)}${T?` · ${plHas(p,"llegar")?"sal a las "+hhmm(T.leave,tz):esc(PL_LIGHTS[p.light].toLowerCase())+" "+hhmm(T.anc,tz)}`:""}`; }
   if(m==="buscar") return `Buscando día hasta el ${plDateTxt(n.win.b,false)}`;
@@ -5118,34 +5163,37 @@ function plTabPlan(p){ let h=plCoreCard(p)+plSugHtml(p);
   return h; }
 function fmtKm(k){ return k>=10?`${Math.round(k*10)/10} km`.replace(".",","):`${(Math.round(k*100)/100).toString().replace(".",",")} km`; }
 function plOff(m){ const p=m===0?"en punto":`${Math.abs(m)} min ${m<0?"antes":"después"}`; return p; }
-function plMapsBtn(p){ if(!plHasPt(p.spot)) return ""; const dest=`${p.spot.lat},${p.spot.lon}`; const org=plHasPt(p.from)?`${p.from.lat},${p.from.lon}`:(p.from.sub||"");
+function plFrom(p){ const f=p&&p.from; if(f&&(plHasPt(f)||f.sub)) return f; return S.home||f||{name:"Casa",sub:"",lat:null,lon:null,tz:"Europe/Madrid"}; }
+function plMapsBtn(p){ if(!plHasPt(p.spot)) return ""; const dest=`${p.spot.lat},${p.spot.lon}`, fr=plFrom(p); const org=plHasPt(fr)?`${fr.lat},${fr.lon}`:(fr.sub||"");
   const u=`https://www.google.com/maps/dir/?api=1${org?`&origin=${encodeURIComponent(org)}`:""}&destination=${encodeURIComponent(dest)}&travelmode=walking`;
   return `<a class="pn-btn" href="${esc(u)}" target="_blank" rel="noopener">${svg("walk",2)} Ruta a pie</a>`; }
 function plCompHtml(p){ const c=p.comp, tot=(+c.top||0)+(+c.mid||0)+(+c.bot||0)||100, f=x=>Math.max(8,(+x||0)/tot*100);
   return `<div class="pn-comp${/vert/i.test(p.gear.orient||"")?" v":""}"><div class="pn-cb t" style="flex:${f(c.top)}"><span>${esc(c.lt)} · ${+c.top||0} %</span></div><div class="pn-cb m" style="flex:${f(c.mid)}"><span>${esc(c.lm)} · ${+c.mid||0} %</span></div><div class="pn-cb b" style="flex:${f(c.bot)}"><span>${esc(c.lb)} · ${+c.bot||0} %</span></div></div>`; }
 function plTimesHtml(p,date){ const T=plTimes(p,date); if(!T) return `<p class="meta">Añade el lugar del plan para calcular los horarios.</p>`; const tz=p.spot.tz, D=plDir(p,T), lg=plHas(p,"llegar")&&(p.walkMin+p.setupMin>0);
-  return `<div class="pn-times">${lg?`<div class="pn-tm hi"><small>Sal de ${esc(p.from.name||"casa")}</small><b>${hhmm(T.leave,tz)}</b></div><div class="pn-tm"><small>Llega y monta</small><b>${hhmm(T.arrive,tz)}</b></div>`:""}<div class="pn-tm${lg?"":" hi"}"><small>${esc(plLn(p))}</small><b>${hhmm(T.anc,tz)}</b></div><div class="pn-tm"><small>Ventana de disparo</small><b>${hhmm(T.w0,tz)}–<wbr>${hhmm(T.w1,tz)}</b></div></div>${D?`<p class="pn-dir"><b>${esc(D.t)}</b>${D.s?`<span>${esc(D.s)}</span>`:""}</p>`:""}`; }
+  return `<div class="pn-times">${lg?`<div class="pn-tm hi"><small>Sal de ${esc(plFrom(p).name||"casa")}</small><b>${hhmm(T.leave,tz)}</b></div><div class="pn-tm"><small>Llega y monta</small><b>${hhmm(T.arrive,tz)}</b></div>`:""}<div class="pn-tm${lg?"":" hi"}"><small>${esc(plLn(p))}</small><b>${hhmm(T.anc,tz)}</b></div><div class="pn-tm"><small>Ventana de disparo</small><b>${hhmm(T.w0,tz)}–<wbr>${hhmm(T.w1,tz)}</b></div></div>${D?`<p class="pn-dir"><b>${esc(D.t)}</b>${D.s?`<span>${esc(D.s)}</span>`:""}</p>`:""}`; }
+function plDateBtn(label,val,forWhat,extra){ return `<div class="field pn-date">${label}<button type="button" class="dfbtn${val?"":" empty"}" data-cal="single" data-for="${forWhat}"${extra?" "+extra:""}><span class="df-m">${svg("cal",1.8)}<span>${val?esc(plDateTxt(val)):"Elegir fecha"}</span></span></button></div>`; }
 function plTabSes(p){ let h=""; const td=todayIn(p.spot.tz), W=plWx(p);
   if(!p.sessions.length) h+=`<p class="meta" style="margin:18px 0 6px">Sin sesiones todavía.</p>`;
   p.sessions.forEach(s=>{ const w=plWin(s,td), e=s.date&&s.date>=td&&dayDiff(s.date,td)<7?plEval(p,s,s.date,W):null;
     h+=`<div class="card pn-ses" data-sid="${esc(s.id)}"><div class="pn-sh"><div class="pn-shl"><b class="pn-t">${esc(s.label)}</b><span class="meta">${plMd(s.from)} – ${plMd(s.to)}</span></div><span class="pn-stc ${s.status}">${PL_ST[s.status]}</span><button class="ib pn-more" data-pa="ses" data-sid="${esc(s.id)}" aria-label="Editar sesión">${svg("more",2.2)}</button></div>`;
-    h+=`<label class="field pn-date">Día de la sesión<input type="date" data-pchg="date" data-sid="${esc(s.id)}" value="${esc(s.date||"")}" min="${s.status==="hecha"?"":w.a}" max="${s.status==="hecha"?"":w.b}"></label>`;
+    h+=plDateBtn("Día de la sesión",s.date,"plses",`data-sid="${esc(s.id)}"${s.status==="hecha"?"":` data-min="${w.a}" data-max="${w.b}"`} data-clr="1"`);
     if(s.date){ h+=plTimesHtml(p,s.date); if(e&&e.lvl) h+=`<button class="pn-verd ${e.lvl}" data-pa="tab" data-k="chk"><i class="pn-dot ${e.lvl}"></i><b>${PL_LV[e.lvl]}</b><span>${e.items.map(x=>x.v).join(" · ")}</span></button>`; }
     else h+=`<p class="meta pn-p">${w.now?`Ventana abierta hasta el ${plDateTxt(w.b,false)}.`:`La ventana abre el ${plDateTxt(w.a,false)}.`}${plHas(p,"prev")?" Mira «Previsión» para elegir día.":""}</p>`;
     h+=plSesActs(p,s)+`</div>`; });
   h+=`<button class="big sec2" data-pa="addses" style="margin-top:14px">Añadir sesión</button>`;
   return h; }
-function plTabChk(p){ let h=""; const W=plWx(p);
-  h+=`<div class="sec">Próximos 7 días<span class="n">${W.st==="ok"&&W.t?esc(ageTxt(W.t)):""}</span></div>`;
+function plTabChk(p){ let h=""; const W=plWx(p), age=W.st==="ok"&&W.t?ageTxt(W.t):"";
+  h+=`<div class="sec">Próximos 7 días<span class="n">${age==="ahora"?"Actualizado":esc(age)}</span></div>`;
   if(W.st==="nopt") h+=`<p class="meta">Añade el lugar del plan para ver la previsión.</p>`;
   else if(!p.chk.length) h+=`<div class="card"><p class="meta">No has elegido qué mirar en la previsión.</p><div class="pn-acts"><button class="pn-btn" data-pa="blk" data-k="prev">Elegir condiciones</button></div></div>`;
   else if(W.st==="loading") h+=`<div class="card"><p class="meta">Descargando la previsión…</p></div>`;
   else if(W.st==="err") h+=`<div class="card"><p class="meta">Sin conexión con Open-Meteo. Vuelve a intentarlo con internet.</p><div class="pn-acts"><button class="pn-btn" data-pa="wxre">${svg("refresh",2)} Reintentar</button></div></div>`;
-  else { plDays(p,W).forEach(({d,s,e})=>{ const T=plTimes(p,d), tz=p.spot.tz, sel=s&&s.date===d, nm=p.when.mode==="serie"?s&&s.label:"este día";
-      h+=`<div class="card pn-day${s?"":" off"}${sel?" sel":""}"><div class="pn-dh"><i class="pn-dot ${e&&e.lvl||""}"></i><div class="pn-dhl"><b>${esc(plDateTxt(d))}</b><span class="meta">${T?`${esc(PL_LIGHTS[p.light])} ${hhmm(T.anc,tz)}${plHas(p,"llegar")?` · sal ${hhmm(T.leave,tz)}`:""}`:`Sin ${esc(PL_LIGHTS[p.light].toLowerCase())} ese día`}</span></div>${e&&e.lvl?`<span class="pn-lv ${e.lvl}">${PL_LV[e.lvl]}</span>`:""}</div>`;
+  else { const isIdea=p.when.mode==="idea", hasLg=plHas(p,"llegar")&&(p.walkMin+p.setupMin>0);
+    plDays(p,W).forEach(({d,s,e})=>{ const T=plTimes(p,d), tz=p.spot.tz, sel=s&&s.date===d;
+      h+=`<div class="card pn-day${s||isIdea?"":" off"}${sel?" sel":""}"><div class="pn-dh"><i class="pn-dot ${e&&e.lvl||""}"></i><div class="pn-dhl"><b>${esc(plDateTxt(d))}</b><span class="meta">${T?`${esc(PL_LIGHTS[p.light])} ${hhmm(T.anc,tz)}${hasLg?` · sal ${hhmm(T.leave,tz)}`:""}`:`Sin ${esc(PL_LIGHTS[p.light].toLowerCase())} ese día`}</span></div>${e&&e.lvl?`<span class="pn-lv ${e.lvl}">${PL_LV[e.lvl]}</span>`:""}</div>`;
       if(e) h+=`<div class="pn-chips">${e.items.map(x=>`<span class="pn-ci ${x.l||""}"><small>${esc(x.n)}</small><b>${esc(x.v)}</b></span>`).join("")}${e.wash?`<span class="pn-ci ok"><small>Atmósfera</small><b>Lavada</b></span>`:""}</div>`;
       else h+=`<p class="meta pn-p">Sin datos para esa hora.</p>`;
-      h+=s?(sel?`<p class="pn-selp">${svg("check",2.2)} Elegido${p.when.mode==="serie"?" para "+esc(s.label):""}</p>`:T?`<div class="pn-acts"><button class="pn-btn" data-pa="pick" data-sid="${esc(s.id)}" data-d="${d}">${p.when.mode==="serie"?"Elegir para "+esc(s.label):"Elegir este día"}</button></div>`:""):`<p class="meta pn-p">${p.when.mode==="dia"||p.when.mode==="fija"?"No es el día del plan.":"Fuera de la ventana de tus sesiones."}</p>`;
+      h+=s?(sel?`<p class="pn-selp">${svg("check",2.2)} Elegido${p.when.mode==="serie"?" para "+esc(s.label):""}</p>`:T?`<div class="pn-acts"><button class="pn-btn" data-pa="pick" data-sid="${esc(s.id)}" data-d="${d}">${p.when.mode==="serie"?"Elegir para "+esc(s.label):"Elegir este día"}</button></div>`:""):isIdea?(T?`<div class="pn-acts"><button class="pn-btn" data-pa="ideapick" data-d="${d}">Elegir este día</button></div>`:""):`<p class="meta pn-p">${p.when.mode==="dia"||p.when.mode==="fija"?"No es el día del plan.":"Fuera de la ventana de tus sesiones."}</p>`;
       h+=`</div>`; });
     h+=`<p class="note pn-note">Open-Meteo calcula la previsión con modelos: el verde significa que merece la pena mirarlo de cerca, no que la salida esté garantizada.</p>`; }
   return h; }
@@ -5153,10 +5201,10 @@ function plTickSes(p){ const n=plNext(p); return n?n.s:plActive(p); }
 function plTabLog(p){ let h=plCmpHtml(p)+`<div class="sec">Salidas</div>`; const xs=p.sessions;
   if(!xs.length) return h+`<p class="meta">Sin sesiones.</p>`;
   xs.forEach(s=>{ const L=s.log;
-    h+=`<button class="card pn-log" data-pa="log" data-sid="${esc(s.id)}"><div class="pn-sh"><div class="pn-shl"><b class="pn-t">${esc(s.label)}</b><span class="meta">${L&&L.date?esc(plDateTxt(L.date)):s.date?esc(plDateTxt(s.date)):"Sin fecha"}</span></div><span class="pn-stc ${s.status}">${PL_ST[s.status]}</span></div>`;
-    if(L) h+=(L.ph?`<img class="pn-lgi" src="${esc(L.ph.thumb)}" alt="">`:"")+`<dl class="pn-kv sm">${[["Cámara",[L.cam,L.lensM].filter(Boolean).join(" · ")],["Focal",L.focal],["Formato",L.orient],["Ajustes",[L.n,L.s,L.iso&&("ISO "+L.iso)].filter(Boolean).join(" · ")],["Meteo",L.meteo],["Notas",L.notes]].filter(([,v])=>v).map(([n,v])=>`<dt>${n}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+    h+=`<div class="card pn-log" data-pa="log" data-sid="${esc(s.id)}" role="button" tabindex="0"><div class="pn-sh"><div class="pn-shl"><b class="pn-t">${esc(s.label)}</b><span class="meta">${L&&L.date?esc(plDateTxt(L.date)):s.date?esc(plDateTxt(s.date)):"Sin fecha"}</span></div><span class="pn-stc ${s.status}">${PL_ST[s.status]}</span></div>`;
+    if(L) h+=(L.ph?`<button type="button" class="pn-lgb" data-pa="phview" data-ph="${esc(L.ph.id)}" aria-label="Ver foto a tamaño completo"><img class="pn-lgi" src="${esc(L.ph.thumb)}" alt=""></button>`:"")+`<dl class="pn-kv sm">${[["Cámara",[L.cam,L.lensM].filter(Boolean).join(" · ")],["Focal",L.focal],["Formato",L.orient],["Ajustes",[L.n,L.s,L.iso&&("ISO "+L.iso)].filter(Boolean).join(" · ")],["Meteo",L.meteo],["Notas",L.notes]].filter(([,v])=>v).map(([n,v])=>`<dt>${n}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
     else h+=`<p class="meta pn-p">Sin registro. Toca para apuntar focal, ajustes y notas.</p>`;
-    h+=`</button>`; });
+    h+=`</div>`; });
   return h; }
 function plPhotosHtml(p){ const P=p.ref.photos; const K=[["suelo","Suelo: patas del trípode"],["horizonte","Horizonte: perspectiva"]];
   let h=`<div class="pn-phs">${P.map(ph=>`<button class="pn-ph" data-pa="phview" data-ph="${esc(ph.id)}"><img src="${esc(ph.thumb)}" alt="${esc(ph.kind)}"><span>${esc(ph.kind==="suelo"?"Suelo":ph.kind==="horizonte"?"Horizonte":"Referencia")}${ph.drive?"":" · solo aquí"}</span></button>`).join("")}</div>`;
@@ -5244,8 +5292,8 @@ function plRefreshN(nk,build){ const s=sheetState; if(!s||!s.draft) return; cons
 /* Ruedas del registro: lo que usaste de verdad (texto, como los registros de antes) */
 const plLgNum=v=>{ const m=String(v==null?"":v).replace(",",".").match(/\d+(?:\.\d+)?/); return m?+m[0]:null; };
 function plLgLens(){ const p=plNow(), L=p&&inv(p.gear.lens); return L&&focalOf(L)?L:null; }
-function plLgN(x){ const L=plLgLens(); return plWheel("lgn","n","Diafragma",plNlist(L,plLgNum(x.focal)).map(plFN),x.n||null,38,v=>v.slice(2),v=>v,plLgNum); }
-function plLogGear(x){ const L=plLgLens(), fr=L&&focalOf(L); requestAnimationFrame(plWhlBind); let h=`<div class="card pn-wcard">`;
+function plLgN(x){ const L0=plLgLens(), fr0=L0&&focalOf(L0), xf=plLgNum(x.focal), xn=plLgNum(x.n), L=L0&&(!xf||(xf>=fr0[0]-1&&xf<=fr0[1]+1))&&(!xn||xn>=plNlist(L0,xf)[0]-0.05)?L0:null; return plWheel("lgn","n","Diafragma",plNlist(L,xf).map(plFN),x.n||null,38,v=>v.slice(2),v=>v,plLgNum); }
+function plLogGear(x){ const L0=plLgLens(), fr0=L0&&focalOf(L0), xf=plLgNum(x.focal), L=L0&&(!xf||(xf>=fr0[0]-1&&xf<=fr0[1]+1))?L0:null, fr=L&&focalOf(L); requestAnimationFrame(plWhlBind); let h=`<div class="card pn-wcard">`;
   if(fr&&fr[0]===fr[1]) h+=`<div class="whl whl-fx pn-whl"><div class="whl-h"><span class="subl">Focal</span><b class="whl-v">${fr[0]} mm</b></div></div>`;
   else { const fv=plFlist(L).map(v=>v+" mm"), fl=fr?(fr[1]-fr[0]>150?50:fr[1]-fr[0]>40?10:fr[1]-fr[0]>12?5:2):0; PLW.lgf=PLW.lgf||{def:fr?0:PL_FOC.indexOf(24)};
     h+=plWheel("lgf","focal","Focal",fv,x.focal||null,fr?12:34,fr?((v,i)=>{ const n=parseFloat(v); return n%fl===0||i===0||i===fv.length-1?n:null; }):(v=>parseFloat(v)),v=>v,plLgNum); PLW.lgf.after=()=>plRefreshN("lgn",plLgN); }
@@ -5300,7 +5348,7 @@ function plSheet(s){ let h="";
     h=`<div class="pn-shh"><h3>${plSvg(B.ic,1.9)} ${esc(B.n)}</h3><span class="pn-mv"><button class="ib" data-pa="mvblk" data-d="-1" aria-label="Subir bloque"${i<=0?" disabled":""}>↑</button><button class="ib" data-pa="mvblk" data-d="1" aria-label="Bajar bloque"${i<0||i>=p.blocks.length-1?" disabled":""}>↓</button></span></div><p class="wxs-n" style="margin-top:-6px">${esc(B.d)}</p>${b}
       <div style="margin-top:18px;display:grid;gap:10px"><button class="big sec2 danger" data-pa="rmblk">Quitar bloque</button></div><button class="big" style="margin-top:10px" data-pa="save">Guardar</button>`; }
   if(s.kind==="pladd"){ const p=plNow(), T=PL_TYPES[p.type]||PL_TYPES.otra, miss=Object.keys(PL_BLK).filter(k=>!p.blocks.includes(k)), rec=miss.filter(k=>T.blocks.includes(k));
-    const row=k=>`<button class="opt pn-addo" data-pa="addk" data-k="${k}"><span>${svg(PL_BLK[k].ic,1.8)}</span><div>${esc(PL_BLK[k].n)}<small>${esc(PL_BLK[k].d)}</small></div></button>`;
+    const row=k=>`<button class="opt pn-addo" data-pa="addk" data-k="${k}"><span>${plSvg(PL_BLK[k].ic,1.8)}</span><div>${esc(PL_BLK[k].n)}<small>${esc(PL_BLK[k].d)}</small></div></button>`;
     h=`<h3>Añadir bloque</h3>${!miss.length?`<p class="meta">El plan ya tiene todos los bloques.</p>`:""}${rec.length?`<div class="sec">Recomendados para «${esc(T.n)}»</div><div class="opts">${rec.map(row).join("")}</div>`:""}${PL_BG.map(([g,n])=>{ const xs=miss.filter(k=>PL_BLK[k].g===g&&!rec.includes(k)); return xs.length?`<div class="sec">${n}</div><div class="opts">${xs.map(row).join("")}</div>`:""; }).join("")}<button class="big sec2" data-pa="close" style="margin-top:14px">Cerrar</button>`; }
   if(s.kind==="pltpl"){ const d=s.draft; h=`<h3>Guardar como plantilla</h3><p class="meta" style="margin-top:0">Se guardan los bloques, el equipo, las reglas, las comprobaciones y la luz. No se guardan fechas, sesiones ni fotos.</p>${plF("Nombre de la plantilla","name",d)}<button class="big" data-pa="tplok" style="margin-top:14px">Guardar plantilla</button>`; }
   if(s.kind==="pltpls"){ h=`<h3>Tus plantillas</h3>${(S.plTpl||[]).map(t=>`<div class="row pn-tplr"><div class="main"><div class="nm">${esc(t.name)}</div><small class="meta">${esc((PL_TYPES[t.data.type]||PL_TYPES.otra).n)} · ${t.data.blocks.length} bloques</small></div><button class="pn-btn sm danger" data-pa="tpldel" data-tpl="${esc(t.id)}">Borrar</button></div>`).join("")||`<p class="meta">No tienes plantillas.</p>`}<button class="big sec2" data-pa="close" style="margin-top:14px">Cerrar</button>`; }
@@ -5310,7 +5358,7 @@ function plSheet(s){ let h="";
       <div class="field" style="margin-top:12px">Estado<div class="chips" style="margin-top:6px">${Object.entries(PL_ST).map(([k,n])=>`<button class="chip${x.status===k?" on":""}" data-pa="dset" data-f2="status" data-v="${k}">${n}</button>`).join("")}</div></div>
       ${s.isNew?"":`<button class="big sec2 danger" style="margin-top:14px" data-pa="delses">Borrar sesión</button>`}<button class="big" style="margin-top:10px" data-pa="saveses">Guardar</button>`; }
   if(s.kind==="pllog"){ const x=s.draft;
-    h=`<h3>Registro · ${esc(s.label)}</h3>${plLogPh(x)}${plF("Fecha","date",x,"date")}<div class="field">Formato<div class="chips" style="margin-top:6px">${["Horizontal","Vertical"].map(o=>`<button class="chip${x.orient===o?" on":""}" data-pa="dset" data-f2="orient" data-v="${x.orient===o?"":o}">${o}</button>`).join("")}</div></div><div class="sec">Ajustes que usaste</div>${plLogGear(x)}${plTA("Condiciones meteo y nieve","meteo",x)}${plTA("Notas de encuadre y edición","notes",x)}
+    h=`<h3>Registro · ${esc(s.label)}</h3>${plLogPh(x)}${plDateBtn("Fecha",x.date,"plsheet",'data-path="date"')}<div class="field">Formato<div class="chips" style="margin-top:6px">${["Horizontal","Vertical"].map(o=>`<button class="chip${x.orient===o?" on":""}" data-pa="dset" data-f2="orient" data-v="${x.orient===o?"":o}">${o}</button>`).join("")}</div></div><div class="sec">Ajustes que usaste</div>${plLogGear(x)}${plTA("Condiciones meteo y nieve","meteo",x)}${plTA("Notas de encuadre y edición","notes",x)}
       <label class="pn-sw"><input type="checkbox" data-f="doneTxt" value="1"${x.doneTxt!=="0"?" checked":""}> Marcar la sesión como hecha</label>
       ${s.had?`<button class="big sec2 danger" style="margin-top:14px" data-pa="dellog">Borrar registro</button>`:""}<button class="big" style="margin-top:10px" data-pa="savelog">Guardar registro</button>`; }
   if(s.kind==="phview"){ const p=plNow(), ph=p&&plPhFind(p,s.ph); if(!ph) return `<h3>Foto</h3><p class="meta">Esta foto ya no existe.</p>`;
@@ -5335,15 +5383,15 @@ async function phAdd(file){ const p=plNow(); if(!p||!file) return; if(!/^image\/
     p.ref.photos.push(ph); persist(); view.keepScroll=true; render(); toast("Foto guardada a resolución completa");
     if(gdLoad().email&&navigator.onLine) phUpload(p,ph).catch(()=>{}); }
   catch(e){ toast("No he podido guardar la foto"); } }
-async function phUpload(p,ph,loud){ const blob=await phGet(ph.id); if(!blob) return false; const tk=(gdToken&&Date.now()<gdExp)?gdToken:await gdAuth(""); const fid=await gdFolder(tk);
-  const ext=(ph.type||"image/jpeg").split("/")[1].replace("jpeg","jpg"), meta=JSON.stringify({name:`foto-${(p.name||"plan").replace(/[^\wáéíóúñü ·-]/gi,"").slice(0,40)}-${ph.kind}-${ph.id}.${ext}`,parents:[fid]}), bnd="lpd_ph_"+Date.now();
+async function phUpload(p,ph,loud){ const blob=await phGet(ph.id); if(!blob) return false; const tk=await gdEnsureToken(false); const fid=await gdFolder(tk);
+  const ext=((ph.type||"image/jpeg").split("/")[1]||"jpg").replace("jpeg","jpg").replace(/[^a-z0-9]/gi,"")||"jpg", meta=JSON.stringify({name:`foto-${(p.name||"plan").replace(/[^\wáéíóúñü ·-]/gi,"").slice(0,40)}-${ph.kind}-${ph.id}.${ext}`,parents:[fid]}), bnd="lpd_ph_"+Date.now();
   const body=new Blob([`--${bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bnd}\r\nContent-Type: ${ph.type||"image/jpeg"}\r\n\r\n`,blob,`\r\n--${bnd}--`]);
   const r=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tk,"Content-Type":"multipart/related; boundary="+bnd},body});
   if(!r.ok) throw new Error("up"); const j=await r.json(); ph.drive=j.id; persist(); if(["plan","campo"].includes(view.screen)){ view.keepScroll=true; render(); } if(sheetState&&sheetState.kind==="phview") renderSheet(); if(loud) toast("Foto subida a Drive"); return true; }
 async function phUpPending(){ for(const p of S.plans||[]) for(const ph of plAllPh(p)) if(!ph.drive){ try{ await phUpload(p,ph); }catch(e){ return; } } }
 async function phOpen(id){ const p=plNow(); const ph=p&&plPhFind(p,id); if(!ph) return; openSheet({kind:"phview",ph:id,st:"loading"});
   let blob=await phGet(id).catch(()=>null);
-  if(!blob&&ph.drive&&gdLoad().email&&navigator.onLine){ try{ const tk=(gdToken&&Date.now()<gdExp)?gdToken:await gdAuth(""); const r=await fetch(`https://www.googleapis.com/drive/v3/files/${ph.drive}?alt=media`,{headers:{Authorization:"Bearer "+tk}}); if(r.ok){ blob=await r.blob(); await phPut(id,blob); } }catch(e){} }
+  if(!blob&&ph.drive&&gdLoad().email&&navigator.onLine){ try{ const tk=await gdEnsureToken(false); const r=await fetch(`https://www.googleapis.com/drive/v3/files/${ph.drive}?alt=media`,{headers:{Authorization:"Bearer "+tk}}); if(r.ok){ blob=await r.blob(); await phPut(id,blob); } }catch(e){} }
   const s=sheetState; if(!s||s.kind!=="phview"||s.ph!==id) return;
   if(blob){ if(s.url) URL.revokeObjectURL(s.url); s.url=URL.createObjectURL(blob); s.st="ok"; } else s.st="thumb"; renderSheet(); }
 function blobToData(b){ return new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result)); r.onerror=()=>no(r.error); r.readAsDataURL(b); }); }
@@ -5370,8 +5418,8 @@ function calTxt(p,s){ const T=plTimes(p,s.date), tz=p.spot.tz, D=plDir(p,T), A=p
   return {sum:`Foto · ${plHas(p,"sujeto")&&p.subject.name||p.name}${p.when.mode==="serie"?" · "+s.label:""}`,desc:lines.filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n"),loc:plHasPt(p.spot)?`${p.spot.name} (${(+p.spot.lat).toFixed(5)}, ${(+p.spot.lon).toFixed(5)})`:p.spot.name||""}; }
 function calLink(p,s){ const T=plTimes(p,s.date); if(!T) return "https://calendar.google.com/calendar/r"; const f=ms=>new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""), x=calTxt(p,s);
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(x.sum)}&dates=${f(T.leave)}/${f(T.w1)}&details=${encodeURIComponent(x.desc)}&location=${encodeURIComponent(x.loc)}`; }
-function calBody(p,s){ const T=plTimes(p,s.date), tz=p.spot.tz, x=calTxt(p,s); const [Y,M,D]=s.date.split("-").map(Number); let m0=Date.UTC(Y,M-1,D); m0-=tzOff(tz,m0)*6e4;
-  const [eh,em]=String(p.rem.eve||"21:00").split(":").map(Number), eve=m0-864e5+((eh||21)*60+(em||0))*6e4, ov=[];
+function calBody(p,s){ const T=plTimes(p,s.date); if(!T) return null; const tz=(p.spot&&p.spot.tz)||"Europe/Madrid", x=calTxt(p,s);
+  const [eh,em]=String(p.rem.eve||"21:00").split(":").map(Number), eve=plLocalMs(addDays(s.date,-1),isFinite(eh)?eh:21,isFinite(em)?em:0,tz), ov=[];
   const mEve=Math.round((T.leave-eve)/6e4); if(mEve>0&&mEve<=40320) ov.push({method:"popup",minutes:mEve}); const b=Math.max(0,Math.min(40320,+p.rem.before||0)); if(b>0||!ov.length) ov.push({method:"popup",minutes:b});
   return {summary:x.sum,description:x.desc,location:x.loc,start:{dateTime:new Date(T.leave).toISOString(),timeZone:tz},end:{dateTime:new Date(T.w1).toISOString(),timeZone:tz},reminders:{useDefault:false,overrides:ov.slice(0,5)}}; }
 function calErr(e){ const m=String(e&&e.message||e); if(/popup_closed|cancel|access_denied|popup_failed/i.test(m)) return toast("No se ha dado permiso para Calendar");
@@ -5379,7 +5427,7 @@ function calErr(e){ const m=String(e&&e.message||e); if(/popup_closed|cancel|acc
   if(e&&(e.reason==="accessNotConfigured"||/has not been used|is disabled|not been enabled/i.test(m))) return toast("Calendar no está activado en tu proyecto de Google. Usa «Abrir en Google Calendar»");
   if(e&&(e.status===403||e.status===401)) return toast("Google no ha dejado usar Calendar. Usa «Abrir en Google Calendar»");
   toast("No se pudo añadir a Calendar"); }
-async function calSync(p,s,quiet){ if(!s.date) return; try{ const tk=await calAuth(), cid=await calEnsure(tk), body=calBody(p,s);
+async function calSync(p,s,quiet){ if(!s.date) return; const body=calBody(p,s); if(!body){ if(!quiet) toast("Añade el lugar o una hora fija para crear el evento"); return; } try{ const tk=await calAuth(), cid=await calEnsure(tk);
     if(s.cal){ try{ await calApi(tk,"PATCH",`/calendars/${encodeURIComponent(cid)}/events/${encodeURIComponent(s.cal)}`,body); }catch(e){ if([404,410].includes(e.status)) s.cal=null; else throw e; } }
     if(!s.cal){ const ev=await calApi(tk,"POST",`/calendars/${encodeURIComponent(cid)}/events`,body); s.cal=ev.id; }
     s.calDirty=false; persist(); view.keepScroll=true; render(); if(!quiet) toast("En tu Google Calendar, con avisos"); }
@@ -5394,6 +5442,7 @@ function plSetDate(p,s,d){ const prev=s.date; s.date=d||null; if(d&&(p.when.mode
   else if(s.date) toast(`${s.label}: ${plDateTxt(s.date)}`); }
 function plDraftPlan(p){ const d=JSON.parse(JSON.stringify(p)); d.rulesTxt=p.rules.join("\n"); d.checksTxt=p.checks.map(c=>c.url?`${c.txt} | ${c.url}`:c.txt).join("\n"); d.when={...p.when}; const s=plActive(p); if(s&&s.date&&(!d.when.date||p.when.mode==="dia"||p.when.mode==="fija")) d.when.date=s.date; d._mode=p.when.mode; d._hadSerie=p.when.mode==="serie"&&p.sessions.length>0; d.sesPreset=""; plDraft2(d,p); plDraft3(d,p); plDraft4(d,p); return d; }
 function plApplyDraft(p,d){ const num=(v,def)=>{ const n=parseFloat(String(v).replace(",",".")); return isFinite(n)?n:def; };
+  const oldLat=p.spot&&p.spot.lat, oldLon=p.spot&&p.spot.lon, oldSig=JSON.stringify([p.name,p.light,p.fixed,p.win,p.walkMin,p.setupMin,p.rem,p.subject&&p.subject.name,oldLat,oldLon]);
   p.name=(d.name||"").trim()||p.name; p.type=PL_TYPES[d.type]?d.type:p.type; p.spot=d.spot&&d.spot.name!==undefined?d.spot:p.spot; p.from=d.from; p.ridge=d.ridge||null; p.walkMin=Math.max(0,Math.round(num(d.walkMin,0))); p.setupMin=Math.max(0,Math.round(num(d.setupMin,0))); p.light=d.light;
   p.win=[Math.round(num(d.win[0],-10)),Math.round(num(d.win[1],60))]; if(p.win[1]<=p.win[0]) p.win[1]=p.win[0]+5; p.subject={...d.subject,name:(d.subject.name||"").trim()}; if(!plHasPt(p.subject)){ const a=num(d.subject.az,null); p.subject.az=a==null?null:((a%360)+360)%360; p.subject.lat=null; p.subject.lon=null; }
   p.gear={body:d.gear.body||"",lens:d.gear.lens||"",orient:d.gear.orient||"Por decidir",f:d.gear.f==null?null:+d.gear.f}; p.params={N:d.params.N==null?null:+d.params.N,S:d.params.S||"",I:d.params.I==null||d.params.I===""?null:d.params.I,ev:(d.params.ev||"").trim(),focus:(d.params.focus||"").trim(),note:(d.params.note||"").trim()}; plFitGear(p.gear,p.params); p.comp={top:num(d.comp.top,30),mid:num(d.comp.mid,50),bot:num(d.comp.bot,20),lt:(d.comp.lt||"").trim(),lm:(d.comp.lm||"").trim(),lb:(d.comp.lb||"").trim(),txt:d.comp.txt||""}; p.chk=[...(d.chk||[])]; p.fixed=d.fixed;
@@ -5403,6 +5452,9 @@ function plApplyDraft(p,d){ const num=(v,def)=>{ const n=parseFloat(String(v).re
   if(d.when){ const m=d.when.mode, s=plActive(p), ch=m!==p.when.mode||((m==="dia"||m==="fija")&&d.when.date&&(!s||s.date!==d.when.date))||(m==="buscar"&&+d.when.months!==+p.when.months)||(m==="serie"&&d.sesPreset);
     if(m==="fija") p.light="hora"; if(ch) plMode(p,m,{date:d.when.date,months:d.when.months,time:d.fixed,ses:d.sesPreset||undefined}); }
   plApply2(p,d); plApply3(p,d); plApply4(p,d);
+  if(p.map&&(oldLat!==p.spot.lat||oldLon!==p.spot.lon)){ p.map.z=null; p.map.lat=null; p.map.lon=null; }
+  const newSig=JSON.stringify([p.name,p.light,p.fixed,p.win,p.walkMin,p.setupMin,p.rem,p.subject&&p.subject.name,p.spot&&p.spot.lat,p.spot&&p.spot.lon]);
+  if(newSig!==oldSig) p.sessions.forEach(sx=>{ if(sx.cal) sx.calDirty=true; });
   plFix(p); }
 function plSetPlace(s,c){ const pt={name:c.name,sub:c.sub||"",lat:c.lat,lon:c.lon,tz:c.tz||"Europe/Madrid"};
   if(s.wiz&&plw){ if(s.field==="subject"){ plw.subject={...plw.subject,lat:c.lat,lon:c.lon,pname:c.name}; if(!(plw.subject.name||"").trim()) plw.subject.name=c.name; } else plw[s.field]=pt; closeSheet(); view.keepScroll=true; return render(); }
@@ -5411,7 +5463,7 @@ function plSetPlace(s,c){ const pt={name:c.name,sub:c.sub||"",lat:c.lat,lon:c.lo
   else if(/^stop:\d+$/.test(st.field)){ const i=+st.field.slice(5); st.draft.stops[i]={...st.draft.stops[i],name:pt.name,sub:pt.sub,lat:pt.lat,lon:pt.lon,tz:pt.tz}; } else st.draft[st.field]=pt; delete st.field; openSheet(st); }
 async function plAct(a,d,inSheet){ const p=plNow(), s=sheetState; if(plAct2(a,d,p,s)||plAct3(a,d,p,s)||plAct4(a,d,p,s)) return;
   if(a==="seg"){ if(view.screen===d.k) return; view.dir=d.k==="plans"?"r":"l"; view.screen=d.k; window.scrollTo(0,0); render(); view.dir=""; return; }
-  if(a==="new"&&!s){ const T=PL_TYPES.paisaje, lp=luzPlace(); return openSheet({kind:"plquick",draft:{name:"",type:"paisaje",tpl:null,spot:lp&&plHasPt(lp)?{name:lp.name,sub:lp.sub||"",lat:lp.lat,lon:lp.lon,tz:lp.tz||"Europe/Madrid"}:null,mode:T.mode,light:T.light,fixed:"20:00",when:{date:addDays(todayIn("Europe/Madrid"),1),months:3},sesPreset:""}}); }
+  if(a==="new"&&!s){ const T=PL_TYPES.paisaje, lp=luzPlace(), tz=(lp&&lp.tz)||"Europe/Madrid"; return openSheet({kind:"plquick",draft:{name:"",type:"paisaje",tpl:null,spot:lp&&plHasPt(lp)?{name:lp.name,sub:lp.sub||"",lat:lp.lat,lon:lp.lon,tz}:null,mode:T.mode,light:T.light,fixed:"20:00",when:{date:addDays(todayIn(tz),1),months:3},sesPreset:""}}); }
   if(a==="wtype"){ const T=PL_TYPES[d.k]; if(d.tpl){ const t=(S.plTpl||[]).find(x=>x.id===d.tpl); if(!t) return; plw.tpl=t.id; plw.type=t.data.type; plw.light=t.data.light; plw.mode=t.data.when&&t.data.when.mode||"dia"; plw.chk=[...t.data.chk]; plw.blocks=[...t.data.blocks]; } else { plw.tpl=null; plw.type=d.k; plw.light=T.light; plw.mode=T.mode; plw.chk=[...T.chk]; plw.blocks=[...T.blocks]; } view.keepScroll=true; return render(); }
   if(a==="wset"){ plwHarvest(); plw[d.f]=d.f==="months"?+d.v:d.v; view.keepScroll=true; return render(); }
   if(a==="wchk"){ plwHarvest(); const c=plw.chk||[]; plw.chk=c.includes(d.k)?c.filter(x=>x!==d.k):[...c,d.k]; view.keepScroll=true; return render(); }
@@ -5432,6 +5484,7 @@ async function plAct(a,d,inSheet){ const p=plNow(), s=sheetState; if(plAct2(a,d,
   if(a==="addses"){ const td=todayIn(p.spot.tz); return openSheet({kind:"plses",isNew:1,draft:{id:nid(),label:`Sesión ${p.sessions.length+1}`,from:td.slice(5),to:addDays(td,30).slice(5),snow:false,status:"pendiente",date:null,ticks:{}}}); }
   if(a==="log"){ const x=plSes(p,d.sid), eq=plHas(p,"equipo"); const L=x.log||{date:x.date||todayIn(p.spot.tz),focal:eq?plAdj(p).focal:"",orient:/Horiz|Vert/.test(p.gear.orient)?p.gear.orient:"",n:eq?plAdj(p).n:"",s:eq&&plAdj(p).s!=="Auto"?plAdj(p).s:"",iso:eq&&plAdj(p).iso!=="Auto"?plAdj(p).iso:"",meteo:"",notes:""}; return openSheet({kind:"pllog",sid:x.id,label:x.label,had:!!x.log,phOrig:L.ph?L.ph.id:null,draft:{...L,doneTxt:"1"}}); }
   if(a==="pick"){ const x=plSes(p,d.sid); return plSetDate(p,x,d.d); }
+  if(a==="ideapick"&&p){ plMode(p,"dia",{date:d.d}); persist(); view.keepScroll=true; render(); return toast(`${p.name}: ${plDateTxt(d.d)}`); }
   if(a==="calsync"){ const x=plSes(p,d.sid); toast("Conectando con Google Calendar…"); return calSync(p,x); }
   if(a==="bag"){ const ids=[...new Set([...(plHas(p,"equipo")?[p.gear.body,p.gear.lens]:[]),...(plHas(p,"mochila")?plBagList(p).map(x=>x.id):[])])].filter(id=>id&&inv(id)); if(!ids.length) return toast("El plan no tiene equipo"); if(typeof freshStart==="function"&&!S.quick) freshStart(); const q=S.quick; ids.forEach(id=>{ if(!q.items[id]) q.items[id]=1; }); persist(); toast(ids.length>2?`${ids.length} cosas en tu mochila`:`${ids.map(id=>inv(id).short||inv(id).name).join(" y ")} en tu mochila`); return go("outing",{quick:1,step:null,from:null}); }
   if(a==="dof"){ const L=inv(p.gear.lens); if(L&&focalOf(L)){ luz.dof=luz.dof||{}; luz.dof.lens=L.id; luz.dofScroll=null; const fr=focalOf(L); if(p.gear.f) luz.dof.f=Math.max(fr[0],Math.min(fr[1]||fr[0],+p.gear.f)); if(p.params.N) luz.dof.n=+p.params.N; } return go("sweet",{optFrom:null}); }
@@ -5475,7 +5528,7 @@ async function plAct(a,d,inSheet){ const p=plNow(), s=sheetState; if(plAct2(a,d,
     if(s.isNew) p.sessions.push(x); else { const i=p.sessions.findIndex(y=>y.id===s.sid); const old=p.sessions[i]; if(old.cal&&!x.date){ calDel(old); x.cal=null; } p.sessions[i]={...old,...x}; }
     persist(); closeSheet(); view.ptab="ses"; view.keepScroll=true; return render(); }
   if(a==="delses"){ const x=plSes(p,s.sid); if(!confirm(`¿Borrar la sesión «${x.label}» y su registro?`)) return; if(x.cal) calDel(x); p.sessions=p.sessions.filter(y=>y.id!==x.id); persist(); closeSheet(); view.keepScroll=true; return render(); }
-  if(a==="savelog"){ plHarvest(); const x=plSes(p,s.sid), L={...s.draft}; const done=sheetEl.querySelector('[data-f="doneTxt"]'); const isDone=done?done.checked:true; delete L.doneTxt; delete L._gps; { const op=x.log&&x.log.ph; if(op&&(!L.ph||L.ph.id!==op.id)) phDel(op.id); } x.log=L; if(L.ph&&!L.ph.drive&&gdLoad().email&&navigator.onLine) phUpload(p,L.ph).catch(()=>{}); if(isDone){ x.status="hecha"; if(L.date) x.date=L.date; } persist(); closeSheet(); toast("Registro guardado"); if(view.screen==="campo") return go("plan",{plan:p.id,ptab:"log"}); view.keepScroll=true; return render(); }
+  if(a==="savelog"){ plHarvest(); const x=plSes(p,s.sid), L={...s.draft}; const done=sheetEl.querySelector('[data-f="doneTxt"]'); const isDone=done?done.checked:true; delete L.doneTxt; delete L._gps; { const op=x.log&&x.log.ph; if(op&&(!L.ph||L.ph.id!==op.id)) phDel(op.id); } x.log=L; if(L.ph&&!L.ph.drive&&gdLoad().email&&navigator.onLine) phUpload(p,L.ph).catch(()=>{}); if(isDone){ x.status="hecha"; if(L.date) x.date=L.date; } s._saved=true; persist(); closeSheet(); toast("Registro guardado"); if(view.screen==="campo") return go("plan",{plan:p.id,ptab:"log"}); view.keepScroll=true; return render(); }
   if(a==="dellog"){ const x=plSes(p,s.sid); if(x.log&&x.log.ph) phDel(x.log.ph.id); if(s.draft&&s.draft.ph&&s.draft.ph.id!==s.phOrig) phDel(s.draft.ph.id); delete x.log; if(x.status==="hecha") x.status=x.date?"planificada":"pendiente"; persist(); closeSheet(); view.keepScroll=true; return render(); }
   if(a==="phreal"){ s.real=!s.real; return renderSheet(); }
   if(a==="phup"){ const ph=plPhFind(p,s.ph); toast("Subiendo a Drive…"); return phUpload(p,ph,true).catch(()=>toast("No se pudo subir a Drive")); }
@@ -5512,7 +5565,7 @@ function plM0(date,tz){ const [Y,M,D]=date.split("-").map(Number); let m0=Date.U
 function plAnchor(p,date,L){ const pl=p.spot, m0=plM0(date,pl.tz);
   if(p.light==="noche"){ const c=crossings(sunPos,m0+12*36e5,m0+36*36e5,pl.lat,pl.lon,-18).find(x=>!x.up); return c?c.t:L.bluePmE; }
   if(p.light==="lunasale"||p.light==="lunapone"){ const c=crossings(moonPos,m0,m0+864e5,pl.lat,pl.lon,0).find(x=>x.up===(p.light==="lunasale")); return c?c.t:null; }
-  if(p.light==="hora"){ const [h,m]=p.fixed.split(":").map(Number); return m0+(h*60+m)*6e4; }
+  if(p.light==="hora"){ const [h,m]=p.fixed.split(":").map(Number); return plLocalMs(date,h,m,pl.tz); }
   return {amanecer:L.rise,atardecer:L.set,doradaam:L.rise,doradapm:L.goldPmS,azulam:L.blueAm,azulpm:L.bluePmE}[p.light]; }
 function plNeedRidge(p){ return plHas(p,"prev")&&plHasPt(p.ridge)&&(p.chk.includes("ridge")||p.chk.includes("snow")); }
 /* Asistente de nuevo plan */
@@ -5526,7 +5579,7 @@ function vPlWiz(){ const w=plw, ST=plwSteps(w), st=ST[Math.min(w.step,ST.length-
   if(st==="type") h+=`<h2>¿Qué foto quieres hacer?</h2><div class="opts">${Object.entries(PL_TYPES).map(([k,v])=>`<button class="opt${!w.tpl&&w.type===k?" on":""}" data-pa="wtype" data-k="${k}"><span>${plSvg(v.ic,1.8)}</span><div>${esc(v.n)}<small>${esc(v.d)}</small></div></button>`).join("")}</div>${(S.plTpl||[]).length?`<div class="sec">Tus plantillas</div><div class="opts">${S.plTpl.map(t=>`<button class="opt${w.tpl===t.id?" on":""}" data-pa="wtype" data-tpl="${esc(t.id)}"><span>${plSvg((PL_TYPES[t.data.type]||PL_TYPES.otra).ic,1.8)}</span><div>${esc(t.name)}<small>${esc(t.data.blocks.map(k=>PL_BLK[k]?PL_BLK[k].n:"").filter(Boolean).join(" · ")||"Sin bloques")}</small></div></button>`).join("")}</div>`:""}`;
   if(st==="where") h+=`<h2>¿Dónde?</h2><label class="field">Nombre del plan<input id="plw_name" data-w="name" value="${esc(w.name)}" placeholder="${esc(T?T.n:"Mi plan")}"></label>${plPlBtn("Punto de disparo (opcional)","spot",w.spot,true)}${(w.blocks||[]).includes("llegar")?`${plPlBtn("Desde dónde sales (opcional)","from",w.from,true)}${plMinWheels(w)}<p class="wif">La hora de salida se calcula restando el camino y el montaje a la luz que elijas.</p>`:`<p class="wif">Sin lugar el plan funciona, pero no calcula horarios ni previsión.</p>`}`;
   if(st==="when") h+=`<h2>¿Cuándo?</h2><div class="opts">${Object.entries(PL_MODES).map(([k,v])=>`<button class="opt${w.mode===k?" on":""}" data-pa="wset" data-f="mode" data-v="${k}"><span>${plSvg(v.ic,1.8)}</span><div>${esc(v.n)}<small>${esc(v.d)}</small></div></button>`).join("")}</div>
-    ${w.mode==="dia"||w.mode==="fija"?`<div class="two"><label class="field">${w.mode==="fija"?"Día del evento":"Día"}<input data-w="date" type="date" value="${esc(w.date)}"></label>${w.mode==="fija"?`<label class="field">Hora<input data-w="fixed" type="time" value="${esc(w.fixed)}"></label>`:""}</div>`:""}
+    ${w.mode==="fija"?`<div class="two">${plDateBtn("Día del evento",w.date,"plwiz",'data-path="date"')}<label class="field">Hora<input data-w="fixed" type="time" value="${esc(w.fixed)}"></label></div>`:w.mode==="dia"?plDateBtn("Día",w.date,"plwiz",'data-path="date"'):""}
     ${w.mode==="buscar"?plSegHtml("Plazo para buscar",PL_PLAZO,+w.months||3,"months","wset","f"):""}
     ${w.mode==="serie"?plSegHtml("Sesiones",[["estaciones","4 estaciones"],["varias","3 intentos"]],w.ses||(w.type==="serie"?"estaciones":"varias"),"ses","wset","f"):""}
     ${w.mode!=="fija"?`<div style="margin-top:14px">${plLightHtml(w,"wset","f")}</div>`:""}`;
@@ -5587,14 +5640,14 @@ function plLive(p){ const m=p.when.mode, tz=p.spot.tz, td=todayIn(tz), cell=(b,s
   else c3=cell(T?`${hhmm(T.w0,tz)}`:"—","empieza");
   return `<div class="live">${c1}${c2}${c3}</div>`; }
 function plSesActs(p,s){ let h="";
-  if(s.date&&s.status!=="hecha"){ h+=`<button class="pn-btn pri" data-pa="campo" data-sid="${esc(s.id)}">${svg("camera",2)} Modo campo</button>`;
-    h+=s.cal?`<button class="pn-btn" data-pa="calsync" data-sid="${esc(s.id)}">${svg("cal",2)} ${s.calDirty?"Actualizar en Calendar":"En Calendar ✓"}</button>`:`<button class="pn-btn" data-pa="calsync" data-sid="${esc(s.id)}">${svg("cal",2)} Añadir a Calendar</button>`;
-    h+=`<a class="pn-btn" href="${esc(calLink(p,s))}" target="_blank" rel="noopener" data-pa="callink">${svg("upload",2)} Abrir en Google Calendar</a>`; }
+  if(s.date&&s.status!=="hecha"){ const hasT=!!plTimes(p,s.date); h+=`<button class="pn-btn pri" data-pa="campo" data-sid="${esc(s.id)}">${svg("camera",2)} Modo campo</button>`;
+    if(hasT){ h+=s.cal?`<button class="pn-btn" data-pa="calsync" data-sid="${esc(s.id)}">${svg("cal",2)} ${s.calDirty?"Actualizar en Calendar":"En Calendar ✓"}</button>`:`<button class="pn-btn" data-pa="calsync" data-sid="${esc(s.id)}">${svg("cal",2)} Añadir a Calendar</button>`;
+      h+=`<a class="pn-btn" href="${esc(calLink(p,s))}" target="_blank" rel="noopener" data-pa="callink">${svg("upload",2)} Abrir en Google Calendar</a>`; } }
   if(s.date||s.status==="hecha"||s.log) h+=`<button class="pn-btn" data-pa="log" data-sid="${esc(s.id)}">${svg("check",2)} ${s.log?"Ver registro":"Registrar salida"}</button>`;
   return h?`<div class="pn-acts">${h}</div>`:""; }
 function plCoreCard(p){ const m=p.when.mode, M=PL_MODES[m], T0=PL_TYPES[p.type]||PL_TYPES.otra, tz=p.spot.tz, td=todayIn(tz); let h=`<div class="card pn-core">`;
-  h+=`<button class="pn-bh" data-pa="core"><span class="pn-tic">${svg(M.ic,1.8)}</span><span class="pn-bht"><b>${esc(M.n)}</b><small>${esc(T0.n)}${p.spot.name?" · "+esc(p.spot.name):""}</small></span><span class="pn-bed">${svg("cog",2)}</span></button>`;
-  if(!plHasPt(p.spot)) h+=`<p class="meta pn-p">Sin lugar: añade uno para calcular horarios${plHas(p,"prev")?" y previsión":""}.</p><div class="pn-acts"><button class="pn-btn pri" data-pa="core">${svg("pin",2)} Elegir lugar</button></div>`;
+  h+=`<button class="pn-bh" data-pa="core"><span class="pn-tic">${plSvg(M.ic,1.8)}</span><span class="pn-bht"><b>${esc(M.n)}</b><small>${esc(T0.n)}${p.spot.name?" · "+esc(p.spot.name):""}</small></span><span class="pn-bed">${svg("cog",2)}</span></button>`;
+  if(!plHasPt(p.spot)&&p.type!=="estudio") h+=`<p class="meta pn-p">Sin lugar: añade uno para calcular horarios${plHas(p,"prev")?" y previsión":""}.</p><div class="pn-acts"><button class="pn-btn pri" data-pa="core">${svg("pin",2)} Elegir lugar</button></div>`;
   if(m==="idea") h+=`<p class="meta pn-p">Guardada como idea. Cuando quieras hacerla, ponle un día o deja que la app busque los buenos.</p><div class="pn-acts"><button class="pn-btn pri" data-pa="core">${svg("cal",2)} Ponerle fecha</button></div>`;
   else if(m==="serie"){ const n=plNext(p), done=p.sessions.filter(s=>s.status==="hecha").length;
     h+=`<div class="pn-prog"><i style="width:${p.sessions.length?Math.round(done/p.sessions.length*100):0}%"></i></div><p class="meta pn-p">${done} de ${p.sessions.length} sesiones hechas${n?` · próxima: ${esc(n.s.label)}${n.date?" el "+esc(plDateTxt(n.date)):""}`:""}</p>`;
@@ -5602,8 +5655,8 @@ function plCoreCard(p){ const m=p.when.mode, M=PL_MODES[m], T0=PL_TYPES[p.type]|
     h+=`<div class="pn-acts"><button class="pn-btn" data-pa="tab" data-k="ses">${svg("cal",2)} Ver sesiones</button></div>`; }
   else { const s=plActive(p)||p.sessions[p.sessions.length-1];
     if(s){ const w=plWin(s,td), lo=m==="buscar"?td:"", hi=m==="buscar"?(p.when.to||w.b):"";
-      h+=`<label class="field pn-date">${m==="fija"?"Día del evento":"Día"}<input type="date" data-pchg="date" data-sid="${esc(s.id)}" value="${esc(s.date||"")}"${lo?` min="${lo}"`:""}${hi?` max="${hi}"`:""}></label>`;
-      if(s.date&&plHasPt(p.spot)) h+=plTimesHtml(p,s.date);
+      h+=plDateBtn(m==="fija"?"Día del evento":"Día",s.date,"plses",`data-sid="${esc(s.id)}"${lo?` data-min="${lo}"`:""}${hi?` data-max="${hi}"`:""}${m==="buscar"?' data-clr="1"':""}`);
+      if(s.date&&(plHasPt(p.spot)||p.light==="hora")) h+=plTimesHtml(p,s.date);
       else if(m==="buscar") h+=`<p class="meta pn-p">Plazo hasta el ${esc(plDateTxt(p.when.to||w.b,false))}. ${plHas(p,"prev")?"Elige uno de los días propuestos o pon el día a mano.":"Elige el día cuando lo tengas claro."}</p>`;
       h+=plSesActs(p,s); } }
   return h+`</div>`; }
@@ -5617,7 +5670,7 @@ function plBlkCard(p,k){ const B=PL_BLK[k]; let b="";
     b=`<dl class="pn-kv"><dt>Cámara</dt><dd>${esc(body?body.name:"—")}</dd><dt>Objetivo</dt><dd>${esc(lens?lens.name:"—")}</dd><dt>Focal</dt><dd>${esc(plAdj(p).focal||"—")}</dd><dt>Formato</dt><dd>${esc(p.gear.orient||"—")}</dd>${plAdjKv(p)}</dl>${p.params.note?`<p class="pn-p pn-gn">${esc(p.params.note)}</p>`:""}
     <div class="pn-acts">${body||lens?`<button class="pn-btn" data-pa="bag">${svg("nav_bag",2)} Preparar mochila</button>`:""}${lens?`<button class="pn-btn" data-pa="dof">${svg("target",2)} Ver en Óptica</button>`:""}</div>`; }
   if(k==="comp") b=`${plCompHtml(p)}${p.comp.txt?`<p class="pn-p" style="margin-top:10px">${esc(p.comp.txt)}</p>`:""}`;
-  if(k==="llegar") b=`<dl class="pn-kv"><dt>Sales de</dt><dd>${esc(p.from.name||"—")}${p.from.sub?`<small>${esc(p.from.sub)}</small>`:""}</dd>${p.walkMin+p.setupMin>0?`<dt>A pie</dt><dd>${p.walkMin} min + ${p.setupMin} min para montar</dd>`:""}</dl>${p.walkMin+p.setupMin>0?"":`<p class="meta pn-p">Toca el engranaje para poner cuánto tardas en llegar y montar, y calculo a qué hora salir.</p>`}${p.route?`<p class="pn-p">${esc(p.route)}</p>`:""}<div class="pn-acts">${plMapsBtn(p)}${p.ref.fix?`<span class="pn-ok">${svg("check",2.2)} Posición fijada ±${Math.round(p.ref.fix.acc||0)} m</span>`:""}</div>`;
+  if(k==="llegar"){ const fr=plFrom(p); b=`<dl class="pn-kv"><dt>Sales de</dt><dd>${esc(fr.name||"—")}${fr.sub?`<small>${esc(fr.sub)}</small>`:""}</dd>${p.walkMin+p.setupMin>0?`<dt>A pie</dt><dd>${p.walkMin} min + ${p.setupMin} min para montar</dd>`:""}</dl>${p.walkMin+p.setupMin>0?"":`<p class="meta pn-p">Toca el engranaje para poner cuánto tardas en llegar y montar, y calculo a qué hora salir.</p>`}${p.route?`<p class="pn-p">${esc(p.route)}</p>`:""}<div class="pn-acts">${plMapsBtn(p)}${p.ref.fix?`<span class="pn-ok">${svg("check",2.2)} Posición fijada ±${Math.round(p.ref.fix.acc||0)} m</span>`:""}</div>`; }
   if(k==="refs") b=`${plPhotosHtml(p)}${p.ref.fix?`<p class="meta pn-p">Trípode fijado el ${esc(plDateTxt(new Date(p.ref.fix.t).toLocaleDateString("en-CA"),false))} con ±${Math.round(p.ref.fix.acc||0)} m.</p>`:""}`;
   if(k==="chk"){ const sTk=plTickSes(p); b=p.checks.length?`<div class="list pn-ckl">${p.checks.map((c,i)=>{ const on=sTk&&sTk.ticks[i]; return `<div class="row pn-ck${on?" done":""}"><button class="pn-tick${on?" on":""}" data-pa="tick" data-i="${i}" aria-label="Marcar">${on?svg("check",2.6):""}</button><div class="main"><div class="nm">${esc(c.txt)}</div></div>${c.url?`<a class="pn-btn sm" href="${esc(c.url)}" target="_blank" rel="noopener">Abrir</a>`:""}</div>`; }).join("")}</div>${sTk&&p.when.mode==="serie"?`<p class="note pn-note">Las marcas se guardan en la sesión de ${esc(sTk.label)}.</p>`:""}`:`<p class="meta">Toca para apuntar lo que miras antes de salir.</p>`; }
   if(k==="reglas") b=p.rules.length?`<ul class="pn-rules">${p.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="meta">Toca para apuntar reglas que no puedes olvidar.</p>`;
@@ -5636,7 +5689,8 @@ function plTypeCar(cur,tpl,act,withTpl){ const tps=withTpl?(S.plTpl||[]):[]; req
   return `<div class="dof-lens pn-car pn-tcar" role="group" aria-label="Tipo">${Object.entries(PL_TYPES).map(([k,v])=>`<button type="button" class="dl pn-ty${!tpl&&cur===k?" on":""}" data-pa="${act}" data-k="${k}" aria-pressed="${!tpl&&cur===k}"><span class="pn-cam">${plSvg(v.ic,1.7)}</span><b>${esc(v.n)}</b></button>`).join("")}${tps.length?`<span class="dl-sep">Tuyas</span>`+tps.map(t=>`<button type="button" class="dl pn-ty${tpl===t.id?" on":""}" data-pa="${act}" data-tpl="${esc(t.id)}" aria-pressed="${tpl===t.id}"><span class="pn-cam">${plSvg((PL_TYPES[t.data.type]||PL_TYPES.otra).ic,1.7)}</span><b>${esc(t.name)}</b></button>`).join(""):""}</div>`; }
 function plModeCar(cur,act){ return `<div class="dof-lens pn-car pn-mcar" role="group" aria-label="Cuándo">${Object.entries(PL_MODES).map(([k,v])=>`<button type="button" class="dl pn-ty${cur===k?" on":""}" data-pa="${act}" data-k="${k}" aria-pressed="${cur===k}"><span class="pn-cam">${plSvg(v.ic,1.7)}</span><b>${esc(v.n)}</b><small>${esc(v.d)}</small></button>`).join("")}</div>`; }
 function plWhenFields(d,mode){ let h="";
-  if(mode==="dia"||mode==="fija") h+=`<div class="two">${plF(mode==="fija"?"Día del evento":"Día","when.date",d,"date")}${mode==="fija"?plF("Hora","fixed",d,"time"):""}</div>`;
+  if(mode==="fija") h+=`<div class="two">${plDateBtn("Día del evento",d.when.date,"plsheet",'data-path="when.date"')}${plF("Hora","fixed",d,"time")}</div>`;
+  if(mode==="dia") h+=plDateBtn("Día",d.when.date,"plsheet",'data-path="when.date"');
   if(mode==="buscar") h+=plSegHtml("Plazo para buscar",PL_PLAZO,+d.when.months||3,"when.months");
   if(mode==="serie") h+=plSegHtml("Sesiones",[["","Las de ahora"],["estaciones","4 estaciones"],["varias","3 intentos"]].filter(([k])=>k||d._hadSerie),d.sesPreset||(d._hadSerie?"":(d.type==="serie"?"estaciones":"varias")),"sesPreset");
   if(mode==="idea") h+=`<p class="wxs-n">Las ideas se guardan aparte y no tienen sesiones. Cuando la quieras hacer, cambia a otro modo.</p>`;
@@ -5700,7 +5754,9 @@ function plParsePpl(t){ return String(t||"").split("\n").map(x=>x.trim()).filter
 function plDraft2(d,p){ d.pplTxt=p.ppl.list.map(x=>x.c?`${x.n} | ${x.c}`:x.n).join("\n"); d.permTxt=p.perm.items.map(x=>x.url?`${x.txt} | ${x.url}`:x.txt).join("\n"); d.shotsTxt=p.shots.map(x=>x.txt).join("\n"); d.night={...p.night,gc:p.night.gc?"1":""}; d.ev={...p.ev,anchor:p.ev.anchor?"1":""}; }
 function plApply2(p,d){ const old=p.perm.items;
   if(d.night) p.night={gc:!!d.night.gc,bortle:d.night.bortle==null||d.night.bortle===""?null:+d.night.bortle};
-  if(d.ev){ p.ev={name:(d.ev.name||"").trim(),dur:Math.max(0,+d.ev.dur||0),url:(d.ev.url||"").trim(),note:d.ev.note||"",anchor:!!d.ev.anchor}; if(plHas(p,"evento")&&p.ev.anchor) p.light="hora"; else if(plHas(p,"evento")&&p.light==="hora"){ const T=PL_TYPES[p.type]||PL_TYPES.otra; p.light=T.light!=="hora"?T.light:"atardecer"; } }
+  if(d.ev){ const prevAn=!!(p.ev&&p.ev.anchor), nextAn=!!d.ev.anchor, isEv=!!(sheetState&&sheetState.kind==="plblk"&&sheetState.k==="evento");
+    p.ev={name:(d.ev.name||"").trim(),dur:Math.max(0,+d.ev.dur||0),url:(d.ev.url||"").trim(),note:d.ev.note||"",anchor:nextAn};
+    if(plHas(p,"evento")){ if(isEv||prevAn!==nextAn){ if(p.ev.anchor) p.light="hora"; else if(p.light==="hora"){ const T=PL_TYPES[p.type]||PL_TYPES.otra; p.light=T.light!=="hora"?T.light:"atardecer"; } } else { p.ev.anchor=p.light==="hora"; } } }
   if(d.sea) p.sea={goal:d.sea.goal||""}; if(d.storm) p.storm={goal:d.storm.goal==="buscar"?"buscar":"evitar"};
   if(d.season) p.season={m:d.season.m.map(x=>+x||0),note:(d.season.note||"").trim()};
   if(d.ppl) p.ppl={list:plParsePpl(d.pplTxt),meet:/^\d{1,2}:\d{2}$/.test(d.ppl.meet||"")?d.ppl.meet:"",place:(d.ppl.place||"").trim(),ward:d.ppl.ward||""};
@@ -5768,6 +5824,8 @@ function plSeasonStrip(m,cm,act){ return `<div class="pn-mons">${m.map((v,i)=>`<
 /* --- Mochila --- */
 const plIsNight=p=>plHas(p,"noche")||["noche","lunasale","lunapone"].includes(p.light);
 const plLong=p=>plHas(p,"tormenta")||(p.params&&p.params.S&&p.params.S!=="Auto"&&plSpdSec(p.params.S)>=0.5);
+function plFiltFit(p,x){ const L=plHas(p,"equipo")&&inv(p.gear&&p.gear.lens); if(!L||!L.thread||!x.size) return true; return fitVia(L.thread,x.size)!==null; }
+function plFiltSort(p){ const L=plHas(p,"equipo")&&inv(p.gear&&p.gear.lens), th=L&&L.thread; return (a,b)=>((a.size===th?0:1)-(b.size===th?0:1)); }
 const PL_BAGR=[
   [p=>plIsNight(p),x=>/linterna|frontal/i.test(x.name),1,"Para moverte de noche"],
   [p=>plIsNight(p)||plLong(p)||plHas(p,"mareas"),x=>x.cat==="Soportes"&&/tr[ií]pode/i.test(x.name),1,"Exposiciones largas",(a,b)=>(b.w||0)-(a.w||0)],
@@ -5776,12 +5834,12 @@ const PL_BAGR=[
   [p=>plHas(p,"mareas")||plHas(p,"tormenta")||(p.chk||[]).includes("rain"),x=>/funda|impermeable/i.test(x.name),1,"Agua y salpicaduras"],
   [p=>plHas(p,"mareas")||plHas(p,"tormenta")||(p.chk||[]).includes("rain"),x=>/zip/i.test(x.name),1,"Bolsas para lo delicado"],
   [p=>plHas(p,"mareas"),x=>x.cat==="Limpieza"&&/gamuza|pa[nñ]o|lenspen/i.test(x.name),1,"Salitre y gotas en el objetivo"],
-  [p=>plHas(p,"mareas")||(plLong(p)&&!plIsNight(p)),x=>x.cat==="Filtros"&&/\bnd/i.test(x.name),2,"Larga exposición de día"],
-  [p=>!plIsNight(p)&&(plHas(p,"mareas")||["paisaje","costa","serie"].includes(p.type)),x=>x.cat==="Filtros"&&/cpl/i.test(x.name),1,"Polarizador para reflejos y cielo"],
+  [p=>plHas(p,"mareas")||(plLong(p)&&!plIsNight(p)),(x,p)=>x.cat==="Filtros"&&/\bnd/i.test(x.name)&&plFiltFit(p,x),2,"Larga exposición de día",(a,b,p)=>plFiltSort(p)(a,b)],
+  [p=>!plIsNight(p)&&(plHas(p,"mareas")||["paisaje","costa","serie"].includes(p.type)),(x,p)=>x.cat==="Filtros"&&/cpl/i.test(x.name)&&plFiltFit(p,x),1,"Polarizador para reflejos y cielo",(a,b,p)=>plFiltSort(p)(a,b)],
   [p=>plHas(p,"personas"),x=>x.cat==="Iluminación"&&/flash/i.test(x.name),1,"Luz de relleno"],
   [p=>p.blocks.length>0,x=>x.cat==="Almacenamiento"&&/\bsd\b/i.test(x.name),1,"Tarjeta"]];
 function plBagSug(p){ const out=[], seen=new Set(), inv0=S.inv.filter(x=>!x.radar&&!["Cámara","Objetivos"].includes(x.cat));
-  PL_BAGR.forEach(([c,t,n,why,srt])=>{ if(!c(p)) return; inv0.filter(t).sort(srt||(()=>0)).filter(x=>!seen.has(x.id)).slice(0,n).forEach(x=>{ seen.add(x.id); out.push({id:x.id,why}); }); }); return out; }
+  PL_BAGR.forEach(([c,t,n,why,srt])=>{ if(!c(p)) return; inv0.filter(x=>t(x,p)).sort((a,b)=>srt?srt(a,b,p):0).filter(x=>!seen.has(x.id)).slice(0,n).forEach(x=>{ seen.add(x.id); out.push({id:x.id,why}); }); }); return out; }
 function plBagList(p){ const sug=plBagSug(p).filter(x=>!p.bag.skip.includes(x.id)); const ids=new Set(sug.map(x=>x.id)); p.bag.add.forEach(id=>{ if(!ids.has(id)&&inv(id)){ ids.add(id); sug.push({id,why:"Añadido por ti"}); } }); return sug.filter(x=>inv(x.id)); }
 /* --- Tarjetas --- */
 const plTel=c=>/@/.test(c)?`mailto:${c}`:/^[+\d][\d\s().-]{6,}$/.test(c)?`tel:${c.replace(/[^\d+]/g,"")}`:"";
@@ -5813,7 +5871,7 @@ function plBlkSheet2(k,d,p){
   if(k==="tormenta") return `${plSegHtml("La tormenta",[["evitar","Quiero evitarla"],["buscar","La busco"]],d.storm.goal,"storm.goal")}<p class="wxs-n">Se juzga con la energía para tormentas (CAPE), la probabilidad de lluvia y el aviso de tormenta del modelo.</p>`;
   if(k==="temporada") return `<div class="pn-gl">Meses<span>toca para cambiar: no, posible, buena</span></div>${plSeasonStrip(d.season.m,+todayIn(p.spot.tz).slice(5,7)-1,true)}${plF("Qué temporada es","season.note",d,"text",'placeholder="Ej. Berrea, floración del almendro, paso de grullas"')}`;
   if(k==="personas") return `${plTA("Quién viene: uno por línea, y | con el teléfono o el correo","pplTxt",d,"Ana | 600 123 456")}<div class="two">${plF("Quedáis a las","ppl.meet",d,"time")}${plF("Dónde","ppl.place",d,"text",'placeholder="Ej. Parking norte"')}</div>${plTA("Vestuario y qué traer","ppl.ward",d,"Colores, cambios de ropa, atrezo…")}`;
-  if(k==="permisos") return `${plTA("Uno por línea; añade | y un enlace","permTxt",d,"Permiso de rodaje del parque | https://…")}${plF("Pedir antes del","perm.due",d,"date")}<p class="wxs-n">El estado de cada permiso se cambia tocándolo en la ficha.</p>`;
+  if(k==="permisos") return `${plTA("Uno por línea; añade | y un enlace","permTxt",d,"Permiso de rodaje del parque | https://…")}${plDateBtn("Pedir antes del",d.perm.due,"plsheet",'data-path="perm.due" data-clr="1"')}<p class="wxs-n">El estado de cada permiso se cambia tocándolo en la ficha.</p>`;
   if(k==="tomas") return plTA("Una por línea","shotsTxt",d,"Plano general con el sujeto pequeño\nDetalle con el 100-400");
   if(k==="mochila"){ const tmp={...p,...d,blocks:p.blocks}, sug=plBagSug(tmp), sk=new Set(d.bag.skip), ad=new Set(d.bag.add), sids=new Set(sug.map(x=>x.id)), row=(it,on,why,sg)=>`<div class="row pn-ck${on?"":" off"}"><button class="pn-tick${on?" on":""}" data-pa="btg" data-id="${esc(it.id)}" data-sug="${sg?1:""}" aria-label="Llevar">${on?svg("check",2.6):""}</button><div class="main"><div class="nm">${esc(it.short||it.name)}</div>${why?`<div class="sub">${esc(why)}</div>`:""}</div></div>`;
     const cats=[...new Set(S.inv.filter(x=>!x.radar&&!["Cámara","Objetivos"].includes(x.cat)&&!sids.has(x.id)).map(x=>x.cat))];
@@ -5959,12 +6017,13 @@ function plCampo3(p,s,date){ if(!plHas(p,"alinear")) return ""; const R=plAlign(
 function plCal3(p,s){ if(!plHas(p,"alinear")||!s||!s.date) return []; const R=plAlign(p); if(R.st!=="ok") return []; const x=R.hits.find(y=>y.d===s.date); return x?[`Alineación: ${p.align.body==="sol"?"sol":"luna"} detrás del sujeto a las ${hhmm(x.t,p.spot.tz)} (${plAlTxt(p,x)})`]:[]; }
 { const r=PL_BAGR.find(x=>x[3]==="Exposiciones largas"); if(r){ const c0=r[0]; r[0]=p=>c0(p)||plHas(p,"alinear"); } }
 /* ===== Dime qué día: propuestas en el plazo ===== */
-function plSugDay(p,d,o){ const T=plTimes(p,d); if(!T) return null; let sc=0; const why=[], tz=p.spot.tz; let at=null;
-  if(o.al){ const hs=o.al.hits.filter(x=>x.d===d); if(!hs.length) return null; const x=hs[0]; at=x.t; sc+=3; const mo=p.align.body!=="sol"; why.push(`${mo?"luna":"sol"} ${x.up?(mo?"saliendo":"saliendo"):"poniéndose"} detrás del sujeto${Math.abs(x.da)>=0.1?` (${plDeg(Math.abs(x.da))} ${x.da>0?"dcha.":"izda."})`:""}${mo?` · ${x.ill} % · ${plSunTxt(x.sun)}`:""}`); }
+function plSugDay(p,d,o){ const T=plTimes(p,d); let sc=0; const why=[], tz=p.spot.tz; let at=null;
+  if(o.al){ const hs=o.al.hits.filter(x=>x.d===d); if(!hs.length) return null; const x=hs[0]; at=x.t; sc+=3; const mo=p.align.body!=="sol"; why.push(`${mo?"luna":"sol"} ${x.up?"saliendo":"poniéndose"} detrás del sujeto${Math.abs(x.da)>=0.1?` (${plDeg(Math.abs(x.da))} ${x.da>0?"dcha.":"izda."})`:""}${mo?` · ${x.ill} % · ${plSunTxt(x.sun)}`:""}`); }
+  if(!T&&at==null) return null;
   if(o.ni){ const N=plNight(p,d); if(!N||!N.n0||N.dark<36e5) return null; sc+=N.dark>=4*36e5?2:N.dark>=2*36e5?1:0.3; why.push(`${durTxt(N.dark)} sin luna`); if(p.night.gc){ if(N.gcA&&N.gcB-N.gcA>=30*6e4){ sc+=1; why.push(`centro galáctico ${hhmm(N.gcA,tz)}–${hhmm(N.gcB,tz)}`); } else sc-=0.5; } }
   if(o.se){ const v=p.season.m[+d.slice(5,7)-1]; if(!v) return null; sc+=v===2?1.5:0.5; why.push(v===2?"temporada buena":"temporada posible"); }
-  o.mc.forEach(c=>{ const il=T.moonIll, up=T.moonAlt>0; let l; if(c==="moon"){ l=!up||il<=p.thr.moon?"ok":il<=Math.min(100,p.thr.moon*2)?"mid":"bad"; if(!o.ni) why.push(up?`luna ${il} %`:"sin luna"); } else { l=il>=p.thr.fullmoon?"ok":il>=p.thr.fullmoon-15?"mid":"bad"; why.push(`luna ${il} %`); } sc+=l==="ok"?1:l==="mid"?0:-2; });
-  return {d,sc,why,t:T.anc,at}; }
+  o.mc.forEach(c=>{ const il=T?T.moonIll:Math.round(moonOf(at).ill*100), up=T?(T.moonAlt>0):(moonPos(at,p.spot.lat,p.spot.lon).alt>0); let l; if(c==="moon"){ l=!up||il<=p.thr.moon?"ok":il<=Math.min(100,p.thr.moon*2)?"mid":"bad"; if(!o.ni) why.push(up?`luna ${il} %`:"sin luna"); } else { l=il>=p.thr.fullmoon?"ok":il>=p.thr.fullmoon-15?"mid":"bad"; why.push(`luna ${il} %`); } sc+=l==="ok"?1:l==="mid"?0:-2; });
+  return {d,sc,why,t:T?T.anc:at,at}; }
 function plSuggest(p){ if(!plHasPt(p.spot)) return {st:"nopt"}; const [a,b]=plAlRange(p);
   const al=plHas(p,"alinear")?plAlign(p):null; if(al&&al.st!=="ok"&&al.st!=="nogeo") return {st:"busy",pct:al.pct||0};
   const o={al:al&&al.st==="ok"?al:null,ni:plHas(p,"noche"),se:plHas(p,"temporada")&&p.season.m.some(Boolean),mc:(plHas(p,"prev")?p.chk:[]).filter(c=>c==="moon"||c==="fullmoon")};
@@ -5973,7 +6032,7 @@ function plSuggest(p){ if(!plHasPt(p.spot)) return {st:"nopt"}; const [a,b]=plAl
   const key=["sg",(+p.spot.lat).toFixed(4),(+p.spot.lon).toFixed(4),p.spot.tz,p.light,p.fixed,p.win.join(","),o.ni?JSON.stringify(p.night):"",o.se?p.season.m.join(""):"",o.mc.join(","),o.mc.map(c=>p.thr[c]).join(","),o.al?o.al.hits.map(x=>x.t).join(","):"",a,b2].join("|");
   const j=plJob(key,plDays2(a,b2),d=>plSugDay(p,d,o)); if(j.st==="err") return {st:"none"}; if(j.st!=="ok") return {st:"busy",pct:Math.round(j.i/j.n*100)};
   const s=plActive(p), out=[];
-  j.res.forEach(x=>{ if(!x) return; let sc=x.sc, lv=null; const why=[...x.why]; if(W&&W.st==="ok"&&dayDiff(x.d,a)<7){ const e=plEval(p,s,x.d,W); if(e&&e.lvl){ lv=e.lvl; sc+=e.lvl==="ok"?2:e.lvl==="mid"?0:-4; why.push(PL_LV[e.lvl].toLowerCase()); } }
+  j.res.forEach(x=>{ if(!x) return; let sc=x.sc, lv=null; const why=[...x.why]; if(W&&W.st==="ok"&&dayDiff(x.d,a)<7){ const pe=x.at?{...p,light:"hora",fixed:hhmm(x.at,p.spot.tz)}:p, e=plEval(pe,s,x.d,W); if(e&&e.lvl){ lv=e.lvl; sc+=e.lvl==="ok"?2:e.lvl==="mid"?0:-4; why.push(PL_LV[e.lvl].toLowerCase()); } }
     if(x.t&&x.t<Date.now()&&x.d===a&&!(x.at&&x.at>Date.now())) return; if(sc>0||(lv&&lv!=="bad")) out.push({...x,sc,why,lv}); });
   const best=[], mx=Math.max(0,...out.map(x=>x.sc)); [...out].sort((x,y)=>y.sc-x.sc||(x.d<y.d?-1:1)).forEach(x=>{ if(best.length<6&&!best.some(y=>Math.abs(dayDiff(x.d,y.d))<(o.al?1:3))) best.push(x); }); best.sort((x,y)=>x.d<y.d?-1:1);
   return {st:"ok",best,n:out.length,to:b2,mx,fc:!!W,astro}; }
@@ -6061,7 +6120,7 @@ function plTlHtml(p,date){ if(!plHasPt(p.spot)) return ""; const pl=p.spot, tz=p
     if(plHas(p,"evento")&&p.ev.name&&p.light==="hora") mk.push([T.anc,"e",`${p.ev.name} ${hhmm(T.anc,tz)}`]); }
   crossings(moonPos,m0,m0+864e5,pl.lat,pl.lon,0).forEach(x=>mk.push([x.t,x.up?"lu":"ld",`${x.up?"Sale":"Se pone"} la luna ${hhmm(x.t,tz)}`]));
   if(plHas(p,"alinear")){ const R=plAlign(p); if(R.st==="ok") R.hits.filter(x=>x.d===date).forEach(x=>mk.push([x.t,"al",`Alineación ${hhmm(x.t,tz)}`])); }
-  if(plHas(p,"mareas")){ const TL=tideList(pl,date); if(TL&&TL.st==="ok") TL.items.filter(x=>x.d===date).forEach(x=>{ const [hh,mi]=x.hm.split(":").map(Number), t=m0+(hh*60+mi)*6e4; mk.push([t,x.hi?"th":"tl",`${x.hi?"Pleamar":"Bajamar"} ${x.hm}`]); }); }
+  if(plHas(p,"mareas")){ const TL=tideList(pl,date); if(TL&&TL.st==="ok") TL.items.filter(x=>x.d===date).forEach(x=>{ const [hh,mi]=x.hm.split(":").map(Number), t=plLocalMs(date,hh,mi,tz); mk.push([t,x.hi?"th":"tl",`${x.hi?"Pleamar":"Bajamar"} ${x.hm}`]); }); }
   mk.filter(x=>inD(x[0])&&x[1]!=="w").forEach(([t,k])=>{ const x=X(t).toFixed(1);
     if(k==="s"||k==="m"||k==="e"||k==="al") g+=`<path d="M${x} 15V7" class="pn-tlm ${k}"/><circle cx="${x}" cy="6" r="2.6" class="pn-tld ${k}"/>`;
     else if(k==="lu"||k==="ld") g+=`<circle cx="${x}" cy="8" r="3.6" class="pn-tlmo"/>`;
@@ -6072,13 +6131,13 @@ function plTlHtml(p,date){ if(!plHasPt(p.spot)) return ""; const pl=p.spot, tz=p
   const lg=mk.filter(x=>inD(x[0])).sort((x,y)=>x[0]-y[0]).map(([,k,n])=>`<span><i class="pn-tlg ${k}"></i>${esc(n)}</span>`).join("");
   return `<div class="pn-tl" data-pid="${esc(p.id)}" data-d="${date}" data-m0="${m0}">${g}<div class="pn-tlr">${plTlRead(p,cur)}</div>${lg?`<div class="pn-tlk">${lg}</div>`:""}</div>`; }
 (()=>{ let el=null, cm=null;
-  const tlMove=e=>{ const sv=el.querySelector(".pn-tls"), r=sv.getBoundingClientRect(), vx=(e.clientX-r.left)/r.width*300, m0=+el.dataset.m0, t=Math.round((m0+Math.max(0,Math.min(1,(vx-6)/288))*864e5)/6e4)*6e4, p=(S.plans||[]).find(x=>x.id===el.dataset.pid); if(!p) return;
+  const tlMove=e=>{ const sv=el.querySelector(".pn-tls"), r=sv.getBoundingClientRect(), vx=(e.clientX-r.left)/r.width*300, m0=+el.dataset.m0, t=Math.round((m0+Math.max(0,Math.min(1,(vx-6)/288))*864e5)/6e4)*6e4, p=plMapP(el.dataset.pid); if(!p) return;
     plCurT[el.dataset.pid+"|"+el.dataset.d]=t; const g=sv.querySelector(".pn-tlc"); if(g) g.setAttribute("transform",`translate(${plTlX(t,m0).toFixed(1)} 0)`); sv.setAttribute("aria-valuetext",hhmm(t,p.spot.tz)); const rd=el.querySelector(".pn-tlr"); if(rd) rd.innerHTML=plTlRead(p,t); plMapTick(p,el.dataset.d,t); };
   const cmMove=e=>{ const r=cm.getBoundingClientRect(), x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)); cm.style.setProperty("--x",(x*100).toFixed(1)+"%"); cm.setAttribute("aria-valuenow",Math.round(x*100)); };
   app.addEventListener("pointerdown",e=>{ const sv=e.target.closest(".pn-tls"), c=e.target.closest(".pn-cmp"); if(sv){ el=sv.closest(".pn-tl"); try{ sv.setPointerCapture(e.pointerId); }catch(_){} tlMove(e); } else if(c){ cm=c; try{ c.setPointerCapture(e.pointerId); }catch(_){} cmMove(e); } });
   app.addEventListener("pointermove",e=>{ if(el) tlMove(e); else if(cm) cmMove(e); });
   const up=()=>{ el=null; cm=null; }; app.addEventListener("pointerup",up); app.addEventListener("pointercancel",up);
-  app.addEventListener("keydown",e=>{ const sv=e.target.closest&&e.target.closest(".pn-tls"); if(!sv||!["ArrowLeft","ArrowRight"].includes(e.key)) return; const w=sv.closest(".pn-tl"), k=w.dataset.pid+"|"+w.dataset.d, m0=+w.dataset.m0, p=(S.plans||[]).find(x=>x.id===w.dataset.pid); if(!p) return; e.preventDefault();
+  app.addEventListener("keydown",e=>{ const sv=e.target.closest&&e.target.closest(".pn-tls"); if(!sv||!["ArrowLeft","ArrowRight"].includes(e.key)) return; const w=sv.closest(".pn-tl"), k=w.dataset.pid+"|"+w.dataset.d, m0=+w.dataset.m0, p=plMapP(w.dataset.pid); if(!p) return; e.preventDefault();
     const c0=plCurT[k]!=null?plCurT[k]:m0+12*36e5, t=Math.max(m0,Math.min(m0+864e5,c0+(e.key==="ArrowRight"?1:-1)*15*6e4)); plCurT[k]=t; sv.querySelector(".pn-tlc").setAttribute("transform",`translate(${plTlX(t,m0).toFixed(1)} 0)`); w.querySelector(".pn-tlr").innerHTML=plTlRead(p,t); plMapTick(p,w.dataset.d,t); }); })();
 /* ===== Acciones de la fase 3 ===== */
 function plAct3(a,d,p,s){
@@ -6086,7 +6145,7 @@ function plAct3(a,d,p,s){
   if(a==="cmp"&&p){ const [ca,cb]=plCmpPair(p), me=d.side==="a"?"cmpA":"cmpB", ot=d.side==="a"?"cmpB":"cmpA"; view.cmpA=ca&&ca.id; view.cmpB=cb&&cb.id; if(view[ot]===d.sid) view[ot]=view[me]; view[me]=d.sid; view.keepScroll=true; render(); return true; }
   if(a==="logph"&&s){ plHarvest(); const f=sheetEl.querySelector("#logfile"); if(f){ f.value=""; f.click(); } return true; }
   if(a==="gpsph"&&s){ plHarvest(); const f=sheetEl.querySelector("#gpsfile"); if(f){ f.value=""; f.click(); } return true; }
-  if(a==="loggps"&&s&&p&&s.draft&&s.draft._gps){ const g=s.draft._gps; if(!confirm("¿Usar la posición de esta foto como punto del plan? Cambian los horarios, la previsión y los rumbos.")) return true; plHarvest(); p.spot={...p.spot,lat:+g.lat.toFixed(6),lon:+g.lon.toFixed(6),sub:`GPS de la foto de ${s.label}`}; s.draft._gps=null; persist(); view.keepScroll=true; render(); renderSheet(); toast("Punto del plan actualizado"); return true; }
+  if(a==="loggps"&&s&&p&&s.draft&&s.draft._gps){ const g=s.draft._gps; if(!confirm("¿Usar la posición de esta foto como punto del plan? Cambian los horarios, la previsión y los rumbos.")) return true; plHarvest(); p.spot={...p.spot,lat:+g.lat.toFixed(6),lon:+g.lon.toFixed(6),sub:`GPS de la foto de ${s.label}`}; if(p.map){ p.map.z=null; p.map.lat=null; p.map.lon=null; } s.draft._gps=null; persist(); view.keepScroll=true; render(); renderSheet(); toast("Punto del plan actualizado"); return true; }
   if(a==="terrre"&&p){ if(p.align) p.align.terr=null; Object.keys(plTerrM).forEach(k=>delete plTerrM[k]); if(s) renderSheet(); view.keepScroll=true; render(); return true; }
   return false; }
 /* ===== Fase 4: eventos del cielo (eclipses y lluvias de estrellas) ===== */
@@ -6127,8 +6186,8 @@ function plSolEcl(E,lat,lon,hm){ const R=PL_D2R, ph=lat*R, u=Math.atan(0.9966471
   const ct=(L,sg)=>{ let tt=t; for(let i=0;i<10;i++){ const z=at(tt), LL=L==="1"?z.L1:Math.abs(z.L2), S=(z.a*z.V-z.U*z.b)/(z.n*LL); if(Math.abs(S)>1) return null; const tau=-(z.U*z.a+z.V*z.b)/z.n2+sg*LL/z.n*Math.sqrt(1-S*S); const nt=tt+tau; if(Math.abs(nt-tt)<1e-7){ tt=nt; break; } tt=nt; } return tt; };
   const toMs=x=>x==null?null:Math.round(ms0+x*36e5);
   const c1=ct("1",-1), c4=ct("1",1), cen=q.m<Math.abs(q.L2), c2=cen?ct("2",-1):null, c3=cen?ct("2",1):null;
-  const mag=cen?(q.L1-q.m)/(q.L1+q.L2):(q.L1-q.m)/(q.L1+q.L2), k=(q.L1-q.L2)/(q.L1+q.L2);
-  let obs; if(cen) obs=q.L2<0?1:k*k; else { const m=q.m, L1=q.L1, L2=q.L2, c=Math.acos((L1*L1+L2*L2-2*m*m)/(L1*L1-L2*L2)), b=Math.acos((L1*L2+m*m)/(m*(L1+L2))), A=Math.PI-(b+c); obs=(k*k*A+b-k*Math.sin(c))/Math.PI; }
+  const mag=cen&&q.L2>0?(q.L1-q.L2)/(q.L1+q.L2):(q.L1-q.m)/(q.L1+q.L2), k=(q.L1-q.L2)/(q.L1+q.L2), cl=v=>Math.max(-1,Math.min(1,v));
+  let obs; if(cen) obs=q.L2<0?1:k*k; else { const m=q.m, L1=q.L1, L2=q.L2, c=Math.acos(cl((L1*L1+L2*L2-2*m*m)/(L1*L1-L2*L2))), b=Math.acos(cl((L1*L2+m*m)/(m*(L1+L2)))), A=Math.PI-(b+c); obs=(k*k*A+b-k*Math.sin(c))/Math.PI; }
   const out={kind:"sol",E,type:cen?(q.L2<0?"total":"anular"):"parcial",max:toMs(t),c1:toMs(c1),c2:toMs(c2),c3:toMs(c3),c4:toMs(c4),mag:Math.max(0,mag),obs:Math.max(0,Math.min(1,obs)),k,
     dur:cen&&c2!=null&&c3!=null?Math.round((c3-c2)*3600):0, pa:Math.atan2(q.U,q.V)/R};
   ["c1","c2","max","c3","c4"].forEach(c=>{ if(out[c]!=null){ const s=plSunApp(out[c],lat,lon); out[c+"A"]={alt:s.alt,az:s.az}; } });
@@ -6324,9 +6383,9 @@ function vPlMap(){ const p=plNow(); plMapFix(p); const lz=p.id==="lz", tz=p.spot
     <div class="row"><i class="pn-lg sun"></i><div class="main"><div class="nm">Sol: sale ${f(RS.sr&&RS.sr.t)} · se pone ${f(RS.ss&&RS.ss.t)}</div><div class="sub">rumbos ${az(RS.sr)} y ${az(RS.ss)}; la línea continua es el sol a la hora elegida</div></div></div>
     <div class="row"><i class="pn-lg moon"></i><div class="main"><div class="nm">Luna: sale ${f(RS.mr&&RS.mr.t)} · se pone ${f(RS.ms&&RS.ms.t)}</div><div class="sub">rumbos ${az(RS.mr)} y ${az(RS.ms)}</div></div></div>
     ${sj.az!=null?`<div class="row"><i class="pn-lg sj"></i><div class="main"><div class="nm">Sujeto: rumbo ${Math.round(sj.az)}° (${AZN(sj.az)})</div><div class="sub">${sj.km!=null?`a ${fmtKm(sj.km)}`:"sin distancia"}</div></div></div>`:""}
-    ${plMapAlt(p)?`<div class="row"><i class="pn-lg alg"></i><div class="main"><div class="nm">B: punto alternativo para la alineación</div><div class="sub">desde la línea discontinua la ${p.align.body==="sol"?"el sol":"luna"} pasa por detrás del sujeto</div></div></div>`:""}
+    ${plMapAlt(p)?`<div class="row"><i class="pn-lg alg"></i><div class="main"><div class="nm">B: punto alternativo para la alineación</div><div class="sub">desde la línea discontinua ${p.align.body==="sol"?"el sol":"la luna"} pasa por detrás del sujeto</div></div></div>`:""}
   </div>`;
-  h+=`<div class="sec">Abanico del objetivo</div><div class="card pn-wcard" data-plt="map">${plWheel("pmf","f","Focal",PL_FOC,fv?fv.f:null,30,v=>[10,14,24,35,50,85,135,200,300,400,600].includes(v)?v:null,v=>`${v} mm`)}${plSegHtml("Formato",[["","Del plan"],["Horizontal","Horizontal"],["Vertical","Vertical"]],p.map.or||"","or","mor","k")}<p class="wxs-n" style="margin:4px 0 0">${fv?`Ángulo de visión de ${Math.round(fv.deg)}° en ${fv.vert?"vertical":"horizontal"}${fv.crop>1?` con sensor recortado (×${String(fv.crop).replace(".",",")})`:""}.`:"Elige una focal para ver qué entra en el encuadre."}${lz&&fv&&p.map.az==null?" Elige «Apuntar» y toca el mapa para orientarlo.":""}</p></div>`;
+  h+=`<div class="sec">Abanico del objetivo</div><div class="card pn-wcard" data-plt="map">${plWheel("pmf","f","Focal",PL_FOC,fv?fv.f:null,30,v=>[10,14,24,35,50,85,135,200,300,400,600].includes(v)?v:null,v=>`${v} mm`)}${plSegHtml("Formato",[["","Del plan"],["Horizontal","Horizontal"],["Vertical","Vertical"]],p.map.or||"","or","mor","k")}<p class="wxs-n" style="margin:4px 0 0">${fv?`Ángulo de visión de ${Math.round(fv.deg)}° en ${fv.vert?"vertical":"horizontal"}${fv.crop>1?` con sensor recortado (×${String(fv.crop).replace(".",",")})`:""}.`:"Elige una focal para ver qué entra en el encuadre."}${lz&&fv&&p.map.az==null?" Elige «Apuntar» y toca el mapa para orientarlo.":!lz&&fv&&sj.az==null&&p.map.az==null?" Elige «Sujeto» y toca el mapa para ver el abanico.":""}</p></div>`;
   if(PLW.pmf){ const f0=p.map.f; PLW.pmf.after=()=>{ if(p.map.f===f0) return; persist(); view.keepScroll=true; render(); }; }
   h+=`<p class="note pn-note">${lz?"Arrastra el mapa para moverte y pellizca para acercar. Con «Apuntar», toca el mapa para orientar el abanico del objetivo. La hora y el día que elijas aquí se quedan en Escena.":"Arrastra el mapa para moverte y pellizca para acercar. Para cambiar el punto de disparo o el sujeto, elige «Disparo» o «Sujeto» arriba y toca el mapa o arrastra su icono; «Explorar» deja el mapa solo para mirar."}</p>`;
   requestAnimationFrame(()=>{ plMapBind(app); plWhlBind(app); });
@@ -6363,7 +6422,7 @@ function plCalScan(p,a,b){ if(!plHasPt(p.spot)) return {st:"none"}; const R=plCa
   const key=["cal",p.id,(+p.spot.lat).toFixed(4),(+p.spot.lon).toFixed(4),p.spot.tz,p.light,p.fixed,p.win.join(","),o.ni?JSON.stringify(p.night):"",o.se?p.season.m.join(""):"",o.mc.join(","),o.mc.map(c=>p.thr[c]).join(","),o.al?o.al.hits.map(x=>x.t).join(","):"",ds.join(",")].join("|");
   const j=plJob(key,ds,d=>plSugDay(p,d,o)); if(j.st==="err") return {st:"none"}; if(j.st!=="ok") return {st:"busy",pct:Math.round(j.i/Math.max(1,j.n)*100)};
   const W=O.W, td=todayIn(p.spot.tz), res=new Map(); let mx=0;
-  j.res.forEach(x=>{ if(!x) return; let sc=x.sc, lv=null; const why=[...x.why]; if(W&&W.st==="ok"&&dayDiff(x.d,td)<7){ const s=p.when.mode==="serie"?p.sessions.find(z=>z.status!=="hecha"&&!z.log&&plInWin(z,x.d)):plActive(p), e=plEval(p,s,x.d,W); if(e&&e.lvl){ lv=e.lvl; sc+=e.lvl==="ok"?2:e.lvl==="mid"?0:-4; why.push(PL_LV[e.lvl].toLowerCase()); } }
+  j.res.forEach(x=>{ if(!x) return; let sc=x.sc, lv=null; const why=[...x.why]; if(W&&W.st==="ok"&&dayDiff(x.d,td)<7){ const s=p.when.mode==="serie"?p.sessions.find(z=>z.status!=="hecha"&&!z.log&&plInWin(z,x.d)):plActive(p), pe=x.at?{...p,light:"hora",fixed:hhmm(x.at,p.spot.tz)}:p, e=plEval(pe,s,x.d,W); if(e&&e.lvl){ lv=e.lvl; sc+=e.lvl==="ok"?2:e.lvl==="mid"?0:-4; why.push(PL_LV[e.lvl].toLowerCase()); } }
     if(x.t&&x.t<Date.now()&&x.d===td&&!(x.at&&x.at>Date.now())) return; if(sc>0||(lv&&lv!=="bad")){ res.set(x.d,{...x,sc,why,lv}); mx=Math.max(mx,sc); } });
   res.forEach(x=>{ x.lvl=x.lv==="ok"||x.sc>=Math.max(3,mx-0.5)?"ok":"mid"; }); return {st:"ok",res}; }
 function plCalSkyPl(){ const f=view.cfil&&(S.plans||[]).find(p=>p.id===view.cfil&&plHasPt(p.spot)); return f?f.spot:((S.plans||[]).find(p=>plHasPt(p.spot))||{}).spot||(S.places||[]).find(plHasPt)||null; }
@@ -6424,7 +6483,7 @@ function plRoute(p,date){ const st=plRouteStops(p); if(!st.length) return null; 
     if(r.anc!=null){ const need=r.anc-r.s.stay*3e4-PL_RSET*6e4; r.arrive=arr; r.end=r.anc+r.s.stay*3e4; if(arr<=need){ r.start=r.anc-r.s.stay*3e4; r.margin=Math.round((need-arr)/6e4); } else { r.late=Math.round((arr-need)/6e4); r.start=arr+PL_RSET*6e4; if(r.start>=r.end) r.missed=true; } }
     else { r.arrive=arr; r.start=arr+PL_RSET*6e4; r.end=r.start+r.s.stay*6e4; } }
   return {rows:R,leave:R[0].arrive-R[0].s.go*6e4,back:R[R.length-1].end}; }
-function plRouteMaps(p){ const st=plRouteStops(p).filter(plHasPt); if(!st.length) return ""; const c=s=>`${(+s.lat).toFixed(5)},${(+s.lon).toFixed(5)}`, org=plHasPt(p.from)?c(p.from):"";
+function plRouteMaps(p){ const st=plRouteStops(p).filter(plHasPt); if(!st.length) return ""; const c=s=>`${(+s.lat).toFixed(5)},${(+s.lon).toFixed(5)}`, fr=plFrom(p), org=plHasPt(fr)?c(fr):"";
   const u=`https://www.google.com/maps/dir/?api=1${org?`&origin=${org}`:""}&destination=${c(st[st.length-1])}${st.length>1?`&waypoints=${encodeURIComponent(st.slice(0,-1).map(c).join("|"))}`:""}&travelmode=driving`;
   return `<a class="pn-btn" href="${esc(u)}" target="_blank" rel="noopener">${svg("car",2)} Ruta en Maps</a>`; }
 function plMinTxt(m){ m=Math.round(m); return m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:""}`; }
@@ -6439,7 +6498,7 @@ function plRouteSheet(d,p){ const st=d.stops||[], o=d._ropen, date=plDayRef(p);
   st.forEach((s,i)=>{ const open=o===i, nm=s.name||"Sin lugar", ln=s.light==="libre"?"Cuando llegue":PL_LIGHTS[s.light];
     h+=`<div class="pn-ritem${open?" open":""}"><button type="button" class="row pn-rhd" data-pa="ropen" data-i="${i}" aria-expanded="${open}"><span class="pn-rn">${i+1}</span><div class="main"><div class="nm">${esc(nm)}</div><div class="sub">${esc(ln)} · ${s.stay} min · ${i?`${s.go} min desde la anterior`:`${s.go} min desde casa`}</div></div><span class="chev">${open?"−":"+"}</span></button>`;
     if(open){ const lts=[["libre","Cuando llegue","clock"],...Object.entries(PL_LIGHTS).map(([k,n])=>[k,n,PL_LIC[k]])];
-      h+=`<div class="pn-rbody">${plPlBtn("Lugar","stop:"+i,s.name?s:null,false)}<div class="field">Luz de la parada<div class="dof-lens pn-car pn-lcar" role="group" aria-label="Luz de la parada">${lts.map(([k,n,ic])=>{ const t=k==="libre"?"":plStopAnc(p,s,date); return `<button type="button" class="dl pn-ty pn-lt${s.light===k?" on":""}" data-pa="rlight" data-i="${i}" data-v="${k}" aria-pressed="${s.light===k}"><span class="pn-cam">${plSvg(ic,1.7)}</span><b>${esc(n)}</b>${t?`<small>${hhmm(t,s.tz||p.spot.tz)}</small>`:""}</button>`; }).join("")}</div></div>${s.light==="hora"?plF("Hora","stops."+i+".fixed",d,"time"):""}
+      h+=`<div class="pn-rbody">${plPlBtn("Lugar","stop:"+i,s.name?s:null,false)}<div class="field">Luz de la parada<div class="dof-lens pn-car pn-lcar" role="group" aria-label="Luz de la parada">${lts.map(([k,n,ic])=>{ const t=k==="libre"?"":plStopAnc(p,{...s,light:k},date); return `<button type="button" class="dl pn-ty pn-lt${s.light===k?" on":""}" data-pa="rlight" data-i="${i}" data-v="${k}" aria-pressed="${s.light===k}"><span class="pn-cam">${plSvg(ic,1.7)}</span><b>${esc(n)}</b>${t?`<small>${hhmm(t,s.tz||p.spot.tz)}</small>`:""}</button>`; }).join("")}</div></div>${s.light==="hora"?plF("Hora","stops."+i+".fixed",d,"time"):""}
         <div class="card pn-wcard">${plWheel("prs"+i,"stops."+i+".stay","Tiempo en la parada",PL_RSTAY,s.stay,30,v=>[15,30,60,120,240].includes(v)?(v>=60?plHm(v):v):null,v=>v>=60?durTxt(v*6e4):`${v} min`)}${plWheel("prg"+i,"stops."+i+".go",i?"Camino desde la anterior":"Camino desde casa",PL_RGO,s.go,30,v=>[0,30,60,120,180,300].includes(v)?(v>=60?plHm(v):v):null,v=>v===0?"ya estás allí":v>=60?durTxt(v*6e4):`${v} min`)}</div>
         <div class="pn-acts">${i?`<button type="button" class="pn-btn sm" data-pa="rmv" data-i="${i}" data-v="-1">Subir</button>`:""}${i<st.length-1?`<button type="button" class="pn-btn sm" data-pa="rmv" data-i="${i}" data-v="1">Bajar</button>`:""}<button type="button" class="pn-btn sm danger" data-pa="rdel" data-i="${i}">Quitar</button></div></div>`; }
     h+=`</div>`; });
@@ -6466,7 +6525,7 @@ const plSecTxt=s=>s>=60?`${Math.floor(s/60)} min${Math.round(s%60)?" "+Math.roun
 /* --- Timelapse --- */
 function plTlapse(p,date){ const t=p.tl, n=Math.floor(t.dur*60/t.int), C=plCamInfo(p), T=plHasPt(p.spot)?plTimes(p,date):null;
   let tr=null; if(T&&plHasPt(p.spot)){ const a=T.w0, b=a+t.dur*6e4, s0=plSunApp(a,p.spot.lat,p.spot.lon).alt, s1=plSunApp(b,p.spot.lat,p.spot.lon).alt; if((s0>0)!==(s1>0)||(s0>-6)!==(s1>-6)) tr=s1<s0?"tarde":"mañana"; }
-  return {n,clip:n/t.fps,mb:n*C.raw,C,T,tr,maxExp:Math.max(0.5,t.int-1)}; }
+  return {n,clip:n/t.fps,mb:n*C.raw,C,T,tr,maxExp:t.int<=1?t.int*0.5:Math.max(0.5,t.int-1)}; }
 function plTlapseCard(p){ const d=plDayRef(p), R=plTlapse(p,d), tz=p.spot.tz;
   return `<div class="pn-times pn-t3"><div class="pn-tm hi"><small>Fotos</small><b>${R.n}</b></div><div class="pn-tm"><small>Vídeo a ${p.tl.fps} fps</small><b>${plSecTxt(R.clip)}</b></div><div class="pn-tm"><small>Espacio en RAW</small><b>${plGB(R.mb)}</b></div></div>
     <dl class="pn-kv"><dt>Intervalo</dt><dd>${String(p.tl.int).replace(".",",")} s<small>exposición de ${plSecTxt(R.maxExp)} como mucho</small></dd><dt>Dura la toma</dt><dd>${durTxt(p.tl.dur*6e4)}${R.T?`<small>de ${hhmm(R.T.w0,tz)} a ${hhmm(R.T.w0+p.tl.dur*6e4,tz)}</small>`:""}</dd></dl>
@@ -6475,11 +6534,11 @@ function plTlapseSheet(d){ requestAnimationFrame(()=>plWhlBind());
   return `<div class="card pn-wcard">${plWheel("ptli","tl.int","Intervalo",PL_TLINT,d.tl.int,30,v=>[1,5,10,30,60,120].includes(v)?v:null,v=>`${String(v).replace(".",",")} s`)}${plWheel("ptld","tl.dur","Duración de la toma",PL_TLDUR,d.tl.dur,30,v=>[10,30,60,120,240,480].includes(v)?(v>=60?plHm(v):v):null,v=>durTxt(v*6e4))}${plWheel("ptlf","tl.fps","Fotogramas por segundo",PL_FPS,d.tl.fps,44,v=>v,v=>`${v} fps`)}</div><p class="wxs-n">Para nubes rápidas, 1–3 s; para la puesta de sol, 3–5 s; para estrellas, el intervalo es la exposición más 1 s.</p>`; }
 /* --- Estelas y NPF --- */
 function plNpf(f,N,pitch){ return (35*N+30*pitch)/f; }
-function plStars(p){ const C=plCamInfo(p), f=+(p.gear&&p.gear.f)||+(p.map&&p.map.f)||14, N=+(p.params&&p.params.N)||2.8, t=plNpf(f,N,C.pitch), r500=500/(f*C.crop), dur=p.st.dur, n=Math.ceil(dur*60/31), sj=plSubj(p);
+function plStars(p){ const C=plCamInfo(p), eq=plHas(p,"equipo"), L=eq&&inv(p.gear&&p.gear.lens), f=(eq&&+(p.gear&&p.gear.f))||+(p.map&&p.map.f)||(L&&focalOf(L)?focalOf(L)[0]:0)||14, N=(eq&&+(p.params&&p.params.N))||(L&&L.ap)||2.8, t=plNpf(f,N,C.pitch), r500=500/(f*C.crop), dur=p.st.dur, n=Math.ceil(dur*60/31), sj=plSubj(p);
   return {C,f,N,t,r500,dur,arc:dur/4,n,mb:n*C.raw,pol:plHasPt(p.spot)?+p.spot.lat:null,sj}; }
-function plStarsCard(p){ const R=plStars(p), dz=R.sj.az!=null?plDaz(0,R.sj.az):null;
+function plStarsCard(p){ const R=plStars(p), sth=R.pol!=null&&R.pol<0, dz=R.sj.az!=null?plDaz(sth?180:0,R.sj.az):null;
   return `<div class="pn-times pn-t3"><div class="pn-tm hi"><small>Puntuales (NPF)</small><b>${plSecTxt(R.t)}</b></div><div class="pn-tm"><small>Regla del 500</small><b>${plSecTxt(R.r500)}</b></div><div class="pn-tm"><small>Arco en ${durTxt(R.dur*6e4)}</small><b>${Math.round(R.arc)}°</b></div></div>
-    <dl class="pn-kv"><dt>Con</dt><dd>${R.f} mm a ${plFN(R.N)}<small>píxel de ${String(R.C.pitch.toFixed(1)).replace(".",",")} µm${R.C.b?" · "+esc(R.C.b.short||R.C.b.name):""}</small></dd><dt>Para estelas</dt><dd>${R.n} fotos de 30 s<small>${plGB(R.mb)} en RAW, para apilar</small></dd>${R.pol!=null?`<dt>Estrella Polar</dt><dd>a ${Math.round(R.pol)}° de altura, al norte${dz!=null?`<small>${Math.abs(dz)<3?"justo detrás del sujeto":`${Math.round(Math.abs(dz))}° a la ${dz>0?"derecha":"izquierda"} del sujeto`}</small>`:""}</dd>`:""}</dl>
+    <dl class="pn-kv"><dt>Con</dt><dd>${R.f} mm a ${plFN(R.N)}<small>píxel de ${String(R.C.pitch.toFixed(1)).replace(".",",")} µm${R.C.b?" · "+esc(R.C.b.short||R.C.b.name):""}</small></dd><dt>Para estelas</dt><dd>${R.n} fotos de 30 s<small>${plGB(R.mb)} en RAW, para apilar</small></dd>${R.pol!=null?`<dt>${sth?"Polo sur celeste":"Estrella Polar"}</dt><dd>a ${Math.round(Math.abs(R.pol))}° de altura, al ${sth?"sur":"norte"}${dz!=null?`<small>${Math.abs(dz)<3?"justo detrás del sujeto":`${Math.round(Math.abs(dz))}° a la ${dz>0?"derecha":"izquierda"} del sujeto`}</small>`:""}</dd>`:""}</dl>
     <p class="meta pn-p">La regla NPF tiene en cuenta el tamaño del píxel y el diafragma; la del 500 se queda corta con sensores de muchos megapíxeles. ${plHas(p,"equipo")?"":"Con el bloque Equipo uso tu focal y tu diafragma."}</p>`; }
 function plStarsSheet(d){ requestAnimationFrame(()=>plWhlBind()); return `<div class="card pn-wcard">${plWheel("pstd","st.dur","Tiempo de estelas",PL_STDUR,d.st.dur,30,v=>[30,60,120,240,480].includes(v)?plHm(v):null,v=>durTxt(v*6e4))}</div><p class="wxs-n">La focal y el diafragma salen del bloque Equipo. Cada hora el cielo gira 15° alrededor de la Polar.</p>`; }
 /* --- Sombras --- */
@@ -6512,8 +6571,8 @@ function plAuNights(p){ const A=plKp(); if(A.st!=="ok"||!plHasPt(p.spot)) return
     const rs=A.rows.filter(r=>r.t+3*36e5>n0.t&&r.t<n1.t); if(!rs.length) continue; const mx=rs.reduce((a,b)=>b.kp>a.kp?b:a); out.push({d,n0:n0.t,n1:n1.t,kp:mx.kp,t:mx.t,obs:mx.obs}); }
   return out; }
 function plAuLvl(kp,N){ return kp>=N.hor?"ok":kp>=N.hor-1?"mid":"bad"; }
-function plAuroraCard(p){ if(!plHasPt(p.spot)) return `<p class="meta">Necesita el lugar del plan.</p>`; const N=plKpNeed(p.spot), A=plKp(), tz=p.spot.tz, hor=Math.max(0,N.hor), over=Math.max(0,N.over);
-  let h=`<dl class="pn-kv"><dt>Desde aquí</dt><dd>${hor>9?"solo con tormentas extremas":N.hor<=0?"con cualquier Kp":`Kp ${plKpTxt(Math.ceil(hor*3)/3)} o más`}<small>${hor>10?"ni con Kp 9 llega a verse sobre el horizonte":hor>9?"con Kp 9 puede salir en foto, muy baja sobre el horizonte norte":N.over<=0?"estás bajo el óvalo auroral: basta una noche oscura y despejada":N.hor<=0?`sobre el horizonte norte casi cualquier noche; encima a partir de Kp ${plKpTxt(Math.ceil(over*3)/3)}`:`sobre el horizonte norte; encima a partir de Kp ${over>9?"más de 9":plKpTxt(Math.ceil(over*3)/3)}`} · latitud geomagnética ${Math.round(N.m)}°</small></dd></dl>`;
+function plAuroraCard(p){ if(!plHasPt(p.spot)) return `<p class="meta">Necesita el lugar del plan.</p>`; const N=plKpNeed(p.spot), A=plKp(), tz=p.spot.tz, hor=Math.max(0,N.hor), over=Math.max(0,N.over), hemi=plMagLat(+p.spot.lat,+p.spot.lon)>=0?"norte":"sur";
+  let h=`<dl class="pn-kv"><dt>Desde aquí</dt><dd>${hor>9?"solo con tormentas extremas":N.hor<=0?"con cualquier Kp":`Kp ${plKpTxt(Math.ceil(hor*3)/3)} o más`}<small>${hor>10?"ni con Kp 9 llega a verse sobre el horizonte":hor>9?`con Kp 9 puede salir en foto, muy baja sobre el horizonte ${hemi}`:N.over<=0?"estás bajo el óvalo auroral: basta una noche oscura y despejada":N.hor<=0?`sobre el horizonte ${hemi} casi cualquier noche; encima a partir de Kp ${plKpTxt(Math.ceil(over*3)/3)}`:`sobre el horizonte ${hemi}; encima a partir de Kp ${over>9?"más de 9":plKpTxt(Math.ceil(over*3)/3)}`} · latitud geomagnética ${Math.round(N.m)}°</small></dd></dl>`;
   if(A.st==="loading"||A.st==="idle") return h+`<p class="meta pn-p">Descargando el índice Kp…</p>`;
   if(A.st==="err"&&!A.rows.length) return h+`<p class="meta pn-p">Sin conexión con NOAA. Vuelve a intentarlo con internet.</p><div class="pn-acts"><button class="pn-btn" data-pa="aure">${svg("refresh",2)} Reintentar</button></div>`;
   const rows=A.rows.filter(r=>r.t>=Date.now()-6*36e5).slice(0,24), mx=Math.max(9,...rows.map(r=>r.kp)), W=300, H=74, bw=W/Math.max(1,rows.length);
@@ -6523,7 +6582,7 @@ function plAuroraCard(p){ if(!plHasPt(p.spot)) return `<p class="meta">Necesita 
   if(hor<=mx){ const y=H-hor/mx*H; g+=`<line x1="0" x2="${W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="need"/>`; }
   g+=`</svg>`;
   const NN=plAuNights(p)||[];
-  h+=g+`<div class="list pn-ckl">${NN.map(n=>`<div class="row"><i class="pn-dot ${plAuLvl(n.kp,N)}"></i><div class="main"><div class="nm">Noche del ${esc(plDateTxt(n.d))} · Kp ${plKpTxt(n.kp)}</div><div class="sub">${plAuLvl(n.kp,N)==="ok"?"puede verse: busca cielo despejado mirando al norte":plAuLvl(n.kp,N)==="mid"?"al límite: solo con cámara y horizonte norte limpio":"no llega a esta latitud"} · hacia las ${hhmm(n.t,tz)}</div></div></div>`).join("")}</div>`;
+  h+=g+`<div class="list pn-ckl">${NN.map(n=>`<div class="row"><i class="pn-dot ${plAuLvl(n.kp,N)}"></i><div class="main"><div class="nm">Noche del ${esc(plDateTxt(n.d))} · Kp ${plKpTxt(n.kp)}</div><div class="sub">${plAuLvl(n.kp,N)==="ok"?`puede verse: busca cielo despejado mirando al ${hemi}`:plAuLvl(n.kp,N)==="mid"?`al límite: solo con cámara y horizonte ${hemi} limpio`:"no llega a esta latitud"} · hacia las ${hhmm(n.t,tz)}</div></div></div>`).join("")}</div>`;
   return h+`<p class="note pn-note">Kp de NOAA (SWPC), cada 3 horas. Las bandas oscuras son las horas de noche cerrada. La previsión de auroras es poco fiable más allá de un día.</p>`; }
 /* Entra en el semáforo de la previsión si el plan tiene los dos bloques */
 function plEval4(p,date,T,out){ if(!plHas(p,"aurora")||!T||!plHasPt(p.spot)) return; const A=plKp(); if(A.st!=="ok") return; const N=plKpNeed(p.spot), rs=A.rows.filter(r=>r.t+3*36e5>T.w0&&r.t<T.w1); if(!rs.length) return; const k=Math.max(...rs.map(r=>r.kp));
@@ -6551,7 +6610,7 @@ function plKml(p){ const d=plDayRef(p), pl=p.spot, tz=pl.tz, c=q=>`${(+q.lon).to
     const fv=plFovOf(p), aim=sj.az!=null?sj.az:null; if(fv&&aim!=null){ const r=sj.km?sj.km*1.15:1.5, pts=[pl]; for(let i=0;i<=12;i++) pts.push(plDest(pl,aim-fv.deg/2+fv.deg*i/12,r)); pts.push(pl);
       k+=`<Placemark><name>${plX(`Encuadre ${fv.f} mm`)}</name><styleUrl>#fan</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>${pts.map(c).join(" ")}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`; }
     const A=plMapAlt(p); if(A) k+=pm("B: punto alternativo para la alineación",A.P,"alt",`${p.align.body==="sol"?"El sol":"La luna"} pasa por detrás del sujeto a las ${hhmm(A.x.t,tz)}`); }
-  if(plHasPt(p.from)) k+=pm(p.from.name||"Salida",p.from,"home");
+  { const fr=plFrom(p); if(plHasPt(fr)) k+=pm(fr.name||"Salida",fr,"home"); }
   const st=plRouteStops(p).filter(plHasPt); if(st.length){ const R=plRoute(p,d); st.forEach((s,i)=>{ const r=R&&R.rows.find(x=>x.s===s); k+=pm(`${i+1}. ${s.name||"Parada"}`,s,"stop",r?`Llega ${hhmm(r.arrive,tz)} · dispara ${hhmm(r.start,tz)}–${hhmm(r.end,tz)}`:""); }); if(st.length>1) k+=ln("Ruta",st,"rt"); }
   return k+`</Document></kml>`; }
 const plFileName=(p,ext)=>`${(p.name||"plan").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w-]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase()||"plan"}.${ext}`;
@@ -6559,7 +6618,7 @@ async function plSave(blob,name,okTxt){ try{ const dl=window.claude&&window.clau
   try{ const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); toast(okTxt); return true; }catch(e){ toast("No he podido guardar el archivo"); return false; } }
 function plKmz(p){ if(!plHasPt(p.spot)&&!plRouteStops(p).some(plHasPt)) return toast("El plan no tiene lugar todavía"); const blob=plZip([{name:"doc.kml",data:plKml(p)}]); plKmz.last=blob; return plSave(blob,plFileName(p,"kmz"),"KMZ guardado: ábrelo con Google Earth"); }
 /* Compartir un plan como archivo (sin fotos) e importarlo desde «Importar» */
-function plShareObj(p){ const q=JSON.parse(JSON.stringify(p)); q.ref={...(q.ref||{}),photos:[]}; (q.sessions||[]).forEach(s=>{ if(s.log) delete s.log.ph; delete s.cal; delete s.calDirty; }); return {lpdPlan:q,app:"Listo para disparar",v:1}; }
+function plShareObj(p){ const q=JSON.parse(JSON.stringify(p)); q.ref={...(q.ref||{}),photos:[]}; q.from={name:"Casa",sub:"",lat:null,lon:null,tz:(q.spot&&q.spot.tz)||"Europe/Madrid"}; (q.sessions||[]).forEach(s=>{ if(s.log) delete s.log.ph; delete s.cal; delete s.calDirty; }); return {lpdPlan:q,app:"Listo para disparar",v:1}; }
 async function plShare(p){ const txt=JSON.stringify(plShareObj(p)), name=plFileName(p,"plan.json"), blob=new Blob([txt],{type:"application/json"});
   try{ const f=new File([blob],name,{type:"application/json"}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:p.name}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
   return plSave(blob,name,"Plan guardado: pásalo y ábrelo desde Importar"); }
@@ -6586,9 +6645,12 @@ function plCamHud(){ const p=plNow(), el=document.querySelector(".pn-camhud"); i
   if(plCamH!=null){ t=`<b>${Math.round(plCamH)}°</b> ${AZN(plCamH)}`; if(tg!=null){ const dz=plDaz(tg,plCamH); t+=Math.abs(dz)<2?` · <span class="ok">mirando al sujeto</span>`:` · gira ${Math.round(Math.abs(dz))}° a la ${dz>0?"derecha":"izquierda"}`; } }
   else t=tg!=null?`Sujeto al ${AZN(tg)} (${Math.round(tg)}°)`:"";
   el.innerHTML=t; el.hidden=!t; const lv=document.querySelector(".pn-camlv"); if(lv){ if(plCamRoll==null) lv.hidden=true; else { lv.hidden=false; lv.style.transform=`rotate(${(-plCamRoll).toFixed(1)}deg)`; lv.classList.toggle("ok",Math.abs(plCamRoll)<1); } } }
-function plCamOrient(e){ if(view.screen!=="plcam") return; let h=null; if(e.webkitCompassHeading!=null) h=e.webkitCompassHeading; else if(e.absolute&&e.alpha!=null) h=(360-e.alpha)%360;
-  const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0; if(h!=null) plCamH=(h+ang+360)%360;
-  if(e.gamma!=null&&e.beta!=null) plCamRoll=Math.abs(ang)===90?(ang>0?-e.beta:e.beta):e.gamma; if(!plCamHud.q){ plCamHud.q=1; requestAnimationFrame(()=>{ plCamHud.q=0; plCamHud(); }); } }
+function plCamOrient(e){ if(view.screen!=="plcam") return; const h=compassHeading(e); if(h!=null&&!isNaN(h)) plCamH=h;
+  const ang=((screen.orientation&&screen.orientation.angle)||window.orientation||0);
+  if(e.gamma!=null&&e.beta!=null){ const b=e.beta*PL_D2R, g=e.gamma*PL_D2R, ux=-Math.cos(b)*Math.sin(g), uy=Math.sin(b);
+    const [sux,suy]=ang===90?[-uy,ux]:(ang===-90||ang===270)?[uy,-ux]:[ux,uy];
+    plCamRoll=Math.atan2(-sux,suy)/PL_D2R; }
+  if(!plCamHud.q){ plCamHud.q=1; requestAnimationFrame(()=>{ plCamHud.q=0; plCamHud(); }); } }
 function plCamListen(){ if(plCamOri) return; plCamOri=true; window.addEventListener("deviceorientationabsolute",plCamOrient); window.addEventListener("deviceorientation",e=>{ if(e.webkitCompassHeading!=null||!("ondeviceorientationabsolute" in window)) plCamOrient(e); }); }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") plCamStop(); else if(view.screen==="plcam") plCamAttach(); });
 function vPlCam(){ const p=plNow(), refs=plCamRefs(p), cur=refs.find(x=>x.id===view.cref)||refs[0]||null, op=view.cop==null?40:+view.cop, gr=view.cgrid||"tercios";
@@ -6626,15 +6688,16 @@ function dirCard(pl,L,tm){ const v=S.ui.lzDir==="comp"?"comp":"map";
   const seg=`<div class="seg pn-sg lz-dseg" role="group" aria-label="Vista">${[["map","Mapa"],["comp","Brújula"]].map(([k,n])=>`<button type="button" class="${v===k?"on":""}" data-pa="lzdir" data-k="${k}">${n}</button>`).join("")}</div>`;
   if(v==="comp") return dirCardC(pl,L,tm).replace('<b>Dirección</b></div>',`<b>Dirección</b>${seg}</div>`);
   const tz=pl.tz, a=L.m0, b=L.m0+864e5, P=plLzPlan(pl), d=luz.date; plCurT["lz|"+d]=tm;
-  const sr=L.rise!=null?{t:L.rise,az:sunPos(L.rise,pl.lat,pl.lon).az}:null, ss=L.set!=null?{t:L.set,az:sunPos(L.set,pl.lat,pl.lon).az}:null;
+  const sr=L.rise!=null?{t:L.rise,az:plSunApp(L.rise,pl.lat,pl.lon).az}:null, ss=L.set!=null?{t:L.set,az:plSunApp(L.set,pl.lat,pl.lon).az}:null;
   const mc=crossings(moonPos,a,b,pl.lat,pl.lon,0.133), mr=mc.find(x=>x.up), ms=mc.find(x=>!x.up);
+  const mrA=mr?{t:mr.t,az:plMoonApp(mr.t,pl.lat,pl.lon).az}:null, msA=ms?{t:ms.t,az:plMoonApp(ms.t,pl.lat,pl.lon).az}:null;
   const it=(o,cls,lab)=>o?`<div class="dir-i ${cls}"><i></i><span>${lab}</span><b>${hhmm(o.t,tz)}</b><small>${AZN(o.az)} · ${Math.round(o.az)}°</small></div>`:"";
-  const sN=sunPos(tm,pl.lat,pl.lon), mN=moonPos(tm,pl.lat,pl.lon);
-  const nowIt=`<div class="dir-now">${[["Sol",sN,"su"],["Luna",mN,"mo"]].map(([n,q,c])=>`<span class="${c}"><i></i>${n}: ${q.alt>0?`${AZN(q.az)} · ${Math.round(q.alt)}° de altura`:"bajo el horizonte"}</span>`).join("")}</div>`;
+  const sN=plSunApp(tm,pl.lat,pl.lon), mN=plMoonApp(tm,pl.lat,pl.lon);
+  const nowIt=`<div class="dir-now">${[["Sol",sN,"su"],["Luna",mN,"mo"]].map(([n,q,c])=>`<span class="${c}"><i></i>${n}: ${q.alt>-0.9?`${AZN(q.az)} · ${Math.round(q.alt)}° de altura`:"bajo el horizonte"}</span>`).join("")}</div>`;
   const M=S.ui.lzMap, key=[P._k,d,M.layer,M.f,M.or,M.az].join("|"), reuse=plLzReuse&&plLzEl&&plLzEl.dataset.lzk===key;
   const mp=reuse?`<div class="lz-mslot" data-lzk="${esc(key)}"></div>`:`<button type="button" class="pn-mapb lz-mapb" data-pa="lzmap" data-lzk="${esc(key)}" aria-label="Abrir el mapa de luz en grande">${plMapHtml(P,{date:d,h:230})}</button>`;
   if(!reuse) requestAnimationFrame(()=>{ plMapBind(app); const e=app.querySelector(".lz-mapb"); if(e) plLzEl=e; });
-  return `<div class="card lz-card dir lzm"><div class="lz-h"><b>Dirección</b>${seg}</div>${mp}<div class="dir-l lzm-l">${it(sr,"su","Sale el sol")+it(ss,"su2","Se pone el sol")+it(mr,"mo","Sale la luna")+it(ms,"mo","Se pone la luna")}</div>${nowIt}<p class="dir-g">Las líneas de trazos son la salida y la puesta; las continuas, el sol y la luna a la hora elegida. Toca el mapa para verlo en grande, con relieve y el abanico del objetivo.</p></div>`; }
+  return `<div class="card lz-card dir lzm"><div class="lz-h"><b>Dirección</b>${seg}</div>${mp}<div class="dir-l lzm-l">${it(sr,"su","Sale el sol")+it(ss,"su2","Se pone el sol")+it(mrA,"mo","Sale la luna")+it(msA,"mo","Se pone la luna")}</div>${nowIt}<p class="dir-g">Las líneas de trazos son la salida y la puesta; las continuas, el sol y la luna a la hora elegida. Toca el mapa para verlo en grande, con relieve y el abanico del objetivo.</p></div>`; }
 /* Tras refrescar las tarjetas al mover la hora, se recoloca el mismo mapa y solo se mueve la línea */
 function plLzAfter(){ const was=plLzReuse; plLzReuse=0; if(!was) return; const sl=document.querySelector("#lzcards .lz-mslot"); if(!sl||!plLzEl) return; sl.replaceWith(plLzEl); const pl=luzPlace(); plMapTick(plLzPlan(pl),luz.date,luzT(pl)); }
 function plAct4lz(a,d){

@@ -77,9 +77,19 @@ with sync_playwright() as p:
     back = lambda: (pg.go_back(), W(500))
     def wheel(k, v):
         pg.evaluate("""([k,v])=>{ const sc=document.querySelector(`[data-plw="${k}"]`), W=PLW[k], i=W.vals.findIndex(x=>String(x)===String(v)); if(i<0) throw new Error('sin valor '+v); sc.scrollLeft=i*parseFloat(sc.style.getPropertyValue('--iw')); sc.dispatchEvent(new Event('scroll')); }""", [k, v]); W(450)
+    def pick_cal(sel, iso):
+        pg.click(sel); W(250)
+        y, m = int(iso[:4]), int(iso[5:7]) - 1
+        if pg.evaluate("[calState.y,calState.m]") != [y, m]:
+            pg.click('#calbg [data-ca="my"]'); W(150)
+            while pg.evaluate("calState.y") < y: pg.click('#calbg [data-ca="yr"][data-v="1"]'); W(80)
+            while pg.evaluate("calState.y") > y: pg.click('#calbg [data-ca="yr"][data-v="-1"]'); W(80)
+            pg.click(f'#calbg [data-ca="mo"][data-v="{m}"]'); W(150)
+        pg.click(f'#calbg [data-ca="day"][data-v="{iso}"]'); W(450)
 
     # --- Portada → Viajes → Planes con el selector, y botón Atrás ---
     ok("plan de la guía precargado", pg.evaluate("S.plans.some(p=>p.id==='pl_almodovar')"))
+    ok("semilla sin dirección privada", pg.evaluate("plSeed().from.sub") == "")
     pg.click('[data-nav="home"]'); W()
     ok("selector Viajes/Planes en Viajes", pg.locator('[data-pa="seg"][data-k="plans"]').count() == 1)
     pg.click('[data-pa="seg"][data-k="plans"]'); W(800)
@@ -112,10 +122,10 @@ with sync_playwright() as p:
     leave = pg.evaluate("(()=>{ const p=plNow(), T=plTimes(p,p.sessions[0].date); return Math.round((T.anc-T.leave)/6e4); })()")
     ok("salida = luz − ventana − montar − andar (66 min)", leave == 66, leave)
     ok("dirección de la luz frontal en invierno", "Frontal" in t, t)
-    # cambiar día con el campo de fecha
+    # cambiar día con el calendario propio
     d3 = (TODAY + timedelta(days=3)).isoformat()
-    pg.fill('.pn-ses >> nth=0 >> input[type=date]', d3); pg.dispatch_event('.pn-ses >> nth=0 >> input[type=date]', "change"); W()
-    ok("campo de fecha cambia el día", pg.evaluate("plNow().sessions[0].date") == d3)
+    pick_cal('.pn-ses >> nth=0 >> [data-cal="single"]', d3)
+    ok("campo de fecha cambia el día", pg.evaluate("plNow().sessions[0].date") == d3 and pg.locator("#calbg.open").count() == 0)
     ok("estado visible", "Planificada" in pg.inner_text(".pn-ses >> nth=0"))
     # marcas antes de salir
     pg.click('.dock [data-pa="tab"][data-k="plan"]'); W()
@@ -135,7 +145,7 @@ with sync_playwright() as p:
     ok("avisos: noche antes y 15 min", 15 in mins and len(mins) == 2 and mins[1] > 400, mins)
     ok("evento enlaza al modo campo", "#campo=pl_almodovar~inv" in ev["description"])
     ok("evento guardado en la sesión", pg.evaluate("plNow().sessions[0].cal") == "ev1" and "En Calendar" in pg.inner_text(".pn-ses >> nth=0"))
-    pg.fill('.pn-ses >> nth=0 >> input[type=date]', d2); pg.dispatch_event('.pn-ses >> nth=0 >> input[type=date]', "change"); W(900)
+    pick_cal('.pn-ses >> nth=0 >> [data-cal="single"]', d2); W(500)
     ok("cambiar el día mueve el evento", any(m == "PATCH" for m, _, _ in CAL))
     overflow("sesiones con Calendar")
 
@@ -300,7 +310,7 @@ with sync_playwright() as p:
     pg.click('[data-pa="qtype"][data-k="estrellas"]'); W()
     ok("el tipo propone el modo (estrellas: dime qué día)", pg.locator('[data-pa="qmode"][data-k="buscar"].on').count() == 1 and pg.locator('.sheet .pn-sg button').count() == 4)
     pg.click('[data-pa="qtype"][data-k="paisaje"]'); W()
-    ok("paisaje: un día con fecha", pg.locator('[data-pa="qmode"][data-k="dia"].on').count() == 1 and pg.input_value('[data-f="when.date"]') == tom)
+    ok("paisaje: un día con fecha", pg.locator('[data-pa="qmode"][data-k="dia"].on').count() == 1 and pg.evaluate("sheetState.draft.when.date") == tom and pg.locator('.sheet [data-cal="single"][data-path="when.date"]').count() == 1)
     pg.click('[data-pa="qcreate"]'); W(800)
     q = pg.evaluate("JSON.stringify([view.screen,plNow().when.mode,plNow().sessions.length,plNow().sessions[0].date,plNow().blocks,plTabs(plNow()).map(x=>x[0])])")
     ok("plan rápido: un día, una sesión, bloques del tipo", json.loads(q) == ["plan", "dia", 1, tom, ["sujeto", "mapa", "luz", "prev", "equipo", "llegar"], ["plan", "chk"]], q)
@@ -317,20 +327,21 @@ with sync_playwright() as p:
     core_mode("buscar"); pg.click('.sheet .pn-sg button:has-text("6 meses")'); W(); pg.click('[data-pa="save"]'); W()
     w = pg.evaluate("JSON.stringify([plNow().when.mode,plNow().when.months,plNow().when.to,plNow().sessions.length])")
     ok("dime qué día: plazo de 6 meses", json.loads(w)[:2] == ["buscar", 6] and json.loads(w)[2] == (TODAY + timedelta(days=182)).isoformat() and json.loads(w)[3] == 1, w)
-    core_mode("fija"); pg.fill('[data-f="when.date"]', "2027-08-02"); pg.fill('[data-f="fixed"]', "19:45"); overflow("núcleo · hora fija"); pg.click('[data-pa="save"]'); W()
+    core_mode("fija"); pick_cal('.sheet [data-cal="single"][data-path="when.date"]', "2027-08-02"); pg.fill('[data-f="fixed"]', "19:45"); overflow("núcleo · hora fija"); pg.click('[data-pa="save"]'); W()
     ok("hora fija: luz a la hora y fecha", pg.evaluate("[plNow().light,plNow().fixed,plNow().sessions[0].date].join()") == "hora,19:45,2027-08-02")
     core_mode("idea"); pg.click('[data-pa="save"]'); W()
     ok("idea: sin sesiones", pg.evaluate("plNow().when.mode") == "idea" and pg.evaluate("plNow().sessions.length") == 0)
     ok("idea: una sola pestaña sin menú de pestañas", pg.locator('.dock [data-pa="tab"]').count() <= 2)
     pg.evaluate("go('plans')"); W(); ok("la idea sale en Ideas", "Ideas" in pg.inner_text("#app")); overflow("lista con ideas")
     pg.evaluate(f"go('plan',{{plan:'{qid}',ptab:'plan'}})"); W()
-    core_mode("dia"); pg.fill('[data-f="when.date"]', tom)
+    core_mode("dia"); pick_cal('.sheet [data-cal="single"][data-path="when.date"]', tom)
     pg.locator('[data-pa="dset"][data-f2="light"][data-v="atardecer"]').click(); W(); pg.click('[data-pa="save"]'); W()
     ok("vuelve a un día", pg.evaluate("[plNow().when.mode,plNow().sessions.length,plNow().sessions[0].date,plNow().light].join()") == f"dia,1,{tom},atardecer")
 
     # --- Bloques: añadir, mover, quitar y volver a añadir sin perder datos ---
     pg.click('[data-pa="addblk"]'); W()
     ok("hoja añadir bloque", pg.evaluate("sheetState.kind") == "pladd" and pg.locator('[data-pa="addk"][data-k="comp"]').count() == 1 and pg.locator('[data-pa="addk"][data-k="sujeto"]').count() == 0)
+    ok("añadir bloque sin iconos rotos", pg.evaluate("[...document.querySelectorAll('#sheet [data-pa=\"addk\"] svg')].every(s=>s.innerHTML!==P.clip)"))
     overflow("hoja añadir bloque")
     pg.click('[data-pa="addk"][data-k="comp"]'); W(700)
     ok("añadir abre el bloque", pg.evaluate("sheetState&&sheetState.kind") == "plblk" and pg.evaluate("sheetState.k") == "comp")
@@ -435,6 +446,12 @@ with sync_playwright() as p:
         pg.click(f'[data-pa="blk"][data-k="{k}"]'); W(600); overflow("bloque " + k)
         back(); ok("Atrás cierra el bloque " + k, pg.evaluate("sheetState") is None and pg.evaluate("view.screen") == "plan")
     pg.click('[data-pa="addblk"]'); W(); ok("solo ofrece los bloques que faltan", pg.locator('[data-pa="addk"]').count() == pg.evaluate("Object.keys(PL_BLK).length-plNow().blocks.length"), (pg.locator('[data-pa="addk"]').count(), pg.evaluate("plNow().blocks"))); back()
+    # idea con previsión: los días no salen apagados y permiten elegir fecha
+    pg.evaluate("(()=>{ const p=plFix(plBlank({type:'niebla',name:'Idea test',spot:{name:'M',lat:40.4,lon:-3.7,tz:'Europe/Madrid'},mode:'idea'})); S.plans.push(p); persist(); go('plan',{plan:p.id,ptab:'chk'}); })()"); W(700)
+    ok("idea en previsión: tarjetas activas y botón elegir día", pg.locator('.pn-day.off').count() == 0 and pg.locator('[data-pa="ideapick"]').count() >= 1)
+    pg.locator('[data-pa="ideapick"]').first.click(); W(500)
+    ok("elegir día en idea la pasa a un día", pg.evaluate("plNow().when.mode") == "dia" and pg.evaluate("plNow().sessions.length") == 1)
+    pg.evaluate("(()=>{ S.plans=S.plans.filter(x=>x.id!==plNow().id); persist(); go('plan',{plan:'pl_almodovar',ptab:'plan'}); })()"); W(400)
 
     # --- Enlace profundo #campo= ---
     pg.evaluate("persist()"); pg.goto(APP + "#campo=pl_almodovar~pri"); W(900)

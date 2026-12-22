@@ -58,6 +58,15 @@ with sync_playwright() as p:
     back = lambda: (pg.go_back(), W(500))
     def wheel(k, v):
         pg.evaluate("""([k,v])=>{ const sc=document.querySelector(`[data-plw="${k}"]`), W=PLW[k], i=W.vals.findIndex(x=>String(x)===String(v)); if(i<0) throw new Error('sin valor '+v); sc.scrollLeft=i*parseFloat(sc.style.getPropertyValue('--iw')); sc.dispatchEvent(new Event('scroll')); }""", [k, v]); W(450)
+    def pick_cal(sel, iso):
+        pg.click(sel); W(250)
+        y, m = int(iso[:4]), int(iso[5:7]) - 1
+        if pg.evaluate("[calState.y,calState.m]") != [y, m]:
+            pg.click('#calbg [data-ca="my"]'); W(150)
+            while pg.evaluate("calState.y") < y: pg.click('#calbg [data-ca="yr"][data-v="1"]'); W(80)
+            while pg.evaluate("calState.y") > y: pg.click('#calbg [data-ca="yr"][data-v="-1"]'); W(80)
+            pg.click(f'#calbg [data-ca="mo"][data-v="{m}"]'); W(150)
+        pg.click(f'#calbg [data-ca="day"][data-v="{iso}"]'); W(450)
     def blk(k): pg.click(f'[data-pa="blk"][data-k="{k}"]'); W(600)
     def save(): pg.click('[data-pa="save"]'); W(600)
     GRE = "{name:'Sierra de Gredos',sub:'Ávila',lat:40.25,lon:-5.25,tz:'Europe/Madrid'}"
@@ -113,6 +122,7 @@ with sync_playwright() as p:
     # mochila
     L = pg.evaluate("plBagList(plNow()).map(x=>x.id)")
     ok("mochila de costa: trípode grande, funda y ND", "ko234" in L and "rain_pgy" in L and any(x.startswith("f55nd") for x in L), L)
+    ok("filtros de mochila respetan la rosca del objetivo", pg.evaluate("(()=>{ const p=plFix(plBlank({type:'costa',spot:{name:'C',lat:36.2,lon:-6,tz:'Europe/Madrid'}})); p.gear.lens='s1740'; const ids=plBagList(p).map(x=>x.id); return ids.includes('f67cpl')&&ids.every(id=>inv(id).size!==55); })()"))
     blk("mochila"); ok("hoja mochila: sugeridos y tu inventario", pg.locator('.sheet [data-pa="btg"][data-sug="1"]').count() == len(L) and pg.locator('.sheet [data-pa="btg"][data-sug=""]').count() > 10)
     pg.click('[data-pa="btg"][data-id="rain_pgy"]'); W(); pg.click('[data-pa="btg"][data-id="f67uv"]'); W()
     ok("tocar no salta la hoja", pg.evaluate("sheetState.kind") == "plblk" and pg.locator('[data-pa="btg"][data-id="f67uv"].on').count() == 1)
@@ -159,7 +169,7 @@ with sync_playwright() as p:
     ok("personas guardadas", pg.evaluate("plNow().ppl.list.length") == 2 and pg.evaluate("plNow().ppl.meet") == "18:30")
     ok("llamar y escribir", pg.locator('.pn-blk[data-k="personas"] a[href="tel:600123456"]').count() == 1 and pg.locator('.pn-blk[data-k="personas"] a[href="mailto:luis@example.com"]').count() == 1)
     due = (TODAY + timedelta(days=5)).isoformat()
-    blk("permisos"); pg.fill('[data-f="permTxt"]', "Permiso del parque | https://example.com\nAutorización de la finca"); pg.fill('[data-f="perm.due"]', due); overflow("hoja permisos"); save()
+    blk("permisos"); pg.fill('[data-f="permTxt"]', "Permiso del parque | https://example.com\nAutorización de la finca"); pick_cal('.sheet [data-cal="single"][data-path="perm.due"]', due); overflow("hoja permisos"); save()
     ok("permisos guardados por pedir", pg.evaluate("plNow().perm.items.map(x=>x.st).join()") == "pend,pend" and pg.evaluate("plNow().perm.items[0].url") == "https://example.com")
     ok("aviso de fecha límite cercana", pg.locator('.pn-blk[data-k="permisos"] .pn-warn').count() == 1 and "quedan 5 días" in pg.inner_text('.pn-blk[data-k="permisos"]'))
     pg.click('.pn-blk[data-k="permisos"] [data-pa="permst"][data-i="0"]'); W()
@@ -188,6 +198,7 @@ with sync_playwright() as p:
     ok("la ficha usa el nombre del evento como hora", "Eclipse total" in pg.inner_text(".pn-core") and "19:27" in pg.inner_text(".pn-core"))
     blk("evento"); pg.click('.sheet .pn-sg button:has-text("La luz elegida")'); W(); save()
     ok("sin anclar al evento vuelve a una luz", pg.evaluate("plNow().ev.anchor") is False and pg.evaluate("plNow().light") != "hora" and "luz elegida" in pg.inner_text('.pn-blk[data-k="evento"]'))
+    ok("cambiar la luz en un plan de evento no vuelve a hora fija", pg.evaluate("(()=>{ const p=plFix(plBlank({type:'evento',spot:{name:'M',lat:40.4,lon:-3.7,tz:'Europe/Madrid'}})); const d=plDraftPlan(p); d.when.mode='dia'; d.light='atardecer'; plApplyDraft(p,d); return p.light==='atardecer'&&p.ev.anchor===false; })()"))
 
     # --- Asistente con pasos de personas y evento ---
     pg.evaluate("go('plans')"); W(); pg.click('[data-pa="new"]'); W(); pg.click('[data-pa="qtype"][data-k="retrato"]'); W(); pg.click('[data-pa="qwiz"]'); W()

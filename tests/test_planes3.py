@@ -62,6 +62,15 @@ with sync_playwright() as p:
     back = lambda: (pg.go_back(), W(500))
     def wheel(k, v):
         pg.evaluate("""([k,v])=>{ const sc=document.querySelector(`[data-plw="${k}"]`), W=PLW[k], i=W.vals.findIndex(x=>String(x)===String(v)); if(i<0) throw new Error('sin valor '+v); sc.scrollLeft=i*parseFloat(sc.style.getPropertyValue('--iw')); sc.dispatchEvent(new Event('scroll')); }""", [k, v]); W(450)
+    def pick_cal(sel, iso):
+        pg.click(sel); W(250)
+        y, m = int(iso[:4]), int(iso[5:7]) - 1
+        if pg.evaluate("[calState.y,calState.m]") != [y, m]:
+            pg.click('#calbg [data-ca="my"]'); W(150)
+            while pg.evaluate("calState.y") < y: pg.click('#calbg [data-ca="yr"][data-v="1"]'); W(80)
+            while pg.evaluate("calState.y") > y: pg.click('#calbg [data-ca="yr"][data-v="-1"]'); W(80)
+            pg.click(f'#calbg [data-ca="mo"][data-v="{m}"]'); W(150)
+        pg.click(f'#calbg [data-ca="day"][data-v="{iso}"]'); W(450)
     def blk(k): pg.click(f'[data-pa="blk"][data-k="{k}"]'); W(600)
     def save(): pg.click('[data-pa="save"]'); W(600)
     def wait_al(pid, t=30000): pg.wait_for_function(f"(()=>{{ const p=S.plans.find(x=>x.id==='{pid}'); const r=plAlign(p); return r.st==='ok'||r.st==='nogeo'; }})()", timeout=t); W(300)
@@ -203,6 +212,9 @@ with sync_playwright() as p:
     ok("el registro guarda la foto sin el GPS temporal", lg["ph"]["id"].startswith("ph") and "_gps" not in lg and lg["cam"] == "Canon EOS R7")
     ok("la foto está a resolución completa en el móvil", pg.evaluate(f"phGet('{lg['ph']['id']}').then(b=>b&&b.size)") == len(base64.b64decode(FOTOS["s_gps"])))
     ok("la tarjeta del registro enseña la foto y la cámara", pg.locator('.pn-log .pn-lgi').count() == 1 and "Canon EOS R7" in pg.inner_text('.pn-log >> nth=0'))
+    pg.click('.pn-log .pn-lgb'); W(700)
+    ok("tocar la foto del registro la abre a tamaño completo", pg.evaluate("sheetState&&sheetState.kind") == "phview")
+    back()
     ok("con una sola foto invita a comparar después", "podrás compararlas" in pg.inner_text('#app'))
     pg.click('[data-pa="log"][data-sid="oto"]'); W(600); pg.set_input_files("#logfile", foto("s_oto")); W(1500)
     ok("una foto sin GPS no ofrece el punto", pg.locator('[data-pa="loggps"]').count() == 0)
@@ -218,10 +230,11 @@ with sync_playwright() as p:
     pg.click('.pn-cmps >> nth=0 >> [data-sid="oto"]'); W(500)
     ok("cambiar la izquierda intercambia si coincide", pg.evaluate("[view.cmpA,view.cmpB].join()") == "oto,inv")
     pg.click('[data-pa="log"][data-sid="pri"]'); W(600); pg.set_input_files("#logfile", foto("s_no")); W(1500)
+    oph = pg.evaluate("sheetState.draft.ph&&sheetState.draft.ph.id")
     ok("foto sin datos: se guarda y lo dice", pg.evaluate("!!sheetState.draft.ph") and "no trae datos de cámara" in pg.inner_text('.pn-lph'))
-    back(); ok("Atrás cierra el registro", pg.evaluate("sheetState") is None)
+    back(); ok("Atrás cierra el registro y limpia la foto sin guardar", pg.evaluate("sheetState") is None and pg.evaluate(f"phGet('{oph}')") is None)
     pid = pg.evaluate("plSes(plNow(),'inv').log.ph.id")
-    pg.click('[data-pa="log"][data-sid="inv"]'); W(600); pg.click('[data-pa="dellog"]'); W(800)
+    pg.click('[data-pa="log"][data-sid="inv"] .pn-sh'); W(600); pg.click('[data-pa="dellog"]'); W(800)
     ok("borrar el registro borra su foto", pg.evaluate(f"phGet('{pid}')") is None and pg.evaluate("!plSes(plNow(),'inv').log"))
     ok("las fotos del registro van en la copia con fotos", pg.evaluate("plAllPh(plNow()).some(x=>x.kind==='log')"))
     pdel = pg.evaluate("""(async()=>{ const c=plFix(plBlank({type:'paisaje',spot:{name:'Borrar',lat:40.4,lon:-3.6,tz:'Europe/Madrid'}})); c.name='Para borrar'; await phPut('phborrar',new Blob(['x'])); c.sessions[0].log={date:todayIn('Europe/Madrid'),ph:{id:'phborrar',kind:'log',thumb:''}}; S.plans.push(c); persist(); return c.id; })()""")
@@ -261,11 +274,11 @@ with sync_playwright() as p:
     dd = quick("paisaje", "{name:'Mirador',sub:'Madrid',lat:40.45,lon:-3.70,tz:'Europe/Madrid'}")
     pg.evaluate("(()=>{ const p=plNow(); plMode(p,'dia',{date:addDays(todayIn('Europe/Madrid'),1)}); persist(); render(); })()"); W()
     nd = (TODAY + timedelta(days=3)).isoformat()
-    pg.fill('.pn-core input[data-pchg="date"]', nd); pg.dispatch_event('.pn-core input[data-pchg="date"]', "change"); W(700)
+    pick_cal('.pn-core [data-cal="single"]', nd); W(300)
     r = pg.evaluate(f"(()=>{{ const p=plNow(), s=plActive(p); return [p.when.date,s.date,s.from,s.to,!!plDays(p,plWx(p)).find(x=>x.d==='{nd}').s]; }})()")
     ok("cambiar el día mueve también su ventana", r == [nd, nd, nd[5:], nd[5:], True], r)
     pg.click('[data-pa="core"]'); W()
-    ok("la hoja del plan enseña el día nuevo", pg.input_value('[data-f="when.date"]') == nd)
+    ok("la hoja del plan enseña el día nuevo", pg.evaluate("sheetState.draft.when.date") == nd and pg.locator('.sheet [data-cal="single"][data-path="when.date"]').count() == 1)
     save(); ok("guardar no devuelve el día viejo", pg.evaluate("plActive(plNow()).date") == nd)
 
     # --- Migración, asistente y copia ---

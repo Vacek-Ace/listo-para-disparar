@@ -286,6 +286,9 @@ with sync_playwright() as p:
     ok("sin paradas, la primera es el lugar del plan", pg.evaluate("plNow().stops[0].name") == "Cerro de prueba")
     blk("ruta"); pg.click('[data-pa="ropen"][data-i="0"]'); W(500)
     ok("cada parada lleva luz en carrusel y ruedas", pg.locator('#sheet [data-pa="rlight"][data-i="0"]').count() >= 8 and pg.locator('#sheet [data-plw="prs0"]').count() == 1 and pg.locator('#sheet [data-plw="prg0"]').count() == 1)
+    r_am = pg.inner_text('#sheet [data-pa="rlight"][data-i="0"][data-v="amanecer"] small')
+    r_at = pg.inner_text('#sheet [data-pa="rlight"][data-i="0"][data-v="atardecer"] small')
+    ok("el carrusel de cada parada muestra la hora propia de cada luz", bool(r_am) and bool(r_at) and r_am != r_at, (r_am, r_at))
     pg.click('#sheet [data-pa="rlight"][data-i="0"][data-v="amanecer"]'); W(400); wheel("prs0", 60); wheel("prg0", 30)
     pg.click('#sheet [data-pa="radd"]'); W(600)
     pg.click('#sheet [data-pa="pickpl"][data-field="stop:1"]'); W(600)
@@ -416,8 +419,11 @@ with sync_playwright() as p:
     back(); ok("y otra vez al listado", pg.evaluate("view.screen") == "plans")
 
     # --- Compartir e importar un plan ---
+    pg.evaluate("(()=>{ S.home={name:'Casa',sub:'Calle privada 1',lat:40.41,lon:-3.61,tz:'Europe/Madrid'}; const p=S.plans.find(x=>x.id==='pl_almodovar'); p.from={...S.home}; })()")
     obj = pg.evaluate("plShareObj(S.plans.find(p=>p.id==='pl_almodovar'))")
-    ok("compartir quita las fotos y Calendar", obj["lpdPlan"]["ref"]["photos"] == [] and all("cal" not in s for s in obj["lpdPlan"]["sessions"]))
+    ok("compartir quita fotos, Calendar y dirección de casa", obj["lpdPlan"]["ref"]["photos"] == [] and all("cal" not in s for s in obj["lpdPlan"]["sessions"]) and obj["lpdPlan"]["from"]["sub"] == "" and obj["lpdPlan"]["from"]["lat"] is None)
+    ok("Mi casa se guarda en la copia de seguridad y se usa como origen", pg.evaluate("JSON.parse(backupJSON()).datos.home.lat") == 40.41 and pg.evaluate("plFrom(plSeed()).lat") == 40.41)
+    pg.evaluate("delete S.home; S.plans.find(x=>x.id==='pl_almodovar').from={name:'Casa',sub:'',lat:null,lon:null,tz:'Europe/Madrid'};")
     n0 = pg.evaluate("S.plans.length")
     pg.evaluate(f"importText({json.dumps(json.dumps(obj))})"); W(900)
     ok("importar un plan lo añade con otro id", pg.evaluate("S.plans.length") == n0 + 1 and pg.evaluate("view.screen") == "plan" and pg.evaluate("plNow().id") != "pl_almodovar" and pg.evaluate("plNow().name") == obj["lpdPlan"]["name"])
@@ -435,6 +441,15 @@ with sync_playwright() as p:
     ok("añadir bloque ofrece los nuevos que faltan", all((n in t) != (k in have) for k, n in [("mapa", "Mapa de luz"), ("sombras", "Sombras"), ("aurora", "Auroras"), ("timelapse", "Timelapse"), ("estelas", "Estrellas: NPF y estelas")]), (have, t[:300]))
     back()
 
+    # --- Regresiones v1.6.2: estudio sin lugar, texto del mapa y modo oscuro manual ---
+    est_cal = pg.evaluate("(()=>{ const p=plFix(plBlank({type:'estudio',name:'Estudio'})); const s=plActive(p); const T=plTimes(p,s.date), B=calBody(p,s), L=calLink(p,s); return [!!T,!!B,L.includes('dates=')]; })()")
+    ok("plan de estudio sin lugar calcula horario y Calendar", est_cal == [True, True, True], est_cal)
+    pg.evaluate("go('plmap',{plan:'pl_almodovar'})"); W(900)
+    ok("mapa sin errata 'la el sol'", "la el sol" not in pg.inner_text("#app"))
+    pg.evaluate("S.ui.night='on'; applyNight();"); W(300)
+    ok("modo oscuro manual oscurece el mapa con SO claro", pg.evaluate("getComputedStyle(document.querySelector('.pn-mly img')).filter") != "none")
+    pg.evaluate("S.ui.night=undefined; applyNight();"); W(200)
+
     # --- Modo oscuro y 320 px ---
     pg.set_viewport_size({"width": 320, "height": 700}); pg.emulate_media(color_scheme="dark")
     for scr, nm in [(f"go('plan',{{plan:'pl_almodovar',ptab:'plan'}})", "semilla 320 oscuro"), (f"go('plmap',{{plan:'pl_almodovar'}})", "mapa 320 oscuro"), ("go('plcal',{})", "calendario 320 oscuro"),
@@ -449,3 +464,4 @@ with sync_playwright() as p:
 
 print("\n".join(R))
 print(f"{sum(1 for x in R if x.startswith('OK'))}/{len(R)}")
+import sys; sys.exit(1 if any(r.startswith("FAIL") for r in R) else 0)

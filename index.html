@@ -1520,7 +1520,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.7.4";
+const APPV="1.7.5";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -4552,11 +4552,11 @@ function vInvStats(){
     const pts=ds.map((x,i)=>({
       u:i, c:x.same_focal_lens||0, h:x.same_focal_lens||0,
       k:x.bucket, sub:i<=cutIdx?"en ráfaga":"disparo único",
-      v:`${exFmt(x.same_focal_lens||0)} pares`, pct:exPctStr(x.same_focal_lens||0,dTot)
+      v:`${exFmt(x.same_focal_lens||0)} disparos`, pct:exPctStr(x.same_focal_lens||0,dTot)
     }));
     const ticks=ds.map((x,i)=>({u:i,lb:x.bucket})).filter((_,i)=>i===0||i===2||i===5||i===6||i===ds.length-1);
     const cutU=cutIdx>=0?cutIdx+0.5:null;
-    h+=`<div class="card ex-card"><div class="ex-ch"><h3>Cadencia entre disparos</h3></div><p class="note" style="margin:-4px 0 8px">Mismo objetivo y focal. Zona sombreada = ráfaga (${TIERS.find(x=>x[0]===tier)[1]}).</p>${exDensityChart("cad",{uMin:0,uMax:Math.max(1,ds.length-1),curve,cMax:dMax,pts,hMax:dMax,ticks,cutU})}</div>`;
+    h+=`<div class="card ex-card"><div class="ex-ch"><h3>Cadencia entre disparos</h3></div><p class="note" style="margin:-4px 0 8px">Tiempo entre una foto y la siguiente (mismo objetivo y focal). Zona sombreada = ráfaga (${TIERS.find(x=>x[0]===tier)[1]}).</p>${exDensityChart("cad",{uMin:0,uMax:Math.max(1,ds.length-1),curve,cMax:dMax,pts,hMax:dMax,ticks,cutU})}</div>`;
   }
 
   return h+`<input type="file" id="exiffile" accept=".json,application/json" hidden>`;

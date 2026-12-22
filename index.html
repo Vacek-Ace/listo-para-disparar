@@ -1499,7 +1499,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.7.0";
+const APPV="1.7.1";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -3392,11 +3392,11 @@ function gdQueue(){ if(!gdLoad().email||!gdToken||Date.now()>=gdExp) return; cle
 
 /* ===== Estadísticas EXIF (local + estadisticas-exif.json en Google Drive) ===== */
 const EXIF_KEY="equipoR7exif", EXIF_FILE="estadisticas-exif.json";
-const exSt={tier:"u2",lens:"all",month:"all",eq:false,lmode:"tot"};
+const exSt={tier:"u2",lenses:[],month:"all",eq:false,lmode:"tot"};
 let exCache=null, exBusy=false;
 function exLoad(){ try{ const r=localStorage.getItem(EXIF_KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
 function exSave(data,updatedAt){ const o={updatedAt:updatedAt||Date.now(),data}; try{ localStorage.setItem(EXIF_KEY,JSON.stringify(o)); }catch(e){} exCache=null; return o; }
-function exClear(){ localStorage.removeItem(EXIF_KEY); exCache=null; exSt.lens="all"; exSt.month="all"; }
+function exClear(){ localStorage.removeItem(EXIF_KEY); exCache=null; exSt.lenses=[]; exSt.month="all"; }
 function exParse(txt){
   let raw; try{ raw=JSON.parse(txt); }catch(e){ throw new Error("El JSON no es válido"); }
   const d=raw&&raw.data&&raw.data.meta?raw.data:raw;
@@ -3407,7 +3407,7 @@ function exImportText(txt){
   try{
     const parsed=exParse(txt);
     exSave(parsed.data,parsed.updatedAt);
-    exSt.lens="all"; exSt.month="all";
+    exSt.lenses=[]; exSt.month="all";
     closeSheet(); view.invTab="stats"; render();
     const g=gdLoad();
     if(g.email&&navigator.onLine) gdExifSync("push",true);
@@ -4328,8 +4328,8 @@ function vInvStats(){
   }
   const D=loc.data, C=exCube(D), M=D.meta||{}, crop=M.crop_factor||1.6;
   const TIERS=[["raw","Bruto"],["u1","≤1s"],["u2","≤2s"],["u5","≤5s"],["u10","≤10s"]];
-  const tier=exSt.tier||"u2", selL=exSt.lens, selM=exSt.month;
-  const fL=r=>selL==="all"||r[0]===selL, fM=r=>selM==="all"||r[1]===selM;
+  const tier=exSt.tier||"u2", selL=exSt.lenses||[], selM=exSt.month;
+  const fL=r=>!selL.length||selL.includes(r[0]), fM=r=>selM==="all"||r[1]===selM;
 
   // Totales y agregados desde cube.focal
   let curTot=0, rawTot=0;
@@ -4354,14 +4354,14 @@ function vInvStats(){
     <div class="ex-kpis">
       <div><b>${exFmt(rawTot)}</b><small>RAW totales</small></div>
       <div><b>${tier==="raw"?"0 %":burstPct+" %"}</b><small>en ráfagas</small></div>
-      <div><b>${D.lenses.filter(l=>(byLens[l.id]||0)>0).length} / ${D.lenses.length}</b><small>objetivos</small></div>
+      <div><b>${selL.length?`${selL.length} / ${D.lenses.length}`:`${D.lenses.filter(l=>(byLens[l.id]||0)>0).length} / ${D.lenses.length}`}</b><small>${selL.length?"seleccionados":"objetivos"}</small></div>
     </div>
     <div class="ex-tiers">${TIERS.map(([k,lb])=>`<button type="button" class="${tier===k?"on":""}" data-act="extier" data-v="${k}">${lb}</button>`).join("")}</div>
     <div class="ex-drv"><span>${esc(EXIF_FILE)} · ${esc(drvTxt)}</span>${g.email?`<button type="button" data-act="exgsync"${exBusy?" disabled":""}>Sincronizar</button>`:`<button type="button" data-act="gdcon">Conectar Drive</button>`}</div>
   </div>`;
 
-  // 2. Filtros rápidos (Objetivo + Mes)
-  h+=`<div class="ex-strip"><button type="button" class="${selL==="all"?"on":""}" data-act="exlens" data-v="all">Todos</button>${D.lenses.map(l=>`<button type="button" class="${selL===l.id?"on":""}" data-act="exlens" data-v="${l.id}">${esc(l.short_name||l.name)}<small>${exFmt(byLens[l.id]||0)}</small></button>`).join("")}</div>`;
+  // 2. Filtros rápidos (Objetivo multiselección + Mes)
+  h+=`<div class="ex-strip"><button type="button" class="${!selL.length?"on":""}" data-act="exlens" data-v="all">Todos</button>${D.lenses.map(l=>`<button type="button" class="${selL.includes(l.id)?"on":""}" data-act="exlens" data-v="${l.id}">${esc(l.short_name||l.name)}<small>${exFmt(byLens[l.id]||0)}</small></button>`).join("")}</div>`;
   h+=`<div class="ex-strip"><button type="button" class="${selM==="all"?"on":""}" data-act="exmonth" data-v="all">Todos los meses</button>${D.months.map((m,i)=>`<button type="button" class="${selM===i?"on":""}" data-act="exmonth" data-v="${i}">${esc(exMonthLbl(m))}<small>${exFmt(byMonth[i]||0)}</small></button>`).join("")}</div>`;
 
   // 3. Ranking de objetivos
@@ -4371,13 +4371,13 @@ function vInvStats(){
     const bp=rw?Math.round((1-cnt/rw)*100):0;
     const val=lm==="pm"?(l.months_active?cnt/l.months_active:0):lm==="pd"?(l.shoot_days?cnt/l.shoot_days:0):cnt;
     return {l,cnt,rw,bp,val};
-  }).filter(x=>x.cnt>0||selL===x.l.id).sort((a,b)=>b.val-a.val);
+  }).filter(x=>x.cnt>0||selL.includes(x.l.id)).sort((a,b)=>b.val-a.val);
   const lMax=lRows[0]?lRows[0].val:1, lSum=lRows.reduce((s,x)=>s+x.cnt,0)||1;
   h+=`<div class="card ex-card"><div class="ex-ch"><h3>Objetivos</h3><div class="ex-seg">${[["tot","Total"],["pm","/mes"],["pd","/día"]].map(([k,lb])=>`<button type="button" class="${lm===k?"on":""}" data-act="exlmode" data-v="${k}">${lb}</button>`).join("")}</div></div><div class="ex-bars">${lRows.length?lRows.map(x=>{
     const pct=Math.round(x.cnt/lSum*100), w=lMax?Math.max(2,Math.round(x.val/lMax*100)):0;
     const vTxt=lm==="tot"?exFmt(x.cnt):lm==="pm"?`${exFmt(x.val)}/mes`:`${exFmt(x.val)}/día`;
-    const isSel=selL===x.l.id, isDim=selL!=="all"&&!isSel;
-    return `<button type="button" class="ex-br${isSel?" sel":""}${isDim?" dim":""}" data-act="exlens" data-v="${isSel?"all":x.l.id}"><div class="ex-br-t"><span class="nm">${esc(x.l.short_name||x.l.name)}</span><span class="vl">${vTxt}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div><div class="ex-br-m">${x.l.shoot_days||0} días · ${String(x.l.months_active||0).replace(".",",")} meses${tier!=="raw"?` · ${x.bp}% ráfagas`:""}</div></button>`;
+    const isSel=selL.includes(x.l.id), isDim=selL.length>0&&!isSel;
+    return `<button type="button" class="ex-br${isSel?" sel":""}${isDim?" dim":""}" data-act="exlens" data-v="${x.l.id}"><div class="ex-br-t"><span class="nm">${esc(x.l.short_name||x.l.name)}</span><span class="vl">${vTxt}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div><div class="ex-br-m">${x.l.shoot_days||0} días · ${String(x.l.months_active||0).replace(".",",")} meses${tier!=="raw"?` · ${x.bp}% ráfagas`:""}</div></button>`;
   }).join(""):`<p class="note" style="margin:0">Sin disparos en este filtro.</p>`}</div></div>`;
 
   // 4. Focales — gráfica de densidad logarítmica interactiva (sin agregación)
@@ -5263,7 +5263,7 @@ app.addEventListener("click",e=>{
   if(a==="newincat") return openSheet({kind:"item",draft:{cat:d.cat}});
   if(a==="invtab"){ const T=["own","radar","stats"], cur=T.includes(view.invTab)?view.invTab:"own"; if(d.t!==cur){ view.dir=T.indexOf(d.t)>T.indexOf(cur)?"r":"l"; view.invTab=d.t; render(); view.dir=""; } return; }
   if(a==="extier"){ exSt.tier=d.v; view.keepScroll=true; return render(); }
-  if(a==="exlens"){ exSt.lens=d.v==="all"?"all":+d.v; view.keepScroll=true; return render(); }
+  if(a==="exlens"){ if(d.v==="all"){ exSt.lenses=[]; } else { const id=+d.v, i=exSt.lenses.indexOf(id); if(i>=0) exSt.lenses.splice(i,1); else exSt.lenses.push(id); } view.keepScroll=true; return render(); }
   if(a==="exmonth"){ exSt.month=d.v==="all"?"all":+d.v; view.keepScroll=true; return render(); }
   if(a==="exlmode"){ exSt.lmode=d.v; view.keepScroll=true; return render(); }
   if(a==="exeq"){ exSt.eq=d.v==="1"; view.keepScroll=true; return render(); }

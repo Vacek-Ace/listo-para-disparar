@@ -948,7 +948,7 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .ex-br.sel .ex-br-t .nm{color:var(--accent)}
 .ex-br-m{font-size:11px;color:var(--muted);margin-top:3px;font-family:var(--mono)}
 .ex-tops{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:var(--bd)}
-.ex-top{font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:8px;background:var(--bg);border:var(--bd);color:var(--ink)}
+.ex-top{all:unset;cursor:pointer;font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 8px;border-radius:8px;background:var(--bg);border:var(--bd);color:var(--ink)}
 .ex-top small{color:var(--muted);margin-left:3px}
 .ex-mgrid{display:grid;align-items:end;gap:5px;height:126px;padding-top:18px}
 .ex-mc{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
@@ -967,6 +967,21 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .ex-empty h3{margin:0 0 6px;font-family:var(--serif);font-size:19px}
 .ex-empty p{margin:0 0 16px;font-size:13.5px;color:var(--muted);line-height:1.45}
 .ex-empty .acts{display:grid;gap:9px}
+.ex-chart{position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;margin-top:2px}
+.ex-read{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:var(--bg);border:var(--bd);margin-bottom:8px;min-height:34px;box-sizing:border-box}
+.ex-read .rk{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink)}
+.ex-read .rk small{font-weight:500;color:var(--muted);margin-left:5px}
+.ex-read .rv{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
+.ex-read .rv small{font-weight:500;color:var(--muted);margin-left:4px}
+.ex-svg{display:block;width:100%;height:132px;overflow:visible;cursor:crosshair}
+.ex-svg text{font-family:var(--mono);font-size:9.5px;fill:var(--muted)}
+.ex-svg .ex-grid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.ex-svg .ex-base{stroke:var(--line);stroke-width:1}
+.ex-svg .ex-ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ex-svg .ex-pk{stroke:var(--accent);stroke-width:1.4;opacity:.38}
+.ex-svg .ex-cut{stroke:var(--warn);stroke-width:1.3;stroke-dasharray:3 3}
+.ex-svg .ex-xh{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:2 2;opacity:.7}
+.ex-svg .ex-dot{fill:var(--card);stroke:var(--accent);stroke-width:2.4}
 html.nightred .ex-tiers button.on{color:#12110f}
 /* enfoque */
 .dof-r{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px}.dof-r .subl{margin:0}.dof-r input{accent-color:var(--accent);width:100%}.dof-r b{font-family:var(--mono);font-size:13px;min-width:52px;text-align:right}
@@ -1484,7 +1499,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.6.4";
+const APPV="1.6.5";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -4231,7 +4246,82 @@ function vOpt(){ const lenses=optLenses(); const L=SX(optSel());
   h+=`</div>`;
   return h+`<div class="dock"><div class="in">${navTabs("sweet")}</div></div>`; }
 let invQ="";
+let exCharts={};
+function exSmoothPath(pts,baseY){
+  if(!pts.length) return {line:"",area:""};
+  if(pts.length===1) return {line:`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`,area:""};
+  let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[Math.max(0,i-1)], p1=pts[i], p2=pts[i+1], p3=pts[Math.min(pts.length-1,i+2)];
+    const c1x=p1[0]+(p2[0]-p0[0])/6, c1y=Math.max(6,Math.min(baseY,p1[1]+(p2[1]-p0[1])/6));
+    const c2x=p2[0]-(p3[0]-p1[0])/6, c2y=Math.max(6,Math.min(baseY,p2[1]-(p3[1]-p1[1])/6));
+    d+=` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  const area=`${d} L${pts[pts.length-1][0].toFixed(1)},${baseY} L${pts[0][0].toFixed(1)},${baseY} Z`;
+  return {line:d,area};
+}
+function exPctStr(c,tot){ if(!tot) return "0%"; const p=c/tot*100; return p>=10?`${Math.round(p)}%`:`${p.toFixed(1).replace(".",",")}%`; }
+function exDensityChart(id,cfg){
+  const W=320, H=132, PL=10, PR=10, PT=10, PB=22, BY=H-PB, UW=W-PL-PR, UH=BY-PT;
+  const xMap=u=>PL+((u-cfg.uMin)/(cfg.uMax-cfg.uMin||1))*UW;
+  const curvePts=cfg.curve.map(([u,val])=>[xMap(u),BY-(val/(cfg.cMax||1))*UH]);
+  const {line,area}=exSmoothPath(curvePts,BY);
+  const pts=cfg.pts.map(p=>{
+    const x=xMap(p.u);
+    let y=BY-(p.h/(cfg.hMax||1))*UH;
+    if(cfg.snapCurve&&curvePts.length){
+      let best=curvePts[0], bd=1e9;
+      for(const cp of curvePts){ const dd=Math.abs(cp[0]-x); if(dd<bd){ bd=dd; best=cp; } }
+      y=best[1];
+    }
+    return {...p,x:+x.toFixed(1),y:+Math.max(PT,Math.min(BY,y)).toFixed(1)};
+  });
+  let defIdx=0;
+  for(let i=1;i<pts.length;i++) if(pts[i].c>pts[defIdx].c) defIdx=i;
+  exCharts[id]={pts,W,PL,PR};
+  const d0=pts[defIdx]||{x:PL,y:BY,k:"—",sub:"",v:"",pct:""};
+  const ticks=(cfg.ticks||[]).map(t=>{
+    const tx=xMap(t.u);
+    if(tx<PL-4||tx>W-PR+4) return "";
+    return `<line class="ex-grid" x1="${tx.toFixed(1)}" y1="${PT}" x2="${tx.toFixed(1)}" y2="${BY}"/><text x="${tx.toFixed(1)}" y="${H-6}" text-anchor="${tx<PL+16?"start":tx>W-PR-16?"end":"middle"}">${esc(t.lb)}</text>`;
+  }).join("");
+  const spikes=cfg.spikes?pts.filter(p=>p.c>0).map(p=>`<line class="ex-pk" x1="${p.x}" y1="${BY}" x2="${p.x}" y2="${(BY-(p.c/(cfg.pMax||1))*UH).toFixed(1)}"/>`).join(""):"";
+  let cutHtml="";
+  if(cfg.cutU!=null){
+    const cx=Math.max(PL,Math.min(W-PR,xMap(cfg.cutU)));
+    cutHtml=`<rect x="${PL}" y="${PT}" width="${Math.max(0,cx-PL).toFixed(1)}" height="${UH}" fill="var(--warn)" opacity=".10"/><line class="ex-cut" x1="${cx.toFixed(1)}" y1="${PT}" x2="${cx.toFixed(1)}" y2="${BY}"/>`;
+  }
+  return `<div class="ex-chart" data-exchart="${id}">
+    <div class="ex-read" id="exrd-${id}"><span class="rk">${esc(d0.k)}${d0.sub?`<small>${esc(d0.sub)}</small>`:""}</span><span class="rv">${esc(d0.v)}<small>${esc(d0.pct)}</small></span></div>
+    <svg class="ex-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <defs><linearGradient id="exg-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity=".32"/><stop offset="100%" stop-color="var(--accent)" stop-opacity=".02"/></linearGradient></defs>
+      ${cutHtml}${ticks}
+      <line class="ex-base" x1="${PL}" y1="${BY}" x2="${W-PR}" y2="${BY}"/>
+      ${area?`<path d="${area}" fill="url(#exg-${id})"/>`:""}
+      ${spikes}
+      ${line?`<path class="ex-ln" d="${line}"/>`:""}
+      <line class="ex-xh" id="exxh-${id}" x1="${d0.x}" y1="${PT}" x2="${d0.x}" y2="${BY}"/>
+      <circle class="ex-dot" id="exdt-${id}" cx="${d0.x}" cy="${d0.y}" r="4.2"/>
+    </svg>
+  </div>`;
+}
+function exChartShow(id,p){
+  const xh=document.getElementById("exxh-"+id), dt=document.getElementById("exdt-"+id), rd=document.getElementById("exrd-"+id);
+  if(xh){ xh.setAttribute("x1",p.x); xh.setAttribute("x2",p.x); }
+  if(dt){ dt.setAttribute("cx",p.x); dt.setAttribute("cy",p.y); }
+  if(rd){ rd.innerHTML=`<span class="rk">${esc(p.k)}${p.sub?`<small>${esc(p.sub)}</small>`:""}</span><span class="rv">${esc(p.v)}<small>${esc(p.pct)}</small></span>`; }
+}
+function exChartPick(el,clientX){
+  const id=el.dataset.exchart, cfg=exCharts[id]; if(!cfg||!cfg.pts.length) return;
+  const svgEl=el.querySelector("svg"); if(!svgEl) return;
+  const rc=svgEl.getBoundingClientRect(); if(!rc.width) return;
+  const sx=((clientX-rc.left)/rc.width)*cfg.W;
+  let best=cfg.pts[0], bd=Math.abs(best.x-sx);
+  for(let i=1;i<cfg.pts.length;i++){ const d=Math.abs(cfg.pts[i].x-sx); if(d<bd){ bd=d; best=cfg.pts[i]; } }
+  exChartShow(id,best);
+}
 function vInvStats(){
+  exCharts={};
   const loc=exLoad(), g=gdLoad();
   if(!loc||!loc.data){
     return `<div class="card ex-empty">${svg("chart",1.8)}<h3>Análisis de tus fotos</h3><p>Importa tu archivo JSON de estadísticas EXIF para ver qué objetivos, focales, diafragmas e ISOs usas de verdad, filtrando ráfagas y meses.</p><div class="acts"><button class="big" data-act="exfile">Importar archivo JSON</button><button class="big sec2" data-act="eximp">Pegar JSON</button>${g.email?`<button class="big sec2" data-act="exgpull"${exBusy?" disabled style='opacity:.6'":""}>${exBusy?"Buscando en Drive…":"Cargar desde Google Drive"}</button>`:""}</div></div><input type="file" id="exiffile" accept=".json,application/json" hidden>`;
@@ -4290,61 +4380,97 @@ function vInvStats(){
     return `<button type="button" class="ex-br${isSel?" sel":""}${isDim?" dim":""}" data-act="exlens" data-v="${isSel?"all":x.l.id}"><div class="ex-br-t"><span class="nm">${esc(x.l.short_name||x.l.name)}</span><span class="vl">${vTxt}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div><div class="ex-br-m">${x.l.shoot_days||0} días · ${String(x.l.months_active||0).replace(".",",")} meses${tier!=="raw"?` · ${x.bp}% ráfagas`:""}</div></button>`;
   }).join(""):`<p class="note" style="margin:0">Sin disparos en este filtro.</p>`}</div></div>`;
 
-  // 4. Mapa de focales
-  const fEntries=Object.entries(byFocal).map(([f,c])=>[+f,c]).sort((a,b)=>b[1]-a[1]);
+  // 4. Focales — gráfica de densidad logarítmica interactiva (sin agregación)
+  const fEntries=Object.entries(byFocal).map(([f,c])=>[+f,c]).sort((a,b)=>a[0]-b[0]);
   const fTot=fEntries.reduce((s,x)=>s+x[1],0);
-  const BINS=[[1,20,"≤20"],[21,24,"21–24"],[25,30,"25–30"],[31,35,"31–35"],[36,45,"36–45"],[46,55,"46–55"],[56,85,"56–85"],[86,120,"86–120"],[121,200,"121–200"],[201,999,"201–400"]];
-  const binLbl=(a,b,lb)=>exSt.eq?(a===1?`≤${Math.round(20*crop)}`:b===999?`${Math.round(201*crop)}+`:`${Math.round(a*crop)}–${Math.round(b*crop)}`):lb;
-  const fBins=BINS.map(([a,b,lb])=>{
-    let c=0; for(const [fl,cnt] of fEntries) if(fl>=a&&fl<=b) c+=cnt;
-    return {lb:binLbl(a,b,lb)+" mm",c};
-  }).filter(x=>x.c>0);
-  const fMax=Math.max(1,...fBins.map(x=>x.c));
-  const top5=fEntries.slice(0,5);
-  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Focales</h3><div class="ex-seg"><button type="button" class="${!exSt.eq?"on":""}" data-act="exeq" data-v="0">APS-C</button><button type="button" class="${exSt.eq?"on":""}" data-act="exeq" data-v="1">FF ×${String(crop).replace(".",",")}</button></div></div>${fTot?`<div class="ex-bars">${fBins.map(b=>{
-    const pct=Math.round(b.c/fTot*100), w=Math.max(2,Math.round(b.c/fMax*100));
-    return `<div class="ex-br stat"><div class="ex-br-t"><span class="nm">${esc(b.lb)}</span><span class="vl">${exFmt(b.c)}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div></div>`;
-  }).join("")}</div><div class="ex-tops">${top5.map(([fl,c])=>`<span class="ex-top">${exSt.eq?Math.round(fl*crop):fl} mm<small>· ${exFmt(c)}</small></span>`).join("")}</div>`:`<p class="note" style="margin:0">Sin datos de focal (objetivo manual o filtro vacío).</p>`}</div>`;
+  let fHtml=`<p class="note" style="margin:0">Sin datos de focal (objetivo manual o filtro vacío).</p>`;
+  if(fTot){
+    const minF=fEntries[0][0], maxF=fEntries[fEntries.length-1][0];
+    const uMin=minF===maxF?Math.log(minF*0.72):Math.log(minF*0.95);
+    const uMax=minF===maxF?Math.log(maxF*1.38):Math.log(maxF*1.05);
+    const sig=Math.max(0.028,(uMax-uMin)/54), N=110;
+    const curve=[]; let cMax=0;
+    for(let i=0;i<=N;i++){
+      const u=uMin+(uMax-uMin)*i/N; let y=0;
+      for(const [fl,cnt] of fEntries){ const z=(u-Math.log(fl))/sig; if(Math.abs(z)<4) y+=cnt*Math.exp(-0.5*z*z); }
+      if(y>cMax) cMax=y; curve.push([u,y]);
+    }
+    const pMax=Math.max(1,...fEntries.map(x=>x[1]));
+    const pts=fEntries.map(([fl,c])=>({
+      u:Math.log(fl), c, h:c,
+      k:`${exSt.eq?Math.round(fl*crop):fl} mm`,
+      sub:exSt.eq?`${fl} mm real`:`${Math.round(fl*crop)} mm eq`,
+      v:`${exFmt(c)} fotos`, pct:exPctStr(c,fTot)
+    }));
+    const rawTicks=minF===maxF?[minF]:[17,24,35,50,85,120,200,400].filter(v=>v>=minF*0.9&&v<=maxF*1.1);
+    const ticks=rawTicks.map(v=>({u:Math.log(v),lb:String(exSt.eq?Math.round(v*crop):v)}));
+    const top5=fEntries.slice().sort((a,b)=>b[1]-a[1]).slice(0,5);
+    fHtml=exDensityChart("focal",{uMin,uMax,curve,cMax,pts,hMax:pMax,pMax,ticks,spikes:true,snapCurve:true})
+      +`<div class="ex-tops">${top5.map(([fl,c])=>`<button type="button" class="ex-top" data-act="exfjump" data-v="${fl}">${exSt.eq?Math.round(fl*crop):fl} mm<small>· ${exFmt(c)}</small></button>`).join("")}</div>`;
+  }
+  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Focales</h3><div class="ex-seg"><button type="button" class="${!exSt.eq?"on":""}" data-act="exeq" data-v="0">APS-C</button><button type="button" class="${exSt.eq?"on":""}" data-act="exeq" data-v="1">FF ×${String(crop).replace(".",",")}</button></div></div>${fHtml}</div>`;
 
-  // 5. Diafragmas
+  // 5. Diafragmas — gráfica de densidad interactiva en escala log(f/)
   const byAp={};
   for(const r of C.aperture){
     if(!fL(r)||!fM(r)) continue;
     const n=exSum(r,tier), av=D.apertures[r[2]];
     if(n>0&&av>0) byAp[av]=(byAp[av]||0)+n;
   }
-  const apArr=Object.entries(byAp).map(([a,c])=>[+a,c]);
-  const apTot=apArr.reduce((s,x)=>s+x[1],0);
-  const apTop=apArr.slice().sort((a,b)=>b[1]-a[1])[0];
-  const apWide=apTot?Math.round(apArr.filter(x=>x[0]<=2.8).reduce((s,x)=>s+x[1],0)/apTot*100):0;
-  const apShut=apTot?Math.round(apArr.filter(x=>x[0]>=5.6).reduce((s,x)=>s+x[1],0)/apTot*100):0;
-  const apShow=apArr.slice().sort((a,b)=>b[1]-a[1]).slice(0,10).sort((a,b)=>a[0]-b[0]);
-  const apMax=Math.max(1,...apShow.map(x=>x[1]));
-  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Diafragmas</h3></div>${apTot?`<div class="ex-sum"><span>Más usado <b>f/${String(apTop[0]).replace(".",",")}</b></span><span>≤f/2,8 <b>${apWide}%</b></span><span>≥f/5,6 <b>${apShut}%</b></span></div><div class="ex-bars">${apShow.map(([av,c])=>{
-    const pct=Math.round(c/apTot*100), w=Math.max(2,Math.round(c/apMax*100));
-    return `<div class="ex-br stat"><div class="ex-br-t"><span class="nm">f/${String(av).replace(".",",")}</span><span class="vl">${exFmt(c)}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div></div>`;
-  }).join("")}</div>`:`<p class="note" style="margin:0">Sin datos de diafragma en este filtro.</p>`}</div>`;
+  const apUsed=Object.entries(byAp).map(([a,c])=>[+a,c]).sort((a,b)=>a[0]-b[0]);
+  const apTot=apUsed.reduce((s,x)=>s+x[1],0);
+  let apHtml=`<p class="note" style="margin:0">Sin datos de diafragma en este filtro.</p>`;
+  if(apTot){
+    const minA=apUsed[0][0], maxA=apUsed[apUsed.length-1][0];
+    const apAll=(D.apertures||[]).filter(a=>a>0&&a>=minA&&a<=maxA);
+    const uMin=minA===maxA?Math.log(minA*0.75):Math.log(minA*0.94);
+    const uMax=minA===maxA?Math.log(maxA*1.35):Math.log(maxA*1.06);
+    const apMax=Math.max(1,...apUsed.map(x=>x[1]));
+    const curve=apAll.map(a=>[Math.log(a),byAp[a]||0]);
+    const pts=apAll.map(a=>({
+      u:Math.log(a), c:byAp[a]||0, h:byAp[a]||0,
+      k:`f/${String(a).replace(".",",")}`, sub:a<=2.8?"luminoso":a>=5.6?"cerrado":"medio",
+      v:`${exFmt(byAp[a]||0)} fotos`, pct:exPctStr(byAp[a]||0,apTot)
+    }));
+    const apWide=Math.round(apUsed.filter(x=>x[0]<=2.8).reduce((s,x)=>s+x[1],0)/apTot*100);
+    const apShut=Math.round(apUsed.filter(x=>x[0]>=5.6).reduce((s,x)=>s+x[1],0)/apTot*100);
+    const ticks=(minA===maxA?[minA]:[1.4,2,2.8,4,5.6,8,11,16,32].filter(v=>v>=minA*0.9&&v<=maxA*1.1)).map(v=>({u:Math.log(v),lb:"f/"+String(v).replace(".",",")}));
+    apHtml=`<div class="ex-sum"><span>≤f/2,8 <b>${apWide}%</b></span><span>≥f/5,6 <b>${apShut}%</b></span></div>`
+      +exDensityChart("ap",{uMin,uMax,curve,cMax:apMax,pts,hMax:apMax,ticks});
+  }
+  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Diafragmas</h3></div>${apHtml}</div>`;
 
-  // 6. ISO
+  // 6. ISO — gráfica de densidad interactiva en escala log2(ISO)
   const byIso={};
   for(const r of C.iso){
     if(!fL(r)||!fM(r)) continue;
     const n=exSum(r,tier), iv=D.isos[r[2]];
     if(n>0&&iv>0) byIso[iv]=(byIso[iv]||0)+n;
   }
-  const isoArr=Object.entries(byIso).map(([v,c])=>[+v,c]).sort((a,b)=>a[0]-b[0]);
-  const isoTot=isoArr.reduce((s,x)=>s+x[1],0);
-  let isoMed=0, acc=0;
-  for(const [v,c] of isoArr){ acc+=c; if(acc>=isoTot/2){ isoMed=v; break; } }
-  const isoLow=isoTot?Math.round(isoArr.filter(x=>x[0]<=400).reduce((s,x)=>s+x[1],0)/isoTot*100):0;
-  const isoHigh=isoTot?Math.round(isoArr.filter(x=>x[0]>=3200).reduce((s,x)=>s+x[1],0)/isoTot*100):0;
-  const IBINS=[[100,100,"100"],[125,200,"125–200"],[250,400,"250–400"],[500,800,"500–800"],[1000,1600,"1000–1600"],[2000,3200,"2000–3200"],[4000,6400,"4000–6400"],[8000,999999,"8000+"]];
-  const iBins=IBINS.map(([a,b,lb])=>{ let c=0; for(const [v,cnt] of isoArr) if(v>=a&&v<=b) c+=cnt; return {lb:"ISO "+lb,c}; }).filter(x=>x.c>0);
-  const iMax=Math.max(1,...iBins.map(x=>x.c));
-  h+=`<div class="card ex-card"><div class="ex-ch"><h3>ISO</h3></div>${isoTot?`<div class="ex-sum"><span>Mediana <b>ISO ${isoMed}</b></span><span>≤400 <b>${isoLow}%</b></span><span>≥3200 <b>${isoHigh}%</b></span></div><div class="ex-bars">${iBins.map(b=>{
-    const pct=Math.round(b.c/isoTot*100), w=Math.max(2,Math.round(b.c/iMax*100));
-    return `<div class="ex-br stat"><div class="ex-br-t"><span class="nm">${b.lb}</span><span class="vl">${exFmt(b.c)}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div></div>`;
-  }).join("")}</div>`:`<p class="note" style="margin:0">Sin datos de ISO en este filtro.</p>`}</div>`;
+  const isoUsed=Object.entries(byIso).map(([v,c])=>[+v,c]).sort((a,b)=>a[0]-b[0]);
+  const isoTot=isoUsed.reduce((s,x)=>s+x[1],0);
+  let isoHtml=`<p class="note" style="margin:0">Sin datos de ISO en este filtro.</p>`;
+  if(isoTot){
+    let isoMed=0, acc=0;
+    for(const [v,c] of isoUsed){ acc+=c; if(acc>=isoTot/2){ isoMed=v; break; } }
+    const isoLow=Math.round(isoUsed.filter(x=>x[0]<=400).reduce((s,x)=>s+x[1],0)/isoTot*100);
+    const isoHigh=Math.round(isoUsed.filter(x=>x[0]>=3200).reduce((s,x)=>s+x[1],0)/isoTot*100);
+    const minI=isoUsed[0][0], maxI=isoUsed[isoUsed.length-1][0];
+    const isoAll=(D.isos||[]).filter(v=>v>=minI&&v<=maxI);
+    const uMin=minI===maxI?Math.log2(minI)-0.6:Math.log2(minI)-0.15;
+    const uMax=minI===maxI?Math.log2(maxI)+0.6:Math.log2(maxI)+0.15;
+    const iMax=Math.max(1,...isoUsed.map(x=>x[1]));
+    const curve=isoAll.map(v=>[Math.log2(v),byIso[v]||0]);
+    const pts=isoAll.map(v=>({
+      u:Math.log2(v), c:byIso[v]||0, h:byIso[v]||0,
+      k:`ISO ${v}`, sub:v<=400?"bajo":v>=3200?"alto":"medio",
+      v:`${exFmt(byIso[v]||0)} fotos`, pct:exPctStr(byIso[v]||0,isoTot)
+    }));
+    const ticks=(minI===maxI?[minI]:[100,200,400,800,1600,3200,6400,12800,32000].filter(v=>v>=minI*0.9&&v<=maxI*1.1)).map(v=>({u:Math.log2(v),lb:v>=1000?(v/1000)+"k":String(v)}));
+    isoHtml=`<div class="ex-sum"><span>Mediana <b>ISO ${isoMed}</b></span><span>≤400 <b>${isoLow}%</b></span><span>≥3200 <b>${isoHigh}%</b></span></div>`
+      +exDensityChart("iso",{uMin,uMax,curve,cMax:iMax,pts,hMax:iMax,ticks});
+  }
+  h+=`<div class="card ex-card"><div class="ex-ch"><h3>ISO</h3></div>${isoHtml}</div>`;
 
   // 7. Evolución mensual
   const mMax=Math.max(1,...D.months.map((_,i)=>tier==="raw"?(byMonth[i]||0):(byMonthRaw[i]||0)));
@@ -4356,16 +4482,21 @@ function vInvStats(){
     return `<button type="button" class="ex-mc${isSel?" on":""}${isDim?" dim":""}" data-act="exmonth" data-v="${isSel?"all":i}"><span class="num">${c||""}</span><span class="barw">${tier!=="raw"&&rw>c?`<i class="rawb" style="height:${hr}%"></i>`:""}<i class="valb" style="height:${c?Math.max(3,hc):0}%"></i></span><span class="lbl">${CAL_MS[(mo||1)-1]||m}</span></button>`;
   }).join("")}</div></div>`;
 
-  // 8. Ritmo de disparo / ráfagas (inter_shot_deltas)
+  // 8. Cadencia entre disparos — gráfica de densidad interactiva con corte de ráfaga
   if(Array.isArray(D.inter_shot_deltas)&&D.inter_shot_deltas.length){
     const ds=D.inter_shot_deltas;
     const dTot=ds.reduce((s,x)=>s+(x.same_focal_lens||0),0)||1;
     const dMax=Math.max(1,...ds.map(x=>x.same_focal_lens||0));
     const cutIdx={raw:-1,u1:1,u2:2,u5:5,u10:6}[tier]??2;
-    h+=`<div class="card ex-card"><div class="ex-ch"><h3>Cadencia entre disparos</h3></div><p class="note" style="margin:-4px 0 10px">Mismo objetivo y focal. En tenue, lo que el filtro (${TIERS.find(x=>x[0]===tier)[1]}) agrupa como ráfaga.</p><div class="ex-bars">${ds.map((x,idx)=>{
-      const c=x.same_focal_lens||0, pct=Math.round(c/dTot*100), w=Math.max(2,Math.round(c/dMax*100));
-      return `<div class="ex-br stat${idx<=cutIdx?" dim":""}"><div class="ex-br-t"><span class="nm">${esc(x.bucket)}</span><span class="vl">${exFmt(c)}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div></div>`;
-    }).join("")}</div></div>`;
+    const curve=ds.map((x,i)=>[i,x.same_focal_lens||0]);
+    const pts=ds.map((x,i)=>({
+      u:i, c:x.same_focal_lens||0, h:x.same_focal_lens||0,
+      k:x.bucket, sub:i<=cutIdx?"en ráfaga":"disparo único",
+      v:`${exFmt(x.same_focal_lens||0)} pares`, pct:exPctStr(x.same_focal_lens||0,dTot)
+    }));
+    const ticks=ds.map((x,i)=>({u:i,lb:x.bucket})).filter((_,i)=>i===0||i===2||i===5||i===6||i===ds.length-1);
+    const cutU=cutIdx>=0?cutIdx+0.5:null;
+    h+=`<div class="card ex-card"><div class="ex-ch"><h3>Cadencia entre disparos</h3></div><p class="note" style="margin:-4px 0 8px">Mismo objetivo y focal. Zona sombreada = ráfaga (${TIERS.find(x=>x[0]===tier)[1]}).</p>${exDensityChart("cad",{uMin:0,uMax:Math.max(1,ds.length-1),curve,cMax:dMax,pts,hMax:dMax,ticks,cutU})}</div>`;
   }
 
   return h+`<input type="file" id="exiffile" accept=".json,application/json" hidden>`;
@@ -4953,7 +5084,12 @@ let swX=null, swY=null;
     if(go2){ [wx,tid,dly,clim].forEach(o=>Object.keys(o).forEach(k=>delete o[k])); toast("Actualizando datos del tiempo…"); view.keepScroll=true; render(); } };
   document.addEventListener("touchend",end); document.addEventListener("touchcancel",end);
 })();
-document.addEventListener("touchstart",e=>{ const tx=e.touches[0].clientX; if(tx<28||tx>window.innerWidth-28||!["outing","luz","trip","inv"].includes(view.screen)||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1,.whl-s,.wxh-strip,.ex-strip,#drawer,#help,#calbg")) { swX=null; return; } swX=tx; swY=e.touches[0].clientY; },{passive:true});
+document.addEventListener("touchstart",e=>{ const tx=e.touches[0].clientX; if(tx<28||tx>window.innerWidth-28||!["outing","luz","trip","inv"].includes(view.screen)||e.target.closest(".steps,.bags,.pick,.sheet,.tcar,.mwa,.ctx1,.whl-s,.wxh-strip,.ex-strip,.ex-chart,#drawer,#help,#calbg")) { swX=null; return; } swX=tx; swY=e.touches[0].clientY; },{passive:true});
+(()=>{ let exDrag=null;
+  app.addEventListener("pointerdown",e=>{ const c=e.target.closest("[data-exchart]"); if(!c) return; exDrag=c; exChartPick(c,e.clientX); });
+  app.addEventListener("pointermove",e=>{ if(exDrag){ exChartPick(exDrag,e.clientX); return; } if(e.pointerType==="mouse"){ const c=e.target.closest("[data-exchart]"); if(c) exChartPick(c,e.clientX); } });
+  ["pointerup","pointercancel"].forEach(ev=>window.addEventListener(ev,()=>{ exDrag=null; }));
+})();
 document.addEventListener("touchend",e=>{ if(swX==null) return; const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY; swX=null; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){ lpFired=false; clearTimeout(lpTimer); if(view.screen==="luz"){ const T=["sol","atm","noche"], ci=T.indexOf(luz.tab||"sol"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ luz.tab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; view.keepScroll=true; render(); view.dir=""; } } else if(view.screen==="trip"){ const T=["salidas","base","maleta","vispera"], ci=T.indexOf(view.tab||"salidas"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.tab=T[ni]; view.baseAll=false; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else if(view.screen==="inv"){ const T=["own","radar","stats"], ci=T.indexOf(["radar","stats"].includes(view.invTab)?view.invTab:"own"), ni=Math.max(0,Math.min(T.length-1,ci+(dx<0?1:-1))); if(ni!==ci){ view.invTab=T[ni]; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} view.dir=dx<0?"r":"l"; window.scrollTo(0,0); render(); view.dir=""; } } else gotoStep(view.step+(dx<0?1:-1)); } },{passive:true});
 function cycle(map,id){ const ci=(view.screen==="outing")?camInside(map)[id]:null; const max=Math.max(0,(inv(id).qty||1)-(ci?ci.q:0)); if(!max){ delete map[id]; return; } const q=map[id]||0; if(q>=max) delete map[id]; else map[id]=q+1; }
 
@@ -5131,6 +5267,7 @@ app.addEventListener("click",e=>{
   if(a==="exmonth"){ exSt.month=d.v==="all"?"all":+d.v; view.keepScroll=true; return render(); }
   if(a==="exlmode"){ exSt.lmode=d.v; view.keepScroll=true; return render(); }
   if(a==="exeq"){ exSt.eq=d.v==="1"; view.keepScroll=true; return render(); }
+  if(a==="exfjump"){ const fl=+d.v, cfg=exCharts.focal; if(cfg){ const p=cfg.pts.find(x=>Math.abs(Math.exp(x.u)-fl)<0.5); if(p) exChartShow("focal",p); } return; }
   if(a==="exmenu") return openSheet({kind:"exmenu"});
   if(a==="eximp") return openSheet({kind:"eximp"});
   if(a==="exfile"){ const f=document.getElementById("exiffile"); if(f){ f.value=""; f.click(); } return; }

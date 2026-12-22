@@ -1499,7 +1499,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.7.1";
+const APPV="1.7.2";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -4357,6 +4357,7 @@ function vInvStats(){
       <div><b>${selL.length?`${selL.length} / ${D.lenses.length}`:`${D.lenses.filter(l=>(byLens[l.id]||0)>0).length} / ${D.lenses.length}`}</b><small>${selL.length?"seleccionados":"objetivos"}</small></div>
     </div>
     <div class="ex-tiers">${TIERS.map(([k,lb])=>`<button type="button" class="${tier===k?"on":""}" data-act="extier" data-v="${k}">${lb}</button>`).join("")}</div>
+    <p class="note" style="margin:7px 0 0">${tier==="raw"?"Cuenta cada archivo RAW sin filtrar ráfagas.":`Agrupa disparos seguidos (${TIERS.find(x=>x[0]===tier)[1]}, misma focal) como una sola foto.`}</p>
     <div class="ex-drv"><span>${esc(EXIF_FILE)} · ${esc(drvTxt)}</span>${g.email?`<button type="button" data-act="exgsync"${exBusy?" disabled":""}>Sincronizar</button>`:`<button type="button" data-act="gdcon">Conectar Drive</button>`}</div>
   </div>`;
 
@@ -4366,6 +4367,7 @@ function vInvStats(){
 
   // 3. Ranking de objetivos
   const lm=exSt.lmode||"tot";
+  const lmDesc={tot:"Fotos totales con cada objetivo. Toca uno o varios para filtrar.",pm:"Media de fotos al mes desde que lo estrenaste (compara nuevos y antiguos por igual).",pd:"Media de fotos cada día que lo sacas a disparar."}[lm];
   const lRows=D.lenses.map(l=>{
     const cnt=byLens[l.id]||0, rw=byLensRaw[l.id]||0;
     const bp=rw?Math.round((1-cnt/rw)*100):0;
@@ -4373,11 +4375,11 @@ function vInvStats(){
     return {l,cnt,rw,bp,val};
   }).filter(x=>x.cnt>0||selL.includes(x.l.id)).sort((a,b)=>b.val-a.val);
   const lMax=lRows[0]?lRows[0].val:1, lSum=lRows.reduce((s,x)=>s+x.cnt,0)||1;
-  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Objetivos</h3><div class="ex-seg">${[["tot","Total"],["pm","/mes"],["pd","/día"]].map(([k,lb])=>`<button type="button" class="${lm===k?"on":""}" data-act="exlmode" data-v="${k}">${lb}</button>`).join("")}</div></div><div class="ex-bars">${lRows.length?lRows.map(x=>{
+  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Objetivos</h3><div class="ex-seg">${[["tot","Total"],["pm","/mes"],["pd","/día"]].map(([k,lb])=>`<button type="button" class="${lm===k?"on":""}" data-act="exlmode" data-v="${k}">${lb}</button>`).join("")}</div></div><p class="note" style="margin:-4px 0 10px">${lmDesc}</p><div class="ex-bars">${lRows.length?lRows.map(x=>{
     const pct=Math.round(x.cnt/lSum*100), w=lMax?Math.max(2,Math.round(x.val/lMax*100)):0;
-    const vTxt=lm==="tot"?exFmt(x.cnt):lm==="pm"?`${exFmt(x.val)}/mes`:`${exFmt(x.val)}/día`;
+    const vTxt=lm==="tot"?`${exFmt(x.cnt)}<small>${pct}%</small>`:lm==="pm"?`${exFmt(x.val)}/mes<small>${exFmt(x.cnt)} fotos</small>`:`${exFmt(x.val)}/día<small>${exFmt(x.cnt)} fotos</small>`;
     const isSel=selL.includes(x.l.id), isDim=selL.length>0&&!isSel;
-    return `<button type="button" class="ex-br${isSel?" sel":""}${isDim?" dim":""}" data-act="exlens" data-v="${x.l.id}"><div class="ex-br-t"><span class="nm">${esc(x.l.short_name||x.l.name)}</span><span class="vl">${vTxt}<small>${pct}%</small></span></div><div class="ex-trk"><i style="width:${w}%"></i></div><div class="ex-br-m">${x.l.shoot_days||0} días · ${String(x.l.months_active||0).replace(".",",")} meses${tier!=="raw"?` · ${x.bp}% ráfagas`:""}</div></button>`;
+    return `<button type="button" class="ex-br${isSel?" sel":""}${isDim?" dim":""}" data-act="exlens" data-v="${x.l.id}"><div class="ex-br-t"><span class="nm">${esc(x.l.short_name||x.l.name)}</span><span class="vl">${vTxt}</span></div><div class="ex-trk"><i style="width:${w}%"></i></div><div class="ex-br-m">${x.l.shoot_days||0} días · ${String(x.l.months_active||0).replace(".",",")} meses${tier!=="raw"?` · ${x.bp}% de sus RAW en ráfaga`:""}</div></button>`;
   }).join(""):`<p class="note" style="margin:0">Sin disparos en este filtro.</p>`}</div></div>`;
 
   // 4. Focales — gráfica de densidad logarítmica interactiva (sin agregación)

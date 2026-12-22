@@ -1520,7 +1520,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.7.6";
+const APPV="1.7.7";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -3413,11 +3413,11 @@ function gdQueue(){ if(!gdLoad().email||!gdToken||Date.now()>=gdExp) return; cle
 
 /* ===== Estadísticas EXIF (local + estadisticas-exif.json en Google Drive) ===== */
 const EXIF_KEY="equipoR7exif", EXIF_FILE="estadisticas-exif.json";
-const exSt={tier:"u2",lenses:[],period:"all",mFrom:null,mTo:null,showRange:false,eq:false,lmode:"tot"};
+const exSt={tier:"u2",lenses:[],months:[],eq:false,lmode:"tot"};
 let exCache=null, exBusy=false;
 function exLoad(){ try{ const r=localStorage.getItem(EXIF_KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
 function exSave(data,updatedAt){ const o={updatedAt:updatedAt||Date.now(),data}; try{ localStorage.setItem(EXIF_KEY,JSON.stringify(o)); }catch(e){} exCache=null; return o; }
-function exClear(){ localStorage.removeItem(EXIF_KEY); exCache=null; exSt.lenses=[]; exSt.period="all"; exSt.mFrom=null; exSt.mTo=null; exSt.showRange=false; }
+function exClear(){ localStorage.removeItem(EXIF_KEY); exCache=null; exSt.lenses=[]; exSt.months=[]; }
 function exParse(txt){
   let raw; try{ raw=JSON.parse(txt); }catch(e){ throw new Error("El JSON no es válido"); }
   const d=raw&&raw.data&&raw.data.meta?raw.data:raw;
@@ -3428,7 +3428,7 @@ function exImportText(txt){
   try{
     const parsed=exParse(txt);
     exSave(parsed.data,parsed.updatedAt);
-    exSt.lenses=[]; exSt.period="all"; exSt.mFrom=null; exSt.mTo=null; exSt.showRange=false;
+    exSt.lenses=[]; exSt.months=[];
     closeSheet(); view.screen="sweet"; view.optTab="stats"; render();
     const g=gdLoad();
     if(g.email&&navigator.onLine) gdExifSync("push",true);
@@ -4352,28 +4352,6 @@ function exChartPick(el,clientX){
   for(let i=1;i<cfg.pts.length;i++){ const d=Math.abs(cfg.pts[i].x-sx); if(d<bd){ bd=d; best=cfg.pts[i]; } }
   exChartShow(id,best);
 }
-function exPeriodRange(D){
-  const nM=D.months.length;
-  let m0=0, m1=Math.max(0,nM-1);
-  if(exSt.period==="3m") m0=Math.max(0,nM-3);
-  else if(exSt.period==="6m") m0=Math.max(0,nM-6);
-  else if(exSt.period==="12m") m0=Math.max(0,nM-12);
-  else if(exSt.period&&exSt.period.startsWith("y:")){
-    const yr=exSt.period.slice(2), idxs=D.months.map((m,i)=>m.startsWith(yr+"-")?i:-1).filter(i=>i>=0);
-    if(idxs.length){ m0=idxs[0]; m1=idxs[idxs.length-1]; }
-  } else if(exSt.period==="custom"){
-    m0=exSt.mFrom!=null?Math.max(0,Math.min(nM-1,exSt.mFrom)):0;
-    m1=exSt.mTo!=null?Math.max(m0,Math.min(nM-1,exSt.mTo)):Math.max(0,nM-1);
-  }
-  const hasPer=exSt.period!=="all";
-  let lbl="Todo";
-  if(exSt.period==="3m") lbl="Últ. 3 meses";
-  else if(exSt.period==="6m") lbl="Últ. 6 meses";
-  else if(exSt.period==="12m") lbl="Último año";
-  else if(exSt.period&&exSt.period.startsWith("y:")) lbl=exSt.period.slice(2);
-  else if(exSt.period==="custom") lbl=m0===m1?exMonthLbl(D.months[m0]):`${exMonthLbl(D.months[m0])} – ${exMonthLbl(D.months[m1])}`;
-  return {nM,m0,m1,hasPer,lbl};
-}
 function vInvStats(){
   exCharts={};
   const loc=exLoad(), g=gdLoad();
@@ -4382,9 +4360,8 @@ function vInvStats(){
   }
   const D=loc.data, C=exCube(D), M=D.meta||{}, crop=M.crop_factor||1.6;
   const TIERS=[["raw","Bruto"],["u1","≤1s"],["u2","≤2s"],["u5","≤5s"],["u10","≤10s"]];
-  const tier=exSt.tier||"u2", selL=exSt.lenses||[];
-  const {nM,m0,m1,hasPer,lbl:perLbl}=exPeriodRange(D);
-  const fL=r=>!selL.length||selL.includes(r[0]), fM=r=>!hasPer||(r[1]>=m0&&r[1]<=m1);
+  const tier=exSt.tier||"u2", selL=exSt.lenses||[], selM=exSt.months||[], nM=D.months.length;
+  const fL=r=>!selL.length||selL.includes(r[0]), fM=r=>!selM.length||selM.includes(r[1]);
 
   // Totales y agregados desde cube.focal
   let curTot=0, rawTot=0;
@@ -4416,11 +4393,22 @@ function vInvStats(){
     <div class="ex-drv"><span>${esc(EXIF_FILE)} · ${esc(drvTxt)}</span>${g.email?`<button type="button" data-act="exgsync"${exBusy?" disabled":""}>Sincronizar</button>`:`<button type="button" data-act="gdcon">Conectar Drive</button>`}</div>
   </div>`;
 
-  // 2. Barra compacta de 2 filtros (Objetivos ▾ y Fechas ▾)
-  const lLbl=!selL.length?"Todos":selL.length===1?(D.lenses.find(x=>x.id===selL[0])?.short_name||"1 objetivo"):`${selL.length} seleccionados`;
-  h+=`<div class="ex-fbar"><button type="button" class="ex-fb${selL.length?" on":""}" data-act="exflens"><span><small>Objetivos</small><b>${esc(lLbl)}</b></span><i>▾</i></button><button type="button" class="ex-fb${hasPer?" on":""}" data-act="exfdate"><span><small>Fechas</small><b>${esc(perLbl)}</b></span><i>▾</i></button></div>`;
+  // 2. Evolución mensual (selector interactivo de uno o varios meses)
+  const mMax=Math.max(1,...D.months.map((_,i)=>tier==="raw"?(byMonth[i]||0):(byMonthRaw[i]||0)));
+  const mColStyle=nM>12?`grid-template-columns:repeat(${nM},minmax(28px,1fr));min-width:${nM*32}px`:`grid-template-columns:repeat(${nM},1fr)`;
+  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Meses</h3>${selM.length?`<button type="button" class="lnk" data-act="exmclr" style="font-size:12px;font-weight:700">Ver todos (${selM.length})</button>`:`<span class="note" style="margin:0">toca para filtrar</span>`}</div><div class="ex-mwrap"><div class="ex-mgrid" style="${mColStyle}">${D.months.map((m,i)=>{
+    const c=byMonth[i]||0, rw=byMonthRaw[i]||0;
+    const hc=Math.round(c/mMax*100), hr=Math.round(rw/mMax*100);
+    const isSel=selM.includes(i), isDim=selM.length>0&&!isSel;
+    const [,mo]=m.split("-").map(Number);
+    return `<button type="button" class="ex-mc${isSel?" on":""}${isDim?" dim":""}" data-act="exmonth" data-v="${i}"><span class="num">${c||""}</span><span class="barw">${tier!=="raw"&&rw>c?`<i class="rawb" style="height:${hr}%"></i>`:""}<i class="valb" style="height:${c?Math.max(3,hc):0}%"></i></span><span class="lbl">${CAL_MS[(mo||1)-1]||m}</span></button>`;
+  }).join("")}</div></div></div>`;
 
-  // 3. Ranking de objetivos
+  // 3. Filtro rápido de objetivos
+  const lLbl=!selL.length?"Todos":selL.length===1?(D.lenses.find(x=>x.id===selL[0])?.short_name||"1 objetivo"):`${selL.length} seleccionados`;
+  h+=`<div class="ex-fbar" style="grid-template-columns:1fr"><button type="button" class="ex-fb${selL.length?" on":""}" data-act="exflens"><span><small>Objetivos</small><b>${esc(lLbl)}</b></span><i>▾</i></button></div>`;
+
+  // 4. Ranking de objetivos
   const lm=exSt.lmode||"tot";
   const lmDesc={tot:"Fotos totales con cada objetivo. Toca uno o varios para filtrar.",pm:"Media al mes desde que lo estrenaste.",pd:"Media por cada día que hiciste fotos con él."}[lm];
   const lRows=D.lenses.map(l=>{
@@ -4530,17 +4518,6 @@ function vInvStats(){
       +exDensityChart("iso",{uMin,uMax,curve,cMax:iMax,pts,hMax:iMax,ticks,minGap:48});
   }
   h+=`<div class="card ex-card"><div class="ex-ch"><h3>ISO</h3></div>${isoHtml}</div>`;
-
-  // 7. Evolución mensual
-  const mMax=Math.max(1,...D.months.map((_,i)=>tier==="raw"?(byMonth[i]||0):(byMonthRaw[i]||0)));
-  const mColStyle=nM>12?`grid-template-columns:repeat(${nM},minmax(28px,1fr));min-width:${nM*32}px`:`grid-template-columns:repeat(${nM},1fr)`;
-  h+=`<div class="card ex-card"><div class="ex-ch"><h3>Evolución mensual</h3><span class="note" style="margin:0">${hasPer?(m0===m1?exMonthLbl(D.months[m0]):`${exMonthLbl(D.months[m0])} – ${exMonthLbl(D.months[m1])}`):"toca un mes"}</span></div><div class="ex-mwrap"><div class="ex-mgrid" style="${mColStyle}">${D.months.map((m,i)=>{
-    const c=byMonth[i]||0, rw=byMonthRaw[i]||0;
-    const hc=Math.round(c/mMax*100), hr=Math.round(rw/mMax*100);
-    const inRng=hasPer&&i>=m0&&i<=m1, isDim=hasPer&&!inRng;
-    const [,mo]=m.split("-").map(Number);
-    return `<button type="button" class="ex-mc${inRng?" on":""}${isDim?" dim":""}" data-act="exmonth" data-v="${i}"><span class="num">${c||""}</span><span class="barw">${tier!=="raw"&&rw>c?`<i class="rawb" style="height:${hr}%"></i>`:""}<i class="valb" style="height:${c?Math.max(3,hc):0}%"></i></span><span class="lbl">${CAL_MS[(mo||1)-1]||m}</span></button>`;
-  }).join("")}</div></div></div>`;
 
   // 8. Cadencia entre disparos — gráfica de densidad interactiva con corte de ráfaga
   if(Array.isArray(D.inter_shot_deltas)&&D.inter_shot_deltas.length){
@@ -4713,23 +4690,12 @@ function renderSheet(){
   if(s.kind==="exlenses"){
     const loc=exLoad(), D=loc&&loc.data;
     if(!D){ closeSheet(); return; }
-    const C=exCube(D), tier=exSt.tier||"u2", selL=exSt.lenses||[], {m0,m1,hasPer}=exPeriodRange(D);
-    const byL={}; for(const r of C.focal){ if(!hasPer||(r[1]>=m0&&r[1]<=m1)) byL[r[0]]=(byL[r[0]]||0)+exSum(r,tier); }
+    const C=exCube(D), tier=exSt.tier||"u2", selL=exSt.lenses||[], selM=exSt.months||[];
+    const byL={}; for(const r of C.focal){ if(!selM.length||selM.includes(r[1])) byL[r[0]]=(byL[r[0]]||0)+exSum(r,tier); }
     h=`<h3>Filtrar por objetivos</h3><p class="note" style="margin-top:0">${selL.length?`${selL.length} seleccionado${selL.length===1?"":"s"}. Toca para añadir o quitar.`:`Mostrando todos. Toca uno o varios para filtrar.`}</p><div class="ex-chk-l" id="exchkl">${D.lenses.map(l=>{
       const on=selL.includes(l.id);
       return `<button type="button" class="ex-chk${on?" on":""}" data-act="exltog" data-v="${l.id}"><span class="box">${on?svg("check",2.6):""}</span><span class="inf"><b>${esc(l.short_name||l.name)}</b><small>${exFmt(byL[l.id]||0)} fotos</small></span></button>`;
     }).join("")}</div><div style="display:grid;gap:10px">${selL.length?`<button type="button" class="big sec2" data-act="exlclr">Mostrar todos</button>`:""}<button type="button" class="big" data-act="close">Listo</button></div>`;
-  }
-  if(s.kind==="exdates"){
-    const loc=exLoad(), D=loc&&loc.data;
-    if(!D){ closeSheet(); return; }
-    const {nM,m0,m1}=exPeriodRange(D), yrs=[...new Set(D.months.map(m=>m.slice(0,4)))];
-    const pBtns=[["all","Todo el historial"]];
-    if(nM>3) pBtns.push(["3m","Últimos 3 meses"]);
-    if(nM>6) pBtns.push(["6m","Últimos 6 meses"]);
-    if(nM>12) pBtns.push(["12m","Último año"]);
-    if(yrs.length>1) yrs.forEach(y=>pBtns.push(["y:"+y,"Año "+y]));
-    h=`<h3>Filtrar por fechas</h3><div class="ex-pgrid">${pBtns.map(([k,lb])=>`<button type="button" class="${exSt.period===k?"on":""}" data-act="exper2" data-v="${k}">${esc(lb)}</button>`).join("")}</div><div class="sec" style="margin-top:4px"><span class="sd">Rango exacto</span></div><div class="ex-range"><select id="exmfrom" aria-label="Desde el mes">${D.months.map((m,i)=>`<option value="${i}"${i===m0?" selected":""}>${esc(exMonthLbl(m))}</option>`).join("")}</select><span>a</span><select id="exmto" aria-label="Hasta el mes">${D.months.map((m,i)=>`<option value="${i}"${i===m1?" selected":""}>${esc(exMonthLbl(m))}</option>`).join("")}</select></div><button type="button" class="big" style="margin-top:12px" data-act="close">Listo</button>`;
   }
   if(s.kind==="tagimg"){
     h=`<h3>Etiqueta</h3><img class="tagimg" src="${s.src}" alt="Etiqueta de la mochila"><p class="note">Mantén pulsada la imagen para guardarla o compartirla.</p><div style="display:grid;gap:10px;margin-top:12px">${navigator.share?`<button class="big" data-act="tagshare">Compartir</button>`:""}<button class="big sec2" data-act="tagsave">Guardar en el dispositivo</button></div>`;
@@ -5344,14 +5310,12 @@ app.addEventListener("click",e=>{
   if(a==="invtab"){ const cur=view.invTab==="radar"?"radar":"own"; if(d.t!==cur){ view.dir=d.t==="radar"?"r":"l"; view.invTab=d.t; render(); view.dir=""; } return; }
   if(a==="extier"){ exSt.tier=d.v; view.keepScroll=true; return render(); }
   if(a==="exlens"){ if(d.v==="all"){ exSt.lenses=[]; } else { const id=+d.v, i=exSt.lenses.indexOf(id); if(i>=0) exSt.lenses.splice(i,1); else exSt.lenses.push(id); } view.keepScroll=true; return render(); }
-  if(a==="experiod"){ exSt.period=d.v; exSt.showRange=false; view.keepScroll=true; return render(); }
-  if(a==="exrange"){ if(exSt.period==="custom"){ exSt.showRange=!exSt.showRange; if(!exSt.showRange) exSt.period="all"; } else { exSt.showRange=!exSt.showRange; } view.keepScroll=true; return render(); }
-  if(a==="exmonth"){ const idx=+d.v; if(exSt.period==="custom"&&exSt.mFrom===idx&&exSt.mTo===idx){ exSt.period="all"; exSt.showRange=false; } else { exSt.period="custom"; exSt.mFrom=idx; exSt.mTo=idx; } view.keepScroll=true; return render(); }
+  if(a==="exmonth"){ const idx=+d.v, i=exSt.months.indexOf(idx); if(i>=0) exSt.months.splice(i,1); else exSt.months.push(idx); view.keepScroll=true; return render(); }
+  if(a==="exmclr"){ exSt.months=[]; view.keepScroll=true; return render(); }
   if(a==="exlmode"){ exSt.lmode=d.v; view.keepScroll=true; return render(); }
   if(a==="exeq"){ exSt.eq=d.v==="1"; view.keepScroll=true; return render(); }
   if(a==="exfjump"){ const fl=+d.v, cfg=exCharts.focal; if(cfg){ const p=cfg.pts.find(x=>Math.abs(Math.exp(x.u)-fl)<0.5); if(p) exChartShow("focal",p); } return; }
   if(a==="exflens") return openSheet({kind:"exlenses"});
-  if(a==="exfdate") return openSheet({kind:"exdates"});
   if(a==="exmenu") return openSheet({kind:"exmenu"});
   if(a==="eximp") return openSheet({kind:"eximp"});
   if(a==="exfile"){ const f=document.getElementById("exiffile"); if(f){ f.value=""; f.click(); } return; }

@@ -960,6 +960,7 @@ html[data-vt=back]::view-transition-old(root){animation-name:vt-out-r}html[data-
 .ex-mc .num{font-family:var(--mono);font-size:9.5px;color:var(--muted);line-height:1}
 .ex-mc .lbl{font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase}
 .ex-mc.on .lbl{color:var(--accent)}
+.ex-mc .yr{font-family:var(--mono);font-size:9.5px;color:var(--muted);line-height:1;height:10px}
 .ex-sum{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:10px}
 .ex-sum b{color:var(--ink);font-family:var(--mono)}
 .ex-empty{text-align:center;padding:24px 18px}
@@ -1520,7 +1521,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.7.8";
+const APPV="1.7.9";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1762,7 +1763,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const kg=g=>g>=1000?(g/1000).toFixed(1).replace(".",",")+" kg":Math.round(g)+" g";
 let undoSnap=null;
 function toast(m,undo){ const t=document.getElementById("toast"); t.innerHTML=""; const sp=document.createElement("span"); sp.textContent=m; t.appendChild(sp);
-  if(undo){ const b=document.createElement("button"); b.textContent="Deshacer"; b.onclick=()=>{ if(!undoSnap) return; S=JSON.parse(undoSnap.s); view=undoSnap.v; undoSnap=null; normalize(); t.classList.remove("on"); t.style.pointerEvents="none"; commit(); }; t.appendChild(b); t.style.pointerEvents="auto"; } else t.style.pointerEvents="none";
+  if(undo){ const b=document.createElement("button"); b.textContent="Deshacer"; b.onclick=()=>{ if(!undoSnap) return; S=JSON.parse(undoSnap.s); view=undoSnap.v; if(undoSnap.ex!=null){ exClear(); if(undoSnap.ex) localStorage.setItem(EXIF_KEY,undoSnap.ex); } undoSnap=null; normalize(); t.classList.remove("on"); t.style.pointerEvents="none"; commit(); }; t.appendChild(b); t.style.pointerEvents="auto"; } else t.style.pointerEvents="none";
   t.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>{t.classList.remove("on");t.style.pointerEvents="none";},undo?5000:1600); }
 function snap(){ undoSnap={s:JSON.stringify(S),v:{...view}}; }
 function commit(){ persist(); render(); }
@@ -3008,7 +3009,8 @@ function bagTop(o,c){ const bag=o.bag&&inv(o.bag); if(!bag) return ""; const cap
   g+=`</svg>`;
   return `<div class="card lz-card bagtopc"><div class="lz-h"><b>${esc(bag.name)}</b></div>${g}</div>`; }
 /* Copia de seguridad */
-function backupJSON(){ return JSON.stringify({app:"equipo-r7",formato:1,exportado:new Date().toISOString(),datos:S},null,1); }
+function backupObj(extra){ const ex=exLoad(); return {app:"equipo-r7",formato:1,exportado:new Date().toISOString(),datos:S,...(ex?{exif:ex}:{}),...(extra||{})}; }
+function backupJSON(){ return JSON.stringify(backupObj(),null,1); }
 function backupName(){ return "listo-para-disparar-"+new Date().toLocaleDateString("en-CA")+".json"; }
 async function doExport(){ const txt=backupJSON(); const blob=new Blob([txt],{type:"application/json"});
   try{ const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null; if(dl){ await dl.save({filename:backupName(),data:blob}); toast("Copia exportada"); return; } }catch(e){ if(e&&/declin|cancel|abort/i.test(String(e.code||e.message||e))) return toast("Exportación cancelada"); }
@@ -3016,7 +3018,7 @@ async function doExport(){ const txt=backupJSON(); const blob=new Blob([txt],{ty
 function importText(txt){ let d; try{ d=JSON.parse(txt); }catch(e){ return toast("Ese archivo no es una copia válida"); }
   if(d&&d.lpdPlan) return plImportPlan(d.lpdPlan);
   const data=d&&d.datos?d.datos:d; if(!data||!Array.isArray(data.inv)||!data.inv.length) return toast("Ese archivo no es una copia de esta app");
-  snap(); S=data; normalize(); persist(); closeSheet(); if(d&&d.fotos) phImport(d.fotos); toast(`Copia restaurada: ${S.inv.length} piezas, ${(S.trips||[]).length} viajes`,1); render(); }
+  snap(); S=data; if(d&&d.exif&&!exBad(d.exif.data)){ undoSnap.ex=localStorage.getItem(EXIF_KEY)||""; exSave(d.exif.data,d.exif.updatedAt); exSt.lenses=[]; exSt.months=[]; } normalize(); persist(); closeSheet(); if(d&&d.fotos) phImport(d.fotos); toast(`Copia restaurada: ${S.inv.length} piezas, ${(S.trips||[]).length} viajes`,1); render(); }
 /* Etiqueta de equipaje */
 function tagData(o,t,c){ const bag=o.bag&&inv(o.bag); const cam=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Cámara")[0]; const m=mountedOf(o);
   const lenses=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Objetivos").sort((a,b)=>((focalOf(a)||[0])[0])-((focalOf(b)||[0])[0]));
@@ -3301,18 +3303,20 @@ async function gdEnsureToken(forceConsent){
   if(g.sv!==3){ g.sv=3; gdSave(g); }
   return tk;
 }
+/* Una respuesta de error de Drive no es "no hay nada": se corta aquí para no pisar ni duplicar archivos */
+function gdOk(r){ if(!r.ok) throw new Error("drive "+r.status); return r; }
 async function gdFolder(tk){
   const g=gdLoad();
   if(g.folderId){
     if(g.folderId==="root") return "root";
-    try{ const r=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(g.folderId)}?fields=id,name,trashed`,{headers:{Authorization:"Bearer "+tk}});
-      if(r.ok){ const j=await r.json(); if(j&&j.id&&!j.trashed) return j.id; }
-    }catch(_){}
+    const r=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(g.folderId)}?fields=id,name,trashed`,{headers:{Authorization:"Bearer "+tk}});
+    if(r.ok){ const j=await r.json(); if(j&&j.id&&!j.trashed) return j.id; }
+    else if(r.status!==404) gdOk(r);
   }
   const q=encodeURIComponent("mimeType='application/vnd.google-apps.folder' and name='Listo para disparar' and trashed=false");
-  const ls=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.json());
+  const ls=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`,{headers:{Authorization:"Bearer "+tk}}).then(r=>gdOk(r).json());
   if(ls.files&&ls.files[0]){ g.folderId=ls.files[0].id; if(!g.folderPath) g.folderPath="Mi unidad › Listo para disparar"; gdSave(g); return ls.files[0].id; }
-  const cr=await fetch("https://www.googleapis.com/drive/v3/files",{method:"POST",headers:{Authorization:"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify({name:"Listo para disparar",mimeType:"application/vnd.google-apps.folder"})}).then(r=>r.json());
+  const cr=await fetch("https://www.googleapis.com/drive/v3/files",{method:"POST",headers:{Authorization:"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify({name:"Listo para disparar",mimeType:"application/vnd.google-apps.folder"})}).then(r=>gdOk(r).json());
   g.folderId=cr.id; g.folderPath="Mi unidad › Listo para disparar"; gdSave(g); return cr.id;
 }
 async function gdListFolders(parentId){
@@ -3389,10 +3393,10 @@ async function gdSync(loud){
     const tk=await gdEnsureToken(false);
     const fid=await gdFolder(tk);
     const q=encodeURIComponent(`name='listo-para-disparar.json' and '${fid}' in parents and trashed=false`);
-    const ls=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,modifiedTime)`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.json());
+    const ls=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,modifiedTime)`,{headers:{Authorization:"Bearer "+tk}}).then(r=>gdOk(r).json());
     const f=(ls.files||[])[0];
     if(f){
-      const remTxt=await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.text());
+      const remTxt=await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`,{headers:{Authorization:"Bearer "+tk}}).then(r=>gdOk(r).text());
       try{ const rem=JSON.parse(remTxt); const rTs=rem.updatedAt||new Date(f.modifiedTime).getTime()||0, lTs=S.updatedAt||0;
         if(rTs>lTs+2000&&rem.data&&rem.data.inv){ S=rem.data; S.updatedAt=rTs; normalize(); localStorage.setItem("equipoR7v2",JSON.stringify(S)); if(loud) toast("Datos restaurados desde Drive"); }
       }catch(_){}
@@ -3415,13 +3419,26 @@ function gdQueue(){ if(!gdLoad().email||!gdToken||Date.now()>=gdExp) return; cle
 const EXIF_KEY="equipoR7exif", EXIF_FILE="estadisticas-exif.json";
 const exSt={tier:"u2",lenses:[],months:[],eq:false,lmode:"tot"};
 let exCache=null, exBusy=false;
-function exLoad(){ try{ const r=localStorage.getItem(EXIF_KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
+/* Devuelve qué falla en el JSON, o "" si Análisis puede dibujarlo entero */
+function exBad(d){
+  const arr=Array.isArray, obj=x=>x&&typeof x==="object";
+  if(!obj(d)||!obj(d.meta)||!arr(d.lenses)||!arr(d.months)||!obj(d.cube)||typeof d.cube.focal!=="string") return "Formato de estadísticas no reconocido";
+  if(!d.lenses.every(l=>obj(l)&&Number.isInteger(l.id)&&(l.short_name||l.name))) return "Hay objetivos incompletos en el JSON";
+  if(!d.months.length||!d.months.every(m=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m))) return "Los meses del JSON no son válidos";
+  for(const [k,list,n] of [["aperture","apertures","los diafragmas"],["iso","isos","los ISO"]]){
+    if(d.cube[k]!=null&&typeof d.cube[k]!=="string") return "Formato de estadísticas no reconocido";
+    if(d.cube[k]&&!arr(d[list])) return `Al JSON le faltan ${n}`;
+  }
+  if(arr(d.inter_shot_deltas)&&!d.inter_shot_deltas.every(obj)) return "La cadencia del JSON no es válida";
+  return "";
+}
+function exLoad(){ try{ const r=localStorage.getItem(EXIF_KEY), o=r?JSON.parse(r):null; return o&&!exBad(o.data)?o:null; }catch(e){ return null; } }
 function exSave(data,updatedAt){ const o={updatedAt:updatedAt||Date.now(),data}; try{ localStorage.setItem(EXIF_KEY,JSON.stringify(o)); }catch(e){} exCache=null; return o; }
 function exClear(){ localStorage.removeItem(EXIF_KEY); exCache=null; exSt.lenses=[]; exSt.months=[]; }
 function exParse(txt){
   let raw; try{ raw=JSON.parse(txt); }catch(e){ throw new Error("El JSON no es válido"); }
   const d=raw&&raw.data&&raw.data.meta?raw.data:raw;
-  if(!d||!d.meta||!Array.isArray(d.lenses)||!Array.isArray(d.months)||!d.cube||typeof d.cube.focal!=="string") throw new Error("Formato de estadísticas no reconocido");
+  const bad=exBad(d); if(bad) throw new Error(bad);
   return {data:d,updatedAt:raw.updatedAt||Date.now()};
 }
 function exImportText(txt){
@@ -3450,23 +3467,24 @@ async function gdExifSync(mode,loud){
     const tk=await gdEnsureToken(false);
     const fid=await gdFolder(tk);
     const q=encodeURIComponent(`name='${EXIF_FILE}' and '${fid}' in parents and trashed=false`);
-    const ls=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,modifiedTime)`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.json());
+    const ls=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,modifiedTime)`,{headers:{Authorization:"Bearer "+tk}}).then(r=>gdOk(r).json());
     const f=(ls.files||[])[0];
     let loc=exLoad();
-    let remTs=0, remObj=null;
+    let remTs=0, remObj=null, remBad=false;
     if(f){
-      const remTxt=await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`,{headers:{Authorization:"Bearer "+tk}}).then(r=>r.text());
-      try{ remObj=exParse(remTxt); remTs=remObj.updatedAt||new Date(f.modifiedTime).getTime()||0; }catch(_){}
+      const remTxt=await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`,{headers:{Authorization:"Bearer "+tk}}).then(r=>gdOk(r).text());
+      try{ remObj=exParse(remTxt); remTs=remObj.updatedAt||new Date(f.modifiedTime).getTime()||0; }catch(_){ remBad=true; }
     }
+    if(remBad&&mode!=="push"){ exBusy=false; if(loud) toast("El archivo de Drive no se puede leer. No he cambiado nada"); view.keepScroll=true; render(); return; }
     if(mode==="pull"){
       if(!remObj){ exBusy=false; if(loud) toast("No hay estadísticas guardadas en Drive"); render(); return; }
-      exSave(remObj.data,remTs);
+      exSave(remObj.data,remTs); exSt.lenses=[]; exSt.months=[];
       const g2=gdLoad(); g2.exifFileId=f.id; g2.exifSync=Date.now(); gdSave(g2);
       exBusy=false; if(loud) toast("Estadísticas cargadas desde Drive"); render(); return;
     }
     const locTs=loc?loc.updatedAt||0:0;
     if(mode!=="push"&&remObj&&(!loc||remTs>locTs+2000)){
-      loc=exSave(remObj.data,remTs);
+      loc=exSave(remObj.data,remTs); exSt.lenses=[]; exSt.months=[];
       const g2=gdLoad(); g2.exifFileId=f.id; g2.exifSync=Date.now(); gdSave(g2);
       exBusy=false; if(loud) toast("Estadísticas restauradas desde Drive"); render(); return;
     }
@@ -3481,7 +3499,7 @@ async function gdExifSync(mode,loud){
     const saved=await res.json();
     const g2=gdLoad(); g2.exifFileId=saved.id||g2.exifFileId; g2.exifSync=Date.now(); gdSave(g2);
     exBusy=false; if(loud) toast("Estadísticas guardadas en "+(g2.folderPath||"Drive › Listo para disparar")); render();
-  }catch(e){ exBusy=false; if(loud) toast("No se pudo sincronizar las estadísticas"); render(); }
+  }catch(e){ exBusy=false; if(loud) toast(mode==="push"?"Estadísticas cargadas, pero no se han podido subir a Drive":"No se pudieron sincronizar las estadísticas. No he cambiado nada"); view.keepScroll=true; render(); }
 }
 function exParseRows(str){
   if(!str) return [];
@@ -4395,30 +4413,35 @@ function vInvStats(){
 
   // 2. Evolución mensual (selector interactivo de uno o varios meses)
   const mMax=Math.max(1,...D.months.map((_,i)=>tier==="raw"?(byMonth[i]||0):(byMonthRaw[i]||0)));
+  const mYears=new Set(D.months.map(m=>m.slice(0,4))).size>1;
   const mColStyle=nM>12?`grid-template-columns:repeat(${nM},minmax(28px,1fr));min-width:${nM*32}px`:`grid-template-columns:repeat(${nM},1fr)`;
   h+=`<div class="card ex-card"><div class="ex-ch"><h3>Meses</h3>${selM.length?`<button type="button" class="lnk" data-act="exmclr" style="font-size:12px;font-weight:700">Ver todos (${selM.length})</button>`:`<span class="note" style="margin:0">toca para filtrar</span>`}</div><div class="ex-mwrap"><div class="ex-mgrid" style="${mColStyle}">${D.months.map((m,i)=>{
     const c=byMonth[i]||0, rw=byMonthRaw[i]||0;
     const hc=Math.round(c/mMax*100), hr=Math.round(rw/mMax*100);
     const isSel=selM.includes(i), isDim=selM.length>0&&!isSel;
-    const [,mo]=m.split("-").map(Number);
-    return `<button type="button" class="ex-mc${isSel?" on":""}${isDim?" dim":""}" data-act="exmonth" data-v="${i}"><span class="num">${c||""}</span><span class="barw">${tier!=="raw"&&rw>c?`<i class="rawb" style="height:${hr}%"></i>`:""}<i class="valb" style="height:${c?Math.max(3,hc):0}%"></i></span><span class="lbl">${CAL_MS[(mo||1)-1]||m}</span></button>`;
+    const [yr,mo]=m.split("-").map(Number), yLbl=mYears?`<span class="yr">${!i||mo===1?yr:""}</span>`:"";
+    return `<button type="button" class="ex-mc${isSel?" on":""}${isDim?" dim":""}" data-act="exmonth" data-v="${i}"><span class="num">${c||""}</span><span class="barw">${tier!=="raw"&&rw>c?`<i class="rawb" style="height:${hr}%"></i>`:""}<i class="valb" style="height:${c?Math.max(3,hc):0}%"></i></span><span class="lbl">${CAL_MS[(mo||1)-1]||m}</span>${yLbl}</button>`;
   }).join("")}</div></div></div>`;
 
   // 3. Ranking de objetivos (selector directo de uno o varios objetivos)
   const lm=exSt.lmode||"tot";
-  const lmDesc={tot:"Fotos totales. Toca uno o varios para filtrar.",pm:"Media al mes desde que lo estrenaste.",pd:"Media por cada día que hiciste fotos con él."}[lm];
+  const lmDesc={tot:"Fotos totales. Toca uno o varios para filtrar.",pm:selM.length?"Media en los meses elegidos, desde que lo estrenaste.":"Media al mes desde que lo estrenaste.",pd:selM.length?"Para ver la media por día, quita el filtro de meses: el JSON solo trae los días totales.":"Media por cada día que hiciste fotos con él."}[lm];
+  /* con meses elegidos, /mes divide entre esos meses (sin contar los anteriores a su primera foto) */
+  const firstM={}; if(selM.length) for(const r of C.focal) if(exSum(r,"raw")>0&&!(firstM[r[0]]<=r[1])) firstM[r[0]]=r[1];
+  const exAvg=n=>n>0&&n<10?(n<0.05?"<0,1":String(Math.round(n*10)/10).replace(".",",")):exFmt(n);
   const lRows=D.lenses.map(l=>{
     const cnt=byLens[l.id]||0, rw=byLensRaw[l.id]||0;
     const bp=rw?Math.round((1-cnt/rw)*100):0;
-    const val=lm==="pm"?(l.months_active?cnt/l.months_active:0):lm==="pd"?(l.shoot_days?cnt/l.shoot_days:0):cnt;
-    return {l,cnt,rw,bp,val};
+    const ma=selM.length?selM.filter(m=>m>=firstM[l.id]).length:l.months_active||0, noDay=lm==="pd"&&selM.length>0;
+    const val=lm==="pm"?(ma?cnt/ma:0):lm==="pd"&&!noDay?(l.shoot_days?cnt/l.shoot_days:0):cnt;
+    return {l,cnt,rw,bp,val,ma,noDay};
   }).filter(x=>x.cnt>0||selL.includes(x.l.id)).sort((a,b)=>b.val-a.val);
   const lMax=lRows[0]?lRows[0].val:1, lSum=lRows.reduce((s,x)=>s+x.cnt,0)||1;
   h+=`<div class="card ex-card"><div class="ex-ch"><h3>Objetivos</h3><div class="ex-seg">${[["tot","Total"],["pm","/mes"],["pd","/día"]].map(([k,lb])=>`<button type="button" class="${lm===k?"on":""}" data-act="exlmode" data-v="${k}">${lb}</button>`).join("")}</div></div><p class="note" style="margin:-4px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>${lmDesc}</span>${selL.length?`<button type="button" class="lnk" data-act="exlens" data-v="all" style="font-size:12px;font-weight:700;white-space:nowrap">Ver todos (${selL.length})</button>`:""}</p><div class="ex-bars">${lRows.length?lRows.map(x=>{
     const pct=Math.round(x.cnt/lSum*100), w=lMax?Math.max(2,Math.round(x.val/lMax*100)):0;
-    const vTxt=lm==="tot"?`${exFmt(x.cnt)}<small>${pct}%</small>`:lm==="pm"?`${exFmt(x.val)}/mes`:`${exFmt(x.val)}/día`;
-    const mStr=String(Math.round((x.l.months_active||0)*10)/10).replace(".",",");
-    const subTxt=lm==="pm"?`${exFmt(x.cnt)} fotos en ${mStr} meses`:lm==="pd"?`${exFmt(x.cnt)} fotos en ${x.l.shoot_days||0} días con fotos`:(tier!=="raw"?`${x.bp}% de sus RAW en ráfaga`:"");
+    const vTxt=lm==="tot"||x.noDay?`${exFmt(x.cnt)}<small>${pct}%</small>`:lm==="pm"?`${exAvg(x.val)}/mes`:`${exAvg(x.val)}/día`;
+    const mStr=String(Math.round(x.ma*10)/10).replace(".",",");
+    const subTxt=lm==="pm"?`${exFmt(x.cnt)} fotos en ${mStr} ${x.ma===1?"mes":"meses"}`:lm==="pd"&&!x.noDay?`${exFmt(x.cnt)} fotos en ${x.l.shoot_days||0} días con fotos`:(tier!=="raw"?`${x.bp}% de sus RAW en ráfaga`:"");
     const isSel=selL.includes(x.l.id), isDim=selL.length>0&&!isSel;
     return `<button type="button" class="ex-br${isSel?" sel":""}${isDim?" dim":""}" data-act="exlens" data-v="${x.l.id}"><div class="ex-br-t"><span class="nm">${esc(x.l.short_name||x.l.name)}</span><span class="vl">${vTxt}</span></div><div class="ex-trk"><i style="width:${w}%"></i></div>${subTxt?`<div class="ex-br-m">${subTxt}</div>`:""}</button>`;
   }).join(""):`<p class="note" style="margin:0">Sin disparos en este filtro.</p>`}</div></div>`;
@@ -4529,7 +4552,7 @@ function vInvStats(){
     }));
     const ticks=ds.map((x,i)=>({u:i,lb:x.bucket})).filter((_,i)=>i===0||i===2||i===5||i===6||i===ds.length-1);
     const cutU=cutIdx>=0?cutIdx+0.5:null;
-    h+=`<div class="card ex-card"><div class="ex-ch"><h3>Cadencia entre disparos</h3></div><p class="note" style="margin:-4px 0 8px">Tiempo entre una foto y la siguiente (mismo objetivo y focal). Zona sombreada = ráfaga (${TIERS.find(x=>x[0]===tier)[1]}).</p>${exDensityChart("cad",{uMin:0,uMax:Math.max(1,ds.length-1),curve,cMax:dMax,pts,hMax:dMax,ticks,cutU})}</div>`;
+    h+=`<div class="card ex-card"><div class="ex-ch"><h3>Cadencia entre disparos</h3></div><p class="note" style="margin:-4px 0 8px">Tiempo entre una foto y la siguiente (mismo objetivo y focal). ${tier==="raw"?"":`Zona sombreada = ráfaga (${TIERS.find(x=>x[0]===tier)[1]}). `}Cuenta todas tus fotos: los filtros de objetivos y meses no la cambian.</p>${exDensityChart("cad",{uMin:0,uMax:Math.max(1,ds.length-1),curve,cMax:dMax,pts,hMax:dMax,ticks,cutU})}</div>`;
   }
 
   return h+`<input type="file" id="exiffile" accept=".json,application/json" hidden>`;
@@ -5047,7 +5070,7 @@ function render(){
   if(view.screen==="plwiz"&&!plw) view={screen:"plans"};
   if(!["outing","prep","cmp"].includes(view.screen)) view.quick=0;
   const f={portada:vPortada,home:vHome,wiz:vWiz,trip:vTrip,outing:vOuting,prep:vPrep,inv:vInv,cmp:vCmp,sweet:vOpt,luz:vLuz,hoy:vHoy,lcmp:vLcmp,plans:vPlans,plan:vPlan,campo:vCampo,plwiz:vPlWiz,plmap:vPlMap,plcal:vPlCal,plcam:vPlCam}[view.screen]||vPortada;
-  const y=window.scrollY, _st0=document.getElementById("steps"), _sx=_st0?_st0.scrollLeft:null; app.innerHTML=f(); deEmoji(app); noAutofill(app); app.classList.toggle("tall",view.screen==="trip"||view.screen==="plan"); app.classList.toggle("pg",view.screen==="outing"&&!!view.quick); document.documentElement.classList.toggle("luz-ptr",view.screen==="luz"); document.body.classList.toggle("luz-ptr",view.screen==="luz"); if(_sx!=null){ const _st1=document.getElementById("steps"); if(_st1) _st1.scrollLeft=_sx; } if(view.keepScroll){ window.scrollTo(0,y); lastY=window.scrollY; } else { dockHide=false; upAcc=0; downAcc=0; lastY=0; } view.keepScroll=false;
+  const y=window.scrollY, _st0=document.getElementById("steps"), _sx=_st0?_st0.scrollLeft:null, _ex0=app.querySelector(".ex-mwrap"), _exx=_ex0?_ex0.scrollLeft:0; app.innerHTML=f(); if(_exx){ const _ex1=app.querySelector(".ex-mwrap"); if(_ex1) _ex1.scrollLeft=_exx; } deEmoji(app); noAutofill(app); app.classList.toggle("tall",view.screen==="trip"||view.screen==="plan"); app.classList.toggle("pg",view.screen==="outing"&&!!view.quick); document.documentElement.classList.toggle("luz-ptr",view.screen==="luz"); document.body.classList.toggle("luz-ptr",view.screen==="luz"); if(_sx!=null){ const _st1=document.getElementById("steps"); if(_st1) _st1.scrollLeft=_sx; } if(view.keepScroll){ window.scrollTo(0,y); lastY=window.scrollY; } else { dockHide=false; upAcc=0; downAcc=0; lastY=0; } view.keepScroll=false;
   { const dk=document.querySelector(".dock"); if(dk) dk.classList.toggle("hide",dockHide); }
   applyNight();
   if(view.optFx){ view.optFx=0; document.querySelectorAll('#app .pad > .card').forEach((c,i)=>{ c.style.animation=`optin .28s ease ${i*0.04}s both`; }); }
@@ -5198,7 +5221,7 @@ app.addEventListener("click",e=>{
   if(a==="hoybagnew"){ return openSheet({kind:"addout",forToday:d.id}); }
   if(a==="hoyout"){ const t=findTrip(view.trip)||activeTrip(); t.plan=t.plan||{}; delete t.plan.undefined; t.plan[hoyDay(t).date]=d.id; view.hoyPl=null; view.keepScroll=true; return commit(); }
   if(a==="hoyopen"||a==="hoyprep"){ const t=findTrip(view.trip)||activeTrip(); return go(a==="hoyopen"?"outing":"prep",{trip:t.id,out:d.id,quick:0,step:a==="hoyopen"?10:view.step,from:"hoy",prepFrom:a==="hoyprep"?"hoy":null}); }
-  if(a==="hoyopt"){ const t=findTrip(view.trip)||activeTrip(); if(d.id){ luz.dof={...(luz.dof||{}),lens:d.id,f:null,n:null}; luz.dofScroll=null; } go("sweet",{optFrom:{hoy:1,trip:t&&t.id}}); if(d.sec) setTimeout(()=>{ const el=document.getElementById("opt-"+d.sec); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },120); return; }
+  if(a==="hoyopt"){ const t=findTrip(view.trip)||activeTrip(); if(d.id){ luz.dof={...(luz.dof||{}),lens:d.id,f:null,n:null}; luz.dofScroll=null; } go("sweet",{optTab:"opt",optFrom:{hoy:1,trip:t&&t.id}}); if(d.sec) setTimeout(()=>{ const el=document.getElementById("opt-"+d.sec); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },120); return; }
   if(a==="hoywet"){ const t=findTrip(view.trip)||activeTrip(); const o=t.outings.find(x=>x.id===d.id); if(o){ const cd=condOf(t,o); o.cond={...(o.cond||{}),wet:true}; } view.keepScroll=true; return commit(); }
   if(a==="doflens"){ view.optFx=1; view.cmp=null; luz.dof={...(luz.dof||{}),lens:d.id,f:null,n:null}; const sc=document.getElementById("doflens"); luz.dofScroll=sc?sc.scrollLeft:0; view.keepScroll=true; render(); return; }
   if(a==="dofn"){ const D=luz.dof; const L=inv(D.lens); const ap=Math.max(1.4,(L&&L.ap)||2.8); const N=[...new Set([ap,...STOPS.filter(n=>n>=ap-0.01)])].sort((x,y)=>x-y); const i=N.indexOf(D.n); D.n=N[Math.max(0,Math.min(N.length-1,i+Number(d.v)))]; view.keepScroll=true; return render(); }
@@ -5280,7 +5303,7 @@ app.addEventListener("click",e=>{
   if(a==="restorelast"){ snap(); const L=JSON.parse(JSON.stringify(S.lastQuick)); S.quick=L; S.quick.loaded={}; toast("Recuperada",1); persist(); return gotoStep(1); }
   if(a==="mine"||a==="all"){ S.ui.all=a==="all"; view.keepScroll=true; return commit(); }
   if(a==="mount") return openSheet({kind:"mount"});
-  if(a==="sharp"){ const o=outNow(); const m=o&&mountedOf(o); if(m){ luz.dof={...(luz.dof||{}),lens:m.id,f:null,n:null}; luz.dofScroll=null; } return go("sweet",{optFrom:optSnap()}); }
+  if(a==="sharp"){ const o=outNow(); const m=o&&mountedOf(o); if(m){ luz.dof={...(luz.dof||{}),lens:m.id,f:null,n:null}; luz.dofScroll=null; } return go("sweet",{optTab:"opt",optFrom:optSnap()}); }
   if(a==="swall"||a==="swmine"){ sweetMine=a==="swmine"; return render(); }
   if(a==="cmp"){ return go("cmp",{cmpA:view.quick?"q":"o:"+view.trip+":"+view.out,cmpB:null,cmpFrom:"outing"}); }
   if(a==="useB"){ snap(); const B=srcGet(view.cmpB); S.quick.bag=B.bag; S.quick.items={...B.items}; S.quick.loaded={}; S.quick.mounted=null; S.quick.tpl=null; toast("Cargada en tu mochila",1); return go("outing",{quick:1}); }
@@ -5398,7 +5421,7 @@ sheetEl.addEventListener("click",e=>{
   if(a&&placeActs(a,d)!==false) return;
   if(a==="hoybagnew") return openSheet({kind:"addout",forToday:d.id||(s&&s.trip)});
   if(a==="reprof"){ const o=outNow(); snap(); const n=makeTypeOuting(o.type,s.prof||o.prof); o.items=n.items; o.bag=n.bag; o.prof=n.prof; o.mounted=null; o.loaded={}; o.name=val("o_name").trim()||o.name; closeSheet(); toast("Salida rehecha",1); return commit(); }
-  if(a==="sharpall"){ const id=sheetState&&sheetState.id; closeSheet(); if(id){ luz.dof={...(luz.dof||{}),lens:id,f:null,n:null}; luz.dofScroll=null; } return go("sweet",{optFrom:optSnap()}); }
+  if(a==="sharpall"){ const id=sheetState&&sheetState.id; closeSheet(); if(id){ luz.dof={...(luz.dof||{}),lens:id,f:null,n:null}; luz.dofScroll=null; } return go("sweet",{optTab:"opt",optFrom:optSnap()}); }
   if(a==="tripdel"){ snap(); const name=findTrip(s.id).name; S.trips=S.trips.filter(x=>x.id!==s.id); closeSheet(); toast("«"+name+"» borrado",1); return commit(); }
   if(a==="hoyprev"){ const id=s.id; closeSheet(); return go("hoy",{trip:id}); }
   if(a==="tripdup"){ const t0=findTrip(s.id); const c=JSON.parse(JSON.stringify(t0)); c.id=nid(); c.name=t0.name+" (copia)"; c.packed={}; c.outings.forEach(o=>{o.id=nid();o.loaded={};}); if(c.eve) c.eve.forEach(x=>{x.id=nid();x.done=false;}); S.trips.splice(S.trips.indexOf(t0)+1,0,c); closeSheet(); toast("Viaje duplicado"); return commit(); }
@@ -5892,7 +5915,7 @@ async function phOpen(id){ const p=plNow(); const ph=p&&plPhFind(p,id); if(!ph) 
 function blobToData(b){ return new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result)); r.onerror=()=>no(r.error); r.readAsDataURL(b); }); }
 async function plExportPhotos(){ const all=(S.plans||[]).flatMap(p=>plAllPh(p)); toast(all.length?"Preparando copia con fotos…":"No hay fotos de referencia: exporto la copia normal");
   const fotos={}; for(const ph of all){ const b=await phGet(ph.id).catch(()=>null); if(b) fotos[ph.id]=await blobToData(b); }
-  const txt=JSON.stringify({app:"equipo-r7",formato:1,exportado:new Date().toISOString(),datos:S,fotos}), blob=new Blob([txt],{type:"application/json"}), name=backupName().replace(".json","-con-fotos.json");
+  const txt=JSON.stringify(backupObj({fotos})), blob=new Blob([txt],{type:"application/json"}), name=backupName().replace(".json","-con-fotos.json");
   try{ const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null; if(dl){ await dl.save({filename:name,data:blob}); return toast(`Copia con ${Object.keys(fotos).length} fotos exportada`); } }catch(e){ if(e&&/declin|cancel|abort/i.test(String(e.code||e.message||e))) return toast("Exportación cancelada"); }
   try{ const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),8000); toast(`Copia con ${Object.keys(fotos).length} fotos exportada`); }catch(e){ toast("No se pudo exportar"); } }
 async function phImport(fotos){ let n=0; for(const [id,du] of Object.entries(fotos||{})){ try{ const b=await (await fetch(du)).blob(); await phPut(id,b); n++; }catch(e){} } if(n) toast(`${n} foto${n===1?"":"s"} de referencia restaurada${n===1?"":"s"}`); }
@@ -5982,7 +6005,7 @@ async function plAct(a,d,inSheet){ const p=plNow(), s=sheetState; if(plAct2(a,d,
   if(a==="ideapick"&&p){ plMode(p,"dia",{date:d.d}); persist(); view.keepScroll=true; render(); return toast(`${p.name}: ${plDateTxt(d.d)}`); }
   if(a==="calsync"){ const x=plSes(p,d.sid); toast("Conectando con Google Calendar…"); return calSync(p,x); }
   if(a==="bag"){ const ids=[...new Set([...(plHas(p,"equipo")?[p.gear.body,p.gear.lens]:[]),...(plHas(p,"mochila")?plBagList(p).map(x=>x.id):[])])].filter(id=>id&&inv(id)); if(!ids.length) return toast("El plan no tiene equipo"); if(typeof freshStart==="function"&&!S.quick) freshStart(); const q=S.quick; ids.forEach(id=>{ if(!q.items[id]) q.items[id]=1; }); persist(); toast(ids.length>2?`${ids.length} cosas en tu mochila`:`${ids.map(id=>inv(id).short||inv(id).name).join(" y ")} en tu mochila`); return go("outing",{quick:1,step:null,from:null}); }
-  if(a==="dof"){ const L=inv(p.gear.lens); if(L&&focalOf(L)){ luz.dof=luz.dof||{}; luz.dof.lens=L.id; luz.dofScroll=null; const fr=focalOf(L); if(p.gear.f) luz.dof.f=Math.max(fr[0],Math.min(fr[1]||fr[0],+p.gear.f)); if(p.params.N) luz.dof.n=+p.params.N; } return go("sweet",{optFrom:null}); }
+  if(a==="dof"){ const L=inv(p.gear.lens); if(L&&focalOf(L)){ luz.dof=luz.dof||{}; luz.dof.lens=L.id; luz.dofScroll=null; const fr=focalOf(L); if(p.gear.f) luz.dof.f=Math.max(fr[0],Math.min(fr[1]||fr[0],+p.gear.f)); if(p.params.N) luz.dof.n=+p.params.N; } return go("sweet",{optTab:"opt",optFrom:null}); }
   if(a==="tick"||a==="rtick"){ const x=a==="rtick"?plSes(p,d.sid):plTickSes(p); if(!x) return; x.ticks=x.ticks||{}; const k=a==="rtick"?"r"+d.i:d.i; if(x.ticks[k]) delete x.ticks[k]; else x.ticks[k]=1; persist(); view.keepScroll=true; return render(); }
   if(a==="fix"){ if(!navigator.geolocation) return toast("Sin acceso a la ubicación"); toast("Buscando tu posición…");
     return navigator.geolocation.getCurrentPosition(pos=>{ const c=pos.coords; p.ref.fix={lat:c.latitude,lon:c.longitude,acc:c.accuracy,t:Date.now()}; p.spot={...p.spot,lat:c.latitude,lon:c.longitude,sub:"Posición fijada en el sitio"}; persist(); view.keepScroll=true; render(); toast(`Posición fijada (±${Math.round(c.accuracy)} m)`); },()=>toast("No se pudo obtener la posición"),{enableHighAccuracy:true,timeout:15000,maximumAge:0}); }
@@ -7105,7 +7128,7 @@ function plKml(p){ const d=plDayRef(p), pl=p.spot, tz=pl.tz, c=q=>`${(+q.lon).to
     const fv=plFovOf(p), aim=sj.az!=null?sj.az:null; if(fv&&aim!=null){ const r=sj.km?sj.km*1.15:1.5, pts=[pl]; for(let i=0;i<=12;i++) pts.push(plDest(pl,aim-fv.deg/2+fv.deg*i/12,r)); pts.push(pl);
       k+=`<Placemark><name>${plX(`Encuadre ${fv.f} mm`)}</name><styleUrl>#fan</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>${pts.map(c).join(" ")}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`; }
     const A=plMapAlt(p); if(A) k+=pm("B: punto alternativo para la alineación",A.P,"alt",`${p.align.body==="sol"?"El sol":"La luna"} pasa por detrás del sujeto a las ${hhmm(A.x.t,tz)}`); }
-  { const fr=plFrom(p); if(plHasPt(fr)) k+=pm(fr.name||"Salida",fr,"home"); }
+  /* el punto de salida no va: suele ser tu casa y el KMZ se comparte (igual que al compartir un plan) */
   const st=plRouteStops(p).filter(plHasPt); if(st.length){ const R=plRoute(p,d); st.forEach((s,i)=>{ const r=R&&R.rows.find(x=>x.s===s); k+=pm(`${i+1}. ${s.name||"Parada"}`,s,"stop",r?`Llega ${hhmm(r.arrive,tz)} · dispara ${hhmm(r.start,tz)}–${hhmm(r.end,tz)}`:""); }); if(st.length>1) k+=ln("Ruta",st,"rt"); }
   return k+`</Document></kml>`; }
 const plFileName=(p,ext)=>`${(p.name||"plan").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w-]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase()||"plan"}.${ext}`;

@@ -1209,18 +1209,25 @@ button.pn-mon{cursor:pointer;padding:12px 0}
 .pn-sgl .row.pn-sel{background:var(--soft);border-radius:12px;padding-left:8px;padding-right:8px;margin:0 -8px}
 .pn-sgl .pn-dot{margin-top:1px}
 .pn-sga{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
-.pn-prof{display:block;width:100%;height:auto;margin-top:10px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid var(--line)}
-.pn-prof text{font:600 9px/1 var(--mono,monospace);fill:var(--muted);paint-order:stroke;stroke:var(--card,#fff);stroke-width:3px;stroke-linejoin:round}
-.pn-prof .pf-hor{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
-.pn-prof .pf-obs{fill:color-mix(in srgb,var(--ink) 13%,transparent);stroke:color-mix(in srgb,var(--ink) 38%,transparent);stroke-width:1}
-.pn-prof .pf-base{stroke:color-mix(in srgb,var(--ink) 38%,transparent);stroke-width:5;stroke-linecap:round}
-.pn-prof .pf-band{stroke:var(--accent);stroke-width:6;stroke-linecap:round}
-.pn-prof .pf-fov{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3;opacity:.65}
-.pn-prof .pf-path{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:3 3;opacity:.55}
-.pn-prof .pf-disc{fill:#f5c542;fill-opacity:.92;stroke:#b45309;stroke-width:1}
-.pn-prof .pf-disc.mo{fill:#f4efe4;stroke:#94a3b8;stroke-width:1.2}
-.pn-prof .pf-gh{fill:currentColor;fill-opacity:.14;stroke:currentColor;stroke-opacity:.35;stroke-width:1}
-html.nightred .pn-prof .pf-disc.mo{fill:#e5dfd2;stroke:#8a94a6}
+.pn-profw{margin-top:10px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0d1424}
+.pn-prof{display:block;width:100%;height:auto}
+.pn-prof text{font:600 8.8px/1 var(--mono,monospace);fill:rgba(248,246,240,.88);paint-order:stroke;stroke:rgba(10,15,26,.7);stroke-width:2.6px;stroke-linejoin:round}
+.pn-prof .pf-hud{font:600 8.5px/1 var(--sans,sans-serif);fill:rgba(255,252,246,.95);stroke:none}
+.pn-prof .pf-hor{stroke:rgba(255,255,255,.32);stroke-width:1;stroke-dasharray:3 3}
+.pn-prof .pf-guide{stroke:rgba(255,255,255,.22);stroke-width:.8;stroke-dasharray:2 3}
+.pn-prof .pf-obs{fill:rgba(12,15,22,.82);stroke:rgba(240,120,70,.78);stroke-width:1.3}
+.pn-prof .pf-base{fill:#141a24;stroke:rgba(255,255,255,.45);stroke-width:.9}
+.pn-prof .pf-band{fill:#ea7243;stroke:rgba(255,244,230,.88);stroke-width:.9}
+.pn-prof .pf-fov{fill:none;stroke:rgba(255,255,255,.72);stroke-width:1.25;stroke-linecap:round}
+.pn-prof .pf-path{fill:none;stroke:rgba(255,250,240,.65);stroke-width:1.3;stroke-dasharray:3 3}
+.pn-prof .pf-disc{fill:#ffd966;stroke:#f59e0b;stroke-width:1}
+.pn-prof .pf-disc.mo{fill:#fbf6ea;stroke:rgba(255,255,255,.9);stroke-width:1}
+.pn-prof .pf-gh{fill:rgba(255,252,245,.15);stroke:rgba(255,252,245,.45);stroke-width:.9}
+.pn-profb{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--card);border-top:1px solid var(--line)}
+.pn-profb button{all:unset;box-sizing:border-box;width:30px;height:30px;border-radius:99px;display:grid;place-items:center;background:var(--chip);color:var(--ink);font:700 16px/1 var(--sans);cursor:pointer;flex:none}
+.pn-profb button:active{transform:scale(.94)}
+.pn-profb span{font:600 12.5px/1.2 var(--sans);color:var(--ink);text-align:center;text-transform:capitalize;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn-profb small{color:var(--muted);font-weight:500;margin-right:4px}
 .pn-where{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--chip)}.pn-where .pn-p{margin-top:0;font-size:14px}.pn-where .pn-acts{margin-top:8px}.pn-where .pn-btn{background:var(--card)}
 .pn-opp .pt-ch{margin-bottom:2px}
 .pn-oppr{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;cursor:pointer;border-top:1px solid var(--line)}
@@ -1536,7 +1543,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.9.0";
+const APPV="1.9.1";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -5733,8 +5740,11 @@ function plWx(p){ if(!plHasPt(p.spot)) return {st:"nopt"}; const k=plWxKey(p), c
     .catch(()=>{ plWxM[k]=old?{...old,stale:1}:{st:"err",t:Date.now()}; if(["plans","plan","campo","plmap","plcal"].includes(view.screen)){ view.keepScroll=true; render(); } });
   return plWxM[k]; }
 function plLvl(v,ok,bad,higher){ if(v==null||!isFinite(v)) return null; return higher?(v>=ok?"ok":v>bad?"mid":"bad"):(v<ok?"ok":v<=bad?"mid":"bad"); }
-function plEval(p,s,date,W){ if(!plHas(p,"prev")) return null; if(!W||W.st!=="ok"||!W.time||!W.time.length) return null; const T=plTimes(p,date,s); if(!T) return null;
-  const hr=hourOf(T.mid,p.spot.tz), dd=new Intl.DateTimeFormat("en-CA",{timeZone:p.spot.tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(T.mid)), key=`${dd}T${plPad(hr)}:00`, i=W.time.indexOf(key); if(i<0) return null; const th=p.thr, out=[], A=(a,j)=>a&&a[j]!=null?a[j]:null;
+function plEval(p,s,date,W){ if(!plHas(p,"prev")) return null; if(!W||W.st!=="ok"||!W.time||!W.time.length) return null;
+  const al=plHas(p,"alinear")?plAlCheckDay(p,date):null, T=plTimes(p,date,s); if(!T&&!(al&&al.hit)) return null;
+  const refMs=(al&&al.hit)?al.hit.t:T.mid;
+  const hr=hourOf(refMs,p.spot.tz), dd=new Intl.DateTimeFormat("en-CA",{timeZone:p.spot.tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(refMs)), key=`${dd}T${plPad(hr)}:00`, i=W.time.indexOf(key); if(i<0) return null; const th=p.thr, out=[], A=(a,j)=>a&&a[j]!=null?a[j]:null;
+  if(al) out.push(al.hit?{k:"align",n:"Alineación",v:hhmm(al.hit.t,p.spot.tz),l:"ok",t:al.hit.t}:{k:"align",n:"Alineación",v:"Sin cruce",l:"bad"});
   let wash=false; for(let k=Math.max(0,i-24);k<i;k++){ if((W.pr[k]||0)>=0.3) wash=true; const wd=W.wdir[k]; if(wd!=null&&(wd>=280||wd<=30)&&(W.wspd[k]||0)>=15) wash=true; }
   p.chk.forEach(c=>{ const C=PL_CHK[c];
     if(c==="vis"){ const v=A(W.vis,i); const km=v==null?null:v/1000, vt=km==null?"—":km<1?`${Math.round(v)} m`:km<10?`${String(Math.round(km*10)/10).replace(".",",")} km`:`${Math.round(km)} km`; out.push({k:c,n:C.n,v:vt,l:plLvl(km,th.vis,th.vis/2,true)}); }
@@ -5744,14 +5754,14 @@ function plEval(p,s,date,W){ if(!plHas(p,"prev")) return null; if(!W||W.st!=="ok
     if(c==="gust"){ const g=Math.max(A(W.gust,i)??-1,A(W.gust,i+1)??-1); out.push({k:c,n:"Rachas",v:g<0?"—":`${Math.round(g)} km/h`,l:g<0?null:plLvl(g,th.gust,th.gust+5)}); }
     if(c==="rain"){ const v=A(W.rain,i); out.push({k:c,n:"Lluvia",v:v==null?"—":`${Math.round(v)} %`,l:plLvl(v,th.rain,Math.max(th.rain+1,60))}); }
     if(c==="fog"){ const v=A(W.vis,i), hu=A(W.hum,i); const km=v==null?null:v/1000; const l=km==null&&hu==null?null:((km!=null&&km<=1)||(hu!=null&&hu>=97))?"ok":((km!=null&&km<=5)||(hu!=null&&hu>=90))?"mid":"bad"; out.push({k:c,n:"Niebla",v:km==null?(hu==null?"—":`${Math.round(hu)} % hum.`):km<1?`${Math.round(km*1000)} m`:`${Math.round(km)} km · ${hu==null?"":Math.round(hu)+" %"}`,l}); }
-    if(c==="moon"){ const up=T.moonAlt>0, il=T.moonIll; out.push({k:c,n:"Luna",v:up?`${il} %`:"bajo el horizonte",l:!up||il<=th.moon?"ok":il<=Math.min(100,th.moon*2)?"mid":"bad"}); }
-    if(c==="fullmoon"){ const il=T.moonIll; out.push({k:c,n:"Luna",v:`${il} %`,l:il>=th.fullmoon?"ok":il>=th.fullmoon-15?"mid":"bad"}); }
+    if(c==="moon"){ const up=T?T.moonAlt>0:moonPos(refMs,p.spot.lat,p.spot.lon).alt>0, il=T?T.moonIll:Math.round(moonOf(refMs).ill*100); out.push({k:c,n:"Luna",v:up?`${il} %`:"bajo el horizonte",l:!up||il<=th.moon?"ok":il<=Math.min(100,th.moon*2)?"mid":"bad"}); }
+    if(c==="fullmoon"){ const il=T?T.moonIll:Math.round(moonOf(refMs).ill*100); out.push({k:c,n:"Luna",v:`${il} %`,l:il>=th.fullmoon?"ok":il>=th.fullmoon-15?"mid":"bad"}); }
     if((c==="ridge"||c==="snow")&&W.rtime&&W.rtime.length){ const j=W.rtime.indexOf(key); if(j<0) return;
       if(c==="ridge"){ const rl=A(W.rlow,j); out.push({k:c,n:`Nubes en ${p.ridge&&p.ridge.name?p.ridge.name.replace(/^Puerto de /,""):"el fondo"}`,v:rl==null?"—":`${Math.round(rl)} %`,l:plLvl(rl,th.ridge,Math.max(th.ridge+1,60))}); }
       if(c==="snow"&&(!s||s.snow!==false)){ const sn=A(W.snow,j)!=null?W.snow[j]*100:null; out.push({k:c,n:"Nieve en cumbres",v:sn==null?"—":`${Math.round(sn)} cm`,l:sn==null?null:sn>=th.snow?"ok":sn>=1?"mid":"bad"}); } } });
-  plEval2(p,date,W,i,out); plEval4(p,date,T,out);
+  plEval2(p,date,W,i,out); if(T) plEval4(p,date,T,out);
   const ls=out.map(x=>x.l).filter(Boolean); const lvl=!ls.length?null:ls.includes("bad")?"bad":ls.filter(x=>x==="mid").length>=2?"mid":ls.includes("mid")?(wash&&p.chk.includes("vis")?"ok":"mid"):"ok";
-  return {lvl,items:out,wash:wash&&p.chk.includes("vis"),T}; }
+  return {lvl,items:out,wash:wash&&p.chk.includes("vis"),T:T||{anc:refMs,w0:refMs-30*6e4,w1:refMs+30*6e4,leave:refMs-(p.walkMin+p.setupMin)*6e4,mid:refMs}}; }
 const PL_LV={ok:"Merece la pena",mid:"Dudoso",bad:"Mejor otro día"};
 function plDays(p,W){ const td=todayIn(p.spot.tz), out=[]; for(let n=0;n<7;n++){ const d=addDays(td,n); const s=p.sessions.find(x=>x.status!=="hecha"&&plInWin(x,d))||null; const e=plEval(p,s,d,W); out.push({d,s,e}); } return out; }
 function plDotsHtml(p){ if(!plHas(p,"prev")) return ""; const W=plWx(p); if(W.st!=="ok") return ""; const D=plDays(p,W); return `<div class="pn-dots" aria-label="Próximos 7 días">${D.map(x=>`<i class="pn-dot ${x.e&&x.e.lvl||""}${x.s||p.when.mode==="idea"?"":" off"}" title="${esc(plDateTxt(x.d))}"></i>`).join("")}</div>`; }
@@ -5812,12 +5822,18 @@ function plTabChk(p){ let h=""; const W=plWx(p), age=W.st==="ok"&&W.t?ageTxt(W.t
   else if(!p.chk.length) h+=`<div class="card"><p class="meta">No has elegido qué mirar en la previsión.</p><div class="pn-acts"><button class="pn-btn" data-pa="blk" data-k="prev">Elegir condiciones</button></div></div>`;
   else if(W.st==="loading") h+=`<div class="card"><p class="meta">Descargando la previsión…</p></div>`;
   else if(W.st==="err") h+=`<div class="card"><p class="meta">Sin conexión con Open-Meteo. Vuelve a intentarlo con internet.</p><div class="pn-acts"><button class="pn-btn" data-pa="wxre">${svg("refresh",2)} Reintentar</button></div></div>`;
-  else { const isIdea=p.when.mode==="idea", hasLg=plHas(p,"llegar")&&(p.walkMin+p.setupMin>0);
-    plDays(p,W).forEach(({d,s,e})=>{ const T=plTimes(p,d,s), tz=p.spot.tz, sel=s&&s.date===d;
-      h+=`<div class="card pn-day${s||isIdea?"":" off"}${sel?" sel":""}"><div class="pn-dh"><i class="pn-dot ${e&&e.lvl||""}"></i><div class="pn-dhl"><b>${esc(plDateTxt(d))}</b><span class="meta">${T?`${esc(PL_LIGHTS[p.light])} ${hhmm(T.anc,tz)}${hasLg?` · sal ${hhmm(T.leave,tz)}`:""}`:`Sin ${esc(PL_LIGHTS[p.light].toLowerCase())} ese día`}</span></div>${e&&e.lvl?`<span class="pn-lv ${e.lvl}">${PL_LV[e.lvl]}</span>`:""}</div>`;
+  else { const isIdea=p.when.mode==="idea", hasLg=plHas(p,"llegar")&&(p.walkMin+p.setupMin>0), days=plDays(p,W);
+    if(plHas(p,"alinear")&&!days.some(x=>x.e&&x.e.items.some(i=>i.k==="align"&&i.l==="ok"))){
+      const R=plAlign(p), tz=p.spot.tz;
+      if(R.st==="ok"&&R.hits.length) h+=`<div class="card" style="margin-bottom:10px"><p class="pn-p" style="margin-top:0"><b>Ninguno de los próximos 7 días tiene alineación.</b> La próxima es el ${esc(plDateTxt(R.hits[0].d))} a las ${hhmm(R.hits[0].t,tz)}.</p><div class="pn-acts"><button class="pn-btn" data-pa="tab" data-k="plan">Ver días en Plan</button></div></div>`;
+      else if(R.st==="ok") h+=`<div class="card" style="margin-bottom:10px"><p class="meta pn-p" style="margin-top:0">No hay alineaciones en el plazo actual.</p></div>`; }
+    days.forEach(({d,s,e})=>{ const T=plTimes(p,d,s), tz=p.spot.tz, sel=s&&s.date===d;
+      const alHit=e&&e.items.find(i=>i.k==="align"&&i.l==="ok"), alBad=e&&e.items.some(i=>i.k==="align"&&i.l==="bad");
+      const sub=alHit?`Alineación ${hhmm(alHit.t,tz)}${hasLg?` · sal ${hhmm(alHit.t-(p.walkMin+p.setupMin)*6e4,tz)}`:""}`:(T?`${esc(PL_LIGHTS[p.light])} ${hhmm(T.anc,tz)}${hasLg?` · sal ${hhmm(T.leave,tz)}`:""}`:`Sin ${esc(PL_LIGHTS[p.light].toLowerCase())} ese día`);
+      h+=`<div class="card pn-day${(s||isIdea)&&!alBad?"":" off"}${sel?" sel":""}"><div class="pn-dh"><i class="pn-dot ${e&&e.lvl||""}"></i><div class="pn-dhl"><b>${esc(plDateTxt(d))}</b><span class="meta">${sub}</span></div>${e&&e.lvl?`<span class="pn-lv ${e.lvl}">${PL_LV[e.lvl]}</span>`:""}</div>`;
       if(e) h+=`<div class="pn-chips">${e.items.map(x=>`<span class="pn-ci ${x.l||""}"><small>${esc(x.n)}</small><b>${esc(x.v)}</b></span>`).join("")}${e.wash?`<span class="pn-ci ok"><small>Atmósfera</small><b>Lavada</b></span>`:""}</div>`;
       else h+=`<p class="meta pn-p">Sin datos para esa hora.</p>`;
-      h+=s?(sel?`<p class="pn-selp">${svg("check",2.2)} Elegido${p.when.mode==="serie"?" para "+esc(s.label):""}</p>`:T?`<div class="pn-acts"><button class="pn-btn" data-pa="pick" data-sid="${esc(s.id)}" data-d="${d}">${p.when.mode==="serie"?"Elegir para "+esc(s.label):"Elegir este día"}</button></div>`:""):isIdea?(T?`<div class="pn-acts"><button class="pn-btn" data-pa="ideapick" data-d="${d}">Elegir este día</button></div>`:""):`<p class="meta pn-p">${p.when.mode==="dia"||p.when.mode==="fija"?"No es el día del plan.":"Fuera de la ventana de tus sesiones."}</p>`;
+      h+=s?(sel?`<p class="pn-selp">${svg("check",2.2)} Elegido${p.when.mode==="serie"?" para "+esc(s.label):""}</p>`:alBad?`<p class="meta pn-p">Sin alineación este día.</p>`:alHit?`<div class="pn-acts"><button class="pn-btn" data-pa="alpick" data-d="${d}" data-t="${alHit.t}">Elegir este día</button></div>`:T?`<div class="pn-acts"><button class="pn-btn" data-pa="pick" data-sid="${esc(s.id)}" data-d="${d}">${p.when.mode==="serie"?"Elegir para "+esc(s.label):"Elegir este día"}</button></div>`:""):isIdea?(alBad?`<p class="meta pn-p">Sin alineación este día.</p>`:alHit?`<div class="pn-acts"><button class="pn-btn" data-pa="alpick" data-d="${d}" data-t="${alHit.t}">Elegir este día</button></div>`:T?`<div class="pn-acts"><button class="pn-btn" data-pa="ideapick" data-d="${d}">Elegir este día</button></div>`:""):`<p class="meta pn-p">${p.when.mode==="dia"||p.when.mode==="fija"?"No es el día del plan.":"Fuera de la ventana de tus sesiones."}</p>`;
       h+=`</div>`; });
     h+=`<p class="note pn-note">Open-Meteo calcula la previsión con modelos: el verde significa que merece la pena mirarlo de cerca, no que la salida esté garantizada.</p>`; }
   return h; }
@@ -6603,37 +6619,71 @@ function plProfObs(p,G){ if(!G||!G.d) return null; const pr=plProf(p); if(!pr||p
   pr.e.forEach((ev,idx)=>{ const f=(idx+1)/16, di=f*d, dr=di*di/(2*PL_ER)*0.87, a=Math.atan2(ev-eye-dr,di)/PL_D2R; if(a>maxAng){ maxAng=a; obsKm=di/1000; } });
   const baseAlt=Math.atan2(ej-eye-drop,d)/PL_D2R, blockedM=Math.max(0,Math.round(Math.tan(maxAng*PL_D2R)*d+eye+drop-ej));
   return {ang:maxAng,km:obsKm,blockedM,blocks:maxAng>baseAlt+0.05&&blockedM>5,blocksBand:maxAng>G.lo+0.05}; }
-function plAlProfSvg(p,G,x){ if(!G||!G.d||!x) return ""; const pl=p.spot, tz=pl.tz, moon=p.align.body!=="sol", posFn=moon?plMoonApp:plSunApp;
+let plSvgId=0;
+function plAlCheckDay(p,date){ if(!plHas(p,"alinear")||!plHasPt(p.spot)) return null; const G=plAlGeo(p); if(!G) return null;
+  const A=p.align, tol=+A.tol||1;
+  const hs=plAlDay(p.spot,G,A,date).filter(x=>Math.abs(x.da)<=tol&&plAlOk(A,x)).sort((a,b)=>Math.abs(a.da)-Math.abs(b.da));
+  return {hit:hs[0]||null,G}; }
+function plAlProfSvg(p,G,x,nav){ if(!G||!G.d||!x) return ""; const pl=p.spot, tz=pl.tz, moon=p.align.body!=="sol", posFn=moon?plMoonApp:plSunApp, uid="pf"+(++plSvgId);
   let ang=moon?0.518:0.533; if(moon){ const r=plMoonEq(x.t).r; if(r>0) ang=2*Math.asin(1737.4/r)/PL_D2R; }
   const rDeg=ang/2, eye=(G.es||0)+1.6, drop=G.d*G.d/(2*PL_ER)*0.87, baseAlt=Math.atan2((G.ej||0)-eye-drop,G.d)/PL_D2R;
-  const obs=plProfObs(p,G), pts=[];
+  const obs=plProfObs(p,G), pts=[], sAlt=x.sun!=null?x.sun:plSunApp(x.t,pl.lat,pl.lon).alt;
   for(let dm=-8;dm<=8;dm+=2){ const t=x.t+dm*6e4, q=posFn(t,pl.lat,pl.lon); pts.push({dm,t,az:q.az,alt:q.alt}); }
-  const alts=[0,baseAlt,G.lo,G.hi,x.alt-rDeg,x.alt+rDeg,...pts.map(q=>q.alt)];
-  const yMin=Math.min(...alts)-0.3, yMax=Math.max(...alts)+0.42, spanY=Math.max(2.2,yMax-yMin);
-  const W=300, H=176, padB=20, padT=14, sc=(H-padT-padB)/spanY, X=az=>W/2+plDaz(az,G.az)*sc, Y=al=>H-padB-(al-yMin)*sc;
-  const f=v=>v.toFixed(1), rPx=Math.max(3,rDeg*sc), sx=X(G.az), yBase=Y(baseAlt), yLo=Y(G.lo), yHi=Y(G.hi), y0=Y(0);
-  let g=`<svg class="pn-prof" viewBox="0 0 ${W} ${H}" role="img" aria-label="Perfil 2D de la alineación">`;
-  if(y0>padT&&y0<H-padB) g+=`<line x1="8" y1="${f(y0)}" x2="${W-8}" y2="${f(y0)}" class="pf-hor"/><text x="10" y="${f(y0-3)}">0°</text>`;
-  if(obs&&obs.blocks){ const yo=Math.max(padT,Math.min(H-padB,Y(obs.ang))); g+=`<rect x="0" y="${f(yo)}" width="${W}" height="${f(H-padB-yo)}" class="pf-obs"/><text x="${W-10}" y="${f(yo-3)}" text-anchor="end">Relieve ${plDeg(obs.ang)}</text>`; }
-  const fv=typeof plFovOf==="function"?plFovOf(p):null;
+  const alts=[0,baseAlt,G.lo,G.hi,x.alt-rDeg,x.alt+rDeg,...pts.map(q=>q.alt)]; if(obs&&obs.blocks) alts.push(obs.ang);
+  const yMin=Math.min(...alts)-0.32, yMax=Math.max(...alts)+0.46, spanY=Math.max(2.3,yMax-yMin);
+  const W=320, H=206, padT=30, padB=24, sc=(H-padT-padB)/spanY, cx0=176, X=az=>cx0+plDaz(az,G.az)*sc, Y=al=>H-padB-(al-yMin)*sc;
+  const f=v=>v.toFixed(1), rPx=Math.max(4,rDeg*sc), sx=X(G.az), yBase=Y(baseAlt), yLo=Y(G.lo), yHi=Y(G.hi), y0=Y(0);
+  const pal=sAlt<-12?["#0a1122","#14203b","#233354","#080c15",1]:sAlt<-1?["#15254a","#3a4974","#be7e62","#111622",0.5]:sAlt<=6?["#2d5284","#8a7b8d","#e4a263","#1b2029",0]:["#3d73ab","#75a8d4","#c7dff2","#27313b",0];
+  let g=`<div class="pn-profw"><svg class="pn-prof" viewBox="0 0 ${W} ${H}" role="img" aria-label="Perfil 2D de la alineación">`;
+  g+=`<defs><linearGradient id="${uid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${pal[0]}"/><stop offset="56%" stop-color="${pal[1]}"/><stop offset="100%" stop-color="${pal[2]}"/></linearGradient>`
+    +`<radialGradient id="${uid}g"><stop offset="0%" stop-color="${moon?"#fff8e6":"#ffe27a"}" stop-opacity=".55"/><stop offset="45%" stop-color="${moon?"#f5eed8":"#ffbe42"}" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+  g+=`<rect x="0" y="0" width="${W}" height="${H}" fill="url(#${uid}s)"/>`;
+  if(pal[4]>0){ const st=[[28,38,0.8],[64,46,0.6],[98,34,1],[136,42,0.7],[218,36,0.9],[252,48,0.6],[288,38,0.8],[304,58,0.7],[46,66,0.6],[238,62,0.7],[122,60,0.6],[274,74,0.6]];
+    st.forEach(([px,py,pr])=>{ if(py<Math.min(y0,H-padB)-10) g+=`<circle cx="${px}" cy="${py}" r="${pr}" fill="#fff" opacity="${(pal[4]*0.55).toFixed(2)}"/>`; }); }
+  const hy=Math.max(padT+12,Math.min(H-padB,y0));
+  g+=`<path d="M0,${f(hy)} Q48,${f(hy-2)} 96,${f(hy+1)} T196,${f(hy-1.5)} T320,${f(hy)} L320,${H} L0,${H} Z" fill="${pal[3]}" opacity=".88"/>`;
+  if(y0>padT&&y0<H-padB) g+=`<line x1="50" y1="${f(y0)}" x2="${W-8}" y2="${f(y0)}" class="pf-hor"/><text x="${W-8}" y="${f(y0-4)}" text-anchor="end">0°</text>`;
+  if(obs&&obs.blocks){ const yo=Math.max(padT+6,Math.min(H-padB,Y(obs.ang)));
+    g+=`<path d="M0,${f(yo+5)} Q68,${f(yo-2)} 136,${f(yo+1)} T240,${f(yo-1.5)} T320,${f(yo+3)} L320,${H-padB} L0,${H-padB} Z" class="pf-obs"/><text x="${W-8}" y="${f(yo-4)}" text-anchor="end">Relieve ${plDeg(obs.ang)}</text>`; }
+  const fv=typeof plFovOf==="function"?(plFovOf(p)||(p.gear&&p.gear.f?{f:+p.gear.f,vert:/vert/i.test(p.gear.orient||""),deg:2*Math.atan(((/vert/i.test(p.gear.orient||"")?24:36)/1.6)/(2*+p.gear.f))/PL_D2R}:null)):null;
   if(fv){ const body=inv(p.gear&&p.gear.body), ff=body?(body.fmt==="FF"||body.crop===1):false, crop=body&&body.crop?body.crop:ff?1:1.6, vh=fv.vert?(ff?36:36/crop):(ff?24:24/crop), vDeg=2*Math.atan(vh/(2*fv.f))/PL_D2R, hDeg=fv.deg;
-    const fw=hDeg*sc, fh=vDeg*sc, cy=(yLo+yHi)/2;
-    if(fh>=26&&fh<=H*1.4) g+=`<rect x="${f(sx-fw/2)}" y="${f(cy-fh/2)}" width="${f(fw)}" height="${f(fh)}" rx="3" class="pf-fov"/>`; }
-  g+=`<line x1="${f(sx)}" y1="${f(yBase)}" x2="${f(sx)}" y2="${f(yHi)}" class="pf-base"/>`;
-  if(G.h1>0) g+=`<line x1="${f(sx)}" y1="${f(yLo)}" x2="${f(sx)}" y2="${f(yHi)}" class="pf-band"/>`;
-  const rMove=pts.length>1&&plDaz(pts[pts.length-1].az,pts[0].az)>=0;
+    const fw=hDeg*sc, fh=vDeg*sc, cy=(yLo+yHi)/2, x0=sx-fw/2, x1=sx+fw/2, yt=cy-fh/2, yb=cy+fh/2, c=9;
+    if(fh>=22&&fh<=H*1.45){
+      g+=`<path d="M${f(x0)},${f(yt+c)} V${f(yt)} H${f(x0+c)} M${f(x1-c)},${f(yt)} H${f(x1)} V${f(yt+c)} M${f(x0)},${f(yb-c)} V${f(yb)} H${f(x0+c)} M${f(x1-c)},${f(yb)} H${f(x1)} V${f(yb-c)}" class="pf-fov"/>`;
+      if(yb<H-padB-4&&x1<W-6) g+=`<text x="${f(x1-4)}" y="${f(yb-4)}" text-anchor="end">${fv.f} mm</text>`; } }
+  // Regla lateral izquierda de alturas (nunca pisa la Luna ni el sujeto)
+  const yHiC=Math.max(padT+8,Math.min(H-padB-4,yHi)), yLoC=Math.max(padT+8,Math.min(H-padB-4,yLo));
+  if(G.h1>0){ g+=`<line x1="48" y1="${f(yHi)}" x2="${f(sx-9)}" y2="${f(yHi)}" class="pf-guide"/><text x="44" y="${f(yHiC+3)}" text-anchor="end">${G.h1} m</text>`; }
+  if(G.h0>0&&Math.abs(yLo-yHi)>13){ g+=`<line x1="48" y1="${f(yLo)}" x2="${f(sx-9)}" y2="${f(yLo)}" class="pf-guide"/><text x="44" y="${f(yLoC+3)}" text-anchor="end">${G.h0} m</text>`; }
+  // Silueta del sujeto + banda útil iluminada
+  const ybS=Math.min(H-padB,yBase);
+  g+=`<polygon points="${f(sx-3.5)},${f(ybS)} ${f(sx+3.5)},${f(ybS)} ${f(sx+2.2)},${f(yHi)} ${f(sx-2.2)},${f(yHi)}" class="pf-base"/>`;
+  if(G.h1>0) g+=`<rect x="${f(sx-3.2)}" y="${f(yHi)}" width="6.4" height="${f(Math.max(4,yLo-yHi))}" rx="2.5" class="pf-band"/>`;
+  // Trayectoria + flecha de dirección + discos fantasma + disco principal con halo y fase
   const pStr=pts.map(q=>`${f(X(q.az))},${f(Y(q.alt))}`).join(" ");
   g+=`<polyline points="${pStr}" class="pf-path"/>`;
-  [-4,4].forEach(dm=>{ const q=pts.find(z=>z.dm===dm); if(!q) return; const cx=X(q.az), cy=Y(q.alt); if(cx<-20||cx>W+20) return;
-    const ly=dm>0?cy+rPx+9:cy-rPx-4;
-    g+=`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rPx)}" class="pf-gh"/><text x="${f(cx)}" y="${f(ly)}" text-anchor="middle">${hhmm(q.t,tz)}</text>`; });
+  if(pts.length>=2){ const pA=pts[pts.length-2], pB=pts[pts.length-1], x1=X(pA.az), y1=Y(pA.alt), x2=X(pB.az), y2=Y(pB.alt), a=Math.atan2(y2-y1,x2-x1), L=5.5;
+    if(x2>8&&x2<W-8&&y2>padT&&y2<H-padB) g+=`<polygon points="${f(x2)},${f(y2)} ${f(x2-L*Math.cos(a-0.5))},${f(y2-L*Math.sin(a-0.5))} ${f(x2-L*Math.cos(a+0.5))},${f(y2-L*Math.sin(a+0.5))}" fill="rgba(255,250,240,.75)"/>`; }
+  const goingUp=pts.length>1&&pts[pts.length-1].alt>pts[0].alt;
+  [-4,4].forEach(dm=>{ const q=pts.find(z=>z.dm===dm); if(!q) return; const cx=X(q.az), cy=Y(q.alt); if(cx<12||cx>W-12) return;
+    const above=(dm<0&&!goingUp)||(dm>0&&goingUp), ly=above?cy-rPx-4:cy+rPx+9.5;
+    g+=`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rPx)}" class="pf-gh"/><text x="${f(cx)}" y="${f(Math.max(padT+9,Math.min(H-padB-3,ly)))}" text-anchor="middle">${hhmm(q.t,tz)}</text>`; });
   const mx=X(x.az), my=Y(x.alt);
-  g+=`<circle cx="${f(mx)}" cy="${f(my)}" r="${f(rPx)}" class="pf-disc${moon?" mo":""}"/><text x="${f(mx)}" y="${f(my-rPx-4)}" text-anchor="middle" style="fill:var(--ink)">${hhmm(x.t,tz)}</text>`;
-  const lx0=Math.max(8,rPx+5);
-  g+=`<text x="${f(sx+7)}" y="${f(Math.max(padT+8,yHi+3))}">${G.h1>0?G.h1+" m":esc(p.subject.name||"Sujeto")}</text>`;
-  if(G.h0>0&&Math.abs(yLo-yHi)>14) g+=`<text x="${f(rMove?sx-lx0:sx+lx0)}" y="${f(yLo+3)}"${rMove?' text-anchor="end"':""}>${G.h0} m</text>`;
-  g+=`<text x="10" y="${H-5}">← Izda</text><text x="${W/2}" y="${H-5}" text-anchor="middle">${plDeg(G.az)} (${AZN(G.az)})</text><text x="${W-10}" y="${H-5}" text-anchor="end">Dcha →</text></svg>`;
-  return g; }
+  g+=`<circle cx="${f(mx)}" cy="${f(my)}" r="${f(rPx*2.4)}" fill="url(#${uid}g)"/>`;
+  g+=`<circle cx="${f(mx)}" cy="${f(my)}" r="${f(rPx)}" class="pf-disc${moon?" mo":""}"/>`;
+  if(moon&&x.ill!=null&&x.ill<92){ const sh=(1-x.ill/100)*rPx*1.7;
+    g+=`<clipPath id="${uid}c"><circle cx="${f(mx)}" cy="${f(my)}" r="${f(rPx)}"/></clipPath><circle cx="${f(mx-rPx*2+sh)}" cy="${f(my)}" r="${f(rPx)}" fill="rgba(12,18,34,.55)" clip-path="url(#${uid}c)"/>`; }
+  const mly=Math.max(padT+10,my-rPx-5);
+  g+=`<text x="${f(mx)}" y="${f(mly)}" text-anchor="middle" style="fill:#fff">${hhmm(x.t,tz)}</text>`;
+  // Cabecera superior dentro del cielo (fecha/hora/fase + luz/escala)
+  const sc2=plAlScale(p,G,x.t), hL=`${plDateTxt(x.d,false)} · ${hhmm(x.t,tz)}${moon&&x.ill!=null?` · ${x.ill} %`:""}`, hR=moon?`${plSunTxt(sAlt)}${sc2?` · ${sc2.disc} m`:""}`:(sc2?`Sol ≈ ${sc2.disc} m`:"Sol");
+  g+=`<rect x="8" y="6" width="${Math.min(182,hL.length*5.4+16)}" height="17" rx="8.5" fill="rgba(10,14,24,.46)"/><text x="16" y="17.5" class="pf-hud">${esc(hL)}</text>`;
+  const rw=Math.min(120,hR.length*5.4+16);
+  g+=`<rect x="${W-8-rw}" y="6" width="${rw}" height="17" rx="8.5" fill="rgba(10,14,24,.46)"/><text x="${W-16}" y="17.5" text-anchor="end" class="pf-hud">${esc(hR)}</text>`;
+  // Pie con acimut
+  g+=`<rect x="0" y="${H-padB}" width="${W}" height="${padB}" fill="rgba(8,12,20,.65)"/><text x="10" y="${H-8}">← Izda</text><text x="${W/2}" y="${H-8}" text-anchor="middle">${plDeg(G.az)} (${AZN(G.az)})</text><text x="${W-10}" y="${H-8}" text-anchor="end">Dcha →</text></svg>`;
+  if(nav&&nav.n>1) g+=`<div class="pn-profb"><button type="button" data-pa="alnav" data-d="-1" aria-label="Alineación anterior">‹</button><span><small>${nav.i+1}/${nav.n}</small>${esc(plDateTxt(nav.d,false))} · ${hhmm(nav.t,tz)}</span><button type="button" data-pa="alnav" data-d="1" aria-label="Siguiente alineación">›</button></div>`;
+  return g+`</div>`; }
 function plAlGeo(p){ const sj=plSubj(p); if(sj.az==null||!plHasPt(p.spot)) return null; const A=p.align, G={az:sj.az,terr:"none",lo:0,hi:Math.max(0.5,0),h0:0,h1:0,mpd:null,man:false};
   if(plHasPt(p.subject)){ const T=plTerr(p), d=plKm(p.spot,p.subject)*1000; if(d<50) return null; const ok=T&&T.st==="ok", es=A.es!=null?+A.es:(ok?T.sp:0), ej=A.sj!=null?+A.sj:(ok?T.sj:0), drop=d*d/(2*PL_ER)*0.87, eye=es+1.6;
     const h0=Math.max(0,+A.h0||0), h1=Math.max(h0,+A.h||0);
@@ -6677,16 +6727,19 @@ function plAlTxt(p,x){ const tz=p.spot.tz, moon=p.align.body!=="sol", c=Math.abs
 function plAlignHtml(p){ const A=p.align, moon=A.body!=="sol", nm=moon?"la luna":"el sol", tz=p.spot.tz;
   if(!plHasPt(p.spot)) return `<p class="meta">Necesita el lugar del plan.</p>`;
   const R=plAlign(p); if(R.st==="nogeo") return `<p class="meta">Marca dónde está el sujeto (en el bloque Sujeto) para buscar cuándo pasa ${nm} por detrás.</p>`;
-  const G=R.G, sel=plActive(p), selD=sel&&sel.date, hs=R.st==="ok"?R.hits:[], refX=(selD&&hs.find(x=>x.d===selD))||hs[0]||null, sc=plAlScale(p,G,refX&&refX.t);
+  const G=R.G, sel=plActive(p), selD=sel&&sel.date, hs=R.st==="ok"?R.hits:[];
+  if(view.alPlan!==p.id){ view.alPlan=p.id; view.alIdx=null; }
+  const defI=selD?Math.max(0,hs.findIndex(x=>x.d===selD)):0, curI=hs.length?(view.alIdx!=null?Math.max(0,Math.min(hs.length-1,view.alIdx)):defI):0;
+  const refX=hs[curI]||null, sc=plAlScale(p,G,refX&&refX.t), nav=hs.length>1&&refX?{i:curI,n:hs.length,d:refX.d,t:refX.t}:null;
   let h=`<dl class="pn-kv"><dt>Busca</dt><dd>${moon?"Luna":"Sol"} detrás de ${esc(p.subject.name||"el sujeto")}</dd><dt>Sujeto</dt><dd>${plDeg(G.az)} (${AZN(G.az)})<small>${G.d?`de ${plDeg(G.lo)} a ${plDeg(G.hi)} sobre el horizonte, a ${fmtKm(G.d/1000)}${G.h0>0?` · banda ${G.h0}–${G.h1} m`:""}`:"en el horizonte (sin punto exacto)"}</small></dd>${sc?`<dt>Escala</dt><dd>${moon?"Luna":"Sol"} ≈ ${sc.disc} m en el sujeto${sc.pct?` (${sc.pct} % de su altura)`:""}${sc.fTxt?`<small>Encuadre vertical: ${esc(sc.fTxt)}</small>`:""}</dd>`:""}</dl>`;
   if(G.terr==="err"&&!G.man) h+=`<p class="meta pn-p">Sin datos del relieve: supongo terreno llano.</p>`;
   if(R.st==="terr") return h+`<p class="meta pn-p">Calculando el relieve…</p>`;
   if(R.st==="busy") return h+`<p class="meta pn-p">Buscando alineaciones… ${R.pct} %</p>`;
   if(R.st==="err") return h+`<p class="meta pn-p">No he podido calcular las alineaciones.</p>`;
-  if(hs.length&&p.when.mode==="buscar"){ const x=refX||hs[0], lt=plLatTxt(p,G,x), obs=plProfObs(p,G); h+=plAlProfSvg(p,G,x)+`<p class="pn-p"><b>${hs.length} alineaci${hs.length===1?"ón":"ones"} ${esc(plToTxt(R.to,tz))}.</b> ${selD&&hs.some(y=>y.d===selD)?"Tu fecha elegida":"La primera"}: el ${esc(plDateTxt(x.d))} a las ${hhmm(x.t,tz)} (${esc(plAlTxt(p,x))}). Las tienes en «Días propuestos» para elegir.</p>${lt?`<p class="meta pn-p">${esc(lt)}</p>`:""}${obs?`<p class="meta pn-p">${obs.blocks?`Relieve intermedio: loma a ${fmtKm(obs.km)} tapa ~${obs.blockedM} m de la base (${plDeg(obs.ang)}).`:"Relieve intermedio: línea de visión despejada."}</p>`:""}`;
+  if(hs.length&&p.when.mode==="buscar"){ const x=refX||hs[0], lt=plLatTxt(p,G,x), obs=plProfObs(p,G); h+=plAlProfSvg(p,G,x,nav)+`<p class="pn-p"><b>${hs.length} alineaci${hs.length===1?"ón":"ones"} ${esc(plToTxt(R.to,tz))}.</b> ${selD&&x.d===selD?"Tu fecha elegida":curI===0?"La primera":`Alineación ${curI+1}`}: el ${esc(plDateTxt(x.d))} a las ${hhmm(x.t,tz)} (${esc(plAlTxt(p,x))}). Las tienes en «Días propuestos» para elegir.</p>${lt?`<p class="meta pn-p">${esc(lt)}</p>`:""}${obs?`<p class="meta pn-p">${obs.blocks?`Relieve intermedio: loma a ${fmtKm(obs.km)} tapa ~${obs.blockedM} m de la base (${plDeg(obs.ang)}).`:"Relieve intermedio: línea de visión despejada."}</p>`:""}`;
     if(selD&&!hs.some(x=>x.d===selD)){ const ps=plAlDay(p.spot,G,A,selD).filter(x=>plAlOk(A,x)).sort((x,y)=>Math.abs(x.da)-Math.abs(y.da)); if(ps.length) h+=plWhereHtml(p,G,ps[0],`El ${plDateTxt(selD)} no se alinea desde aquí. Para tenerla detrás,`); } }
-  else if(hs.length){ const first=hs.filter(x=>x.d>=todayIn(tz)).slice(0,5), lt=plLatTxt(p,G,refX), obs=plProfObs(p,G), hasSel=p.sessions.some(z=>z.date);
-    h+=plAlProfSvg(p,G,refX||first[0])+`<div class="pn-gl">Próximas<span>${hs.length} ${esc(plToTxt(R.to,tz))}</span></div><div class="list pn-ckl pn-all">${first.map(x=>{ const on=selD===x.d||p.sessions.some(z=>z.date===x.d); return `<div class="row"><div class="main"><div class="nm">${esc(plDateTxt(x.d))} · ${hhmm(x.t,tz)}</div><div class="sub">${esc(plAlTxt(p,x))}</div></div>${on?`<span class="pn-ok">${svg("check",2.2)} ${selD===x.d?"Elegido":"Guardado"}</span>`:`<div class="pn-sga"><button class="pn-btn sm" data-pa="alpick" data-d="${x.d}" data-t="${x.t}">Elegir</button>${hasSel?`<button class="lnk" data-pa="aladd" data-d="${x.d}" data-t="${x.t}">+ Intento</button>`:""}</div>`}</div>`; }).join("")}</div>${lt?`<p class="meta pn-p">${esc(lt)}</p>`:""}${obs?`<p class="meta pn-p">${obs.blocks?`Relieve intermedio: loma a ${fmtKm(obs.km)} tapa ~${obs.blockedM} m de la base (${plDeg(obs.ang)}).`:"Relieve intermedio: línea de visión despejada."}</p>`:""}`;
+  else if(hs.length){ const first=hs.filter(x=>x.d>=todayIn(tz)).slice(0,5), x=refX||first[0], lt=plLatTxt(p,G,x), obs=plProfObs(p,G), hasSel=p.sessions.some(z=>z.date);
+    h+=plAlProfSvg(p,G,x,nav)+`<div class="pn-gl">Próximas<span>${hs.length} ${esc(plToTxt(R.to,tz))}</span></div><div class="list pn-ckl pn-all">${first.map(x=>{ const on=selD===x.d||p.sessions.some(z=>z.date===x.d); return `<div class="row"><div class="main"><div class="nm">${esc(plDateTxt(x.d))} · ${hhmm(x.t,tz)}</div><div class="sub">${esc(plAlTxt(p,x))}</div></div>${on?`<span class="pn-ok">${svg("check",2.2)} ${selD===x.d?"Elegido":"Guardado"}</span>`:`<div class="pn-sga"><button class="pn-btn sm" data-pa="alpick" data-d="${x.d}" data-t="${x.t}">Elegir</button>${hasSel?`<button class="lnk" data-pa="aladd" data-d="${x.d}" data-t="${x.t}">+ Intento</button>`:""}</div>`}</div>`; }).join("")}</div>${lt?`<p class="meta pn-p">${esc(lt)}</p>`:""}${obs?`<p class="meta pn-p">${obs.blocks?`Relieve intermedio: loma a ${fmtKm(obs.km)} tapa ~${obs.blockedM} m de la base (${plDeg(obs.ang)}).`:"Relieve intermedio: línea de visión despejada."}</p>`:""}`;
     if(selD&&!hs.some(x=>x.d===selD)){ const ps=plAlDay(p.spot,G,A,selD).filter(x=>plAlOk(A,x)).sort((x,y)=>Math.abs(x.da)-Math.abs(y.da)); if(ps.length) h+=plWhereHtml(p,G,ps[0],`El ${plDateTxt(selD)} no se alinea desde aquí. Para tenerla detrás,`); } }
   else { const n=R.near, obs=plProfObs(p,G); const tt=plToTxt(R.to,tz); h+=(n&&Math.abs(n.da)<=2.5?plAlProfSvg(p,G,n):"")+`<p class="pn-p">${esc(tt[0].toUpperCase()+tt.slice(1))} ${nm} no pasa por detrás desde tu punto${!moon||A.ill||A.when!=="any"?" con esas condiciones":""}.${n?` Lo más cerca: el ${esc(plDateTxt(n.d))} a las ${hhmm(n.t,tz)}, ${plDeg(Math.abs(n.da))} a la ${n.da>0?"derecha":"izquierda"}.`:""}</p>${obs&&obs.blocks?`<p class="meta pn-p">Relieve intermedio: loma a ${fmtKm(obs.km)} tapa ~${obs.blockedM} m de la base (${plDeg(obs.ang)}).</p>`:""}`;
     if(n) h+=plWhereHtml(p,G,n,`Para tenerla detrás ese día,`); }
@@ -6843,8 +6896,9 @@ function plTlHtml(p,date){ if(!plHasPt(p.spot)) return ""; const pl=p.spot, tz=p
     const c0=plCurT[k]!=null?plCurT[k]:m0+12*36e5, t=Math.max(m0,Math.min(m0+864e5,c0+(e.key==="ArrowRight"?1:-1)*15*6e4)); plCurT[k]=t; sv.querySelector(".pn-tlc").setAttribute("transform",`translate(${plTlX(t,m0).toFixed(1)} 0)`); w.querySelector(".pn-tlr").innerHTML=plTlRead(p,t); plMapTick(p,w.dataset.d,t); }); })();
 /* ===== Acciones de la fase 3 ===== */
 function plAct3(a,d,p,s){
-  if(a==="alpick"&&p){ plAlPick(p,d.d,d.t); return true; }
+  if(a==="alpick"&&p){ view.alIdx=null; plAlPick(p,d.d,d.t); return true; }
   if(a==="aladd"&&p){ plAlAdd(p,d.d,d.t); return true; }
+  if(a==="alnav"&&p){ const R=plAlign(p), n=R&&R.st==="ok"?R.hits.length:0; if(n>1){ const sel=plActive(p), selD=sel&&sel.date, defI=selD?Math.max(0,R.hits.findIndex(x=>x.d===selD)):0, cur=view.alPlan===p.id&&view.alIdx!=null?view.alIdx:defI; view.alPlan=p.id; view.alIdx=(cur+(+d.d||1)+n)%n; view.keepScroll=true; render(); } return true; }
   if(a==="cmp"&&p){ const [ca,cb]=plCmpPair(p), me=d.side==="a"?"cmpA":"cmpB", ot=d.side==="a"?"cmpB":"cmpA"; view.cmpA=ca&&ca.id; view.cmpB=cb&&cb.id; if(view[ot]===d.sid) view[ot]=view[me]; view[me]=d.sid; view.keepScroll=true; render(); return true; }
   if(a==="logph"&&s){ plHarvest(); const f=sheetEl.querySelector("#logfile"); if(f){ f.value=""; f.click(); } return true; }
   if(a==="gpsph"&&s){ plHarvest(); const f=sheetEl.querySelector("#gpsfile"); if(f){ f.value=""; f.click(); } return true; }

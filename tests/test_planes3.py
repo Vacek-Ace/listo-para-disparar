@@ -325,23 +325,28 @@ with sync_playwright() as p:
       p.align={...p.align,body:'luna',h0:130,h:232,tol:1.5,ill:90,when:'crep',es:726.8,sj:660};
       const k=plTerrKey(p), G=plAlGeo(p), d13=plAlDay(sp,G,p.align,'2027-12-13').find(x=>!x.up);
       p.align.prof={k,e:[715,690,675,665,660,655,650,645,645,648,650,652,655,658,659]};
-      const clearObs=plProfObs(p,G), svgClear=plAlProfSvg(p,G,d13);
+      const clearObs=plProfObs(p,G), svgClear=plAlProfSvg(p,G,d13,{i:0,n:2,d:d13.d,t:d13.t});
       p.align.prof={k,e:[720,710,700,695,710,740,780,765,730,705,690,680,675,670,665]};
       const blkObs=plProfObs(p,G), svgBlk=plAlProfSvg(p,G,d13);
+      p.blocks=['sujeto','alinear','prev']; p.chk=['vis'];
+      const td=todayIn(sp.tz), hrs=Array.from({length:24},(_,h)=>`${td}T${String(h).padStart(2,'0')}:00`);
+      const W={st:'ok',time:hrs,vis:hrs.map(()=>48000),low:hrs.map(()=>0),tot:hrs.map(()=>0),mid:hrs.map(()=>0),high:hrs.map(()=>0),rain:hrs.map(()=>0),pr:hrs.map(()=>0),hum:hrs.map(()=>50),gust:hrs.map(()=>5),wspd:hrs.map(()=>4),wdir:hrs.map(()=>300)};
+      const evNoAl=plEval(p,p.sessions[0],td,W);
       p.sessions=[{id:'s1',label:'Principal',from:'01-21',to:'01-21',date:'2027-01-21',fixed:'07:43',status:'planificada',ticks:{}}];
       plAlAdd(p,'2027-12-13',d13.t);
       const t1=plTimes(p,'2027-01-21',p.sessions[0]), t2=plTimes(p,'2027-12-13',p.sessions[1]);
       return {
         clear:clearObs&&!clearObs.blocks, blk:blkObs&&blkObs.blocks&&blkObs.blockedM>100,
-        hasProf:svgClear.includes('pn-prof')&&svgClear.includes('pf-disc')&&!svgClear.includes('pf-obs'),
+        hasProf:svgClear.includes('pn-prof')&&svgClear.includes('pf-disc')&&svgClear.includes('pn-profb')&&!svgClear.includes('pf-obs'),
         hasObsSvg:svgBlk.includes('pf-obs'),
+        evBad:evNoAl&&evNoAl.lvl==='bad'&&evNoAl.items.some(i=>i.k==='align'&&i.l==='bad'),
         nSes:p.sessions.length, hasSesTab:plTabs(p).some(x=>x[0]==='ses'),
         h1:t1?hhmm(t1.anc,sp.tz):'', h2:t2?hhmm(t2.anc,sp.tz):'',
         hasSyncAll:plTabSes(p).includes('calsyncall')
       };
     })()""")
-    ok("perfil 2D SVG y relieve intermedio (despejado vs loma bloqueante)",
-       v19["clear"] and v19["blk"] and v19["hasProf"] and v19["hasObsSvg"], v19)
+    ok("perfil 2D SVG con selector, relieve intermedio y previsión coherente con alineación",
+       v19["clear"] and v19["blk"] and v19["hasProf"] and v19["hasObsSvg"] and v19["evBad"], v19)
     ok("múltiples fechas de alineación crean intentos con hora propia, abren Sesiones y ofrecen Calendar múltiple",
        v19["nSes"] == 2 and v19["hasSesTab"] and v19["h1"] == "07:43" and v19["h2"] != "07:43" and v19["hasSyncAll"], v19)
     ok("la alineación va en la copia de seguridad", '"align":{' in pg.evaluate("JSON.stringify({datos:S})"))

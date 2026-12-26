@@ -167,10 +167,10 @@ with sync_playwright() as p:
     ok("propone varios días repartidos", len(ds) >= 3 and min(gaps) >= 3, ds)
     ok("cada propuesta dice por qué", all("sin luna" in t for t in pg.locator('.pn-sgl .sub').all_inner_texts()))
     ok("cada propuesta tiene «Elegir»", pg.locator('.pn-sgl [data-pa="pick"]').count() == len(ds))
-    pg.locator('.pn-sgl [data-pa="pick"]').first.click(); W(700)
-    ok("elegir una propuesta fija el día", pg.evaluate("plActive(plNow()).date") == ds[0] and pg.locator('.pn-sgl .pn-sel').count() == 1)
     live = pg.locator('.live > div').nth(2).inner_text()
     ok("el dock dice los días con opciones", live.split("\n")[0].strip().isdigit(), live)
+    pg.locator('.pn-sgl [data-pa="pick"]').first.click(); W(700)
+    ok("elegir una propuesta fija el día", pg.evaluate("plActive(plNow()).date") == ds[0] and pg.locator('.pn-sgl .pn-sel').count() == 1)
     pai = quick("paisaje", "{name:'Mirador',sub:'Madrid',lat:40.45,lon:-3.70,tz:'Europe/Madrid'}")
     pg.evaluate("(()=>{ const p=plNow(); plMode(p,'buscar',{months:3}); p.chk=['vis','low']; plFix(p); persist(); render(); })()"); W(); wait_sg(pai)
     ds = pg.evaluate("plSuggest(plNow()).best.map(x=>x.d)")
@@ -284,6 +284,36 @@ with sync_playwright() as p:
     # --- Migración, asistente y copia ---
     r = pg.evaluate("(()=>{ const p=plFix({id:'o3',name:'Viejo',type:'paisaje',spot:{name:'A',lat:40.4,lon:-3.6,tz:'Europe/Madrid'},blocks:['alinear'],sessions:[]}); return [p.blocks.join(),p.align.body,p.align.when,p.align.tol]; })()")
     ok("planes de antes reciben la alineación y el sujeto", r == ["sujeto,alinear", "luna", "baja", 1], r)
+    # --- Coordenadas exactas, banda de altura, crepúsculo, escala, cota manual y guía lateral ---
+    co = pg.evaluate("""(()=>[
+      parseCoords("40.42056, -3.66417"),
+      parseCoords("40° 25' 14'' N, 3° 39' 51'' O"),
+      parseCoords("https://www.google.com/maps/@40.38611,-3.59889,17z")
+    ])()""")
+    ok("parseCoords lee decimales, GMS en español y enlaces de Maps",
+       all(x and abs(x["lat"] - la) < 1e-3 and abs(x["lon"] - lo) < 1e-3 for x, (la, lo) in zip(co, [(40.42056, -3.66417), (40.42056, -3.66417), (40.38611, -3.59889)])), co)
+    tp = pg.evaluate("""(()=>{
+      const sp={name:'Cerro Almodóvar',lat:40+23/60+10/3600,lon:-(3+35/60+56/3600),tz:'Europe/Madrid'};
+      const sj={name:'Torrespaña',lat:40+25/60+14/3600,lon:-(3+39/60+51/3600),az:null};
+      const p=plFix(plBlank({type:'alinear',name:'Torrespaña',spot:sp,subject:sj,mode:'buscar',months:12}));
+      p.gear.body='r7'; p.gear.f=400;
+      p.align={...p.align,body:'luna',h0:130,h:230,tol:1.5,ill:90,when:'crep',es:726.8,sj:660};
+      const G=plAlGeo(p);
+      const d13=plAlDay(sp,G,p.align,'2027-12-13').find(x=>!x.up);
+      const d20=plAlDay(sp,G,p.align,'2027-01-20').find(x=>!x.up);
+      const sc=plAlScale(p,G,d13&&d13.t);
+      const lt20=plLatTxt(p,G,d20);
+      return {G:{lo:+G.lo.toFixed(2),hi:+G.hi.toFixed(2),mpd:Math.round(G.mpd),man:G.man},
+        ok13:d13?plAlOk(p.align,d13):false, ok20crep:d20?plAlOk(p.align,d20):null,
+        ok20baja:d20?plAlOk({...p.align,when:'baja'},d20):null,
+        win13:d13?plAlWinTxt(d13,sp.tz):'', sc, lt20};
+    })()""")
+    ok("banda 130-230 m y cota manual: elevación +0,5° a +1,4° y 117 m/°",
+       0.45 <= tp["G"]["lo"] <= 0.56 and 1.30 <= tp["G"]["hi"] <= 1.42 and 115 <= tp["G"]["mpd"] <= 119 and tp["G"]["man"], tp["G"])
+    ok("filtro Crepúsculo acepta 13 dic 2027 y descarta noche cerrada del 20 ene",
+       tp["ok13"] is True and tp["ok20crep"] is False and tp["ok20baja"] is True and "–" in tp["win13"], tp)
+    ok("escala lunar (~61 m) y guía lateral con rumbo cardinal (SO)",
+       57 <= tp["sc"]["disc"] <= 66 and "400 mm" in tp["sc"]["fTxt"] and "SO" in tp["lt20"] and "117 m" in tp["lt20"], tp)
     ok("la alineación va en la copia de seguridad", '"align":{' in pg.evaluate("JSON.stringify({datos:S})"))
     pg.evaluate("go('plans')"); W(); pg.click('[data-pa="new"]'); W(); pg.click('[data-pa="qtype"][data-k="alinear"]'); W(); pg.click('[data-pa="qwiz"]'); W()
     ok("el asistente pide el sujeto para alinear", "subject" in pg.evaluate("plwSteps(plw)"))

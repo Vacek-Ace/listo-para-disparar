@@ -1521,7 +1521,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.7.9";
+const APPV="1.8.0";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2402,9 +2402,19 @@ const hhmm=(ms,tz)=>ms==null?"—":new Intl.DateTimeFormat("es-ES",{hour:"2-digi
 const normTxt=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function builtinPlaces(){ return PLACES.map(p=>({id:p[0],name:p[1],sub:p[5]||"",lat:p[2],lon:p[3],tz:p[4]})); }
 const plSub=p=>p.sub||(PLACES.find(z=>z[0]===p.id)||[])[5]||"";
+function parseCoords(raw){ const s=(raw||"").trim(); if(!s) return null;
+  const gm=/(?:@|[?&](?:q|ll|query)=)(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/.exec(s)||/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/.exec(s);
+  if(gm){ const la=+gm[1], lo=+gm[2]; if(Math.abs(la)<=90&&Math.abs(lo)<=180) return {lat:la,lon:lo}; }
+  const ms=[...s.matchAll(/([+-]?\d{1,3})\s*°\s*(\d{1,2})\s*(?:['′’`]\s*(\d{1,2}(?:[.,]\d+)?)\s*(?:''|["″”])?)?\s*([NSEWO])?/gi)];
+  if(ms.length===2){ const cv=m=>{ let v=Math.abs(+m[1])+(+m[2]||0)/60+(+(m[3]||"0").replace(",","."))/3600; const h=(m[4]||"").toUpperCase(); if(m[1].startsWith("-")||h==="S"||h==="W"||h==="O") v=-v; return v; }; const la=cv(ms[0]), lo=cv(ms[1]); if(Math.abs(la)<=90&&Math.abs(lo)<=180) return {lat:la,lon:lo}; }
+  const dec=/^\s*([+-]?\d{1,2}(?:[.,]\d+)?)\s*[,;\/\s]\s*([+-]?\d{1,3}(?:[.,]\d+)?)\s*$/.exec(s);
+  if(dec&&!(dec[1].includes(",")!==dec[2].includes(",")&&s.includes(","))){ const la=+dec[1].replace(",","."), lo=+dec[2].replace(",","."); if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180) return {lat:la,lon:lo}; }
+  return null; }
 function placeResults(){ const s=sheetState; if(!s) return ""; const q=(s.q||"").trim();
+  const co=parseCoords(q), coPt=co?{id:`co${co.lat.toFixed(4)}_${co.lon.toFixed(4)}`,name:`${co.lat.toFixed(5)}, ${co.lon.toFixed(5)}`,sub:"Coordenadas exactas",lat:co.lat,lon:co.lon,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Madrid"}:null;
   let cand=[], head="", tripsHtml="";
-  if(q.length<2){
+  if(coPt){ cand=[coPt]; head="Coordenadas"; }
+  else if(q.length<2){
     if(s.for==="luz"){
       const qk=[], seen=new Set(), addQ=(id,lab,sub,date)=>{ if(!id||seen.has(id)||!placeOf(id)||qk.length>=6) return; seen.add(id); qk.push({id,lab,sub,date}); };
       S.trips.filter(t=>t.place&&placeOf(t.place)&&t.start&&addDays(t.start,(t.days||1)-1)>=todayIn(placeOf(t.place).tz)).sort((a,b)=>a.start<b.start?-1:1)
@@ -2416,12 +2426,12 @@ function placeResults(){ const s=sheetState; if(!s) return ""; const q=(s.q||"")
     const rem=(s.res||[]).filter(r=>!local.some(l=>Math.abs(l.lat-r.lat)<.01&&Math.abs(l.lon-r.lon)<.01));
     cand=[...local,...rem]; head=s.st==="loading"?"Buscando…":s.st==="err"?"Sin conexión: solo lugares guardados":cand.length?"Resultados":"Sin resultados"; }
   s.cand=cand;
-  return `${tripsHtml}<div class="sec" style="margin-top:10px">${esc(head)}</div>${cand.length?`<div class="card list">${cand.map((p,i)=>{ const sub=plSub(p); return `<button class="row" data-pick="${i}"><div class="main"><div class="nm">${esc(p.name)}</div>${sub?`<div class="meta">${esc(sub)}</div>`:""}</div><span class="chev meta">›</span></button>`; }).join("")}</div>`:""}${s.st==="err"?`<p class="note">La búsqueda necesita internet y funciona en la app instalada.</p>`:""}`; }
+  return `${tripsHtml}<div class="sec" style="margin-top:10px">${esc(head)}</div>${cand.length?`<div class="card list">${cand.map((p,i)=>{ const sub=plSub(p); return `<button class="row" data-pick="${i}"><div class="main"><div class="nm">${esc(p.name)}</div>${sub?`<div class="meta">${esc(sub)}</div>`:""}</div><span class="chev meta">›</span></button>`; }).join("")}</div>`:""}${s.st==="err"&&!coPt?`<p class="note">La búsqueda necesita internet y funciona en la app instalada.</p>`:""}`; }
 let plTimer=null, plSeq=0;
 function plSearch(){ const s=sheetState; if(!s||s.kind!=="place") return; const q=(s.q||"").trim(); clearTimeout(plTimer);
   const g=document.getElementById("plgps"); if(g) g.hidden=q.length>=2;
   const upd=()=>{ const el=document.getElementById("plres"); if(el){ el.innerHTML=placeResults(); deEmoji(el); } };
-  if(q.length<2){ s.res=[]; s.st=null; return upd(); }
+  if(q.length<2||parseCoords(q)){ s.res=[]; s.st=null; return upd(); }
   s.st="loading"; upd(); const my=++plSeq;
   plTimer=setTimeout(()=>{ fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=es&format=json`).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ if(my!==plSeq||sheetState!==s) return;
       s.res=(j.results||[]).map(r=>({id:"g"+r.id,name:r.name,sub:[r.admin2&&r.admin2!==r.name?r.admin2:"",r.admin1,r.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(", "),lat:r.latitude,lon:r.longitude,tz:r.timezone||"Europe/Madrid"})); s.st="ok"; upd(); })
@@ -4665,7 +4675,7 @@ function renderSheet(){
     h=`<h3>Estrellas sin trazas (NPF)</h3><p class="note" style="margin-top:0">Ordenados de mejor a peor para estrellas (luz × tiempo). Un f/ más abierto recoge mucha más luz aunque aguante algún segundo menos.</p><div class="npf-g">${ls.map(n=>`<button class="npf-c${cur&&cur.x.id===n.x.id?" on":""}" data-npf="${esc(n.x.id)}">${mine.has(n.x.id)?`<i class="dl-in" title="En tu mochila"></i>`:""}${lensArt(n.x)}<span class="ns">máx. ${n.s} s</span><b>${esc(n.x.short||lensNm(n.x))}</b><small>${n.f} mm · f/${String(n.ap).replace(".",",")}</small></button>`).join("")}</div><button class="big" style="margin-top:12px" data-act="close">Cerrar</button>`;
   }
   if(s.kind==="place"){
-    h=`<div class="pl-hd"><div class="pl-top"><h3>${s.for==="home"?"Mi casa":"Lugar"}</h3><button class="dlink" data-act="close">Cancelar</button></div><input type="search" class="search" id="plq" placeholder="Busca un pueblo, ciudad, parque…" value="${esc(s.q||"")}" autocomplete="lpd-off" enterkeyhint="search"><button class="big sec2 pl-gps" id="plgps" data-pgps${(s.q||"").trim().length>=2?" hidden":""}>${svg("compass",1.8)} Usar mi ubicación</button>${s.for==="home"&&S.home?`<button class="dlink" data-act="clrhome" style="margin-top:8px">Quitar dirección de casa</button>`:""}</div><div class="pl-bd"><div id="plres">${placeResults()}</div></div>`;
+    h=`<div class="pl-hd"><div class="pl-top"><h3>${s.for==="home"?"Mi casa":"Lugar"}</h3><button class="dlink" data-act="close">Cancelar</button></div><input type="search" class="search" id="plq" placeholder="Busca un lugar o pega coordenadas…" value="${esc(s.q||"")}" autocomplete="lpd-off" enterkeyhint="search"><button class="big sec2 pl-gps" id="plgps" data-pgps${(s.q||"").trim().length>=2?" hidden":""}>${svg("compass",1.8)} Usar mi ubicación</button>${s.for==="home"&&S.home?`<button class="dlink" data-act="clrhome" style="margin-top:8px">Quitar dirección de casa</button>`:""}</div><div class="pl-bd"><div id="plres">${placeResults()}</div></div>`;
   }
   if(s.kind==="maladd"){
     const t=tripNow(), dest=s.dest&&s.dest.length?s.dest:["base"], m=t?suitcase(t):{};
@@ -6464,11 +6474,15 @@ const PL_B3=["alinear"];
 (()=>{ const o=PL_TYPES.otra; delete PL_TYPES.otra;
   PL_TYPES.alinear={n:"Luna o sol alineados",d:"La luna o el sol detrás de una torre, un castillo o un pico",ic:"align",light:"lunasale",win:[-20,20],chk:["low","clear"],mode:"buscar",blocks:["sujeto","alinear","luz","prev","equipo","llegar","mochila"],rules:["Llega con tiempo: la alineación dura pocos minutos","Teleobjetivo en trípode y enfoque al sujeto, no a la luna"]};
   PL_TYPES.otra=o; })();
-const PL_AH=[0,5,10,15,20,25,30,40,50,60,70,80,90,100,120,140,160,180,200,225,250,275,300,350,400,450,500,600,700,800,1000], PL_AT=[0.25,0.5,0.75,1,1.5,2,3];
-function plFix3(p){ p.align={body:"luna",h:30,tol:1,ill:0,when:"baja",terr:null,...(p.align||{})}; if(!["luna","sol"].includes(p.align.body)) p.align.body="luna"; if(!["any","baja","noche"].includes(p.align.when)) p.align.when="any";
+const PL_AH=[0,5,10,15,20,25,30,40,50,60,70,80,90,100,110,120,130,140,150,160,180,200,220,225,230,250,275,300,350,400,450,500,600,700,800,1000], PL_AT=[0.25,0.5,0.75,1,1.5,2,3];
+function plFix3(p){ p.align={body:"luna",h0:0,h:30,tol:1,ill:0,when:"baja",es:null,sj:null,terr:null,...(p.align||{})}; if(!["luna","sol"].includes(p.align.body)) p.align.body="luna"; if(!["any","crep","baja","noche"].includes(p.align.when)) p.align.when="any";
+  p.align.h0=Math.max(0,+p.align.h0||0); p.align.h=Math.max(p.align.h0,+p.align.h||0);
+  p.align.es=p.align.es==null||p.align.es===""||!isFinite(+p.align.es)?null:+p.align.es;
+  p.align.sj=p.align.sj==null||p.align.sj===""||!isFinite(+p.align.sj)?null:+p.align.sj;
   if(p.blocks.includes("alinear")&&!p.blocks.includes("sujeto")) p.blocks.splice(p.blocks.indexOf("alinear"),0,"sujeto"); }
 function plDraft3(d,p){ d.align={...p.align}; }
-function plApply3(p,d){ if(d.align){ const A=d.align; p.align={body:A.body==="sol"?"sol":"luna",h:Math.max(0,+A.h||0),tol:Math.max(0.1,+A.tol||1),ill:Math.max(0,Math.min(100,+A.ill||0)),when:["any","baja","noche"].includes(A.when)?A.when:"any",terr:p.align.terr}; } }
+function plApply3(p,d){ if(d.align){ const A=d.align, h0=Math.max(0,+A.h0||0), h1=Math.max(h0,+A.h||0), pn=v=>v==null||String(v).trim()===""||!isFinite(+v)?null:+v;
+  p.align={body:A.body==="sol"?"sol":"luna",h0,h:h1,tol:Math.max(0.1,+A.tol||1),ill:Math.max(0,Math.min(100,+A.ill||0)),when:["any","crep","baja","noche"].includes(A.when)?A.when:"any",es:pn(A.es),sj:pn(A.sj),terr:p.align.terr}; } }
 const PL_ER=6371000, plTerrM={};
 const plTerrKey=p=>[p.spot.lat,p.spot.lon,p.subject.lat,p.subject.lon].map(v=>(+v).toFixed(4)).join(",");
 function plTerr(p){ if(!plHasPt(p.spot)||!plHasPt(p.subject)) return null; const k=plTerrKey(p), t=p.align&&p.align.terr; if(t&&t.k===k) return {st:"ok",sp:t.sp,sj:t.sj};
@@ -6477,18 +6491,22 @@ function plTerr(p){ if(!plHasPt(p.spot)||!plHasPt(p.subject)) return null; const
     .then(j=>{ const e=j.elevation||[]; if(!(isFinite(e[0])&&isFinite(e[1]))) throw 0; (S.plans||[]).forEach(q=>{ if(q.align&&plHasPt(q.spot)&&plHasPt(q.subject)&&plTerrKey(q)===k) q.align.terr={k,sp:+e[0],sj:+e[1]}; }); delete plTerrM[k]; persist(); })
     .catch(()=>{ plTerrM[k]={st:"err"}; }).then(()=>{ plRerender(); if(sheetState&&sheetState.kind==="plblk"&&sheetState.k==="alinear") renderSheet(); });
   return plTerrM[k]; }
-function plAlGeo(p){ const sj=plSubj(p); if(sj.az==null||!plHasPt(p.spot)) return null; const A=p.align, G={az:sj.az,terr:"none",lo:0,hi:Math.max(0.5,0)};
-  if(plHasPt(p.subject)){ const T=plTerr(p), d=plKm(p.spot,p.subject)*1000; if(d<50) return null; const ok=T&&T.st==="ok", es=ok?T.sp:0, ej=ok?T.sj:0, drop=d*d/(2*PL_ER)*0.87, eye=es+1.6;
-    G.terr=T?T.st:"none"; G.es=es; G.ej=ej; G.d=d; G.lo=Math.atan2(ej-eye-drop,d)/PL_D2R; G.hi=Math.max(G.lo,Math.atan2(ej+(+A.h||0)-eye-drop,d)/PL_D2R); }
+function plAlGeo(p){ const sj=plSubj(p); if(sj.az==null||!plHasPt(p.spot)) return null; const A=p.align, G={az:sj.az,terr:"none",lo:0,hi:Math.max(0.5,0),h0:0,h1:0,mpd:null,man:false};
+  if(plHasPt(p.subject)){ const T=plTerr(p), d=plKm(p.spot,p.subject)*1000; if(d<50) return null; const ok=T&&T.st==="ok", es=A.es!=null?+A.es:(ok?T.sp:0), ej=A.sj!=null?+A.sj:(ok?T.sj:0), drop=d*d/(2*PL_ER)*0.87, eye=es+1.6;
+    const h0=Math.max(0,+A.h0||0), h1=Math.max(h0,+A.h||0);
+    G.terr=(A.es!=null&&A.sj!=null)?"ok":(T?T.st:"none"); G.man=(A.es!=null||A.sj!=null); G.es=es; G.ej=ej; G.d=d; G.h0=h0; G.h1=h1; G.mpd=d*PL_D2R;
+    G.lo=Math.atan2(ej+h0-eye-drop,d)/PL_D2R; G.hi=Math.max(G.lo,Math.atan2(ej+h1-eye-drop,d)/PL_D2R); }
   return G; }
 function plAlRange(p){ const td=todayIn(p.spot.tz); if(p.when.mode==="buscar"){ const s=plActive(p), w=s?plWin(s,td):null; return [td,w&&w.b>td?w.b:addDays(td,Math.round((+p.when.months||3)*30.4))]; } return [td,addDays(td,365)]; }
 function plAlDay(pl,G,A,d){ const fn=A.body==="sol"?plSunApp:plMoonApp, m0=plM0(d,pl.tz), st=10*6e4, lo=G.lo-0.1, hi=G.hi+0.25, out=[]; let prev=fn(m0,pl.lat,pl.lon), pt=m0;
   for(let t=m0+st;t<=m0+864e5;t+=st){ const cur=fn(t,pl.lat,pl.lon);
-    if(Math.min(prev.alt,cur.alt)<=hi&&Math.max(prev.alt,cur.alt)>=lo){ let b=null; for(let u=pt;u<=t;u+=6e4){ const q=fn(u,pl.lat,pl.lon); if(q.alt<lo||q.alt>hi) continue; const da=plDaz(q.az,G.az); if(!b||Math.abs(da)<Math.abs(b.da)) b={d,t:u,az:q.az,alt:q.alt,da,up:cur.alt>prev.alt}; }
-      if(b){ const i=out.findIndex(x=>Math.abs(x.t-b.t)<30*6e4); if(i<0||Math.abs(b.da)<Math.abs(out[i].da)){ b.ill=Math.round(moonOf(b.t).ill*100); b.sun=plSunApp(b.t,pl.lat,pl.lon).alt; if(i<0) out.push(b); else out[i]=b; } } }
+    if(Math.min(prev.alt,cur.alt)<=hi&&Math.max(prev.alt,cur.alt)>=lo){ let b=null, t0=null, t1=null; for(let u=pt;u<=t;u+=6e4){ const q=fn(u,pl.lat,pl.lon); if(q.alt<lo||q.alt>hi) continue; if(t0==null) t0=u; t1=u; const da=plDaz(q.az,G.az); if(!b||Math.abs(da)<Math.abs(b.da)) b={d,t:u,t0,t1,az:q.az,alt:q.alt,da,up:cur.alt>prev.alt}; }
+      if(b){ b.t0=t0; b.t1=t1; const i=out.findIndex(x=>Math.abs(x.t-b.t)<30*6e4);
+        if(i<0){ b.ill=Math.round(moonOf(b.t).ill*100); b.sun=plSunApp(b.t,pl.lat,pl.lon).alt; out.push(b); }
+        else { const o=out[i], nt0=Math.min(o.t0,b.t0), nt1=Math.max(o.t1,b.t1); if(Math.abs(b.da)<Math.abs(o.da)){ b.ill=Math.round(moonOf(b.t).ill*100); b.sun=plSunApp(b.t,pl.lat,pl.lon).alt; b.t0=nt0; b.t1=nt1; out[i]=b; } else { o.t0=nt0; o.t1=nt1; } } } }
     prev=cur; pt=t; }
   return out; }
-function plAlOk(A,x){ if(A.body==="sol") return true; if(x.ill<(+A.ill||0)) return false; if(A.when==="baja"&&x.sun>=6) return false; if(A.when==="noche"&&x.sun>=-6) return false; return true; }
+function plAlOk(A,x){ if(A.body==="sol") return true; if(x.ill<(+A.ill||0)) return false; if(A.when==="crep"&&(x.sun<-6||x.sun>=6)) return false; if(A.when==="baja"&&x.sun>=6) return false; if(A.when==="noche"&&x.sun>=-6) return false; return true; }
 function plAlign(p){ const G=plAlGeo(p); if(!G) return {st:"nogeo"}; if(G.terr==="loading") return {st:"terr",G};
   const A=p.align, pl=p.spot, [a,b]=plAlRange(p), key=["al",(+pl.lat).toFixed(4),(+pl.lon).toFixed(4),pl.tz,G.az.toFixed(2),G.lo.toFixed(3),G.hi.toFixed(3),A.body,a,b].join("|");
   const j=plJob(key,plDays2(a,b),d=>plAlDay(pl,G,A,d)); if(j.st==="err") return {st:"err",G}; if(j.st!=="ok") return {st:"busy",pct:Math.round(j.i/j.n*100),G};
@@ -6496,34 +6514,47 @@ function plAlign(p){ const G=plAlGeo(p); if(!G) return {st:"nogeo"}; if(G.terr==
   const near=(okc.length?okc:all).reduce((m,x)=>!m||Math.abs(x.da)<Math.abs(m.da)?x:m,null);
   return {st:"ok",G,hits,near,all:all.length,to:b}; }
 function plToTxt(to,tz){ return dayDiff(to,todayIn(tz))>=330?"en los próximos 12 meses":`hasta el ${plDateTxt(to,false)}`; }
-function plWhere(p,G,x){ if(!G.d||!plHasPt(p.subject)) return null; const P=plDest(p.subject,(x.az+180)%360,G.d/1000), mv=plKm(p.spot,P); return {P,mv,side:x.da>0?"izquierda":"derecha"}; }
-function plWhereHtml(p,G,x,lead){ const W=plWhere(p,G,x); if(!W) return ""; const tz=p.spot.tz, u=`https://www.google.com/maps/search/?api=1&query=${W.P.lat.toFixed(5)},${W.P.lon.toFixed(5)}`;
-  return `<div class="pn-where"><p class="pn-p"><b>${esc(lead)}</b> ponte a ${fmtKm(G.d/1000)} del sujeto, en su rumbo ${Math.round((x.az+180)%360)}° (${AZN((x.az+180)%360)}): unos ${fmtKm(W.mv)} a la ${W.side} de tu punto. ${p.align.body==="sol"?"El sol":"La luna"} pasaría por detrás a las ${hhmm(x.t,tz)}.</p><div class="pn-acts"><a class="pn-btn" href="${esc(u)}" target="_blank" rel="noopener">${svg("pin",2)} Ver el punto en Maps</a></div></div>`; }
+function plWhere(p,G,x){ if(!G.d||!plHasPt(p.subject)) return null; const P=plDest(p.subject,(x.az+180)%360,G.d/1000), mv=plKm(p.spot,P), brg=plBear(p.spot,P); return {P,mv,brg,side:x.da>0?"izquierda":"derecha"}; }
+const plAlWinTxt=(x,tz)=>x&&x.t0!=null&&x.t1!=null&&x.t1-x.t0>=6e4?`${hhmm(x.t0,tz)}–${hhmm(x.t1,tz)}`:hhmm(x.t,tz);
+function plAlScale(p,G,t){ if(!G||!G.d) return null; const moon=p.align.body!=="sol"; let ang=moon?0.518:0.533;
+  if(moon&&t){ const r=plMoonEq(t).r; if(r>0) ang=2*Math.asin(1737.4/r)/PL_D2R; }
+  const disc=G.d*ang*PL_D2R, h1=G.h1||0, pct=h1>0?Math.round(disc/h1*100):null;
+  const fv=typeof plFovOf==="function"?plFovOf(p):null; let fTxt="";
+  if(fv){ const body=inv(p.gear&&p.gear.body), ff=body?(body.fmt==="FF"||body.crop===1):false, crop=body&&body.crop?body.crop:ff?1:1.6, vh=fv.vert?(ff?36:36/crop):(ff?24:24/crop), fh=G.d*vh/fv.f; fTxt=`${Math.round(fh)} m de alto a ${fv.f} mm`; }
+  return {disc:Math.round(disc),pct,fTxt}; }
+function plLatTxt(p,G,x){ if(!G||!G.mpd) return ""; const mpd=`1° ≈ ${Math.round(G.mpd)} m`;
+  if(!x) return mpd; const W=plWhere(p,G,x); if(!W) return mpd; const mvM=Math.round(W.mv*1000);
+  if(Math.abs(x.da)<0.08||mvM<5) return `Clavada desde este punto · ${mpd}`;
+  return `Ajuste fino: ${mvM<1000?`${mvM} m`:fmtKm(W.mv)} al ${AZN(W.brg)} (a tu ${W.side}) · ${mpd}`; }
+function plWhereHtml(p,G,x,lead){ const W=plWhere(p,G,x); if(!W) return ""; const tz=p.spot.tz, mvM=Math.round(W.mv*1000), dist=mvM<1000?`${mvM} m`:fmtKm(W.mv), u=`https://www.google.com/maps/search/?api=1&query=${W.P.lat.toFixed(5)},${W.P.lon.toFixed(5)}`;
+  return `<div class="pn-where"><p class="pn-p"><b>${esc(lead)}</b> ponte a ${fmtKm(G.d/1000)} del sujeto, en su rumbo ${Math.round((x.az+180)%360)}° (${AZN((x.az+180)%360)}): unos ${dist} al ${AZN(W.brg)} (a tu ${W.side}). ${p.align.body==="sol"?"El sol":"La luna"} pasaría por detrás a las ${hhmm(x.t,tz)}.</p><div class="pn-acts"><a class="pn-btn" href="${esc(u)}" target="_blank" rel="noopener">${svg("pin",2)} Ver el punto en Maps</a></div></div>`; }
 function plAlTxt(p,x){ const tz=p.spot.tz, moon=p.align.body!=="sol", c=Math.abs(x.da)<0.1?"centrada":`${plDeg(Math.abs(x.da))} a la ${x.da>0?"derecha":"izquierda"}`;
-  return `${moon?(x.up?"saliendo":"poniéndose"):(x.up?"amanecer":"atardecer")} · ${c}${moon?` · ${x.ill} % · ${plSunTxt(x.sun)}`:""}`; }
+  const w=x.t0!=null&&x.t1!=null&&x.t1-x.t0>=6e4?`cruce ${hhmm(x.t0,tz)}–${hhmm(x.t1,tz)} · `:"";
+  return `${moon?(x.up?"saliendo":"poniéndose"):(x.up?"amanecer":"atardecer")} · ${w}${c}${moon?` · ${x.ill} % · ${plSunTxt(x.sun)}`:""}`; }
 function plAlignHtml(p){ const A=p.align, moon=A.body!=="sol", nm=moon?"la luna":"el sol", tz=p.spot.tz;
   if(!plHasPt(p.spot)) return `<p class="meta">Necesita el lugar del plan.</p>`;
   const R=plAlign(p); if(R.st==="nogeo") return `<p class="meta">Marca dónde está el sujeto (en el bloque Sujeto) para buscar cuándo pasa ${nm} por detrás.</p>`;
-  const G=R.G; let h=`<dl class="pn-kv"><dt>Busca</dt><dd>${moon?"Luna":"Sol"} detrás de ${esc(p.subject.name||"el sujeto")}</dd><dt>Sujeto</dt><dd>${plDeg(G.az)} (${AZN(G.az)})<small>${G.d?`de ${plDeg(G.lo)} a ${plDeg(G.hi)} sobre el horizonte, a ${fmtKm(G.d/1000)}`:"en el horizonte (sin punto exacto)"}</small></dd></dl>`;
-  if(G.terr==="err") h+=`<p class="meta pn-p">Sin datos del relieve: supongo terreno llano.</p>`;
+  const G=R.G, sel=plActive(p), selD=sel&&sel.date, hs=R.st==="ok"?R.hits:[], refX=(selD&&hs.find(x=>x.d===selD))||hs[0]||null, sc=plAlScale(p,G,refX&&refX.t);
+  let h=`<dl class="pn-kv"><dt>Busca</dt><dd>${moon?"Luna":"Sol"} detrás de ${esc(p.subject.name||"el sujeto")}</dd><dt>Sujeto</dt><dd>${plDeg(G.az)} (${AZN(G.az)})<small>${G.d?`de ${plDeg(G.lo)} a ${plDeg(G.hi)} sobre el horizonte, a ${fmtKm(G.d/1000)}${G.h0>0?` · banda ${G.h0}–${G.h1} m`:""}`:"en el horizonte (sin punto exacto)"}</small></dd>${sc?`<dt>Escala</dt><dd>${moon?"Luna":"Sol"} ≈ ${sc.disc} m en el sujeto${sc.pct?` (${sc.pct} % de su altura)`:""}${sc.fTxt?`<small>Encuadre vertical: ${esc(sc.fTxt)}</small>`:""}</dd>`:""}</dl>`;
+  if(G.terr==="err"&&!G.man) h+=`<p class="meta pn-p">Sin datos del relieve: supongo terreno llano.</p>`;
   if(R.st==="terr") return h+`<p class="meta pn-p">Calculando el relieve…</p>`;
   if(R.st==="busy") return h+`<p class="meta pn-p">Buscando alineaciones… ${R.pct} %</p>`;
   if(R.st==="err") return h+`<p class="meta pn-p">No he podido calcular las alineaciones.</p>`;
-  const sel=plActive(p), selD=sel&&sel.date, hs=R.hits;
-  if(hs.length&&p.when.mode==="buscar"){ const x=hs[0]; h+=`<p class="pn-p"><b>${hs.length} alineaci${hs.length===1?"ón":"ones"} ${esc(plToTxt(R.to,tz))}.</b> La primera, el ${esc(plDateTxt(x.d))} a las ${hhmm(x.t,tz)} (${esc(plAlTxt(p,x))}). Las tienes en «Días propuestos» para elegir.</p>`;
+  if(hs.length&&p.when.mode==="buscar"){ const x=refX||hs[0], lt=plLatTxt(p,G,x); h+=`<p class="pn-p"><b>${hs.length} alineaci${hs.length===1?"ón":"ones"} ${esc(plToTxt(R.to,tz))}.</b> ${selD&&hs.some(y=>y.d===selD)?"Tu fecha elegida":"La primera"}: el ${esc(plDateTxt(x.d))} a las ${hhmm(x.t,tz)} (${esc(plAlTxt(p,x))}). Las tienes en «Días propuestos» para elegir.</p>${lt?`<p class="meta pn-p">${esc(lt)}</p>`:""}`;
     if(selD&&!hs.some(x=>x.d===selD)){ const ps=plAlDay(p.spot,G,A,selD).filter(x=>plAlOk(A,x)).sort((x,y)=>Math.abs(x.da)-Math.abs(y.da)); if(ps.length) h+=plWhereHtml(p,G,ps[0],`El ${plDateTxt(selD)} no se alinea desde aquí. Para tenerla detrás,`); } }
-  else if(hs.length){ const first=hs.filter(x=>x.d>=todayIn(tz)).slice(0,5);
-    h+=`<div class="pn-gl">Próximas<span>${hs.length} ${esc(plToTxt(R.to,tz))}</span></div><div class="list pn-ckl pn-all">${first.map(x=>`<div class="row"><div class="main"><div class="nm">${esc(plDateTxt(x.d))} · ${hhmm(x.t,tz)}</div><div class="sub">${esc(plAlTxt(p,x))}</div></div>${selD===x.d?`<span class="pn-ok">${svg("check",2.2)} Elegido</span>`:`<button class="pn-btn sm" data-pa="alpick" data-d="${x.d}" data-t="${x.t}">Elegir</button>`}</div>`).join("")}</div>`;
+  else if(hs.length){ const first=hs.filter(x=>x.d>=todayIn(tz)).slice(0,5), lt=plLatTxt(p,G,refX);
+    h+=`<div class="pn-gl">Próximas<span>${hs.length} ${esc(plToTxt(R.to,tz))}</span></div><div class="list pn-ckl pn-all">${first.map(x=>`<div class="row"><div class="main"><div class="nm">${esc(plDateTxt(x.d))} · ${hhmm(x.t,tz)}</div><div class="sub">${esc(plAlTxt(p,x))}</div></div>${selD===x.d?`<span class="pn-ok">${svg("check",2.2)} Elegido</span>`:`<button class="pn-btn sm" data-pa="alpick" data-d="${x.d}" data-t="${x.t}">Elegir</button>`}</div>`).join("")}</div>${lt?`<p class="meta pn-p">${esc(lt)}</p>`:""}`;
     if(selD&&!hs.some(x=>x.d===selD)){ const ps=plAlDay(p.spot,G,A,selD).filter(x=>plAlOk(A,x)).sort((x,y)=>Math.abs(x.da)-Math.abs(y.da)); if(ps.length) h+=plWhereHtml(p,G,ps[0],`El ${plDateTxt(selD)} no se alinea desde aquí. Para tenerla detrás,`); } }
   else { const n=R.near; const tt=plToTxt(R.to,tz); h+=`<p class="pn-p">${esc(tt[0].toUpperCase()+tt.slice(1))} ${nm} no pasa por detrás desde tu punto${!moon||A.ill||A.when!=="any"?" con esas condiciones":""}.${n?` Lo más cerca: el ${esc(plDateTxt(n.d))} a las ${hhmm(n.t,tz)}, ${plDeg(Math.abs(n.da))} a la ${n.da>0?"derecha":"izquierda"}.`:""}</p>`;
     if(n) h+=plWhereHtml(p,G,n,`Para tenerla detrás ese día,`); }
-  return h+`<p class="note pn-note">Calculado con la posición real de ${nm}, el relieve (modelo de 90 m) y la curvatura de la Tierra. Margen ±${String(+A.tol||1).replace(".",",")}°.</p>`; }
+  return h+`<p class="note pn-note">Calculado con la posición real de ${nm}, ${G.man?"cota manual":"el relieve (modelo de 90 m)"} y la curvatura de la Tierra. Margen ±${String(+A.tol||1).replace(".",",")}°${G.mpd?` (1° ≈ ${Math.round(G.mpd)} m)`:""}.</p>`; }
 function plBlkCard3(p,k){ if(k==="alinear") return plAlignHtml(p); return ""; }
 function plBlkSheet3(k,d,p){ if(k!=="alinear") return ""; requestAnimationFrame(plWhlBind); const A=d.align, moon=A.body!=="sol", T=plHasPt(p.spot)&&plHasPt(p.subject)?plTerr(p):null;
   return `${plSegHtml("Qué tiene que pasar por detrás",[["luna","La luna"],["sol","El sol"]],A.body,"align.body")}
-    <div class="card pn-wcard" style="margin-top:12px">${plWheel("pah","align.h","Altura del sujeto sobre su base",PL_AH,A.h,30,v=>v%100===0||v===50?v:null,v=>v===0?"solo la base o la cima":`${v} m`)}${plWheel("pat","align.tol","Margen a cada lado",PL_AT,A.tol,40,v=>[0.5,1,2,3].includes(v)?String(v).replace(".",","):null,v=>`±${String(v).replace(".",",")}°`)}${moon?plWheel("pai","align.ill","Luna iluminada al menos",plRange(0,100,5),A.ill,14,v=>v%25===0?v:null,v=>v===0?"cualquiera":`${v} %`):""}</div>
-    ${moon?plSegHtml("Cuándo vale",[["any","Siempre"],["baja","Con luz baja"],["noche","De noche"]],A.when,"align.when"):""}
-    <p class="wxs-n">${plHasPt(p.subject)?(T&&T.st==="ok"?`Relieve: tu punto a ${Math.round(T.sp)} m y la base del sujeto a ${Math.round(T.sj)} m.`:T&&T.st==="loading"?"Consultando el relieve…":"Sin relieve: se supone terreno llano."):"Para tener en cuenta el relieve, marca el punto exacto del sujeto en el bloque Sujeto."} La altura es la de lo que quieres alinear sobre su base: una torre, un castillo; para un pico, déjala en 0.</p>`; }
+    <div class="card pn-wcard" style="margin-top:12px">${plWheel("pah","align.h","Altura del sujeto sobre su base",PL_AH,A.h,30,v=>v%100===0||v===50?v:null,v=>v===0?"solo la base o la cima":`${v} m`)}${plWheel("pah0","align.h0","Desde qué altura (banda útil)",PL_AH,A.h0||0,30,v=>v%100===0||v===50?v:null,v=>v===0?"desde la base":`${v} m`)}${plWheel("pat","align.tol","Margen a cada lado",PL_AT,A.tol,40,v=>[0.5,1,2,3].includes(v)?String(v).replace(".",","):null,v=>`±${String(v).replace(".",",")}°`)}${moon?plWheel("pai","align.ill","Luna iluminada al menos",plRange(0,100,5),A.ill,14,v=>v%25===0?v:null,v=>v===0?"cualquiera":`${v} %`):""}</div>
+    ${moon?plSegHtml("Cuándo vale",[["any","Siempre"],["crep","Crepúsculo"],["baja","Luz baja"],["noche","De noche"]],A.when,"align.when"):""}
+    ${plHasPt(p.subject)?`<div class="two" style="margin-top:10px">${plF("Cota disparo (m)","align.es",d,"number",`inputmode="decimal" placeholder="${T&&T.st==="ok"?"Auto: "+Math.round(T.sp)+" m":"Auto"}"`)}${plF("Cota sujeto (m)","align.sj",d,"number",`inputmode="decimal" placeholder="${T&&T.st==="ok"?"Auto: "+Math.round(T.sj)+" m":"Auto"}"`)}</div>`:""}
+    <p class="wxs-n">${plHasPt(p.subject)?(T&&T.st==="ok"?`Relieve automático: tu punto a ${Math.round(T.sp)} m y la base del sujeto a ${Math.round(T.sj)} m (déjalo vacío para usarlo).`:T&&T.st==="loading"?"Consultando el relieve…":"Sin relieve: se supone terreno llano."):"Para tener en cuenta el relieve, marca el punto exacto del sujeto en el bloque Sujeto."} Si solo te interesa la parte alta de una torre (por ejemplo del platillo a la antena), sube «Desde qué altura».</p>`; }
 function plAlPick(p,dte,t){ const m=p.when.mode, hm=hhmm(+t,p.spot.tz);
   if(m==="idea") plMode(p,"dia",{date:dte});
   const s=m==="serie"?p.sessions.find(x=>x.status!=="hecha"&&!x.log&&plInWin(x,dte)):plActive(p);
@@ -6531,8 +6562,10 @@ function plAlPick(p,dte,t){ const m=p.when.mode, hm=hhmm(+t,p.spot.tz);
   if(m!=="serie"){ p.light="hora"; p.fixed=hm; }
   plSetDate(p,s,dte); toast(`${plDateTxt(dte)}: alineación a las ${hm}`); }
 function plCampo3(p,s,date){ if(!plHas(p,"alinear")) return ""; const R=plAlign(p); if(R.st!=="ok") return ""; const x=R.hits.find(y=>y.d===date); if(!x) return "";
-  return `<div class="sec">Alineación</div><div class="card"><p class="pn-p" style="margin-top:0"><b>${p.align.body==="sol"?"Sol":"Luna"} detrás del sujeto a las ${hhmm(x.t,p.spot.tz)}</b></p><p class="meta pn-p">${esc(plAlTxt(p,x))} · rumbo ${plDeg(x.az)}, altura ${plDeg(x.alt)}</p></div>`; }
-function plCal3(p,s){ if(!plHas(p,"alinear")||!s||!s.date) return []; const R=plAlign(p); if(R.st!=="ok") return []; const x=R.hits.find(y=>y.d===s.date); return x?[`Alineación: ${p.align.body==="sol"?"sol":"luna"} detrás del sujeto a las ${hhmm(x.t,p.spot.tz)} (${plAlTxt(p,x)})`]:[]; }
+  const lt=plLatTxt(p,R.G,x);
+  return `<div class="sec">Alineación</div><div class="card"><p class="pn-p" style="margin-top:0"><b>${p.align.body==="sol"?"Sol":"Luna"} detrás del sujeto a las ${hhmm(x.t,p.spot.tz)}</b></p><p class="meta pn-p">${esc(plAlTxt(p,x))} · rumbo ${plDeg(x.az)}, altura ${plDeg(x.alt)}</p>${lt?`<p class="meta pn-p">${esc(lt)}</p>`:""}</div>`; }
+function plCal3(p,s){ if(!plHas(p,"alinear")||!s||!s.date) return []; const R=plAlign(p); if(R.st!=="ok") return []; const x=R.hits.find(y=>y.d===s.date); if(!x) return [];
+  const lt=plLatTxt(p,R.G,x); return [`Alineación: ${p.align.body==="sol"?"sol":"luna"} detrás del sujeto a las ${hhmm(x.t,p.spot.tz)} (${plAlTxt(p,x)})${lt?` · ${lt}`:""}`]; }
 { const r=PL_BAGR.find(x=>x[3]==="Exposiciones largas"); if(r){ const c0=r[0]; r[0]=p=>c0(p)||plHas(p,"alinear"); } }
 /* ===== Dime qué día: propuestas en el plazo ===== */
 function plSugDay(p,d,o){ const T=plTimes(p,d); let sc=0; const why=[], tz=p.spot.tz; let at=null;

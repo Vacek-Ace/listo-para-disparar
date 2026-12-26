@@ -1521,7 +1521,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.8.0";
+const APPV="1.8.1";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2405,8 +2405,10 @@ const plSub=p=>p.sub||(PLACES.find(z=>z[0]===p.id)||[])[5]||"";
 function parseCoords(raw){ const s=(raw||"").trim(); if(!s) return null;
   const gm=/(?:@|[?&](?:q|ll|query)=)(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/.exec(s)||/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/.exec(s);
   if(gm){ const la=+gm[1], lo=+gm[2]; if(Math.abs(la)<=90&&Math.abs(lo)<=180) return {lat:la,lon:lo}; }
-  const ms=[...s.matchAll(/([+-]?\d{1,3})\s*°\s*(\d{1,2})\s*(?:['′’`]\s*(\d{1,2}(?:[.,]\d+)?)\s*(?:''|["″”])?)?\s*([NSEWO])?/gi)];
-  if(ms.length===2){ const cv=m=>{ let v=Math.abs(+m[1])+(+m[2]||0)/60+(+(m[3]||"0").replace(",","."))/3600; const h=(m[4]||"").toUpperCase(); if(m[1].startsWith("-")||h==="S"||h==="W"||h==="O") v=-v; return v; }; const la=cv(ms[0]), lo=cv(ms[1]); if(Math.abs(la)<=90&&Math.abs(lo)<=180) return {lat:la,lon:lo}; }
+  const ms=[...s.matchAll(/([+-]?\d{1,3})\s*°\s*(\d{1,2}(?:[.,]\d+)?)\s*['′’`]?\s*(?:(\d{1,2}(?:[.,]\d+)?)\s*(?:''|["″”])?)?\s*([NSEWO])?/gi)];
+  if(ms.length===2){ const cv=m=>{ let v=Math.abs(+m[1])+(+(m[2]||"0").replace(",","."))/60+(+(m[3]||"0").replace(",","."))/3600; const h=(m[4]||"").toUpperCase(); if(m[1].startsWith("-")||h==="S"||h==="W"||h==="O") v=-v; return v; }; const la=cv(ms[0]), lo=cv(ms[1]); if(Math.abs(la)<=90&&Math.abs(lo)<=180) return {lat:la,lon:lo}; }
+  const dh=[...s.matchAll(/([+-]?\d{1,3}(?:[.,]\d+)?)\s*°?\s*([NSEWO])\b/gi)];
+  if(dh.length===2){ const cv=m=>{ let v=Math.abs(+m[1].replace(",",".")); const h=m[2].toUpperCase(); if(m[1].startsWith("-")||h==="S"||h==="W"||h==="O") v=-v; return v; }; const la=cv(dh[0]), lo=cv(dh[1]); if(Math.abs(la)<=90&&Math.abs(lo)<=180) return {lat:la,lon:lo}; }
   const dec=/^\s*([+-]?\d{1,2}(?:[.,]\d+)?)\s*[,;\/\s]\s*([+-]?\d{1,3}(?:[.,]\d+)?)\s*$/.exec(s);
   if(dec&&!(dec[1].includes(",")!==dec[2].includes(",")&&s.includes(","))){ const la=+dec[1].replace(",","."), lo=+dec[2].replace(",","."); if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180) return {lat:la,lon:lo}; }
   return null; }
@@ -2437,6 +2439,7 @@ function plSearch(){ const s=sheetState; if(!s||s.kind!=="place") return; const 
       s.res=(j.results||[]).map(r=>({id:"g"+r.id,name:r.name,sub:[r.admin2&&r.admin2!==r.name?r.admin2:"",r.admin1,r.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(", "),lat:r.latitude,lon:r.longitude,tz:r.timezone||"Europe/Madrid"})); s.st="ok"; upd(); })
     .catch(()=>{ if(my!==plSeq||sheetState!==s) return; s.res=[]; s.st="err"; upd(); }); },350); }
 function setPlace(s,p){ const c={id:p.id,name:p.name,sub:p.sub||"",lat:p.lat,lon:p.lon,tz:p.tz};
+  if(/^co/.test(c.id||"")&&navigator.onLine) fetch(`https://api.open-meteo.com/v1/forecast?latitude=${(+c.lat).toFixed(5)}&longitude=${(+c.lon).toFixed(5)}&daily=sunrise&timezone=auto&forecast_days=1`).then(r=>r.ok?r.json():null).then(j=>{ const tz=j&&j.timezone; if(!tz||tz===c.tz) return; c.tz=tz; (S.places||[]).forEach(x=>{ if(x.id===c.id) x.tz=tz; }); if(S.home&&Math.abs(S.home.lat-c.lat)<1e-4&&Math.abs(S.home.lon-c.lon)<1e-4) S.home.tz=tz; (S.plans||[]).forEach(q=>{ if(q.spot&&Math.abs(q.spot.lat-c.lat)<1e-4&&Math.abs(q.spot.lon-c.lon)<1e-4) q.spot.tz=tz; }); persist(); if(["plan","luz","campo","plmap","plcal"].includes(view.screen)){ view.keepScroll=true; render(); } }).catch(()=>{});
   if(s.for==="home"){ const sub=c.name==="Mi ubicación"?c.sub:[c.name,c.sub].filter(Boolean).join(" · "); S.home={name:"Casa",sub,lat:c.lat,lon:c.lon,tz:c.tz||"Europe/Madrid"}; closeSheet(); persist(); toast("Casa guardada (se sincroniza con Drive)"); view.keepScroll=true; return render(); }
   S.places=[c,...S.places.filter(x=>x.id!==c.id)].slice(0,30);
   if(s.for==="plan") return plSetPlace(s,c);
@@ -4845,7 +4848,7 @@ const HELP={
   ["Previsión y Hoy","Tiempo de cada lugar día a día (con rachas de viento y mareas en costa). Durante el viaje, el modo Hoy junta luz, tiempo, mochila del día y accesos a Hiperfocal y Filtros ND."]],d:[["Tiempo y mareas","Open-Meteo. Más allá de 16 días, la media de esas fechas en los tres últimos años."]]},
  plans:{t:"Planes de foto",i:"Planifica cualquier foto o serie por bloques: qué, dónde y cuándo, más lo que necesites en cada caso. Desliza para cambiar entre Viajes y Planes, o entre las pestañas dentro de un plan.",c:[
   ["Núcleo y bloques","Elige tipo de foto (paisaje, serie, estrellas, luna, alineaciones, eclipses, ruta, costa, tormenta, retrato, fauna, macro, timelapse, auroras, estudio u otra) y modo de cuándo (Un día, Hora fija, Dime qué día, Serie o Idea). Añade, ordena o quita bloques sin perder sus datos."],
-  ["Mapa de luz y alineaciones","Ve sobre mapa o relieve la salida y puesta del sol y la luna, el rumbo al sujeto y el abanico de tu focal. En «Alineación» busca cuándo pasa la luna o el sol detrás del sujeto teniendo en cuenta el relieve y la curvatura terrestre."],
+  ["Mapa de luz y alineaciones","Ve sobre mapa o relieve la salida y puesta del sol y la luna, el rumbo al sujeto y el abanico de tu focal. Puedes pegar coordenadas exactas (decimales, GMS o enlaces de Maps) en el buscador. En «Alineación» busca cuándo pasa la luna o el sol por la banda de altura que elijas, con escala en metros, guía lateral, filtro de crepúsculo y cota manual opcional."],
   ["Calendario y previsión","El Calendario de oportunidades cruza todos tus planes, eclipses y lluvias de estrellas mes a mes. En cada plan, el semáforo de 7 días evalúa visibilidad, nubes, viento, lluvia, niebla, mareas, tormenta, temporada o auroras (Kp)."],
   ["Ruta, calculadoras y equipo","Encadena paradas con su luz en «Ruta con paradas», calcula timelapse, estelas (NPF) y sombras, y prepara la mochila del plan con material compatible con tu objetivo."],
   ["Modo campo, cámara y registro","Cuenta atrás, línea del día interactiva, reglas para marcar, GPS del trípode, encuadre con la cámara superponiendo fotos de referencia y registro con lectura EXIF/GPS y comparador de sesiones."],

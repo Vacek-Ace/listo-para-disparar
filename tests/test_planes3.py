@@ -288,10 +288,12 @@ with sync_playwright() as p:
     co = pg.evaluate("""(()=>[
       parseCoords("40.42056, -3.66417"),
       parseCoords("40° 25' 14'' N, 3° 39' 51'' O"),
+      parseCoords("40.42056° N, 3.66417° O"),
+      parseCoords("40°25.233'N 3°39.85'W"),
       parseCoords("https://www.google.com/maps/@40.38611,-3.59889,17z")
     ])()""")
-    ok("parseCoords lee decimales, GMS en español y enlaces de Maps",
-       all(x and abs(x["lat"] - la) < 1e-3 and abs(x["lon"] - lo) < 1e-3 for x, (la, lo) in zip(co, [(40.42056, -3.66417), (40.42056, -3.66417), (40.38611, -3.59889)])), co)
+    ok("parseCoords lee decimales, hemisferios, GM, GMS y enlaces de Maps",
+       all(x and abs(x["lat"] - la) < 1e-3 and abs(x["lon"] - lo) < 1e-3 for x, (la, lo) in zip(co, [(40.42056, -3.66417), (40.42056, -3.66417), (40.42056, -3.66417), (40.42056, -3.66417), (40.38611, -3.59889)])), co)
     tp = pg.evaluate("""(()=>{
       const sp={name:'Cerro Almodóvar',lat:40+23/60+10/3600,lon:-(3+35/60+56/3600),tz:'Europe/Madrid'};
       const sj={name:'Torrespaña',lat:40+25/60+14/3600,lon:-(3+39/60+51/3600),az:null};

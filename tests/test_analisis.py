@@ -118,6 +118,30 @@ with sync_playwright() as p:
     for fail in [None, "read", "list"]:
         ctx, pg = nueva(); pg.evaluate(DRIVE, [{"x": 1}, 1000, 0, fail, None]); pg.evaluate("gdSync(true)"); r = pg.evaluate("({log:LOG,to:TO.join(),busy:gdBusy})")
         ok(f"copia general, {'falla ' + fail if fail else 'todo bien'}", (r["log"] == [] and "No se pudo" in r["to"] if fail else "PATCH subida" in r["log"]) and not r["busy"], r); ctx.close()
+
+    # ---- fusión inteligente de Drive y cruce EXIF con Equipo / Mochila
+    ctx, pg = nueva()
+    mg = pg.evaluate("""(()=>{
+      const T=Date.now();
+      const loc={updatedAt:T,plans:[{id:'a',name:'Local A',_mt:T},{id:'c',name:'Común nuevo',_mt:T}],trips:[{id:'t1',name:'Viaje 1',_mt:T-1000}],places:[],inv:[],templates:[],plTpl:[],home:{name:'Casa',lat:40.4,lon:-3.7},_del:{plans:{b:T-100}}};
+      const rem={updatedAt:T-200,plans:[{id:'b',name:'Borrado',_mt:T-500},{id:'c',name:'Común viejo',_mt:T-500},{id:'d',name:'Remoto D',_mt:T-200}],trips:[{id:'t2',name:'Viaje 2',_mt:T-200}],places:[],inv:[],templates:[],plTpl:[],home:null,_del:{}};
+      const M=gdMerge(loc,rem,loc.updatedAt,rem.updatedAt);
+      return {merged:M.merged,pids:M.data.plans.map(x=>x.id+':'+x.name),tids:M.data.trips.map(x=>x.id),home:M.data.home&&M.data.home.name};
+    })()""")
+    ok("gdMerge conserva cambios de ambos lados, respeta borrados y elige la versión más reciente",
+       mg["merged"] and "a:Local A" in mg["pids"] and "d:Remoto D" in mg["pids"] and "c:Común nuevo" in mg["pids"] and not any(x.startswith("b:") for x in mg["pids"]) and set(mg["tids"]) == {"t1", "t2"} and mg["home"] == "Casa", mg)
+    exr = pg.evaluate("""(()=>{
+      const l400=S.inv.find(x=>/100[-–]400/.test(x.name));
+      openSheet({kind:'lens',id:l400.id});
+      const sh=document.querySelector('#sheet').innerText;
+      closeSheet();
+      S.quick.items={}; S.quick.items[l400.id]=1;
+      const bg=exBagCardHtml(S.quick.items);
+      return {sh,bg};
+    })()""")
+    ok("la ficha del objetivo y el resumen de mochila muestran tu uso EXIF",
+       "uso real (exif)" in exr["sh"].lower() and "disparos" in exr["sh"] and "Tu histórico EXIF con esta mochila" in exr["bg"] and "Cubre el" in exr["bg"], exr)
+    ctx.close()
     b.close()
 print("\n".join(R))
 sys.exit(1 if any(r.startswith("FAIL") for r in R) else 0)

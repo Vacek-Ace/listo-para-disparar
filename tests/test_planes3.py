@@ -316,6 +316,34 @@ with sync_playwright() as p:
        tp["ok13"] is True and tp["ok20crep"] is False and tp["ok20baja"] is True and "–" in tp["win13"], tp)
     ok("escala lunar (~61 m) y guía lateral con rumbo cardinal (SO)",
        57 <= tp["sc"]["disc"] <= 66 and "400 mm" in tp["sc"]["fTxt"] and "SO" in tp["lt20"] and "117 m" in tp["lt20"], tp)
+    # --- Perfil 2D, relieve intermedio y múltiples intentos con Calendar ---
+    v19 = pg.evaluate("""(()=>{
+      const sp={name:'Cerro Almodóvar',lat:40+23/60+10/3600,lon:-(3+35/60+56/3600),tz:'Europe/Madrid'};
+      const sj={name:'Torrespaña',lat:40+25/60+14/3600,lon:-(3+39/60+51/3600),az:null};
+      const p=plFix(plBlank({type:'alinear',name:'Perfil test',spot:sp,subject:sj,mode:'buscar',months:14}));
+      p.gear.body='r7'; p.gear.f=400;
+      p.align={...p.align,body:'luna',h0:130,h:232,tol:1.5,ill:90,when:'crep',es:726.8,sj:660};
+      const k=plTerrKey(p), G=plAlGeo(p), d13=plAlDay(sp,G,p.align,'2027-12-13').find(x=>!x.up);
+      p.align.prof={k,e:[715,690,675,665,660,655,650,645,645,648,650,652,655,658,659]};
+      const clearObs=plProfObs(p,G), svgClear=plAlProfSvg(p,G,d13);
+      p.align.prof={k,e:[720,710,700,695,710,740,780,765,730,705,690,680,675,670,665]};
+      const blkObs=plProfObs(p,G), svgBlk=plAlProfSvg(p,G,d13);
+      p.sessions=[{id:'s1',label:'Principal',from:'01-21',to:'01-21',date:'2027-01-21',fixed:'07:43',status:'planificada',ticks:{}}];
+      plAlAdd(p,'2027-12-13',d13.t);
+      const t1=plTimes(p,'2027-01-21',p.sessions[0]), t2=plTimes(p,'2027-12-13',p.sessions[1]);
+      return {
+        clear:clearObs&&!clearObs.blocks, blk:blkObs&&blkObs.blocks&&blkObs.blockedM>100,
+        hasProf:svgClear.includes('pn-prof')&&svgClear.includes('pf-disc')&&!svgClear.includes('pf-obs'),
+        hasObsSvg:svgBlk.includes('pf-obs'),
+        nSes:p.sessions.length, hasSesTab:plTabs(p).some(x=>x[0]==='ses'),
+        h1:t1?hhmm(t1.anc,sp.tz):'', h2:t2?hhmm(t2.anc,sp.tz):'',
+        hasSyncAll:plTabSes(p).includes('calsyncall')
+      };
+    })()""")
+    ok("perfil 2D SVG y relieve intermedio (despejado vs loma bloqueante)",
+       v19["clear"] and v19["blk"] and v19["hasProf"] and v19["hasObsSvg"], v19)
+    ok("múltiples fechas de alineación crean intentos con hora propia, abren Sesiones y ofrecen Calendar múltiple",
+       v19["nSes"] == 2 and v19["hasSesTab"] and v19["h1"] == "07:43" and v19["h2"] != "07:43" and v19["hasSyncAll"], v19)
     ok("la alineación va en la copia de seguridad", '"align":{' in pg.evaluate("JSON.stringify({datos:S})"))
     pg.evaluate("go('plans')"); W(); pg.click('[data-pa="new"]'); W(); pg.click('[data-pa="qtype"][data-k="alinear"]'); W(); pg.click('[data-pa="qwiz"]'); W()
     ok("el asistente pide el sujeto para alinear", "subject" in pg.evaluate("plwSteps(plw)"))

@@ -215,6 +215,12 @@ with sync_playwright() as p:
     ok("el vídeo de la cámara se ve", pg.evaluate("document.querySelector('.pn-camv video').videoWidth") > 0)
     ok("sin referencias no ofrece superponer", pg.locator('[data-pa="cop"]').count() == 0 and "Sin fotos de referencia" in pg.inner_text("#app"))
     ok("dice hacia dónde queda el sujeto", "Sujeto al NO (320°)" in pg.inner_text(".pn-camhud"))
+    ok("el visor muestra la capa AR de Sol/Luna y encuadre", pg.locator(".pn-camar *").count() >= 2 and pg.locator(".pn-camar polyline").count() == 1)
+    pg.click('[data-pa="car"][data-v="0"]'); W(400)
+    ok("apagar la capa AR del visor la limpia", pg.locator(".pn-camar *").count() == 0)
+    pg.click('[data-pa="car"][data-v="1"]'); W(400)
+    ok("encenderla de nuevo la restaura y calcula la inclinación",
+       pg.locator(".pn-camar *").count() >= 2 and pg.evaluate("(()=>{ plCamOrient({alpha:320,beta:80,gamma:0,webkitCompassHeading:320}); return plCamPitch!=null&&Math.abs(plCamPitch+10)<1; })()"))
     pg.click('[data-pa="cgrid"][data-v="cruz"]'); W(500)
     ok("cambiar la guía mantiene la cámara", pg.locator(".pn-camg").count() == 1 and pg.evaluate("document.querySelector('.pn-camv video').srcObject===plCamS"))
     overflow("encuadre")

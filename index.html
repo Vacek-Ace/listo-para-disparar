@@ -805,6 +805,9 @@ html.nightred #calbg{background:rgba(0,0,0,.64)}
 .tstamp{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent);border:1.5px dashed var(--accent);border-radius:5px;padding:2px 7px;transform:rotate(-2deg);margin-bottom:8px}
 .tc-sub{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13.5px;color:var(--muted);margin-top:6px}.tc-sub span{display:flex;align-items:center;gap:5px}.tc-sub svg{width:14px;height:14px}.ttag{font-style:normal;font-size:11.5px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--ink)}
 .tc-foot{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:var(--muted)}.tc-foot .prog{margin:0}.tc-foot .mono{font-family:var(--mono);font-size:11.5px}
+.tc-hd{display:flex;align-items:flex-start;gap:10px}.tc-h1{flex:1;min-width:0}.tc-h1 .tstamp{margin-right:6px}.tc-hr{display:flex;align-items:center;gap:4px;flex:none;margin-top:-2px}.tripcard .tc-hr .emo{position:static;font-size:24px;letter-spacing:1px}.tc-more{border:0;background:transparent;color:var(--muted);width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;margin-right:-6px;cursor:pointer}.tc-more:active{background:var(--chip);color:var(--ink)}.tc-more svg{width:19px;height:19px}
+.tripcard.arch{border-left-color:var(--muted)!important;opacity:.84}.tarch-b{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--chip);border-radius:6px;padding:2px 7px;margin-bottom:8px;vertical-align:middle}
+.arch-tog{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:13px 16px;border:1px dashed var(--line);border-radius:var(--r);background:transparent;color:var(--muted);font-weight:700;font-size:14.5px;cursor:pointer}.arch-tog>span:first-child{display:inline-flex;align-items:center;gap:8px}.arch-tog svg{width:18px;height:18px}.arch-tog em{font-style:normal;font-family:var(--mono);font-size:12px;background:var(--chip);color:var(--ink);padding:2px 7px;border-radius:99px}.arch-tog .chev{font-size:18px;transition:transform .18s}.arch-tog .chev.open{transform:rotate(90deg)}.arch-list{margin-top:10px}
 @keyframes optin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .dock{view-transition-name:dock}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:ease}
@@ -1550,7 +1553,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.10.1";
+const APPV="1.10.2";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -2214,6 +2217,7 @@ const P={
  nav_gear:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
  check:'<path d="M5 12l5 5 9-10"/>',
  more:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',
+ archive:'<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
  back:'<path d="M15 5l-7 7 7 7"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
@@ -2544,7 +2548,7 @@ function placeResults(){ const s=sheetState; if(!s) return ""; const q=(s.q||"")
   else if(q.length<2){
     if(s.for==="luz"){
       const qk=[], seen=new Set(), addQ=(id,lab,sub,date)=>{ if(!id||seen.has(id)||!placeOf(id)||qk.length>=6) return; seen.add(id); qk.push({id,lab,sub,date}); };
-      S.trips.filter(t=>t.place&&placeOf(t.place)&&t.start&&addDays(t.start,(t.days||1)-1)>=todayIn(placeOf(t.place).tz)).sort((a,b)=>a.start<b.start?-1:1)
+      S.trips.filter(t=>!t.archived&&t.place&&placeOf(t.place)&&t.start&&addDays(t.start,(t.days||1)-1)>=todayIn(placeOf(t.place).tz)).sort((a,b)=>a.start<b.start?-1:1)
         .forEach(t=>{ const p=placeOf(t.place); addQ(t.place,t.name,p.name,t.start); (t.xplaces||[]).forEach(id=>{ const xp=placeOf(id); if(xp) addQ(id,xp.name,t.name,t.start); }); });
       if(qk.length) tripsHtml=`<div class="sec" style="margin-top:10px">De tus viajes</div><div class="card list">${qk.map(x=>`<button class="row" data-lzq="${esc(x.id)}"${x.date?` data-date="${x.date}"`:""}><div class="main"><div class="nm">${esc(x.lab)}</div>${x.sub&&x.sub!==x.lab?`<div class="meta">${esc(x.sub)}</div>`:""}</div><span class="chev meta">›</span></button>`).join("")}</div>`;
     }
@@ -3024,7 +3028,7 @@ function dofCard(noCar){ const lenses=S.inv.filter(x=>x.cat==="Objetivos"&&focal
 /* ===== Modo Hoy ===== */
 function tripToday(t){ if(!t||!t.start) return null; const pl=placeOf(t.place)||{tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Madrid"}; const td=todayIn(pl.tz), n=dayDiff(td,t.start); return n>=0&&n<(t.days||1)?{n:n+1,date:td}:null; }
 function hoyDay(t){ return tripToday(t)||{n:1,date:t.start||todayIn("Europe/Madrid")}; }
-function activeTrip(){ return S.trips.find(t=>tripToday(t)); }
+function activeTrip(){ return S.trips.find(t=>!t.archived&&tripToday(t)); }
 function hoyBanner(){ const t=activeTrip(); if(!t) return ""; const d=tripToday(t); return `<button class="card hoyb" data-act="hoy" data-id="${esc(t.id)}">${svg("sun",1.8)}<div><b>Hoy · ${esc(t.name)}</b><div class="meta">Día ${d.n} de ${t.days}: luz, cielo y salida del día</div></div><span class="chev">›</span></button>`; }
 function hoyOuting(t,d){ if(!t||!d) return null; const pid=t.plan&&t.plan[d.date]; return (pid&&t.outings.find(x=>x.id===pid))||t.outings.find(o=>whenOf(t,o).some(e=>e.d===d.n-1))||null; }
 function hoyBagBanner(){ const t=activeTrip(); if(!t) return ""; const d=tripToday(t), o=hoyOuting(t,d);
@@ -3754,7 +3758,7 @@ function vPortada(){
     const c=o?outingContent(o):{}, ks=Object.keys(c), dn=o?ks.filter(k=>o.loaded&&o.loaded[k]).length:0;
     h+=`<div class="pt-hero" data-trip="${esc(act.id)}" role="button" tabindex="0"><div class="pt-ht"><span>Hoy en viaje · día ${d.n} de ${act.days}</span><em>${esc(act.name)}</em></div><b>${esc(o?o.name:act.name)}</b><div class="pt-hs">${o?`${kg(weightOf(c))} · ${o.bag&&inv(o.bag)?inv(o.bag).name:"sin bolsa"}`:`${act.outings.length} salidas`}</div><div class="pt-hf"><span class="st">${dn} de ${ks.length} revisado</span><button type="button" class="act" data-act="hoy" data-id="${esc(act.id)}">Modo Hoy ›</button></div></div>`;
   } else {
-    const td=todayIn(pl.tz), nxt=S.trips.filter(t=>t.start&&addDays(t.start,(t.days||1)-1)>=td).sort((a,b)=>a.start<b.start?-1:1)[0]||S.trips[0];
+    const td=todayIn(pl.tz), actT=S.trips.filter(t=>!t.archived), nxt=actT.filter(t=>t.start&&addDays(t.start,(t.days||1)-1)>=td).sort((a,b)=>a.start<b.start?-1:1)[0]||actT[0];
     if(nxt){
       const m=suitcase(nxt), totM=Object.keys(m).length, dnM=Object.keys(m).filter(k=>nxt.packed&&nxt.packed[k]).length, d0=nxt.start?dayDiff(nxt.start,td):null;
       const kick=d0!=null&&d0>0?`Próximo viaje · en ${d0} día${d0===1?"":"s"}`:d0===0?"Empieza hoy":"Último viaje";
@@ -3774,13 +3778,22 @@ function vPortada(){
 
 function vHome(){
   let h=bar("Viajes","Planifica por días y salidas");
-  h+=`<div class="pad">${plSeg("home")}${hoyBanner()}<div class="sec">Mis viajes</div>`;
-  S.trips.forEach(t=>{ const m=suitcase(t); const tot=Object.keys(m).length, done=Object.keys(m).filter(k=>t.packed[k]).length;
-    const pl=placeOf(t.place), MES=["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
-    let stamp=""; if(t.start){ const a=new Date(t.start+"T12:00:00Z"), b=new Date(a.getTime()+(t.days-1)*864e5); stamp=a.getUTCMonth()===b.getUTCMonth()?`${a.getUTCDate()}–${b.getUTCDate()} ${MES[a.getUTCMonth()]}`:`${a.getUTCDate()} ${MES[a.getUTCMonth()]} – ${b.getUTCDate()} ${MES[b.getUTCMonth()]}`; if(t.days===1) stamp=`${a.getUTCDate()} ${MES[a.getUTCMonth()]}`; stamp+=` '${String(a.getUTCFullYear()).slice(2)}`; }
+  const MES=["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+  const card=t=>{ const m=suitcase(t); const tot=Object.keys(m).length, done=Object.keys(m).filter(k=>t.packed[k]).length;
+    const pl=placeOf(t.place);
+    let stamp=""; if(t.start){ const a=new Date(t.start+"T12:00:00Z"), b=new Date(a.getTime()+(t.days-1)*864e5); stamp=a.getUTCMonth()===b.getUTCMonth()?`${a.getUTCDate()}-${b.getUTCDate()} ${MES[a.getUTCMonth()]}`:`${a.getUTCDate()} ${MES[a.getUTCMonth()]} - ${b.getUTCDate()} ${MES[b.getUTCMonth()]}`; if(t.days===1) stamp=`${a.getUTCDate()} ${MES[a.getUTCMonth()]}`; stamp+=` '${String(a.getUTCFullYear()).slice(2)}`; }
     const tags=[t.cold&&"Frío",t.rain&&"Lluvia",t.dust&&"Polvo"].filter(Boolean);
-    h+=`<button class="card tripcard" data-trip="${esc(t.id)}" data-lp="trip"><span class="emo">${t.outings.slice(0,3).map(o=>o.ic||tIc(o.type)).join("")}</span>${stamp?`<span class="tstamp">${stamp}</span>`:""}<b>${esc(t.name)}</b><div class="tc-sub">${pl?`<span>${svg("pin",1.8)}${esc(pl.name)}</span>`:""}<span>${t.days} día${t.days>1?"s":""} · ${({coche:"coche",avion:"avión",tren:"tren/bus"})[t.transport]}</span>${tags.map(x=>`<i class="ttag">${x}</i>`).join("")}</div><div class="tc-foot"><span>${t.outings.length} salida${t.outings.length>1?"s":""}</span><div class="prog"><i style="width:${tot?done/tot*100:0}%"></i></div><span class="mono">${done}/${tot}</span></div></button>`; });
-  h+=`<button class="big" data-act="newtrip" style="margin-top:6px">Nuevo viaje</button><div class="sync" id="syncline">${esc(syncText())}</div></div>`;
+    return `<div class="card tripcard${t.archived?" arch":""}" data-trip="${esc(t.id)}" data-lp="trip" role="button" tabindex="0"><div class="tc-hd"><div class="tc-h1">${stamp?`<span class="tstamp">${stamp}</span>`:""}${t.archived?`<span class="tarch-b">Archivado</span>`:""}<b>${esc(t.name)}</b></div><div class="tc-hr"><span class="emo">${t.outings.slice(0,3).map(o=>o.ic||tIc(o.type)).join("")}</span><button type="button" class="tc-more" data-act="tripmenu" data-id="${esc(t.id)}" aria-label="Opciones del viaje">${svg("more",2.2)}</button></div></div><div class="tc-sub">${pl?`<span>${svg("pin",1.8)}${esc(pl.name)}</span>`:""}<span>${t.days} día${t.days>1?"s":""} · ${({coche:"coche",avion:"avión",tren:"tren/bus"})[t.transport]}</span>${tags.map(x=>`<i class="ttag">${x}</i>`).join("")}</div><div class="tc-foot"><span>${t.outings.length} salida${t.outings.length>1?"s":""}</span><div class="prog"><i style="width:${tot?done/tot*100:0}%"></i></div><span class="mono">${done}/${tot}</span></div></div>`; };
+  const act=S.trips.filter(t=>!t.archived), arch=S.trips.filter(t=>t.archived);
+  h+=`<div class="pad">${plSeg("home")}${hoyBanner()}<div class="sec">Mis viajes${act.length?`<span class="n">${act.length}</span>`:""}</div>`;
+  if(act.length) act.forEach(t=>{ h+=card(t); });
+  else if(arch.length) h+=`<p class="note" style="margin:0 0 12px">No tienes viajes activos. Puedes abrir o recuperar los archivados más abajo.</p>`;
+  h+=`<button class="big" data-act="newtrip" style="margin-top:6px">Nuevo viaje</button>`;
+  if(arch.length){
+    h+=`<button type="button" class="arch-tog" data-act="togarch"><span>${svg("archive",1.8)} Archivados <em>${arch.length}</em></span><span class="chev${view.showArch?" open":""}">›</span></button>`;
+    if(view.showArch) h+=`<div class="arch-list">${arch.map(card).join("")}</div>`;
+  }
+  h+=`<div class="sync" id="syncline">${esc(syncText())}</div></div>`;
   return h+`<div class="dock"><div class="in">${navTabs("home")}</div></div>`;
 }
 
@@ -4096,6 +4109,7 @@ function vTrip(){
   const t=tripNow(), tab=view.tab||"salidas";
   const prevSc=navStack.length&&navStack[navStack.length-1].screen==="portada"?"portada":"home";
   let h=bar(t.name,tripSub(t),back(prevSc),`<button class="ib" data-act="tripset" aria-label="Ajustes del viaje">${svg("cog",2)}</button>`)+`<div class="pad${view.dir?" slide-"+view.dir:""}">`;
+  if(t.archived) h+=`<div class="hint"><span class="hi">${svg("archive",1.8)}</span><span class="t">Este viaje está archivado.</span><button data-act="unarchtrip">Desarchivar</button></div>`;
   if(tab==="salidas"){
     if(t.place&&placeOf(t.place)){ const F=tripFocus(t), pl=placeOf(F.pid), dt=F.dt, L=dayLight(dt,pl);
       const w=F.idx!=null?outWx1(t,F.o||{},{d:F.idx,p:F.pid}):null, wt=w&&w.st==="ok"&&w.kind==="day"?`${Math.round(w.hi)}° / ${Math.round(w.lo)}° · ${w.pp?"lluvia "+w.pp+" %":"sin lluvia"}`:"";
@@ -4922,8 +4936,8 @@ function renderSheet(){
     <div class="sec">Transporte</div><div class="chips">${[["coche","Coche"],["avion","Avión"],["tren","Tren/bus"]].map(([k,n])=>`<button class="chip${t.transport===k?" on":""}" data-tt="${k}">${n}</button>`).join("")}</div>
     <div class="sec">Lugares</div>${plList(t.place,t.xplaces,"trmpl",t.place&&placeOf(t.place)?"tripx":"trip")}<p class="wxs-n" style="margin-top:4px">El primero es el principal: manda en la luz y el tiempo. Los demás se pueden asignar a cada salida.</p>
     <div class="sec">Tiempo</div><div class="chips"><button class="chip${t.cold?" on":""}" data-tw="cold">Frío</button><button class="chip${t.rain?" on":""}" data-tw="rain">Lluvia</button><button class="chip${t.dust?" on":""}" data-tw="dust">Polvo o arena</button></div>${climBlock(t,"trip")}
-    <div style="margin-top:18px;display:grid;gap:10px"><button class="big sec2" data-act="revcfl">Revisar incongruencias</button><button class="big sec2" data-act="rebase">Rehacer lo del alojamiento</button></div>
-    <button class="big sec2 danger" style="margin-top:10px" data-act="deltrip">Borrar viaje</button>
+    <div style="margin-top:18px;display:grid;gap:10px"><button class="big sec2" data-act="revcfl">Revisar incongruencias</button><button class="big sec2" data-act="rebase">Rehacer lo del alojamiento</button><button class="big sec2" data-act="triparch2">${t.archived?"Desarchivar viaje":"Archivar viaje"}</button></div>
+    <button class="big sec2 danger" style="margin-top:10px" data-act="deltrip">${s.confirm?"Pulsa otra vez para borrar":"Borrar viaje"}</button>
     <button class="big" style="margin-top:10px" data-act="close">Listo</button>`;
   }
   if(s.kind==="hoybagpick"){
@@ -4934,7 +4948,8 @@ function renderSheet(){
     h=`<h3>${s.forToday?"Nueva salida para hoy":"Nueva salida"}</h3><div class="sec" style="margin-top:4px"><span class="sd">Por tipo de salida</span></div><div class="opts grid2">${Object.entries(TYPES).map(([k,v])=>`<button class="opt" data-newout="type:${k}"><span>${v.ic}</span><div>${esc(v.name)}<small>${esc(v.desc)}</small></div></button>`).join("")}</div>${S.templates.length?`<div class="sec"><span class="sd">Desde mis mochilas</span></div><div class="opts grid2">${S.templates.map(v=>`<button class="opt" data-newout="${esc(v.id)}"><span>${esc(v.ic)}</span><div>${esc(v.name)}<small>${esc(v.desc||"")}</small></div></button>`).join("")}</div>`:""}<div class="opts" style="margin-top:12px"><button class="opt" data-newout="__empty"><span>✨</span><div>Vacía<small>Solo la cámara</small></div></button></div>`;
   }
   if(s.kind==="quick"){
-    h=`<h3>Mochila</h3><div class="sec">Añadir como salida de un viaje</div>${S.trips.length?S.trips.map(t=>`<button class="card outing" data-copyto="${esc(t.id)}"><div class="ic">🧭</div><div class="main"><b>${esc(t.name)}</b><div class="meta">${esc(tripSub(t))}</div></div><span class="chev">›</span></button>`).join(""):`<p class="note">Aún no tienes viajes.</p>`}
+    const actT=S.trips.filter(t=>!t.archived);
+    h=`<h3>Mochila</h3><div class="sec">Añadir como salida de un viaje</div>${actT.length?actT.map(t=>`<button class="card outing" data-copyto="${esc(t.id)}"><div class="ic">🧭</div><div class="main"><b>${esc(t.name)}</b><div class="meta">${esc(tripSub(t))}</div></div><span class="chev">›</span></button>`).join(""):`<p class="note">Aún no tienes viajes activos.</p>`}
     <div class="sec">Más</div><button class="big sec2" data-act="savetpl3">Guardar en mis mochilas</button><button class="big sec2" style="margin-top:10px" data-act="cmp2">Comparar con otra mochila</button><button class="big sec2" style="margin-top:10px" data-act="tagimg2">Guardar etiqueta como imagen</button><button class="big sec2" style="margin-top:10px" data-act="empty2">Vaciar mochila</button><button class="big" style="margin-top:10px" data-act="close">Cerrar</button>`;
   }
   if(s.kind==="exptxt"){ h=`<h3>Copia como texto</h3><p class="note" style="margin-top:0">Cópialo y guárdalo en una nota o un correo. Para restaurarlo, usa «Pegar una copia».</p><textarea id="bk_txt" class="bk-ta" readonly>${esc(backupJSON())}</textarea><div style="display:grid;gap:10px;margin-top:12px"><button class="big" data-act="bkcopy">Copiar</button></div>`; }
@@ -4956,9 +4971,9 @@ function renderSheet(){
       <button class="big" style="margin-top:14px" data-act="close">Cerrar</button>`;
   }
   if(s.kind==="tripmenu"){
-    const t=findTrip(s.id);
-    h=`<h3>${esc(t.name)}</h3><p class="note" style="margin-top:-6px">${esc(tripSub(t))}</p>
-    <div style="display:grid;gap:10px;margin-top:14px"><button class="big sec2" data-act="hoyprev">${tripToday(t)?"Abrir el modo Hoy":"Ver el modo Hoy"}</button><button class="big sec2" data-act="tripdup">Duplicar viaje</button><button class="big sec2 danger" data-act="tripdel">Borrar viaje</button><button class="big" data-act="close">Cancelar</button></div>`;
+    const t=findTrip(s.id); if(!t) return closeSheet();
+    h=`<h3>${esc(t.name)}</h3><p class="note" style="margin-top:-6px">${esc(tripSub(t))}${t.archived?" · Archivado":""}</p>
+    <div style="display:grid;gap:10px;margin-top:14px">${!t.archived?`<button class="big sec2" data-act="hoyprev">${tripToday(t)?"Abrir el modo Hoy":"Ver el modo Hoy"}</button>`:""}<button class="big sec2" data-act="triparch">${t.archived?"Desarchivar viaje":"Archivar viaje"}</button><button class="big sec2" data-act="tripdup">Duplicar viaje</button><button class="big sec2 danger" data-act="tripdel">${s.confirm?"Pulsa otra vez para borrar":"Borrar viaje"}</button><button class="big" data-act="close">Cancelar</button></div>`;
   }
   if(s.kind==="mount"){
     const o=outNow(); const ls=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Objetivos"); const m=mountedOf(o);
@@ -5067,7 +5082,8 @@ const HELP={
   ["Nuevo viaje","El asistente te guía paso a paso: nombre, lugares, fechas en un solo calendario, salidas, ajustes generales (ritmo, trípode y bolsa), afinado por salida y alojamiento."],
   ["Incongruencias y duplicados","Si entre salidas llevas dos trípodes, dos correas, varias bolsas o más filtros de los que caben en el estuche, la app te avisa para unificarlo en un toque."],
   ["Maleta y añadir sobre la marcha","En Maleta ves todo junto, agrupado por categorías. Si te falta algo mientras haces la maleta, usa «+ Añadir algo a la maleta» para asignarlo a Alojamiento o a cualquier salida."],
-  ["Previsión y Hoy","Tiempo de cada lugar día a día (con rachas de viento y mareas en costa). Durante el viaje, el modo Hoy junta luz, tiempo, mochila del día y accesos a Hiperfocal y Filtros ND."]],d:[["Tiempo y mareas","Open-Meteo. Más allá de 16 días, la media de esas fechas en los tres últimos años."]]},
+  ["Previsión y Hoy","Tiempo de cada lugar día a día (con rachas de viento y mareas en costa). Durante el viaje, el modo Hoy junta luz, tiempo, mochila del día y accesos a Hiperfocal y Filtros ND."],
+  ["Archivar y borrar","Toca los tres puntos de cualquier viaje (o entra en sus ajustes) para archivarlo, duplicarlo o borrarlo. Los archivados quedan recogidos aparte para consultarlos cuando quieras."]],d:[["Tiempo y mareas","Open-Meteo. Más allá de 16 días, la media de esas fechas en los tres últimos años."]]},
  plans:{t:"Planes de foto",i:"Planifica cualquier foto o serie por bloques: qué, dónde y cuándo, más lo que necesites en cada caso. Desliza para cambiar entre Viajes y Planes, o entre las pestañas dentro de un plan.",c:[
   ["Núcleo y bloques","Elige tipo de foto (paisaje, serie, estrellas, luna, alineaciones, eclipses, ruta, costa, tormenta, retrato, fauna, macro, timelapse, auroras, estudio u otra) y modo de cuándo (Un día, Hora fija, Dime qué día, Serie o Idea). Añade, ordena o quita bloques sin perder sus datos."],
   ["Mapa de luz y alineaciones","Ve sobre mapa o relieve la salida y puesta del sol y la luna, el rumbo al sujeto y el abanico de tu focal. Puedes pegar coordenadas exactas (decimales, GMS o enlaces de Maps) en el buscador. En «Alineación» busca cuándo pasa la luna o el sol por la banda de altura que elijas, con escala en metros, guía lateral, filtro de crepúsculo y cota manual opcional."],
@@ -5492,6 +5508,9 @@ app.addEventListener("click",e=>{
   if(a==="lzgps"){ return luzAutoGps(true); }
   if(a==="condwet"||a==="conddust"){ const o=outNow(); const t=view.quick?null:tripNow(); const cd=condOf(t,o); const k=a==="condwet"?"wet":"dust"; o.cond={...(o.cond||{}),[k]:!cd[k]}; view.keepScroll=true; return commit(); }
   if(a==="newtrip"){ wiz={step:0,name:"",days:3,transport:"coche",types:[],outs:[],cold:false,rain:false,edit:"tablet",wxAuto:1}; return go("wiz"); }
+  if(a==="tripmenu") return openSheet({kind:"tripmenu",id:d.id});
+  if(a==="togarch"){ view.showArch=!view.showArch; view.keepScroll=true; return render(); }
+  if(a==="unarchtrip"&&t){ snap(); delete t.archived; t._mt=Date.now(); toast("Viaje desarchivado",1); view.keepScroll=true; return commit(); }
   if(a==="wizback"){ if(wiz.step===0) return go("home"); wiz.step--; window.scrollTo(0,0); return render(); }
   if(a==="wrmpl"){ const nmEl=document.getElementById("wname"); if(nmEl) wiz.name=nmEl.value.trim(); if(d.id===wiz.place){ const xs=wiz.xplaces||[]; wiz.place=xs[0]; wiz.xplaces=xs.slice(1); } else wiz.xplaces=(wiz.xplaces||[]).filter(x=>x!==d.id); return render(); }
   if(a==="wbtog"){ wiz.bq=wiz.bq||{}; if(wiz.off) delete wiz.off[d.id]; const raw=wizRaw(wizPreview()), x=inv(d.id), max=Math.max(1,x?.qty||1), cur=wiz.bq[d.id]!=null?wiz.bq[d.id]:(raw[d.id]||0); wiz.bq[d.id]=cur>=max?0:cur+1; view.keepScroll=true; return render(); }
@@ -5659,9 +5678,10 @@ sheetEl.addEventListener("click",e=>{
   if(a==="hoybagnew") return openSheet({kind:"addout",forToday:d.id||(s&&s.trip)});
   if(a==="reprof"){ const o=outNow(); snap(); const n=makeTypeOuting(o.type,s.prof||o.prof); o.items=n.items; o.bag=n.bag; o.prof=n.prof; o.mounted=null; o.loaded={}; o.name=val("o_name").trim()||o.name; closeSheet(); toast("Salida rehecha",1); return commit(); }
   if(a==="sharpall"){ const id=sheetState&&sheetState.id; closeSheet(); if(id){ luz.dof={...(luz.dof||{}),lens:id,f:null,n:null}; luz.dofScroll=null; } return go("sweet",{optTab:"opt",optFrom:optSnap()}); }
-  if(a==="tripdel"){ snap(); const name=findTrip(s.id).name; gdMarkDel("trips",s.id); S.trips=S.trips.filter(x=>x.id!==s.id); closeSheet(); toast("«"+name+"» borrado",1); return commit(); }
+  if(a==="triparch"){ const t0=findTrip(s.id); if(!t0) return closeSheet(); snap(); if(t0.archived) delete t0.archived; else t0.archived=1; t0._mt=Date.now(); closeSheet(); toast(t0.archived?`«${t0.name}» archivado`:`«${t0.name}» desarchivado`,1); return commit(); }
+  if(a==="tripdel"){ if(!s.confirm){ s.confirm=1; return renderSheet(); } const t0=findTrip(s.id); if(!t0) return closeSheet(); snap(); const name=t0.name; gdMarkDel("trips",s.id); S.trips=S.trips.filter(x=>x.id!==s.id); closeSheet(); toast("«"+name+"» borrado",1); return commit(); }
   if(a==="hoyprev"){ const id=s.id; closeSheet(); return go("hoy",{trip:id}); }
-  if(a==="tripdup"){ const t0=findTrip(s.id); const c=JSON.parse(JSON.stringify(t0)); c.id=nid(); c.name=t0.name+" (copia)"; c.packed={}; c.outings.forEach(o=>{o.id=nid();o.loaded={};}); if(c.eve) c.eve.forEach(x=>{x.id=nid();x.done=false;}); S.trips.splice(S.trips.indexOf(t0)+1,0,c); closeSheet(); toast("Viaje duplicado"); return commit(); }
+  if(a==="tripdup"){ const t0=findTrip(s.id); const c=JSON.parse(JSON.stringify(t0)); c.id=nid(); c.name=t0.name+" (copia)"; delete c.archived; c._mt=Date.now(); c.packed={}; c.outings.forEach(o=>{o.id=nid();o.loaded={};}); if(c.eve) c.eve.forEach(x=>{x.id=nid();x.done=false;}); S.trips.splice(S.trips.indexOf(t0)+1,0,c); closeSheet(); toast("Viaje duplicado"); return commit(); }
   if(a==="bkcopy"){ const ta=document.getElementById("bk_txt"); const txt=ta?ta.value:backupJSON(); (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Copiado")).catch(()=>{ if(ta){ ta.select(); try{ document.execCommand("copy"); toast("Copiado"); }catch(e){ toast("Selecciónalo y cópialo a mano"); } } }); return; }
   if(a==="bkrestore"){ const v=(document.getElementById("bk_in")||{}).value||""; if(!v.trim()) return toast("Pega primero el texto"); importText(v); return; }
   if(a==="exparse"){ const v=(document.getElementById("ex_in")||{}).value||""; if(!v.trim()) return toast("Pega primero el JSON"); return exImportText(v); }
@@ -5693,7 +5713,8 @@ sheetEl.addEventListener("click",e=>{
   if(a==="tpldel"){ snap(); gdMarkDel("templates",s.id); S.templates=S.templates.filter(x=>x.id!==s.id); closeSheet(); toast("Mochila borrada",1); return commit(); }
   if(a==="revcfl"&&t){ delete t.okDup; persist(); return openSheet({kind:"tripcfl"}); }
   if(a==="rebase"){ t.name=val("t_name").trim()||t.name; t.base=makeBase(t); closeSheet(); toast("Alojamiento rehecho"); view.tab="base"; return commit(); }
-  if(a==="deltrip"){ snap(); gdMarkDel("trips",t.id); S.trips=S.trips.filter(x=>x.id!==t.id); closeSheet(); persist(); toast("Viaje borrado",1); return go("home"); }
+  if(a==="triparch2"){ t.name=val("t_name").trim()||t.name; snap(); if(t.archived) delete t.archived; else t.archived=1; t._mt=Date.now(); closeSheet(); persist(); toast(t.archived?"Viaje archivado":"Viaje desarchivado",1); return t.archived?go("home"):render(); }
+  if(a==="deltrip"){ if(!s.confirm){ s.confirm=1; return renderSheet(); } snap(); gdMarkDel("trips",t.id); S.trips=S.trips.filter(x=>x.id!==t.id); closeSheet(); persist(); toast("Viaje borrado",1); return go("home"); }
   if(a==="lcfromradar"){ const id=s.id; const x=inv(id); x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; closeSheet(); return go("lcmp",{lc:[id],lcFrom:"inv"}); }
   if(a==="radarown"){ const x=inv(s.id); x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; delete x.radar; closeSheet(); toast((x.short||x.name)+" pasa a tu equipo"); view.keepScroll=true; return commit(); }
   if(a==="radaredit"){ const id=s.id, x=inv(id); x.price=(val("r_price")||"").trim()||undefined; x.rnote=(val("r_note")||"").trim()||undefined; persist(); return openSheet({kind:"item",id}); }
@@ -5732,7 +5753,7 @@ sheetEl.addEventListener("click",e=>{
 });
 
 let lpTimer=null, lpFired=false, lpStart=null, lpAt=0;
-app.addEventListener("pointerdown",e=>{ lpFired=false; const b=e.target.closest("[data-lp]"); if(!b) return; lpStart=[e.clientX,e.clientY];
+app.addEventListener("pointerdown",e=>{ lpFired=false; if(e.target.closest(".tc-more")) return; const b=e.target.closest("[data-lp]"); if(!b) return; lpStart=[e.clientX,e.clientY];
   lpTimer=setTimeout(()=>{ lpFired=true; lpAt=Date.now(); if(navigator.vibrate) try{navigator.vibrate(15);}catch(_){}
     if(b.dataset.lp==="mount"){ const o=outNow(); const id=b.dataset.tog; if(!o.items[id]) o.items[id]=1; o.mounted=id; toast(inv(id).short+" montado en la cámara"); view.keepScroll=true; commit(); }
     if(b.dataset.lp==="cmp"){ const id=b.dataset.id, cur=(optSel()||{}).id; let c=view.cmp&&view.cmp.length>1?view.cmp.slice():[cur]; if(c.includes(id)) c=c.filter(z=>z!==id); else if(c.length<3) c.push(id); else toast("Máximo 3 objetivos"); if(c.length<2){ view.cmp=null; luz.dof={...(luz.dof||{}),lens:c[0]||cur,f:null,n:null}; } else view.cmp=c; const sc=document.getElementById("doflens"); luz.dofScroll=sc?sc.scrollLeft:0; view.keepScroll=true; render(); }

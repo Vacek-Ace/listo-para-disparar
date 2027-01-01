@@ -101,7 +101,8 @@ with sync_playwright() as p:
     n0 = pg.evaluate("(()=>{ const N=plNight(plNow(),'2027-07-10'); return [hhmm(N.n0.t,'Europe/Madrid'),hhmm(N.n1.t,'Europe/Madrid')]; })()")
     ok("noche cerrada de julio pasada la medianoche corta", n0[0] >= "23:00" and n0[1] <= "05:30", n0)
     if TODAY.month in (11, 12, 1):
-        ok("en invierno avisa de cuándo vuelve el centro galáctico", "vuelve hacia" in t, t[-200:])
+        has_nx = pg.evaluate("plNightNext(plNow(), 1).length > 0")
+        ok("en invierno avisa de cuándo vuelve el centro galáctico", ("Próximas noches buenas" if has_nx else "vuelve hacia") in t, t[-200:])
     blk("noche"); ok("hoja: sin campos de número", pg.locator('.sheet input[type=number]').count() == 0 and pg.locator('[data-plw="pbo"]').count() == 1)
     pg.click('.sheet .pn-sg button:has-text("No hace falta")'); W(); wheel("pbo", 4); overflow("hoja cielo nocturno"); save()
     ok("guardar cielo nocturno", pg.evaluate("[plNow().night.gc,plNow().night.bortle].join()") == "false,4" and "Bortle 4" in pg.inner_text('.pn-blk[data-k="noche"]') and "Centro galáctico" not in pg.inner_text('.pn-blk[data-k="noche"]'))

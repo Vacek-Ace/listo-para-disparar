@@ -123,13 +123,13 @@ with sync_playwright() as p:
     ctx, pg = nueva()
     mg = pg.evaluate("""(()=>{
       const T=Date.now();
-      const loc={updatedAt:T,plans:[{id:'a',name:'Local A',_mt:T},{id:'c',name:'Común nuevo',_mt:T}],trips:[{id:'t1',name:'Viaje 1',_mt:T-1000}],places:[],inv:[],templates:[],plTpl:[],home:{name:'Casa',lat:40.4,lon:-3.7},_del:{plans:{b:T-100}}};
-      const rem={updatedAt:T-200,plans:[{id:'b',name:'Borrado',_mt:T-500},{id:'c',name:'Común viejo',_mt:T-500},{id:'d',name:'Remoto D',_mt:T-200}],trips:[{id:'t2',name:'Viaje 2',_mt:T-200}],places:[],inv:[],templates:[],plTpl:[],home:null,_del:{}};
+      const loc={updatedAt:T,plans:[{id:'a',name:'Local A',_mt:T},{id:'c',name:'Común nuevo',_mt:T}],trips:[{id:'t1',name:'Viaje 1',_mt:T-1000}],places:[{id:'pl1',name:'Sitio 1',_mt:T}],inv:[{id:'r7',cat:'Cámara',name:'R7',_mt:T}],templates:[],plTpl:[],home:{name:'Casa',lat:40.4,lon:-3.7},_del:{plans:{b:T-100},inv:{old1:T-50},places:{pldel:T-50}}};
+      const rem={updatedAt:T-200,plans:[{id:'b',name:'Borrado',_mt:T-500},{id:'c',name:'Común viejo',_mt:T-500},{id:'d',name:'Remoto D',_mt:T-200}],trips:[{id:'t2',name:'Viaje 2',_mt:T-200}],places:[{id:'pldel',name:'Sitio borrado',_mt:T-500},{id:'pl2',name:'Sitio 2',_mt:T-200}],inv:[{id:'r7',cat:'Cámara',name:'R7',_mt:T-500},{id:'old1',cat:'Objetivos',name:'Borrado',_mt:T-500},{id:'xt5',cat:'Cámara',name:'X-T5',_mt:T-200}],templates:[],plTpl:[],home:null,_del:{}};
       const M=gdMerge(loc,rem,loc.updatedAt,rem.updatedAt);
-      return {merged:M.merged,pids:M.data.plans.map(x=>x.id+':'+x.name),tids:M.data.trips.map(x=>x.id),home:M.data.home&&M.data.home.name};
+      return {merged:M.merged,pids:M.data.plans.map(x=>x.id+':'+x.name),tids:M.data.trips.map(x=>x.id),iids:M.data.inv.map(x=>x.id),plids:M.data.places.map(x=>x.id),home:M.data.home&&M.data.home.name};
     })()""")
-    ok("gdMerge conserva cambios de ambos lados, respeta borrados y elige la versión más reciente",
-       mg["merged"] and "a:Local A" in mg["pids"] and "d:Remoto D" in mg["pids"] and "c:Común nuevo" in mg["pids"] and not any(x.startswith("b:") for x in mg["pids"]) and set(mg["tids"]) == {"t1", "t2"} and mg["home"] == "Casa", mg)
+    ok("gdMerge conserva cambios de ambos lados, respeta borrados (incl. equipo y lugares) y elige la versión más reciente",
+       mg["merged"] and "a:Local A" in mg["pids"] and "d:Remoto D" in mg["pids"] and "c:Común nuevo" in mg["pids"] and not any(x.startswith("b:") for x in mg["pids"]) and set(mg["tids"]) == {"t1", "t2"} and "xt5" in mg["iids"] and "old1" not in mg["iids"] and "pl2" in mg["plids"] and "pldel" not in mg["plids"] and mg["home"] == "Casa", mg)
     exr = pg.evaluate("""(()=>{
       const l400=S.inv.find(x=>/100[-–]400/.test(x.name));
       openSheet({kind:'lens',id:l400.id});

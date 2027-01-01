@@ -1434,11 +1434,11 @@ html.nightred .pn-msvg .sjm circle.ring{stroke:#ebe6dc}
 /* ================= Inventario inicial ================= */
 const CATS=["Bolsas","Cámara","Objetivos","Filtros","Soportes","Energía","Almacenamiento","Electrónica","Limpieza","Sujeción","Iluminación","Varios"];
 const INV0=[
- {id:"r7",cat:"Cámara",mount:"RF",fmt:"APS-C",crop:1.6,name:"Canon EOS R7",short:"R7",vol:1.5,btype:"LP-E6",ctype:"SD",w:612,cable:1,inside:{lpe6nh:1,sd_armor:2},note:"Se carga por USB-C"},
- {id:"xt30iii",cat:"Cámara",mount:"X",fmt:"APS-C",crop:1.5,name:"Fujifilm X-T30 III (cuerpo)",short:"X-T30 III",vol:1,btype:"NP-W126S",ctype:"SD",w:378,cable:1,seal:0,radar:1,note:"26 MP, sin IBIS ni sellado · USB-C"},
- {id:"xt50",cat:"Cámara",mount:"X",fmt:"APS-C",crop:1.5,name:"Fujifilm X-T50 (cuerpo)",short:"X-T50",vol:1,btype:"NP-W126S",ctype:"SD",w:438,cable:1,seal:0,radar:1,note:"40 MP, IBIS, dial simulación película, sin sellado · USB-C"},
- {id:"xt5",cat:"Cámara",mount:"X",fmt:"APS-C",crop:1.5,name:"Fujifilm X-T5 (cuerpo)",short:"X-T5",vol:1.5,btype:"NP-W235",ctype:"SD",w:557,cable:1,seal:2,radar:1,note:"40 MP, IBIS, sellada, doble SD · USB-C"},
- {id:"xt6",cat:"Cámara",mount:"X",fmt:"APS-C",crop:1.5,name:"Fujifilm X-T6 (cuerpo)",short:"X-T6",vol:1.5,btype:"NP-W255",ctype:"SD",w:578,cable:1,seal:2,radar:1,note:"40 MP, IBIS, AF gen 6, sellada, doble SD · USB-C"},
+ {id:"r7",cat:"Cámara",mount:"RF",fmt:"APS-C",crop:1.6,mp:32.5,rawMb:30,cipa:380,cipaLcd:660,slots:2,name:"Canon EOS R7",short:"R7",vol:1.5,btype:"LP-E6",ctype:"SD",w:612,cable:1,inside:{lpe6nh:1,sd_armor:2},note:"Se carga por USB-C"},
+ {id:"xt30iii",cat:"Cámara",mount:"X",fmt:"APS-C",crop:1.5,mp:26.1,rawMb:30,cipa:380,slots:1,name:"Fujifilm X-T30 III (cuerpo)",short:"X-T30 III",vol:1,btype:"NP-W126S",ctype:"SD",w:378,cable:1,seal:0,radar:1,note:"26 MP, sin IBIS ni sellado · USB-C"},
+ {id:"xt50",cat:"Cámara",mount:"X",fmt:"APS-C",crop:1.5,mp:40.2,rawMb:45,cipa:305,slots:1,name:"Fujifilm X-T50 (cuerpo)",short:"X-T50",vol:1,btype:"NP-W126S",ctype:"SD",w:438,cable:1,seal:0,radar:1,note:"40 MP, IBIS, dial simulación película, sin sellado · USB-C"},
+ {id:"xt5",cat:"Cámara",mount:"X",fmt:"APS-C",crop:1.5,mp:40.2,rawMb:45,cipa:580,slots:2,name:"Fujifilm X-T5 (cuerpo)",short:"X-T5",vol:1.5,btype:"NP-W235",ctype:"SD",w:557,cable:1,seal:2,radar:1,note:"40 MP, IBIS, sellada, doble SD · USB-C"},
+ {id:"xt6",cat:"Cámara",mount:"X",fmt:"APS-C",crop:1.5,mp:40.2,rawMb:45,cipa:600,slots:2,name:"Fujifilm X-T6 (cuerpo)",short:"X-T6",vol:1.5,btype:"NP-W255",ctype:"SD",w:578,cable:1,seal:2,radar:1,note:"40 MP, IBIS, AF gen 6, sellada, doble SD · USB-C"},
  {id:"xf1650",cat:"Objetivos",mount:"X",fmt:"APS-C",name:"Fujifilm XF 16-50mm F2.8-4.8 R LM WR",short:"16-50",sub:"f/2.8-4.8",w:240,thread:58,ap:2.8,vol:1,seal:2,radar:1,note:"Zoom interno (no se alarga)",best:"16 a 24 mm",weak:"50 mm (esquinas)",apC:"f/2.8 a f/8",apE:"f/5.6 a f/8",rank:3,tip:"Muy nítido de 16 a 24 mm ya abierto; a 35–50 mm conviene cerrar a f/5.6–f/8 para esquinas.",src:"Fuji 26/40 MP (OpticalLimits y Lenstip)"},
  {id:"xf1655ii",cat:"Objetivos",mount:"X",fmt:"APS-C",name:"Fujifilm XF 16-55mm F2.8 R LM WR II",short:"16-55 II",sub:"f/2.8",w:410,thread:72,ap:2.8,vol:1.5,seal:3,radar:1,best:"16 a 55 mm",weak:"Sin punto débil claro",apC:"f/2.8 a f/8",apE:"f/4 a f/8",rank:1,tip:"Rendimiento de fijo ya desde f/2.8 en todo el recorrido; a f/4 redondea las esquinas en 40 MP.",src:"Fuji 40 MP (Digital Camera World)"},
  {id:"t1770",cat:"Objetivos",mount:"RF",fmt:"APS-C",name:"Tamron 17-70mm F/2.8 Di III-A VC RXD",short:"17-70",sub:"f/2.8",w:530,thread:67,ap:2.8,vol:1.5,seal:2,radar:1,best:"24 a 35 mm",weak:"70 mm (abierto)",apC:"f/2.8 a f/8",apE:"f/4 a f/8",rank:2,tip:"Muy bien de 17 a 35 mm ya a f/2.8. A 70 mm abierto se ablanda: cierra a f/4.",src:"Canon R7 32,5 MP (Phototrend) y Fuji 40 MP"},
@@ -1550,7 +1550,7 @@ const BAGWP_TXT=["Sin protección","Tejido repelente","Impermeable"];
 const BAGWP_LONG=["El tejido no frena el agua: con lluvia, todo dentro de bolsas zip.","Tejido tratado y cremalleras normales: aguanta llovizna y salpicaduras, no lluvia seguida.","Tejido impermeable y cremalleras estancas: aguanta lluvia, no inmersión."];
 function CAMS(){ return typeof S!=="undefined"&&S&&S.inv?S.inv.filter(x=>x.cat==="Cámara"):[]; }
 /* cámara del contexto: la de la mochila abierta (o desde la que se abrió Óptica); si no, la elegida en el menú */
-const APPV="1.9.2";
+const APPV="1.10.0";
 function ctxCam(){ try{ if(typeof view==="undefined") return null; let o=null;
     if(["outing","prep"].includes(view.screen)) o=outNow();
     else if(["sweet","lcmp"].includes(view.screen)&&view.optFrom){ const f=view.optFrom; o=f.quick?S.quick:(findTrip(f.trip)||{outings:[]}).outings.find(x=>x.id===f.out); }
@@ -1561,7 +1561,8 @@ function CROP(){ const c=CAM(); return c&&c.crop?c.crop:(c?1:1.6); }
 function LFAC(x){ const f=CROP(); return f===1&&x&&x.fmt==="APS-C"?1.6:f; }
 const FMTS=[["APS-C","APS-C"],["FF","Full frame"]];
 const mountList=()=>[...new Set(["RF",...S.inv.map(x=>x.mount).filter(Boolean)])];
-const mountField=x=>`<label class="field">Montura<select id="f_mount" onchange="document.getElementById('f_mount2').hidden=this.value!=='__otra'">${mountList().map(m=>`<option${(x.mount||"RF")===m?" selected":""}>${esc(m)}</option>`).join("")}<option value="__otra">Otra…</option></select><input id="f_mount2" type="search" placeholder="Escribe la montura" autocomplete="one-time-code" hidden style="margin-top:6px"></label>`;
+const mountOpts=()=>[...new Set([...mountList(),"X","E","Z","MFT","L"])];
+const mountField=x=>`<label class="field">Montura<select id="f_mount" onchange="document.getElementById('f_mount2').hidden=this.value!=='__otra';const cr=document.getElementById('f_crop'),fm=document.getElementById('f_fmt');if(cr&&fm&&fm.value==='APS-C')cr.value=this.value==='RF'?'1.6':'1.5'">${mountOpts().map(m=>`<option${(x.mount||"RF")===m?" selected":""}>${esc(m)}</option>`).join("")}<option value="__otra">Otra…</option></select><input id="f_mount2" type="search" placeholder="Escribe la montura" autocomplete="one-time-code" hidden style="margin-top:6px"></label>`;
 const fmtTxt=x=>x&&(x.mount||x.fmt)?[x.mount,(FMTS.find(f=>f[0]===x.fmt)||[])[1]].filter(Boolean).join(" · "):"";
 const SEAL_SHORT=["Sin sellado","Junta en montura","Polvo y gotas","Sellado y repelente"];
 const SEAL_TXT=["Sin sellado","Junta en la montura","Resistente a polvo y gotas","Sellado y recubrimiento repelente"];
@@ -1644,26 +1645,73 @@ function profEditor(type,p,key){
   h+=g("¿Peso?","peso",[["ligero","Lo más ligero"],["normal","Normal"],["todo","Me da igual"]]);
   return h;
 }
-function makeTypeOuting(type,prof){ const tp=TPL[type], ty=TYPES[type]; const it={}; for(const k in tp.items) if(inv(k)) it[k]=tp.items[k]; if(!Object.keys(it).some(k=>inv(k)?.cat==="Cámara")){ const c=S.inv.find(x=>x.cat==="Cámara"); if(c) it[c.id]=1; } const o={id:nid(),name:ty.name,type,ic:ty.ic,bag:tp.bag&&inv(tp.bag)?tp.bag:null,items:it,loaded:{}}; return applyProfile(o,type,prof); }
-function makeOuting(type,name){ const tp=tplGet(type)||{items:{},bag:null,name:"Salida"}; const it={}; for(const k in tp.items) if(inv(k)) it[k]=tp.items[k]; return {id:nid(),name:name||tp.name||"Salida",type,bag:tp.bag&&inv(tp.bag)?tp.bag:null,items:it,loaded:{}}; }
+function adaptOutingCams(o,camOpt){
+  const allC=CAMS(); if(!allC.length) return o;
+  let target=[];
+  if(camOpt==="both"){ const own=allC.filter(x=>!x.radar); target=own.length>=2?own:allC.slice(0,2); }
+  else if(camOpt&&inv(camOpt)?.cat==="Cámara") target=[inv(camOpt)];
+  else { const c=CAM()||allC[0]; if(c) target=[c]; }
+  if(!target.length) return o;
+  const it=o.items, curC=Object.keys(it).filter(k=>inv(k)?.cat==="Cámara");
+  const same=curC.length===target.length&&target.every(c=>curC.includes(c.id));
+  if(same) return o;
+  curC.forEach(k=>delete it[k]); target.forEach(c=>{ it[c.id]=1; });
+  const sim=target.some(c=>c.radar), mts=new Set(target.map(c=>c.mount).filter(Boolean)), bts=new Set(target.map(c=>c.btype).filter(Boolean));
+  if(mts.size){
+    Object.keys(it).forEach(k=>{ const x=inv(k); if(x&&x.cat==="Objetivos"&&x.mount&&!mts.has(x.mount)) delete it[k]; });
+    mts.forEach(mt=>{
+      if(Object.keys(it).some(k=>{ const x=inv(k); return x&&x.cat==="Objetivos"&&(x.mount||"RF")===mt; })) return;
+      const pool=S.inv.filter(x=>x.cat==="Objetivos"&&(sim||!x.radar)&&(x.mount||"RF")===mt&&focalOf(x));
+      if(!pool.length) return;
+      const isZoom=x=>{ const f=focalOf(x); return f&&f[1]>f[0]; }, isTele=x=>(focalOf(x)||[0,0])[1]>=100, isFast=x=>(x.ap||9)<=2;
+      const pick=[]; const add1=x=>{ if(x&&!pick.includes(x)) pick.push(x); };
+      if(o.type==="noche"||o.type==="street") add1(pool.find(isFast)||pool[0]);
+      else if(o.type==="fauna") add1(pool.find(isTele)||pool[0]);
+      else add1(pool.find(x=>isZoom(x)&&!isTele(x))||pool[0]);
+      if(o.type==="montana"||o.type==="fauna"||o.type==="costa") add1(pool.find(x=>isTele(x)&&!pick.includes(x)));
+      else if(o.type!=="ligera"&&pick.length<2) add1(pool.find(x=>!pick.includes(x)&&(isFast(x)||isZoom(x))));
+      pick.forEach(x=>{ it[x.id]=1; });
+    });
+  }
+  if(bts.size){
+    Object.keys(it).forEach(k=>{ const x=inv(k); if(x&&x.bat&&x.btype&&!bts.has(x.btype)) delete it[k]; });
+    const inC=new Set(); target.forEach(c=>{ if(c.inside) Object.keys(c.inside).forEach(k=>inC.add(k)); });
+    bts.forEach(bt=>{
+      if(Object.keys(it).some(k=>{ const x=inv(k); return x&&x.bat&&x.btype===bt; })) return;
+      const b=S.inv.filter(x=>x.bat&&(sim||!x.radar)&&x.btype===bt&&!inC.has(x.id)).sort((a,b)=>(b.cable?1:0)-(a.cable?1:0))[0];
+      if(b) it[b.id]=1;
+    });
+  }
+  o.mounted=null; o.bag=fitBag(o,o.bag); return o;
+}
+function makeTypeOuting(type,prof,camOpt){ const tp=TPL[type], ty=TYPES[type]; const it={}; for(const k in tp.items) if(inv(k)) it[k]=tp.items[k]; if(!Object.keys(it).some(k=>inv(k)?.cat==="Cámara")){ const c=CAM()||S.inv.find(x=>x.cat==="Cámara"); if(c) it[c.id]=1; } const o={id:nid(),name:ty.name,type,ic:ty.ic,bag:tp.bag&&inv(tp.bag)?tp.bag:null,items:it,loaded:{}}; applyProfile(o,type,prof); return adaptOutingCams(o,camOpt); }
+function makeOuting(type,name,camOpt){ const tp=tplGet(type)||{items:{},bag:null,name:"Salida"}; const it={}; for(const k in tp.items) if(inv(k)) it[k]=tp.items[k]; const o={id:nid(),name:name||tp.name||"Salida",type,bag:tp.bag&&inv(tp.bag)?tp.bag:null,items:it,loaded:{}}; return camOpt?adaptOutingCams(o,camOpt):o; }
 function makeBase(t){
   const b={};
   const add=(k,q)=>{ if(inv(k)) b[k]=q||1; };
-  if(t.days>=2){ add(t.edit==="laptop"?"gan100":"gan45"); add("sd_gold",2); }
+  const cams=[...new Set(t.outings.flatMap(o=>Object.keys(o.items).filter(k=>inv(k)?.cat==="Cámara")))].map(inv).filter(Boolean);
+  const ctypes=new Set(cams.map(c=>c.ctype).filter(Boolean));
+  if(t.days>=2){ add(t.edit==="laptop"?"gan100":"gan45");
+    if(!ctypes.size||ctypes.has("SD")) add("sd_gold",2);
+    ctypes.forEach(ct=>{ if(ct==="SD") return; const inC=new Set(cams.flatMap(c=>Object.keys(c.inside||{}))); const cd=S.inv.find(x=>x.card===ct&&!x.radar&&!inC.has(x.id)); if(cd) b[cd.id]=Math.min(2,cd.qty||1); }); }
   if(t.edit==="tablet"){ add("tablet"); add("ssd"); add("hub"); add("lector"); }
   if(t.edit==="laptop"){ add("laptop"); add("ssd"); add("lector"); }
   add("oneplus");
   if(t.transport==="coche"){ add("sensor"); add("perilla_g"); }
   if(t.cold||t.rain) add("zip");
   if(t.rain && t.outings.some(o=>o.bag==="pgy16")) add("rain_pgy");
-  // baterías restantes hasta el objetivo
-  const onOut = (t.outings.some(o=>Object.keys(o.items).some(k=>inv(k)?.inside?.lpe6nh))?1:0) + Math.max(0,...t.outings.map(o=>(o.items.sr_bat||0)+(o.items.kf_bat||0)));
-  let need=batTarget(t)-onOut;
-  const srOut=Math.max(0,...t.outings.map(o=>o.items.sr_bat||0));
-  const srLeft=Math.max(0,(inv("sr_bat")?.qty||0)-srOut);
-  if(need>0 && srLeft){ const n=Math.min(need,srLeft); b.sr_bat=n; need-=n; }
-  if(need>0 && inv("kf_bat")){ b.kf_bat=Math.min(need,inv("kf_bat").qty||2); }
-  // bolsas de los otros tipos de salida, si son distintas, ya van en sus salidas
+  // baterías restantes hasta el objetivo, agrupadas por modelo de batería (btype) de las cámaras del viaje
+  const sim=cams.some(c=>c.radar), bts=[...new Set(cams.map(c=>c.btype||"_any"))]; if(!bts.length) bts.push("LP-E6");
+  const inCamMap={}; cams.forEach(c=>{ if(c.inside) Object.entries(c.inside).forEach(([k,q])=>{ if(inv(k)?.bat) inCamMap[k]=(inCamMap[k]||0)+q; }); });
+  bts.forEach(bt=>{
+    const match=x=>x&&x.bat&&(bt==="_any"||!x.btype||x.btype===bt);
+    const inC=Object.entries(inCamMap).filter(([k])=>match(inv(k))).reduce((a,[,q])=>a+q,0);
+    const outById={}; t.outings.forEach(o=>Object.entries(o.items).forEach(([k,q])=>{ if(match(inv(k))) outById[k]=Math.max(outById[k]||0,q); }));
+    const onOut=inC+Math.max(0,...t.outings.map(o=>Object.entries(o.items).filter(([k])=>match(inv(k))).reduce((a,[,q])=>a+q,0)));
+    let need=batTarget(t)-onOut;
+    const pool=S.inv.filter(x=>match(x)&&(sim||!x.radar)).sort((a,b)=>(b.cable?1:0)-(a.cable?1:0));
+    pool.forEach(x=>{ if(need<=0) return; const used=(inCamMap[x.id]||0)+(outById[x.id]||0)+(b[x.id]||0); const left=Math.max(0,(x.qty||1)-used); if(left>0){ const take=Math.min(need,left); b[x.id]=(b[x.id]||0)+take; need-=take; } });
+  });
   return b;
 }
 const dAdd=(iso,n)=>{ const d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
@@ -1686,7 +1734,7 @@ function newTrip(w){
     return o;
   };
   const ents=w.outs&&w.outs.length?w.outs:(w.types||[]).map(ty=>({k:ty,type:ty})), cnt={};
-  ents.forEach(en=>{ const ty=en.type; cnt[ty]=(cnt[ty]||0)+1; const o=en.edit||mod(TPL[ty]?makeTypeOuting(ty,(w.prof||{})[ty]):makeOuting(ty));
+  ents.forEach(en=>{ const ty=en.type; cnt[ty]=(cnt[ty]||0)+1; const o=en.edit||mod(TPL[ty]?makeTypeOuting(ty,(w.prof||{})[ty],w.cam):makeOuting(ty,null,w.cam));
     if(w.outs) o._wk=en.k; if(en.name) o.name=en.name; else if(!en.edit&&cnt[ty]>1&&TYPES[ty]) o.name=TYPES[ty].name+" "+cnt[ty];
     if(en.when&&en.when.some(e=>e.d!=null||e.p)) o.when=en.when.map(e=>({...e})); else if(w.outs) delete o.when;
     t.outings.push(o); });
@@ -1769,7 +1817,7 @@ function normalize(){
   if(!S.sharpMig2){ S.sharpMig2=1; ["tt35","a60"].forEach(id=>{ const d=INV0.find(i=>i.id===id), x=inv(id); if(x&&d) ["apC","apE","rank","tip"].forEach(f=>{ if(x[f]==null) x[f]=d[f]; }); });
     const a=inv("a60"); if(a){ if(a.w===330){ a.w=339; delete a.approx; } if(a.thread===39) a.thread=49; if(a.name==="7artisans 60 mm f/2.8 Macro") a.name="7artisans 60 mm f/2.8 Macro II"; } }
   if(!S.sharpMig){ S.sharpMig=1; INV0.filter(x=>x.cat==="Objetivos").forEach(d=>{ const x=inv(d.id); if(x) ["best","weak","apC","apE","rank"].forEach(f=>{ if(d[f]!=null&&x[f]==null) x[f]=d[f]; }); }); }
-  S.inv.forEach(x=>{ if(x.id==="sr_chg"){ if(!x.bchg) x.bchg="LP-E6"; if(x.name==="Cargador doble SmallRig 18 W") x.name="Cargador doble SmallRig"; } if(x.bat&&!x.btype) x.btype="LP-E6"; if(x.id.startsWith("sd_")&&!x.card) x.card="SD"; if(x.id==="r7"){ x.btype=x.btype||"LP-E6"; x.ctype=x.ctype||"SD"; } });
+  S.inv.forEach(x=>{ if(x.id==="sr_chg"){ if(!x.bchg) x.bchg="LP-E6"; if(x.name==="Cargador doble SmallRig 18 W") x.name="Cargador doble SmallRig"; } if(x.bat&&!x.btype) x.btype="LP-E6"; if(x.id.startsWith("sd_")&&!x.card) x.card="SD"; if(x.id==="r7"){ x.btype=x.btype||"LP-E6"; x.ctype=x.ctype||"SD"; if(x.mp==null) x.mp=32.5; if(x.rawMb==null) x.rawMb=30; if(x.cipa==null) x.cipa=380; if(x.cipaLcd==null) x.cipaLcd=660; } });
   const dedup=m=>{ if(!m) return; const ci=camInside(m); for(const k in ci){ const free=(inv(k)?.qty||1)-ci[k].q; if(m[k]&&free<=0) delete m[k]; else if(m[k]>free) m[k]=free; } };
   S.templates.forEach(tp=>dedup(tp.items)); S.trips.forEach(t=>t.outings.forEach(o=>dedup(o.items))); dedup(S.quick&&S.quick.items);
   if(!S.camMig){ S.camMig=1; const r=inv("r7"); if(r){ if(!r.inside) r.inside={lpe6nh:1,sd_armor:2}; if(!r.short) r.short="R7"; r.note="Se carga por USB-C";
@@ -1827,8 +1875,13 @@ function suitcase(t){ // unión: máximo por salida + base
   return m;
 }
 function cableInfo(m){
-  let inChg=0; if(m.sr_chg) inChg=Math.min(inv("sr_chg").cap||2, m.sr_bat||0); // en el cargador no necesitan su propio cable
-  const devs=Object.entries(m).map(([k,q])=>[k,k==="sr_bat"?q-inChg:q]).filter(([k,q])=>q>0&&inv(k)?.cable>0);
+  const chgs=Object.keys(m).map(inv).filter(x=>x&&x.bchg), ded={};
+  chgs.forEach(ch=>{ let cap=(ch.cap||2)*(m[ch.id]||1);
+    Object.entries(m).forEach(([k,q])=>{ const x=inv(k); if(!x||!x.bat||!(x.cable>0)) return;
+      if(ch.bchg!=="?"&&x.btype&&x.btype!==ch.bchg) return;
+      const left=Math.max(0,q-(ded[k]||0)), take=Math.min(cap,left);
+      if(take>0){ ded[k]=(ded[k]||0)+take; cap-=take; } }); });
+  const devs=Object.entries(m).map(([k,q])=>[k,q-(ded[k]||0)]).filter(([k,q])=>q>0&&inv(k)?.cable>0);
   const need=devs.reduce((s,[k,q])=>s+inv(k).cable*q,0);
   const ports=Object.entries(m).reduce((s,[k,q])=>s+((inv(k)?.portsC)||0)*q,0);
   const nChg=Object.entries(m).reduce((s,[k,q])=>s+((inv(k)?.portsC||0)>0?q:0),0);
@@ -1852,13 +1905,25 @@ function quickCtx(o){ const c=o.ctx||{}, pl=placeOf(c.place), qt=quickTrip(o), w
   return h; }
 function outingHints(t,o){
   t=t||{}; const H=[];
-  if(!Object.keys(o.items).some(k=>inv(k)?.cat==="Cámara")){ const c=S.inv.find(x=>x.cat==="Cámara"); H.push(["warn","No llevas cámara.",c?"Añadir "+(c.short||c.name):null,()=>{o.items[c.id]=1;}]); } const it=o.items; const lenses=Object.keys(it).map(inv).filter(x=>x&&x.cat==="Objetivos");
+  const it=o.items, cams=Object.keys(it).map(inv).filter(x=>x&&x.cat==="Cámara");
+  if(!cams.length){ const c=CAM()||S.inv.find(x=>x.cat==="Cámara"); H.push(["warn","No llevas cámara.",c?"Añadir "+(c.short||c.name):null,()=>{o.items[c.id]=1;}]); }
+  const lenses=Object.keys(it).map(inv).filter(x=>x&&x.cat==="Objetivos");
+  const camMounts=new Set(cams.map(c=>c.mount).filter(Boolean));
+  if(camMounts.size){
+    const badM=lenses.filter(l=>l.mount&&!camMounts.has(l.mount));
+    if(badM.length) H.push(["warn",`${badM.map(l=>l.short||l.name).join(", ")}: montura ${[...new Set(badM.map(l=>l.mount))].join("/")} incompatible con ${cams.map(c=>c.short||c.name).join(" y ")}.`]);
+    if(cams.every(c=>c.fmt==="FF")){
+      const cropL=lenses.filter(l=>l.fmt==="APS-C"&&(!l.mount||camMounts.has(l.mount)));
+      if(cropL.length) H.push(["",`${cropL.map(l=>l.short||l.name).join(", ")} es APS-C: en full frame trabajará en modo recorte.`]);
+    }
+  }
   const filters=Object.keys(it).map(inv).filter(x=>x&&x.cat==="Filtros"&&!x.ring&&!x.mbase); const rings=Object.keys(it).map(inv).filter(x=>x&&x.ring);
   const bag=o.bag&&inv(o.bag);
   const fast=lenses.some(l=>l.ap<=1.8);
-  if(o.type==="noche"&&!fast){ const c=["s30","rf50","s1740"].find(inv); if(c) H.push(["warn",`De noche te conviene un luminoso: el ${inv(c).short} ${inv(c).sub}.`,"Añadir",()=>{it[c]=1;}]); }
-  if(o.type==="montana"&&!it.rf100400&&inv("rf100400")) H.push(["",`Para fauna y montañas lejanas, el 100-400.`,"Añadir",()=>{it.rf100400=1;}]);
-  if(it.rf100400&&bag&&bag.sling){ const m=["pgy16","ul22"].find(inv); H.push(["warn","El 100-400 no cabe en la bandolera.",m?"Usar mochila":null,()=>{o.bag=m;}]); }
+  const matchMt=x=>!camMounts.size||!x.mount||camMounts.has(x.mount);
+  if(o.type==="noche"&&!fast){ const c=S.inv.filter(x=>x.cat==="Objetivos"&&!x.radar&&(x.ap||9)<=1.8&&matchMt(x)).sort((a,b)=>(a.ap||9)-(b.ap||9))[0]; if(c) H.push(["warn",`De noche te conviene un luminoso: el ${c.short} ${c.sub||""}.`,"Añadir",()=>{it[c.id]=1;}]); }
+  if(o.type==="montana"&&!lenses.some(l=>(focalOf(l)||[0,0])[1]>=200)){ const tele=S.inv.find(x=>x.cat==="Objetivos"&&!x.radar&&matchMt(x)&&(focalOf(x)||[0,0])[1]>=200); if(tele) H.push(["",`Para fauna y montañas lejanas, el ${tele.short||tele.name}.`,"Añadir",()=>{it[tele.id]=1;}]); }
+  if(lenses.some(l=>volOf(l)>=2)&&bag&&bag.sling){ const m=["pgy16","ul22"].find(inv)||S.inv.find(x=>x.bag&&!x.sling&&!x.radar); H.push(["warn",`El ${lenses.find(l=>volOf(l)>=2).short||"tele"} no cabe en la bandolera.`,m?"Usar mochila":null,()=>{o.bag=m;}]); }
   if(bag&&slotsUsed(o)>bag.slots+1e-9) H.push(["warn",`No cabe todo en ${bag.name}: la cámara y los objetivos ocupan ${fmtN(slotsUsed(o))} y caben ${fmtN(bag.slots)}. Quita alguno o cambia de bolsa.`]);
   if(!o.bag) H.push(["warn","Elige una bolsa para esta salida."]);
   const nd=filters.some(f=>/ND/.test(f.name));
@@ -1887,7 +1952,16 @@ function outingHints(t,o){
     if(filters.some(f=>/UV/.test(f.name))&&filters.length>1) H.push(["","Quita el UV al poner el polarizador o un ND."]);
   }
   rings.forEach(r=>{ if(!lenses.some(l=>l.thread===r.from)||!filters.some(f=>f.size===r.size)) H.push(["",`El ${r.name.toLowerCase()} no te hace falta en esta salida.`,"Quitar",()=>{delete it[r.id];}]); });
-  if(!it.sr_bat&&!it.kf_bat&&inv("sr_bat")) H.push(["","Sin batería de repuesto encima.","Añadir",()=>{it.sr_bat=1;}]);
+  { const inC=new Set(); cams.forEach(c=>{ if(c.inside) Object.keys(c.inside).forEach(k=>inC.add(k)); });
+    const groups=cams.length?[...new Map(cams.map(c=>[c.btype||"_any",c])).entries()]:[["_any",null]];
+    groups.forEach(([bt,cam])=>{
+      const hasSp=Object.keys(it).some(k=>{ const x=inv(k); return x&&x.bat&&(bt==="_any"||!x.btype||x.btype===bt); });
+      if(hasSp) return;
+      const cand=S.inv.filter(x=>x.bat&&!inC.has(x.id)&&(bt==="_any"||!x.btype||x.btype===bt)&&(!x.radar||(cam&&cam.radar))).sort((a,b)=>(b.cable?1:0)-(a.cable?1:0))[0];
+      const msg=groups.length>1&&cam?`Sin batería de repuesto para ${cam.short||cam.name}.`:"Sin batería de repuesto encima.";
+      if(cand) H.push(["",msg,"Añadir",()=>{it[cand.id]=1;}]);
+      else if(cams.length&&bt!=="_any") H.push(["",msg]);
+    }); }
   { const cd0=condOf(t,o); if(cd0.wet&&bag&&(bag.wp??1)<2){
       const cover=S.inv.find(x=>x.fits&&x.fits.includes(bag.id));
       if(cover&&!it[cover.id]) H.push(["warn",`${bag.name}: tejido solo repelente. Con lluvia, lleva la funda.`,"Añadir funda",()=>{it[cover.id]=1;}]);
@@ -1914,13 +1988,14 @@ function eveDefaults(t){
   const m=suitcase(t), L=[]; const add=x=>L.push({id:nid(),text:x,done:false});
   const bats=Object.entries(m).filter(([k])=>inv(k)?.bat).reduce((a,[,q])=>a+q,0);
   add(`Cargar las ${bats} baterías de la cámara`);
-  const pbs=Object.keys(m).filter(k=>/power bank/i.test(inv(k).name)); if(pbs.length) add("Cargar "+pbs.map(k=>inv(k).name.replace("Power bank ","")).join(" y "));
+  const pbs=Object.keys(m).filter(k=>/power bank/i.test(inv(k)?.name||"")); if(pbs.length) add("Cargar "+pbs.map(k=>inv(k).name.replace("Power bank ","")).join(" y "));
   if(m.tablet) add("Cargar la tablet"); if(m.laptop) add("Cargar el portátil"); if(m.rf05b) add("Cargar la linterna"); if(m.godox) add("Pilas o batería del flash");
   add("Copiar las fotos y formatear las tarjetas en la cámara");
-  add("Comprobar que la R7 graba en las dos ranuras");
+  const dualC=Object.keys(m).map(inv).filter(x=>x&&x.cat==="Cámara"&&camSlots(x)>=2);
+  if(dualC.length) add(`Comprobar que la ${dualC.map(c=>c.short||c.name).join(" y la ")} graba en las dos ranuras`);
   if(t.transport==="avion") add("Cambiar la hora de la cámara si cambias de zona horaria");
   add("Limpiar objetivos y filtros");
-  if(Object.keys(m).some(k=>inv(k).cat==="Filtros")) add("Filtros y aros en su estuche");
+  if(Object.keys(m).some(k=>inv(k)?.cat==="Filtros")) add("Filtros y aros en su estuche");
   if(m.mb55||m.mb67) add("Enroscar los anillos base magnéticos en los objetivos que los usen");
   add("Mirar la previsión del tiempo");
   if(t.rain&&m.rain_pgy) add("Funda de lluvia dentro de la mochila");
@@ -1999,16 +2074,24 @@ function applyTripFix(scope,op,arg){
   if(sheetState&&sheetState.kind==="tripcfl"){ const rem=tripConflicts(t,suitcase(t)); if(!rem.length) closeSheet(); else renderSheet(); }
 }
 function tripHints(t,m){
-  const H=[]; const bats=Object.entries(m).filter(([k])=>inv(k)?.bat).reduce((s,[,q])=>s+q,0); const tg=batTarget(t);
-  if(bats<tg){ const pb=!!(m.ugreen||m.anker)&&!!m.sr_bat; H.push(["",pb?`Llevas ${bats} baterías para ${t.days} días${t.cold?" con frío":""}: recuerda ir recargando las USB-C con el power bank.`:`Llevas ${bats} baterías para ${t.days} días${t.cold?" con frío":""}, lo habitual sería llevar ${tg}.`]); }
+  const H=[]; const tg=batTarget(t), cams=Object.keys(m).map(inv).filter(x=>x&&x.cat==="Cámara");
+  const bts=[...new Set(cams.map(c=>c.btype).filter(Boolean))];
+  if(bts.length>1){
+    bts.forEach(bt=>{ const nb=Object.entries(m).filter(([k])=>inv(k)?.bat&&inv(k).btype===bt).reduce((s,[,q])=>s+q,0);
+      if(nb<tg) H.push(["",`Llevas ${nb} batería${nb===1?"":"s"} ${bt} para ${t.days} días${t.cold?" con frío":""}, lo habitual sería llevar ${tg}.`]); });
+  } else {
+    const bats=Object.entries(m).filter(([k])=>inv(k)?.bat).reduce((s,[,q])=>s+q,0);
+    if(bats<tg){ const hasUsbBat=Object.keys(m).some(k=>inv(k)?.bat&&inv(k).cable>0); const pb=!!(m.ugreen||m.anker)&&hasUsbBat; H.push(["",pb?`Llevas ${bats} baterías para ${t.days} días${t.cold?" con frío":""}: recuerda ir recargando las USB-C con el power bank.`:`Llevas ${bats} baterías para ${t.days} días${t.cold?" con frío":""}, lo habitual sería llevar ${tg}.`]); }
+  }
   const c=cableInfo(m);
   if(c.need&&c.need>c.ports&&c.ports) H.push(["",`Cargas ${c.need} cosas por USB-C y ${c.nChg>1?`entre tus ${c.nChg} cargadores suman`:"el cargador tiene"} ${c.ports} puertos: toca cargar por turnos.`]);
   if(t.days>=2&&!c.ports) H.push(["warn","No llevas cargador de pared."]);
   if(m.gan100&&!m.gan45&&!m.laptop) H.push(["","Sin portátil, mejor el de 45 W: más pequeño y con más puertos."]);
   if(t.transport==="avion"){ H.push(["","Baterías y power banks, siempre en cabina."]); if(m.navaja) H.push(["warn","La navaja, en la maleta facturada (no en cabina)."]); if(m.ko234) H.push(["","El trípode grande seguramente vaya facturado."]); }
   if(t.cold||t.rain) H.push(["","Al entrar del frío o la humedad, no abras la bolsa hasta que la cámara coja temperatura."]);
-  H.push(["","Graba en las dos ranuras de la R7: copia de seguridad desde el disparo."]);
-  const spare=Object.entries(m).filter(([k])=>k.startsWith("sd_")&&k!=="sd_armor").reduce((a,[,q])=>a+q,0);
+  const dualC=cams.filter(x=>camSlots(x)>=2);
+  if(dualC.length) H.push(["",`Graba en las dos ranuras de la ${dualC.map(x=>x.short||x.name).join(" y la ")}: copia de seguridad desde el disparo.`]);
+  const inCam=camInside(m), spare=Object.entries(m).filter(([k])=>inv(k)?.card&&!inCam[k]).reduce((a,[,q])=>a+q,0);
   if(m.lector&&spare>(inv("lector").cap||4)) H.push(["warn",`Llevas ${spare} tarjetas de repuesto y en el lector caben ${inv("lector").cap||4}.`]);
   if(spare&&!m.lector&&inv("lector")) H.push(["",`Llevas ${spare} tarjetas sueltas: el lector PGYTECH guarda 4.`]);
   return H;
@@ -2019,13 +2102,13 @@ function nestMap(m){ // contenedor -> [[id,qty]], y conjunto de anidados
   Object.keys(m).filter(k=>inv(k)?.cat==="Cámara"&&inv(k).inside).forEach(c=>{ inside[c]=[]; for(const k in inv(c).inside) if(m[k]&&!nested.has(k)){ inside[c].push([k,Math.min(m[k],inv(c).inside[k])]); nested.add(k); } });
   const conts=Object.keys(m).filter(k=>inv(k)?.holds);
   // filtros: primero al estuche que quepa
-  const filt=Object.keys(m).filter(k=>{const x=inv(k);return x.cat==="Filtros"&&!x.mbase;});
+  const filt=Object.keys(m).filter(k=>{const x=inv(k);return x&&x.cat==="Filtros"&&!x.mbase;});
   const fCount=filt.filter(k=>!inv(k).ring).reduce((s,k)=>s+m[k],0);
   const fConts=conts.filter(k=>inv(k).holds.filters).sort((a,b)=>{const ca=inv(a).cap||99, cb=inv(b).cap||99; const fa=ca>=fCount?0:1, fb=cb>=fCount?0:1; return fa-fb||ca-cb;});
   if(fConts.length){ let left=filt.slice(); fConts.forEach(c=>{ const cap=inv(c).cap||99; let used=0; inside[c]=inside[c]||[]; left=left.filter(k=>{ const x=inv(k), q=m[k]; if(x.ring){ inside[c].push([k,q]); nested.add(k); return false; } if(used+q<=cap){ used+=q; inside[c].push([k,q]); nested.add(k); return false; } return true; }); }); }
-  conts.forEach(c=>{ const h=inv(c).holds; if(h.filters) return; inside[c]=inside[c]||[];
-    if(h.bats){ let cap=inv(c).cap||2; Object.keys(m).filter(k=>inv(k)?.bat&&k!=="lpe6nh").forEach(k=>{ if(cap>=m[k]){ cap-=m[k]; inside[c].push([k,m[k]]); nested.add(k);} }); }
-    if(h.sd){ let cap=inv(c).cap||4; Object.keys(m).filter(k=>k.startsWith("sd_")&&k!=="sd_armor").forEach(k=>{ if(cap>=m[k]){ cap-=m[k]; inside[c].push([k,m[k]]); nested.add(k);} }); }
+  conts.forEach(c=>{ const cx=inv(c), h=cx.holds; if(h.filters) return; inside[c]=inside[c]||[];
+    if(h.bats){ let cap=cx.cap||2; Object.keys(m).filter(k=>{ const x=inv(k); return x&&x.bat&&!nested.has(k)&&(!cx.bchg||cx.bchg==="?"||!x.btype||x.btype===cx.bchg); }).forEach(k=>{ if(cap>=m[k]){ cap-=m[k]; inside[c].push([k,m[k]]); nested.add(k);} }); }
+    if(h.sd){ let cap=cx.cap||4; Object.keys(m).filter(k=>inv(k)?.card&&!nested.has(k)).forEach(k=>{ if(cap>=m[k]){ cap-=m[k]; inside[c].push([k,m[k]]); nested.add(k);} }); }
     if(h.cats){ Object.keys(m).filter(k=>h.cats.includes(inv(k)?.cat)&&!nested.has(k)).forEach(k=>{ inside[c].push([k,m[k]]); nested.add(k); }); }
   });
   for(const c in inside) if(!inside[c].length) delete inside[c];
@@ -2249,11 +2332,14 @@ function lensArt(x,left){
 function focalOf(x){ const m=String(x.short||x.name).match(/(\d+)(?:\s*-\s*(\d+))?/); if(!m) return null; const a=+m[1], b=m[2]?+m[2]:a; return [a,b]; }
 const apCol=ap=>ap<=1.4?"#3f7a4f":ap<=2?"#7fa66a":ap<=2.8?"#3f6a8a":ap<=4?"#7a5c8a":"#d08a2c";
 function coverage(items){
-  const ls=Object.keys(items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>({x,f:focalOf(x)})).filter(z=>z.f).sort((a,b)=>a.f[0]-b.f[0]);
+  const cams=Object.keys(items).map(inv).filter(x=>x&&x.cat==="Cámara");
+  const cropOf=x=>{ const c=cams.find(b=>b.mount&&x.mount&&b.mount===x.mount)||cams[0]||CAM(); const cr=c&&c.crop?c.crop:(c?1:1.6); return cr===1&&x.fmt==="APS-C"?1.6:cr; };
+  const mainCrop=cams.length?(cams[0].crop||(cams[0].fmt==="FF"?1:1.6)):CROP();
+  const ls=Object.keys(items).map(inv).filter(x=>x&&x.cat==="Objetivos").map(x=>({x,f:focalOf(x),cr:cropOf(x)})).filter(z=>z.f).sort((a,b)=>a.f[0]-b.f[0]);
   const W=320, L=10, R=310, lo=Math.log(10), hi=Math.log(420), X=v=>L+(Math.log(Math.max(10,Math.min(420,v)))-lo)/(hi-lo)*(R-L);
   const laneH=14, top=4, H=top+Math.max(1,ls.length)*(laneH+4)+30;
   let g=`<svg viewBox="0 0 ${W} ${H}">`;
-  [10,18,30,50,100,200,400].forEach(v=>{ g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${top}" y2="${H-26}" stroke="currentColor" stroke-opacity=".12"/><text x="${X(v)}" y="${H-14}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".75" font-weight="700">${v}</text><text x="${X(v)}" y="${H-3}" font-size="8" text-anchor="middle" fill="currentColor" opacity=".45">${Math.round(v*CROP())}</text>`; });
+  [10,18,30,50,100,200,400].forEach(v=>{ g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${top}" y2="${H-26}" stroke="currentColor" stroke-opacity=".12"/><text x="${X(v)}" y="${H-14}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".75" font-weight="700">${v}</text><text x="${X(v)}" y="${H-3}" font-size="8" text-anchor="middle" fill="currentColor" opacity=".45">${Math.round(v*mainCrop)}</text>`; });
   ls.forEach(({x,f},i)=>{ const y=top+i*(laneH+4); const x1=X(f[0]), x2=Math.max(X(f[1]),x1+8); const rt=x2>W-80; g+=`<rect x="${x1}" y="${y}" width="${x2-x1}" height="${laneH}" rx="7" fill="${apCol(x.ap||5.6)}"/><text x="${rt?x1-5:x2+5}" y="${y+10.5}" font-size="9.5" font-weight="700" fill="currentColor" text-anchor="${rt?"end":"start"}">${esc(x.short)} ${x.ap?"f/"+String(x.ap).replace(".",","):""}</text>`; });
   // huecos entre el mínimo y el máximo cubiertos
   const rng=ls.map(z=>[z.f[0]*(z.f[0]===z.f[1]?.92:1),z.f[1]*(z.f[0]===z.f[1]?1.08:1)]).sort((a,b)=>a[0]-b[0]);
@@ -2261,8 +2347,8 @@ function coverage(items){
   gaps.forEach(([a,b])=>{ g+=`<rect x="${X(a)}" y="${H-28}" width="${X(b)-X(a)}" height="4" rx="2" fill="#e11d48"/>`; });
   g+=`</svg>`;
   let sum="Sin objetivos.";
-  if(ls.length){ const mn=Math.min(...ls.map(z=>z.f[0])), mx=Math.max(...ls.map(z=>z.f[1])); const best=ls.reduce((a,b)=>(b.x.ap||9)<(a.x.ap||9)?b:a);
-    sum=`De ${mn} a ${mx} mm (${Math.round(mn*CROP())}–${Math.round(mx*CROP())} mm)`+(gaps.length?` · hueco ${gaps.map(([a,b])=>Math.round(a)+"–"+Math.round(b)).join(", ")} mm`:" · sin huecos")+` · más luminoso: ${best.x.short} f/${String(best.x.ap).replace(".",",")}`; }
+  if(ls.length){ const mn=Math.min(...ls.map(z=>z.f[0])), mx=Math.max(...ls.map(z=>z.f[1])), eqMn=Math.min(...ls.map(z=>Math.round(z.f[0]*z.cr))), eqMx=Math.max(...ls.map(z=>Math.round(z.f[1]*z.cr))); const best=ls.reduce((a,b)=>(b.x.ap||9)<(a.x.ap||9)?b:a);
+    sum=`De ${mn} a ${mx} mm (${eqMn}–${eqMx} mm)`+(gaps.length?` · hueco ${gaps.map(([a,b])=>Math.round(a)+"–"+Math.round(b)).join(", ")} mm`:" · sin huecos")+` · más luminoso: ${best.x.short} f/${String(best.x.ap).replace(".",",")}`; }
   return {svg:g,sum,n:ls.length};
 }
 function covCard(items,btn){ const c=coverage(items); return `<div class="card cov"><h4>Cobertura focal ${btn||""}</h4>${c.n?c.svg:""}<div class="sum">${esc(c.sum)}</div>${c.n?`<div class="legend"><span><i style="background:#3f7a4f"></i>f/1,4</span><span><i style="background:#7fa66a"></i>f/1,8-2</span><span><i style="background:#3f6a8a"></i>f/2,8</span><span><i style="background:#d08a2c"></i>f/5,6+</span></div>`:""}</div>`; }
@@ -2706,7 +2792,7 @@ function vLcmp(emb){ const ids=(emb||view.lc||[]).filter(id=>inv(id)); if(!emb) 
   const V=[["Paisaje con lluvia o polvo",(x,d)=>(x.seal||0)*2+(d.f[0]<=24?1:0),"max",x=>`Sellado: ${SEAL_TXT[x.seal||0].toLowerCase()}.`],
     ["Fauna y cosas lejanas",(x,d)=>d.f[1]>=100?d.f[1]:null,"max",(x,d)=>`Llega a ${d.f[1]} mm (${Math.round(d.f[1]*CROP())} mm equivalentes).`],
     ["Poca luz",(x,d)=>d.apr?-(d.apr[0])+(d.lensIS?0.6:0):null,"max",(x,d)=>`${apT(d.apr)}${d.lensIS?" y estabilizador en el objetivo":""}.`],
-    ["Retrato",(x,d)=>{ const r=[50/1.6,135/1.6]; const cov=Math.max(0,Math.min(d.f[1],r[1])-Math.max(d.f[0],r[0])); return cov>0||(d.f[0]>=r[0]&&d.f[0]<=r[1])?(10-(d.apr?d.apr[0]:8))+cov/40:null; },"max",(x,d)=>`Cubre focales de retrato con ${apT(d.apr)}.`],
+    ["Retrato",(x,d)=>{ const cr=CROP(), r=[50/cr,135/cr]; const cov=Math.max(0,Math.min(d.f[1],r[1])-Math.max(d.f[0],r[0])); return cov>0||(d.f[0]>=r[0]&&d.f[0]<=r[1])?(10-(d.apr?d.apr[0]:8))+cov/40:null; },"max",(x,d)=>`Cubre focales de retrato con ${apT(d.apr)}.`],
     ["Viajar ligero",x=>x.w||9999,"min",x=>`${kg(x.w||0)}.`],
     ["Detalles de cerca",x=>x.mag>=0.25?x.mag:null,"max",x=>`Aumento ${String(x.mag).replace(".",",")}x a ${fmtM(x.mfd)}.`]];
   const vr=V.map(([lab,fn,b,why])=>{ const i=win(fn,b); return i<0?"":`<div class="lc-v" data-tip="${esc(lab)} · ${esc(nm(L[i]))}|${esc(why(L[i],D[i]))}"><span>${esc(lab)}</span><b style="color:${LCCOL[i]}">${esc(nm(L[i]))}</b></div>`; }).join("");
@@ -2874,7 +2960,7 @@ const MINAP={s1740:[16,16],s30:[16,16],tt35:[16,16],s1850:[22,22],s1018:[22,22],
 const lerpF=(fr,f,a,b)=>fr[0]===fr[1]?a:a+(b-a)*Math.log(f/fr[0])/Math.log(fr[1]/fr[0]);
 function dofOf(f,N,sM,coc){ const H=f*f/(N*(coc||COC))+f; if(sM===Infinity) return {H:H/1000,near:(H-f)/1000,far:Infinity}; const s=sM*1000; const near=s*(H-f)/(H+s-2*f), far=s<H?s*(H-f)/(H-s):Infinity; return {H:H/1000,near:near/1000,far:far===Infinity||far<0?Infinity:far/1000}; }
 /* sensor con el que se usa el objetivo en la cámara elegida (full frame con objetivo APS-C: modo recorte) */
-function sensorFor(x){ return shCtx(x)==="ff"?{w:36,h:24,coc:0.030,crop:1,ff:true}:{w:22.3,h:14.9,coc:0.019,crop:CROP()>1?CROP():1.6,ff:false}; }
+function sensorFor(x){ if(shCtx(x)==="ff") return {w:36,h:24,coc:0.030,crop:1,ff:true}; const c=CROP()>1?CROP():1.6; return {w:+(36/c).toFixed(1),h:+(24/c).toFixed(1),coc:+(0.030/c).toFixed(3),crop:c,ff:false}; }
 /* zona de la apertura según la nitidez del objetivo: ok (óptimo), dm (empieza la difracción), df (pérdida evidente) */
 function apZone(x,N,ff){ const r=x&&rngOf(x.apC&&String(x.apC).replace(/abierto|\(|\)/gi,"")), d1=ff?11:8, d2=ff?16:11; if(N>=d2-0.05) return "df"; if(r&&N>=r[0]-0.05&&N<=Math.max(r[0],r[1])+0.05) return "ok"; if(N>=d1-0.05&&(!r||N>r[1])) return "dm"; return ""; }
 /* fotos para apilar desde "near" hasta el infinito */
@@ -2997,8 +3083,9 @@ function vHoy(){ const t=findTrip(view.trip)||activeTrip(); if(!t) return vHome(
 
 /* ===== La mochila vista desde arriba ===== */
 function bagTop(o,c){ const bag=o.bag&&inv(o.bag); if(!bag) return ""; const cap=bag.slots||5, rowW=bag.sling?3:4, U=64, pad=14;
-  const cam=Object.keys(o.items).map(inv).find(x=>x&&x.cat==="Cámara"), m=mountedOf(o);
-  const items=[]; if(cam) items.push({k:"cam",w:(cam.vol||1.5)+(m?volOf(m):0),x:cam,m});
+  const cams=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Cámara"), m=mountedOf(o);
+  const mCam=m?(cams.find(b=>!b.mount||!m.mount||b.mount===m.mount)||cams[0]):null;
+  const items=[]; cams.forEach(cam=>{ const mm=mCam&&mCam.id===cam.id?m:null; items.push({k:"cam",w:(cam.vol||1.5)+(mm?volOf(mm):0),x:cam,m:mm}); });
   Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Objetivos"&&(!m||x.id!==m.id)).sort((a,b)=>volOf(b)-volOf(a)).forEach(x=>items.push({k:"lens",w:volOf(x),x}));
   const rows=[]; const nRows=Math.max(1,Math.ceil(cap/rowW)); for(let i=0;i<nRows;i++) rows.push({used:0,cells:[]}); const over=[];
   items.forEach(it=>{ const r=rows.find(r=>r.used+it.w<=rowW+1e-9); if(r){ it.x0=r.used; r.used+=it.w; r.cells.push(it); } else over.push(it); });
@@ -3071,13 +3158,15 @@ function importText(txt){ let d; try{ d=JSON.parse(txt); }catch(e){ return toast
   const data=d&&d.datos?d.datos:d; if(!data||!Array.isArray(data.inv)||!data.inv.length) return toast("Ese archivo no es una copia de esta app");
   snap(); S=data; if(d&&d.exif&&!exBad(d.exif.data)){ undoSnap.ex=localStorage.getItem(EXIF_KEY)||""; exSave(d.exif.data,d.exif.updatedAt); exSt.lenses=[]; exSt.months=[]; } normalize(); persist(); closeSheet(); if(d&&d.fotos) phImport(d.fotos); toast(`Copia restaurada: ${S.inv.length} piezas, ${(S.trips||[]).length} viajes`,1); render(); }
 /* Etiqueta de equipaje */
-function tagData(o,t,c){ const bag=o.bag&&inv(o.bag); const cam=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Cámara")[0]; const m=mountedOf(o);
+function tagData(o,t,c){ const bag=o.bag&&inv(o.bag); const cams=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Cámara"); const m=mountedOf(o), mCam=m?(cams.find(b=>!b.mount||!m.mount||b.mount===m.mount)||cams[0]):null;
   const lenses=Object.keys(o.items).map(inv).filter(x=>x&&x.cat==="Objetivos").sort((a,b)=>((focalOf(a)||[0])[0])-((focalOf(b)||[0])[0]));
   const filt=Object.keys(c).map(inv).filter(x=>x&&x.cat==="Filtros"&&!x.ring&&!x.mbase).map(x=>x.name.replace(/\s*\d+$/,""));
   const A=autonomy(c,t?t.days:0,t?t.cold:false); const pieces=Object.values(c).reduce((a,q)=>a+q,0);
   const when=t&&t.start?new Date(t.start+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"}):new Date().toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"});
   const sd=t&&t.start?new Date(t.start+"T12:00:00"):new Date(); const stamp=`'${String(sd.getFullYear()).slice(2)} ${sd.getMonth()+1} ${sd.getDate()}`;
-  return {stamp,kick:t?`${t.name} · ${o.name}`:"Mochila",bag:bag?bag.name:"Sin bolsa",w:kg(weightOf(c)),cam:cam?(cam.short||cam.name)+(m?" + "+m.short:""):"",lenses:lenses.filter(x=>!m||x.id!==m.id).map(x=>x.short),filt:[...new Set(filt)],raw:A.raw,bats:A.bats,lo:A.lo,pieces,when}; }
+  const camTxt=cams.map(b=>(b.short||b.name)+(mCam&&mCam.id===b.id?" + "+m.short:"")).join(" · ");
+  const camStamp=(cams.length?cams.map(b=>b.short||b.name).join(" + "):((CAM()&&(CAM().short||CAM().name))||"EQUIPO")).toUpperCase().slice(0,18);
+  return {stamp,kick:t?`${t.name} · ${o.name}`:"Mochila",bag:bag?bag.name:"Sin bolsa",w:kg(weightOf(c)),cam:camTxt,camStamp,lenses:lenses.filter(x=>!m||x.id!==m.id).map(x=>x.short),filt:[...new Set(filt)],raw:A.raw,bats:A.bats,lo:A.lo,pieces,when}; }
 function tagHtml(d){ return `<div class="tagw"><div class="tag"><div class="tk">${esc(d.kick)}</div><span class="tb">${esc(d.bag)}</span><div class="tw">${esc(d.w)}</div>
   <div class="tl">${d.cam?`<div><b>${esc(d.cam)}</b></div>`:""}${d.lenses.length?`<div>+ ${esc(d.lenses.join(" · "))}</div>`:""}${d.filt.length?`<div>Filtros: ${esc(d.filt.join(", "))}</div>`:""}${d.raw||d.bats?`<div>${d.raw?`${d.raw.toLocaleString("es-ES")} RAW`:""}${d.raw&&d.bats?" · ":""}${d.bats?`${d.lo.toLocaleString("es-ES")} fotos de batería`:""}</div>`:""}</div>
   <div class="tf"><span>${d.pieces} piezas</span><span class="datestamp" title="${esc(d.when)}">${esc(d.stamp)}</span></div></div><button class="tagbtn" data-act="tagimg">${svg("download",1.8)} Guardar como imagen</button></div>`; }
@@ -3099,17 +3188,26 @@ async function tagImage(d){ try{ await Promise.all([document.fonts.load('700 60p
   g.setLineDash([12,10]); g.strokeStyle="#d9cfba"; g.lineWidth=3; g.beginPath(); g.moveTo(L,Y+TH-120); g.lineTo(X+TW-50,Y+TH-120); g.stroke(); g.setLineDash([]);
   g.fillStyle=mut; g.font=`600 30px ${mono}`; g.fillText(`${d.pieces} PIEZAS`,L,Y+TH-60); g.textAlign="left";
   g.save(); g.translate(X+TW-50,Y+TH-58); g.rotate(-.02); g.textAlign="right"; g.font=`700 46px ${mono}`; g.shadowColor="rgba(240,138,36,.6)"; g.shadowBlur=14; g.fillStyle="#f08a24"; g.fillText(d.stamp,0,0); g.restore();
-  g.fillStyle=ink; g.font=`700 52px ${serif}`; g.fillText("Listo para disparar",X,H-70); g.fillStyle=acc; g.font=`600 28px ${mono}`; g.textAlign="right"; g.fillText("CANON R7",W-X,H-78);
+  g.fillStyle=ink; g.font=`700 52px ${serif}`; g.fillText("Listo para disparar",X,H-70); g.fillStyle=acc; g.font=`600 28px ${mono}`; g.textAlign="right"; g.fillText(d.camStamp||"EQUIPO",W-X,H-78);
   return cv.toDataURL("image/png"); }
 /* Autonomía: fotos que caben y baterías */
 const SHOTS_DAY=300;
 const RAW_MB=30, CRAW_MB=15, CIPA=[380,660];
-function autonomy(c,days,cold){ const cards=Object.keys(c).map(k=>[inv(k),c[k]]).filter(([x])=>x&&x.card); let gb=0, list=[], sz=[]; cards.forEach(([x,q])=>{ const m=/(\d+)\s*(GB)?\s*$/i.exec(x.name); const g=m?+m[1]:0; for(let i=0;i<q;i++) if(g) sz.push(g); if(g) list.push(q+"×"+g); });
-  sz.sort((a,b)=>b-a); if(sz.length===1) gb=sz[0]; else for(let i=1;i<sz.length;i+=2) gb+=sz[i];
-  const bats=Object.keys(c).filter(k=>inv(k)?.bat).reduce((a,k)=>a+c[k],0); const raw=Math.floor(gb*1000/RAW_MB), craw=Math.floor(gb*1000/CRAW_MB);
-  const lo=Math.round(bats*CIPA[0]*(cold?.7:1)), hi=Math.round(bats*CIPA[1]*(cold?.7:1)); return {gb,list,raw,craw,bats,lo,hi,days,ncards:sz.length}; }
+function camSlots(cam){ if(!cam) return 2; if(cam.inside&&Object.entries(cam.inside).some(([k])=>!inv(k)?.bat)) return Object.entries(cam.inside).filter(([k])=>!inv(k)?.bat).reduce((a,[,q])=>a+q,0)||1; return cam.slots||(cam.id==="r7"?2:1); }
+function camRawMb(cam){ return cam&&cam.rawMb>0?cam.rawMb:(cam&&cam.mp>0?Math.round(cam.mp*1.1):RAW_MB); }
+function camCipa(cam){ return cam&&cam.cipa>0?[cam.cipa,cam.cipaLcd||Math.round(cam.cipa*1.25)]:CIPA; }
+function autonomy(c,days,cold){ const cams=Object.keys(c).map(inv).filter(x=>x&&x.cat==="Cámara"), cam=cams[0]||CAM();
+  const dual=cams.length?cams.some(x=>camSlots(x)>=2):camSlots(cam)>=2;
+  const rawMb=camRawMb(cam), cipa=camCipa(cam);
+  const cards=Object.keys(c).map(k=>[inv(k),c[k]]).filter(([x])=>x&&x.card); let gb=0, list=[], sz=[]; cards.forEach(([x,q])=>{ const m=/(\d+)\s*(GB|TB)?\s*$/i.exec(x.name); const g=m?(+m[1]*(/TB/i.test(m[2]||"")?1000:1)):0; for(let i=0;i<q;i++) if(g) sz.push(g); if(g) list.push(q+"×"+g); });
+  sz.sort((a,b)=>b-a);
+  if(!dual||sz.length===1) gb=sz.reduce((a,v)=>a+v,0);
+  else for(let i=1;i<sz.length;i+=2) gb+=sz[i];
+  const bats=Object.keys(c).filter(k=>inv(k)?.bat).reduce((a,k)=>a+c[k],0); const raw=Math.floor(gb*1000/rawMb), craw=Math.floor(gb*1000/Math.max(10,rawMb/2));
+  const lo=Math.round(bats*cipa[0]*(cold?.7:1)), hi=Math.round(bats*cipa[1]*(cold?.7:1)); return {gb,list,raw,craw,bats,lo,hi,days,ncards:sz.length,dual,rawMb,cipa,cam}; }
 function autonomyCard(c,days,cold){ const A=autonomy(c,days,cold); if(!A.gb&&!A.bats) return ""; const n=v=>v.toLocaleString("es-ES");
-  const nt=[A.gb&&A.ncards>1?"Se asume que cada foto se graba en las dos tarjetas a la vez, así que cuenta la capacidad de una.":"", A.gb?`RAW de unos ${RAW_MB} MB.`:"", A.bats?`Baterías: con visor${cold?" y con frío (un 30 % menos)":""}; con pantalla salen unas ${CIPA[1]} por batería.`:""].filter(Boolean).join(" ");
+  const lcdNote=A.cam&&A.cam.cipaLcd?` con pantalla salen unas ${A.cipa[1]} por batería.`:"";
+  const nt=[A.gb&&A.ncards>1&&A.dual?"Se asume que cada foto se graba en las dos tarjetas a la vez, así que cuenta la capacidad de una.":"", A.gb?`RAW de unos ${A.rawMb} MB.`:"", A.bats?`Baterías: ${A.cipa[0]} fotos/bat.${cold?" con frío (un 30 % menos)":""}${lcdNote?`;${lcdNote}`:"."}`:""].filter(Boolean).join(" ");
   return `<div class="card lz-card auto"><div class="lz-h"><b>Autonomía</b>${days?`<span class="meta">${days} día${days>1?"s":""}</span>`:""}</div>
   ${A.gb?`<div class="lz-row"><i style="background:#4a6f9a"></i><span>Tarjetas ${A.list.join(" + ")} GB</span><b>${n(A.raw)} RAW</b></div>`:""}
   ${A.bats?`<div class="lz-row"><i style="background:#b08a1e"></i><span>${A.bats} batería${A.bats>1?"s":""}</span><b>${n(A.lo)} fotos</b></div>`:""}
@@ -3155,7 +3253,7 @@ function lightAt(L,t,tz,alt){ const F=x=>hhmm(x,tz), Q=x=>durTxt(x-t);
   return [alt>=6?"Luz de día":alt>=-6?"Crepúsculo":"Noche",""]; }
 let luzLC=null;
 function npfFor(x){ const fr=focalOf(x); if(!fr) return null; const f=fr[0], ap=lensAp(x), cm=CAM(), sn=sensorFor(SX(x));
-  const pt=cm&&cm.pitch&&((cm.fmt==="FF")===(sn.crop===1))?cm.pitch:(sn.crop>1?3.2:4.4);
+  const pt=cm&&cm.pitch&&((cm.fmt==="FF")===(sn.crop===1))?cm.pitch:(cm&&cm.mp>0&&((cm.fmt==="FF")===(sn.crop===1))?sn.w/Math.sqrt(cm.mp*1e6*1.5)*1000:(sn.crop>1?3.2:4.4));
   return {x,f,ap,s:Math.max(1,Math.floor((35*ap+30*pt)/f))}; }
 function bestAstroLens(){ if(luz.npfLens){ const u=inv(luz.npfLens); if(u&&focalOf(u)) return npfFor(u); }
   const qLs=Object.keys(S.quick&&S.quick.items||{}).map(inv).filter(x=>x&&x.cat==="Objetivos"&&focalOf(x));
@@ -3443,7 +3541,7 @@ function gdMerge(loc,rem,lTs,rTs){
   if(!rem||!Array.isArray(rem.inv)) return {data:loc,merged:false,pulled:false};
   const remNewer=rTs>lTs, base=JSON.parse(JSON.stringify(remNewer?rem:loc)), other=remNewer?loc:rem;
   const del={}, now=Date.now(), cut=now-180*864e5;
-  ["plans","trips","templates","plTpl"].forEach(col=>{
+  ["plans","trips","templates","plTpl","inv","places"].forEach(col=>{
     const m={}, a=(loc._del&&loc._del[col])||{}, b=(rem._del&&rem._del[col])||{};
     Object.keys({...a,...b}).forEach(id=>{ const t=Math.max(+a[id]||0,+b[id]||0); if(t>=cut) m[id]=t; });
     del[col]=m;
@@ -3459,18 +3557,13 @@ function gdMerge(loc,rem,lTs,rTs){
       if(li&&ri) out.push(JSON.parse(JSON.stringify((rt>lt||(rt===lt&&remNewer))?ri:li)));
       else out.push(JSON.parse(JSON.stringify(li||ri)));
     });
-    base[col]=out;
+    base[col]=col==="places"?out.slice(0,30):out;
   });
-  const invIds=new Set((base.inv||[]).map(x=>x.id));
-  (other.inv||[]).forEach(x=>{ if(x&&x.id&&!invIds.has(x.id)){ base.inv.push(JSON.parse(JSON.stringify(x))); invIds.add(x.id); } });
-  const plSeen=new Set(), plOut=[];
-  [...(remNewer?(rem.places||[]):(loc.places||[])),...(remNewer?(loc.places||[]):(rem.places||[]))].forEach(p=>{ if(p&&p.id&&!plSeen.has(p.id)){ plSeen.add(p.id); plOut.push(JSON.parse(JSON.stringify(p))); } });
-  base.places=plOut.slice(0,30);
   base.home=(loc.home&&rem.home)?(remNewer?rem.home:loc.home):(loc.home||rem.home||undefined);
   if(!base.home) delete base.home;
   Object.keys(other).forEach(k=>{ if(/Mig|Seed|M4$/.test(k)&&other[k]&&!base[k]) base[k]=other[k]; });
   base._del=del;
-  const sig=x=>JSON.stringify({p:(x.plans||[]).map(z=>z.id),t:(x.trips||[]).map(z=>z.id),u:x.updatedAt});
+  const sig=x=>JSON.stringify({p:(x.plans||[]).map(z=>z.id),t:(x.trips||[]).map(z=>z.id),i:(x.inv||[]).map(z=>z.id),pl:(x.places||[]).map(z=>z.id),u:x.updatedAt});
   const pulled=sig(base)!==sig(loc)||remNewer;
   return {data:base,merged:true,pulled};
 }
@@ -3509,7 +3602,7 @@ function gdQueue(){ if(!gdLoad().email||!gdToken||Date.now()>=gdExp) return; cle
 
 /* ===== Estadísticas EXIF (local + estadisticas-exif.json en Google Drive) ===== */
 const EXIF_KEY="equipoR7exif", EXIF_FILE="estadisticas-exif.json";
-const exSt={tier:"u2",lenses:[],months:[],eq:false,lmode:"tot"};
+const exSt={tier:"u2",lenses:[],months:[],eq:false,lmode:"tot",cam:""};
 let exCache=null, exBusy=false;
 /* Devuelve qué falla en el JSON, o "" si Análisis puede dibujarlo entero */
 function exBad(d){
@@ -3947,10 +4040,11 @@ function vWiz(){
   if(st==="transport"){ const ks=wgroup("transport",raw,w); h+=w.transport==="coche"?wimp("En coche, se queda en el alojamiento o en el coche",ks,raw):wimp(w.transport==="avion"?"En avión":"En tren o bus",[],raw,w.transport==="avion"?"El trípode grande no va en ninguna salida, y las baterías van en cabina.":"Nada extra: todo va a cuestas."); }
   if(st==="types") h+=`<h2>¿Qué tipo de salidas vas a hacer?</h2><div class="opts">${Object.entries(TYPES).map(([k,v])=>{ const on=w.types.includes(k), os=on?T.outings.filter(o=>o.type===k&&o._wk):[]; return `<button class="opt${on?" on":""}" data-wty="${k}"><span>${v.ic}</span><div>${esc(v.name)}<small>${esc(v.desc)}</small></div></button>${os.map(outSum).join("")}`; }).join("")}</div><p class="wif" style="margin-top:12px">Así salen las salidas. Puedes editarlas aquí o cuando el viaje esté creado.</p>`;
   if(st==="estilo"){
-    const gp=w.peso||"normal", gt=w.tripod||"auto", gb=!!w.onebag;
+    const gp=w.peso||"normal", gt=w.tripod||"auto", gb=!!w.onebag, allC=CAMS().filter(c=>!c.radar||S.ui.radar||S.ui.optCam===c.id), gc=w.cam||(CAM()||allC[0]||{}).id||"";
     const oneBagName=gb&&T.outings[0]&&T.outings[0].bag?inv(T.outings[0].bag)?.name:"";
     const gg=(lab,k,cur,opts)=>`<div class="pq"><span>${lab}</span><div class="chips">${opts.map(([v,n])=>`<button class="chip sm${cur===v?" on":""}" data-wglob="${k}|${v}">${n}</button>`).join("")}</div></div>`;
-    h+=`<h2>En general, ¿cómo vas?</h2><div class="card pcard">${gg("Ritmo del viaje","peso",gp,[["ligero","Ligero"],["normal","Equilibrado"],["todo","Sin límite"]])}${gg("Trípode","tripod",gt,[["auto","Grande si toca"],["mini","Solo el mini"],["none","Sin trípode"]])}${gg("Bolsas","onebag",gb?1:0,[[0,"Según salida"],[1,"Una sola bolsa"]])}${oneBagName?`<p class="wif">Todo el viaje con <b>${esc(oneBagName)}</b>.</p>`:""}</div><p class="wif" style="margin-top:10px">Se aplica a todas las salidas. En el siguiente paso puedes ajustar cualquiera por separado.</p>`;
+    const camRow=allC.length>1?gg("Cámara del viaje","cam",gc,[...allC.map(c=>[c.id,esc(c.short||c.name)]),["both","Ambas"]]):"";
+    h+=`<h2>En general, ¿cómo vas?</h2><div class="card pcard">${camRow}${gg("Ritmo del viaje","peso",gp,[["ligero","Ligero"],["normal","Equilibrado"],["todo","Sin límite"]])}${gg("Trípode","tripod",gt,[["auto","Grande si toca"],["mini","Solo el mini"],["none","Sin trípode"]])}${gg("Bolsas","onebag",gb?1:0,[[0,"Según salida"],[1,"Una sola bolsa"]])}${oneBagName?`<p class="wif">Todo el viaje con <b>${esc(oneBagName)}</b>.</p>`:""}</div><p class="wif" style="margin-top:10px">Se aplica a todas las salidas. En el siguiente paso puedes ajustar cualquiera por separado.</p>`;
   }
   if(st==="matices"){
     h+=`<h2>Afina cada salida</h2>`;
@@ -3959,7 +4053,7 @@ function vWiz(){
     if(cfls.length) h+=`<div class="sec"><span class="sd">Incongruencias entre salidas</span><span class="n">${cfls.length}</span></div>`+conflictsHtml(cfls,"wiz"); }
   if(st==="weather") h+=`<h2>¿Qué tiempo esperas?</h2>${w.place&&w.start&&!w.nodates?climBlock(w,"wiz"):""}<div class="opts">${[["cold","🥶","Frío","Una batería más, ojo con la condensación"],["rain","🌧️","Lluvia o humedad","Funda, bolsas zip, gamuzas"],["dust","🌫️","Polvo o arena","Desierto, playa, viento: objetivos sellados"]].map(([k,i,n,d])=>`<button class="opt${w[k]?" on":""}" data-ww="${k}"><span>${i}</span><div>${n}<small>${d}</small></div></button>`).join("")}</div>`;
   if(st==="weather"){ const ks=wgroup("weather",raw,w), fd=T.outings.filter(o=>o.items.rain_pgy).map(o=>o.name), wl=[w.rain&&"lluvia",w.cold&&"frío",w.dust&&"polvo"].filter(Boolean); const head=wl.length?`Con ${wl.join(", ")}, al alojamiento`:"Sin lluvia, frío ni polvo"; const foot=!ks.length?(w.dust?"En las salidas: avisos de sellado y cambio de objetivo a cubierto.":"Nada extra."):fd.length?`En las salidas: funda de lluvia en ${esc(fd.join(", "))}.${w.dust?" Además, avisos por polvo.":""}`:w.dust?"Además, avisos por polvo en las salidas.":""; h+=wimp(head,ks,raw,foot); }
-  if(st==="edit") h+=`<h2>¿Vas a hacer copias o editar?</h2><div class="opts">${[["tablet","📱","Tablet","Con SSD y hub para copias"],["laptop","💻","Portátil","Con el cargador de 100 W"],["none","💾","Solo tarjetas","La doble ranura de la R7 como copia"]].map(([k,i,n,d])=>`<button class="opt${w.edit===k?" on":""}" data-we="${k}"><span>${i}</span><div>${n}<small>${d}</small></div></button>`).join("")}</div>`;
+  if(st==="edit") h+=`<h2>¿Vas a hacer copias o editar?</h2><div class="opts">${[["tablet","📱","Tablet","Con SSD y hub para copias"],["laptop","💻","Portátil","Con el cargador de 100 W"],["none","💾","Solo tarjetas","Sin copias externas, directo a tarjetas"]].map(([k,i,n,d])=>`<button class="opt${w.edit===k?" on":""}" data-we="${k}"><span>${i}</span><div>${n}<small>${d}</small></div></button>`).join("")}</div>`;
   if(st==="edit"){ const ks=wgroup("edit",raw,w); h+=wimp(w.edit==="tablet"?"Con tablet, al alojamiento":w.edit==="laptop"?"Con portátil, al alojamiento":"Solo tarjetas",ks,raw,ks.length?"":"Nada extra: las copias, en la segunda ranura."); }
   if(st==="sum"){ h+=`<h2>Así queda el viaje</h2>`;
     const cfls=tripConflicts(T,suitcase(T));
@@ -4089,7 +4183,14 @@ function chipEditor(map,cats,scope,mountedId){
       h+=`<div class="tiles">`+items.map(x=>`<button class="tile cam${map[x.id]?" on":""}" data-tog="${esc(x.id)}"><span class="ck">✓</span><span class="camic">${svg("camera",1.25)}</span><b>${esc(x.short||x.name)}${x.seal!=null?` <span class="seal s${x.seal}" aria-label="${esc(SEAL_TXT[x.seal])}">${sealDrops(x.seal)}</span>`:""}</b><small>${esc(x.inside?"Dentro: "+Object.entries(x.inside).filter(([k])=>inv(k)).map(([k,q])=>(q>1?q+"× ":"")+(inv(k).short||inv(k).name.replace(/^(SD |Batería )/,""))).join(", "):x.name)}</small><span class="wt">${x.w?kg(x.w):""}</span></button>`).join("")+`</div>`;
     } else if(cat==="Objetivos"){
       if(radN) h+=`<button class="chip sm radtog${S.ui.radar?" on":""}" data-act="radartog">${svg("radar",2)} ${S.ui.radar?"Ocultar lo del radar":"Probar lo del radar ("+radN+")"}</button>`;
-      h+=`<div class="tiles">`+items.map(x=>`<button class="tile${map[x.id]?" on":""}${x.radar?" radar":""}" data-tog="${esc(x.id)}" data-lp="mount">${x.radar?`<span class="rdb">${svg("radar",2)} Radar</span>`:""}${/manual/i.test(x.sub||"")?`<span class="mfb${x.radar?" two":""}">MF</span>`:""}${mountedId===x.id?`<span class="mnt">📷 montado</span>`:""}<div class="ill">${tileFig(x)}</div><span class="ck">✓</span>${hasSharp(x)?`<span class="inf" data-info="${esc(x.id)}" role="button" aria-label="Ficha de nitidez">i</span>`:""}<b>${esc(x.short||x.name)}</b><small>${esc([(x.name||"").split(/\s/)[0],(x.sub||"").replace(/\s*·?\s*manual/i,"").replace(/\./g,",")].filter(Boolean).join(" · "))}</small>${(()=>{ const X=SX(x), is=/\s(IS|OS|VC)(\s|$)/.test(x.name); return `<div class="tm">${X.rank?`<span class="sw-rk tr" style="--c:${RANK_COL[X.rank]}" aria-label="Nitidez ${esc(RANK_TXT[X.rank].toLowerCase())}"><i class="bars">${[4,3,2,1].map(n=>`<i class="${X.rank<=n?"on":""}"></i>`).join("")}</i></span>`:""}${x.seal!=null?`<span class="seal s${x.seal}" aria-label="${esc(SEAL_TXT[x.seal])}">${sealDrops(x.seal)}</span>`:""}${is?`<em class="tis">${esc(x.name.match(/\s(IS|OS|VC)(\s|$)/)[1])}</em>`:""}<span class="wt2">${x.w?kg(x.w):""}</span></div>`; })()}</button>`).join("")+`</div>`;
+      const lTile=x=>`<button class="tile${map[x.id]?" on":""}${x.radar?" radar":""}" data-tog="${esc(x.id)}" data-lp="mount">${x.radar?`<span class="rdb">${svg("radar",2)} Radar</span>`:""}${/manual/i.test(x.sub||"")?`<span class="mfb${x.radar?" two":""}">MF</span>`:""}${mountedId===x.id?`<span class="mnt">📷 montado</span>`:""}<div class="ill">${tileFig(x)}</div><span class="ck">✓</span>${hasSharp(x)?`<span class="inf" data-info="${esc(x.id)}" role="button" aria-label="Ficha de nitidez">i</span>`:""}<b>${esc(x.short||x.name)}</b><small>${esc([(x.name||"").split(/\s/)[0],(x.sub||"").replace(/\s*·?\s*manual/i,"").replace(/\./g,",")].filter(Boolean).join(" · "))}</small>${(()=>{ const X=SX(x), is=/\s(IS|OS|VC)(\s|$)/.test(x.name); return `<div class="tm">${X.rank?`<span class="sw-rk tr" style="--c:${RANK_COL[X.rank]}" aria-label="Nitidez ${esc(RANK_TXT[X.rank].toLowerCase())}"><i class="bars">${[4,3,2,1].map(n=>`<i class="${X.rank<=n?"on":""}"></i>`).join("")}</i></span>`:""}${x.seal!=null?`<span class="seal s${x.seal}" aria-label="${esc(SEAL_TXT[x.seal])}">${sealDrops(x.seal)}</span>`:""}${is?`<em class="tis">${esc(x.name.match(/\s(IS|OS|VC)(\s|$)/)[1])}</em>`:""}<span class="wt2">${x.w?kg(x.w):""}</span></div>`; })()}</button>`;
+      const cams=scope==="pg"?Object.keys(map).map(inv).filter(x=>x&&x.cat==="Cámara"):[], camMts=new Set(cams.map(c=>c.mount).filter(Boolean));
+      if(scope==="pg"&&camMts.size&&items.some(l=>l.mount&&!camMts.has(l.mount))){
+        const fit=items.filter(l=>!l.mount||camMts.has(l.mount)), oth=items.filter(l=>l.mount&&!camMts.has(l.mount));
+        if(fit.length) h+=`<div class="tiles">${fit.map(lTile).join("")}</div>`;
+        else h+=`<p class="note">No tienes objetivos de montura ${esc([...camMts].join("/"))} en Equipo.</p>`;
+        if(oth.length) h+=`<div class="subl" style="margin-top:14px">Otras monturas (no encajan con ${esc(cams.map(c=>c.short||c.name).join(" / "))})</div><div class="tiles" style="opacity:.78">${oth.map(lTile).join("")}</div>`;
+      } else h+=`<div class="tiles">${items.map(lTile).join("")}</div>`;
     } else {
       const CI=outLike?camInside(map):{};
       h+=`<div class="chips sel${scope==="sum"?" sumc":""}">`+items.map(x=>{ const ci=CI[x.id]; const free=(x.qty||1)-(ci?ci.q:0);
@@ -4117,7 +4218,7 @@ const PAGES=[
 ];
 function hintPage(txt){
   if(/cámara\.|No llevas cámara/i.test(txt)) return "camara";
-  if(/sellad|junta en la montura|cambia de objetivo a cubierto/i.test(txt)) return "obj";
+  if(/sellad|montura|modo recorte|cambia de objetivo a cubierto/i.test(txt)) return "obj";
   if(/bolsa|mochila|cabe|funda|bandolera/i.test(txt)) return "bolsa";
   if(/filtro|UV|ND|aro |anillo|estuche/i.test(txt)) return /trípode/i.test(txt)?"filt":"filt";
   if(/luminoso|100-400/i.test(txt)) return "obj";
@@ -4502,17 +4603,23 @@ function vInvStats(){
   if(!loc||!loc.data){
     return `<div class="card ex-empty">${svg("chart",1.8)}<h3>Análisis de tus fotos</h3><p>Importa tu archivo JSON de estadísticas EXIF para ver qué objetivos, focales, diafragmas e ISOs usas de verdad, filtrando ráfagas y meses.</p><div class="acts"><button class="big" data-act="exfile">Importar archivo JSON</button><button class="big sec2" data-act="eximp">Pegar JSON</button>${g.email?`<button class="big sec2" data-act="exgpull"${exBusy?" disabled style='opacity:.6'":""}>${exBusy?"Buscando en Drive…":"Cargar desde Google Drive"}</button>`:""}</div></div><input type="file" id="exiffile" accept=".json,application/json" hidden>`;
   }
-  const D=loc.data, C=exCube(D), M=D.meta||{}, crop=M.crop_factor||1.6;
+  const D=loc.data, C=exCube(D), M=D.meta||{};
+  const exCams=Array.isArray(D.cameras)&&D.cameras.length>1?D.cameras:[...new Set(D.lenses.map(l=>l&&l.camera).filter(Boolean))].map(name=>({name}));
+  if(exSt.cam&&!exCams.some(c=>c.name===exSt.cam)) exSt.cam="";
+  const curCamObj=exSt.cam?exCams.find(c=>c.name===exSt.cam):null;
+  const crop=(curCamObj&&curCamObj.crop_factor)||M.crop_factor||1.6;
   const TIERS=[["raw","Bruto"],["u1","≤1s"],["u2","≤2s"],["u5","≤5s"],["u10","≤10s"]];
   const tier=exSt.tier||"u2", selL=exSt.lenses||[], selM=exSt.months||[], nM=D.months.length;
-  const fL=r=>!selL.length||selL.includes(r[0]), fM=r=>!selM.length||selM.includes(r[1]);
+  const camLIds=exSt.cam?new Set(D.lenses.filter(l=>l&&l.camera===exSt.cam).map(l=>l.id)):null;
+  const fC=r=>!camLIds||camLIds.has(r[0]);
+  const fL=r=>fC(r)&&(!selL.length||selL.includes(r[0])), fM=r=>!selM.length||selM.includes(r[1]);
 
   // Totales y agregados desde cube.focal
   let curTot=0, rawTot=0;
   const byLens={}, byLensRaw={}, byMonth={}, byMonthRaw={}, byFocal={};
   for(const r of C.focal){
     const n=exSum(r,tier), rw=exSum(r,"raw");
-    if(fM(r)){ byLens[r[0]]=(byLens[r[0]]||0)+n; byLensRaw[r[0]]=(byLensRaw[r[0]]||0)+rw; }
+    if(fM(r)&&fC(r)){ byLens[r[0]]=(byLens[r[0]]||0)+n; byLensRaw[r[0]]=(byLensRaw[r[0]]||0)+rw; }
     if(fL(r)){ byMonth[r[1]]=(byMonth[r[1]]||0)+n; byMonthRaw[r[1]]=(byMonthRaw[r[1]]||0)+rw; }
     if(fL(r)&&fM(r)){
       curTot+=n; rawTot+=rw;
@@ -4525,7 +4632,8 @@ function vInvStats(){
 
   // 1. Hero + selector de ráfagas
   let h=`<div class="card ex-hero">
-    <div class="ex-htop"><div><div class="ex-cam">${esc(M.camera||"Estadísticas EXIF")}</div>${dr?`<div class="ex-rng">${esc(dr)}${M.total_size_gb?` · ${String(M.total_size_gb).replace(".",",")} GB`:""}</div>`:""}</div><button class="ib sm" data-act="exmenu" aria-label="Opciones de estadísticas">${svg("more",2.2)}</button></div>
+    <div class="ex-htop"><div><div class="ex-cam">${esc(exSt.cam||M.camera||"Estadísticas EXIF")}</div>${dr?`<div class="ex-rng">${esc(dr)}${M.total_size_gb?` · ${String(M.total_size_gb).replace(".",",")} GB`:""}</div>`:""}</div><button class="ib sm" data-act="exmenu" aria-label="Opciones de estadísticas">${svg("more",2.2)}</button></div>
+    ${exCams.length>1?`<div class="chips" style="margin:6px 0 8px"><button type="button" class="chip sm${!exSt.cam?" on":""}" data-act="excam" data-v="">Todas</button>${exCams.map(c=>`<button type="button" class="chip sm${exSt.cam===c.name?" on":""}" data-act="excam" data-v="${esc(c.name)}">${esc(c.name)}</button>`).join("")}</div>`:""}
     <div class="ex-big"><b>${exFmt(curTot)}</b><span>${tier==="raw"?"disparos RAW":`fotos únicas (${TIERS.find(x=>x[0]===tier)[1]})`}</span></div>
     <div class="ex-kpis">
       <div><b>${exFmt(rawTot)}</b><small>RAW totales</small></div>
@@ -4742,7 +4850,7 @@ function renderSheet(){
       f+=`<div class="two"><label class="field">Batería que lleva dentro<select id="f_ibat"><option value="">Ninguna</option>${S.inv.filter(b=>b.bat).map(b=>`<option value="${esc(b.id)}"${x.inside&&x.inside[b.id]?" selected":""}>${esc(b.name)}</option>`).join("")}</select></label>
       <label class="field">Tarjetas que lleva dentro<select id="f_isd"><option value="">Ninguna</option>${S.inv.filter(b=>b.cat==="Almacenamiento"&&(b.id.startsWith("sd_")||/tarjeta|\bsd\b|cfexpress/i.test(b.name))).map(b=>`<option value="${esc(b.id)}"${x.inside&&x.inside[b.id]?" selected":""}>${esc(b.name)}</option>`).join("")}</select></label>
       ${F("f_isdn","Nº de ranuras",x.inside?Object.entries(x.inside).filter(([k])=>!inv(k)?.bat).reduce((a,[,q])=>a+q,0)||1:1,"number",'inputmode="numeric"')}
-      ${F("f_cable","Cables USB-C para cargarla",x.cable||0,"number",'inputmode="numeric"')}${F("f_cvol","Espacio que ocupa en la bolsa",x.vol??1.5,"number",'step="0.5" inputmode="decimal"')}${F("f_btype","Modelo de batería",x.btype||"","text",'placeholder="LP-E6"')}${F("f_ctype","Tipo de tarjeta",x.ctype||"","text",'placeholder="SD, CFexpress…"')}${mountField(x)}<label class="field">Sensor<select id="f_fmt">${FMTS.map(([k,n])=>`<option value="${k}"${(x.fmt||"APS-C")===k?" selected":""}>${n}</option>`).join("")}</select></label>${F("f_crop","Factor de recorte",x.crop??1.6,"number",'step="0.1" inputmode="decimal"')}<label class="field">Sellado<select id="f_seal">${SEAL_TXT.map((n,i)=>`<option value="${i}"${(x.seal??0)==i?" selected":""}>${n}</option>`).join("")}</select></label></div>`;
+      ${F("f_cable","Cables USB-C para cargarla",x.cable||0,"number",'inputmode="numeric"')}${F("f_cvol","Espacio que ocupa en la bolsa",x.vol??1.5,"number",'step="0.5" inputmode="decimal"')}${F("f_btype","Modelo de batería",x.btype||"","text",'placeholder="LP-E6, NP-W235…"')}${F("f_ctype","Tipo de tarjeta",x.ctype||"","text",'placeholder="SD, CFexpress…"')}${mountField(x)}<label class="field">Sensor<select id="f_fmt" onchange="const cr=document.getElementById('f_crop'),mt=document.getElementById('f_mount');if(cr)cr.value=this.value==='FF'?'1':(mt&&mt.value==='RF'?'1.6':'1.5')">${FMTS.map(([k,n])=>`<option value="${k}"${(x.fmt||"APS-C")===k?" selected":""}>${n}</option>`).join("")}</select></label>${F("f_crop","Factor de recorte",x.crop??((x.mount||"RF")==="RF"?1.6:1.5),"number",'step="0.1" inputmode="decimal"')}${F("f_mp","Megapíxeles (opcional)",x.mp??"","number",'step="0.1" inputmode="decimal" placeholder="Ej. 40"')}${F("f_rawmb","MB por RAW (opcional)",x.rawMb??"","number",'inputmode="numeric" placeholder="Auto"')}${F("f_cipa","Disparos por batería",x.cipa??"","number",'inputmode="numeric" placeholder="Ej. 500"')}<label class="field">Sellado<select id="f_seal">${SEAL_TXT.map((n,i)=>`<option value="${i}"${(x.seal??0)==i?" selected":""}>${n}</option>`).join("")}</select></label></div>`;
     }
     if(cat==="Objetivos"){
       f+=`<div class="two">${F("f_short","Nombre corto",x.short||"","text",'placeholder="10-18"')}${F("f_ap","Apertura máxima",x.ap??"","number",'step="0.1" inputmode="decimal"')}${F("f_thread","Rosca de filtro (mm)",x.thread??"","number",'inputmode="numeric"')}${mountField(x)}<label class="field">Formato<select id="f_fmt">${FMTS.map(([k,n])=>`<option value="${k}"${(x.fmt||"APS-C")===k?" selected":""}>${n}</option>`).join("")}</select></label>
@@ -4945,7 +5053,7 @@ function drawerHtml(){ const on=nightOn(), gd=gdLoad();
   <div class="dw-ln"><button class="lnk" data-dw="exptxt">Copiar como texto</button> · <button class="lnk" data-dw="imptxt">Pegar una copia</button></div>
   <input type="file" id="impfile" accept=".json,application/json" hidden>
   <div class="dw-l">La app</div><button class="dw-row" data-dw="upd">${svg("refresh",1.9)}<span><b>Buscar actualización</b><small>Versión ${APPV}</small></span></button>
-  <div class="dw-f">© 2026 Víctor Aceña Gil<br>Todos los derechos reservados</div></nav>`; }
+  <div class="dw-f">© 2027 Víctor Aceña Gil<br>Todos los derechos reservados</div></nav>`; }
 const HELP={
  bag:{t:"Mochila",i:"Prepara lo que te llevas: eliges bolsa y vas metiendo equipo. Arriba ves cuánto pesa y cuánto sitio queda.",c:[
   ["Peso y bolsa","El peso total de lo que llevas. Toca la bolsa para elegir otra y ver si cabe todo."],
@@ -5279,7 +5387,7 @@ function placeActs(a,d){
   if(a==="oplace"){ const o=outNow(); if(o){ const ne=document.getElementById("o_name"); if(ne) o.name=ne.value.trim()||o.name; if(d.id) o.place=d.id; else delete o.place; persist(); render(); return renderSheet(); } return true; }
   if(a==="rmplace"||a==="clrplaces"){ const used=new Set(); S.trips.forEach(t=>[t.place,...(t.xplaces||[])].forEach(id=>id&&used.add(id))); if(luz.place) used.add(luz.place);
     const out=(S.places||[]).filter(p=>a==="clrplaces"||p.id===d.id); S.placeArch=[...(S.placeArch||[]).filter(x=>!out.some(p=>p.id===x.id)),...out.filter(p=>used.has(p.id))].filter(x=>used.has(x.id));
-    S.places=(S.places||[]).filter(p=>!out.some(o=>o.id===p.id)); persist(); if(a==="clrplaces") toast("Lista vaciada"); return renderSheet(); }
+    S.places=(S.places||[]).filter(p=>!out.some(o=>o.id===p.id)); out.forEach(p=>gdMarkDel("places",p.id)); persist(); if(a==="clrplaces") toast("Lista vaciada"); return renderSheet(); }
   if(a==="clrhome"){ delete S.home; closeSheet(); persist(); toast("Dirección de casa borrada"); view.keepScroll=true; render(); return true; }
   return false; }
 app.addEventListener("click",e=>{
@@ -5290,7 +5398,8 @@ app.addEventListener("click",e=>{
   if(d.cal) return openCal(d.cal,d.for,d.focus,d);
   if(d.tfix){ const [sc,op,arg]=d.tfix.split("|"); return applyTripFix(sc,op,arg); }
   if(d.wglob&&wiz){ const [k,v]=d.wglob.split("|");
-    if(k==="peso"){ wiz.peso=v; wiz.prof=wiz.prof||{}; (wiz.types||[]).forEach(ty=>{ wiz.prof[ty]={...profBase(ty),...(wiz.prof[ty]||{}),peso:v}; (wiz.outs||[]).forEach(en=>{ if(en.type===ty) delete en.edit; }); }); }
+    if(k==="cam"){ wiz.cam=v; (wiz.outs||[]).forEach(en=>{ delete en.edit; }); }
+    else if(k==="peso"){ wiz.peso=v; wiz.prof=wiz.prof||{}; (wiz.types||[]).forEach(ty=>{ wiz.prof[ty]={...profBase(ty),...(wiz.prof[ty]||{}),peso:v}; (wiz.outs||[]).forEach(en=>{ if(en.type===ty) delete en.edit; }); }); }
     else if(k==="tripod") wiz.tripod=v;
     else if(k==="onebag") wiz.onebag=v==="1";
     view.keepScroll=true; return render(); }
@@ -5307,7 +5416,7 @@ app.addEventListener("click",e=>{
   if(d.col){ S.ui.col[d.col]=!S.ui.col[d.col]; view.keepScroll=true; return commit(); }
   if(d.pick){ const [w,k]=d.pick.split("|"); view["cmp"+w]=k; view.keepScroll=true; return render(); }
   if(d.nav){ if(mw){ mw=null; dropMwH(); } if(d.nav==="bag"){ return go("outing",{quick:1,step:null,from:null}); } return go(d.nav,{optFrom:null,luzFrom:null}); }
-  if(d.tpl){ snap(); const O=outNow(); const n=makeOuting(d.tpl,"Mi mochila"); O.type=d.tpl; O.bag=n.bag; O.items=n.items; O.loaded={}; O.mounted=null; O.tpl=d.tpl; O.tplSig=sigOf(O); toast((tplGet(d.tpl)?.name||"Mochila").split(" /")[0]+" cargada",1); persist(); return gotoStep(1); }
+  if(d.tpl){ snap(); const O=outNow(); const ac=CAM(); const n=makeOuting(d.tpl,"Mi mochila",ac&&ac.id!=="r7"?ac.id:null); O.type=d.tpl; O.bag=n.bag; O.items=n.items; O.loaded={}; O.mounted=null; O.tpl=d.tpl; O.tplSig=sigOf(O); toast((tplGet(d.tpl)?.name||"Mochila").split(" /")[0]+" cargada",1); persist(); return gotoStep(1); }
   if(d.go){ if(d.go==="bag"){ if(mw){ mw=null; dropMwH(); } return go("outing",{quick:1,step:0,from:null}); } if(d.go==="outing"&&view.quick) return go("outing",{quick:1}); if(d.go==="outing"&&view.out) return go("outing",{quick:0}); return go(d.go,{quick:0}); }
   if(d.trip) return go("trip",{trip:d.trip,tab:"salidas",quick:0});
   if(d.tab){ view.tab=d.tab; view.baseAll=false; window.scrollTo(0,0); return render(); }
@@ -5444,6 +5553,7 @@ app.addEventListener("click",e=>{
   if(a==="opttab"){ const cur=view.optTab==="stats"?"stats":"opt"; if(d.t!==cur){ view.dir=d.t==="stats"?"r":"l"; view.optTab=d.t; render(); view.dir=""; } return; }
   if(a==="invtab"){ const cur=view.invTab==="radar"?"radar":"own"; if(d.t!==cur){ view.dir=d.t==="radar"?"r":"l"; view.invTab=d.t; render(); view.dir=""; } return; }
   if(a==="extier"){ exSt.tier=d.v; view.keepScroll=true; return render(); }
+  if(a==="excam"){ exSt.cam=d.v||""; exSt.lenses=[]; view.keepScroll=true; return render(); }
   if(a==="exlens"){ if(d.v==="all"){ exSt.lenses=[]; } else { const id=+d.v, i=exSt.lenses.indexOf(id); if(i>=0) exSt.lenses.splice(i,1); else exSt.lenses.push(id); } view.keepScroll=true; return render(); }
   if(a==="exmonth"){ const idx=+d.v, i=exSt.months.indexOf(idx); if(i>=0) exSt.months.splice(i,1); else exSt.months.push(idx); view.keepScroll=true; return render(); }
   if(a==="exmclr"){ exSt.months=[]; view.keepScroll=true; return render(); }
@@ -5605,19 +5715,19 @@ sheetEl.addEventListener("click",e=>{
     if(cat==="Filtros"){ o.size=numv("f_size")||undefined; const fr=numv("f_from"); if(fr){ o.from=fr; o.ring=1; } }
     if(cat==="Bolsas"){ if(val("f_isbag")==="1"){ o.bag=1; o.slots=numv("f_slots")||1; } if(has("f_wp")) o.wp=Number(val("f_wp")); }
     if(cat==="Energía"){ const et=val("f_etype"); o.bat=et==="bat"?1:undefined; o.btype=et==="bat"?(val("f_btype").trim()||undefined):undefined; o.bchg=et==="bchg"?(val("f_btype").trim()||"?"):undefined; if(et==="bchg"){ o.cap=numv("f_bcap")||2; o.holds={bats:1}; } o.portsC=et==="chg"?(numv("f_ports")||undefined):undefined; }
-    if(cat==="Cámara"){ const ins={}; const bb=val("f_ibat"), sd=val("f_isd"); if(bb) ins[bb]=1; if(sd) ins[sd]=Math.max(1,numv("f_isdn")||1); o.inside=ins; o.vol=numv("f_cvol")||1.5; o.btype=val("f_btype").trim()||undefined; o.ctype=val("f_ctype").trim()||undefined; o.mount=(val("f_mount")==="__otra"?val("f_mount2").trim():val("f_mount"))||undefined; o.fmt=val("f_fmt")||undefined; o.crop=numv("f_crop")||undefined; o.short=o.name.replace(/^(Canon EOS|Canon|Fujifilm|Fuji|Sony|Nikon)\s*/i,""); }
-    const KEEP=["id","approx","holds","cap","mbase","sling","sub","inside","ft","vol","btype","ctype","card","bchg","rank"];
+    if(cat==="Cámara"){ const ins={}; const bb=val("f_ibat"), sd=val("f_isd"); if(bb) ins[bb]=1; if(sd) ins[sd]=Math.max(1,numv("f_isdn")||1); o.inside=ins; o.vol=numv("f_cvol")||1.5; o.btype=val("f_btype").trim()||undefined; o.ctype=val("f_ctype").trim()||undefined; o.mount=(val("f_mount")==="__otra"?val("f_mount2").trim():val("f_mount"))||undefined; o.fmt=val("f_fmt")||undefined; o.crop=numv("f_crop")||undefined; o.mp=numv("f_mp")||undefined; o.rawMb=numv("f_rawmb")||undefined; o.cipa=numv("f_cipa")||undefined; o.short=o.name.replace(/^(Canon EOS|Canon|Fujifilm|Fuji|Sony|Nikon)\s*/i,""); }
+    const KEEP=["id","approx","holds","cap","mbase","sling","sub","inside","ft","vol","btype","ctype","card","bchg","rank","cipaLcd"];
     if(s.id){ const x=inv(s.id); const oldW=x.w, oldCat=x.cat;
       const kept={}; KEEP.forEach(k=>{ if(x[k]!==undefined) kept[k]=x[k]; });
       if(oldCat!==cat){ delete kept.holds; delete kept.cap; delete kept.mbase; delete kept.sling; delete kept.inside; delete kept.sub; }
-      Object.keys(x).forEach(k=>delete x[k]); Object.assign(x,kept,o); Object.keys(x).forEach(k=>x[k]===undefined&&delete x[k]);
+      Object.keys(x).forEach(k=>delete x[k]); Object.assign(x,kept,o,{_mt:Date.now()}); Object.keys(x).forEach(k=>x[k]===undefined&&delete x[k]);
       if(o.w!==oldW) delete x.approx;
       if(cat==="Objetivos"&&x.ap) x.sub=x.sub&&!/^f\/[\d.,-]+$/.test(x.sub)?x.sub:"f/"+x.ap;
       toast("Guardado"); }
-    else { const x={id:"u"+nid(),...o}; if(cat==="Objetivos"&&x.ap) x.sub="f/"+x.ap; Object.keys(x).forEach(k=>x[k]===undefined&&delete x[k]); S.inv.push(x); toast("Añadido a tu equipo"); }
+    else { const x={id:"u"+nid(),...o,_mt:Date.now()}; if(cat==="Objetivos"&&x.ap) x.sub="f/"+x.ap; Object.keys(x).forEach(k=>x[k]===undefined&&delete x[k]); S.inv.push(x); toast("Añadido a tu equipo"); }
     closeSheet(); return commit();
   }
-  if(a==="delitem"){ if(!s.confirm){ s.confirm=1; return renderSheet(); } snap(); S.inv=S.inv.filter(x=>x.id!==s.id); normalize(); closeSheet(); toast("Borrado de tu equipo",1); return commit(); }
+  if(a==="delitem"){ if(!s.confirm){ s.confirm=1; return renderSheet(); } snap(); gdMarkDel("inv",s.id); S.inv=S.inv.filter(x=>x.id!==s.id); normalize(); closeSheet(); toast("Borrado de tu equipo",1); return commit(); }
 });
 
 let lpTimer=null, lpFired=false, lpStart=null, lpAt=0;
@@ -5956,12 +6066,14 @@ function plLogGear(x){ const L0=plLgLens(), fr0=L0&&focalOf(L0), xf=plLgNum(x.fo
   PLW.lgn=PLW.lgn||{def:0}; PLW.lgn.def=Math.max(0,plNlist(L,plLgNum(x.focal)).indexOf(8)); const SP=PL_SPD.slice(1), IS=PL_ISO.slice(1).map(String); PLW.lgs=PLW.lgs||{def:SP.indexOf("1/125")}; PLW.lgi=PLW.lgi||{def:IS.indexOf("100")};
   h+=plLgN(x)+plWheel("lgs","s","Velocidad",SP,x.s||null,30,v=>PL_SPD_MJ.has(v)?v:null,v=>v,plSpdSec)+plWheel("lgi","iso","ISO",IS,x.iso||null,30,v=>PL_ISO_MJ.has(+v)?(+v>=10000?Math.round(v/1000)+"k":v):null,v=>"ISO "+v,plLgNum);
   return h+`<button type="button" class="lnk pn-wclr" data-pa="wclr">Dejar los ajustes sin fijar</button></div>`; }
-function plGearHtml(d){ const cams=plCams(), lenses=plLenses(), L=inv(d.gear.lens), fr=L&&focalOf(L), mine=new Set(Object.keys((S.quick&&S.quick.items)||{}));
+function plGearHtml(d){ const cams=plCams(), body=inv(d.gear.body), bMt=body&&body.mount, allL=plLenses(), multiMt=new Set(allL.map(x=>x.mount||"RF")).size>1;
+  const lenses=bMt&&multiMt?[...allL.filter(x=>!x.mount||x.mount===bMt),...allL.filter(x=>x.mount&&x.mount!==bMt)]:allL;
+  const L=inv(d.gear.lens), fr=L&&focalOf(L), mine=new Set(Object.keys((S.quick&&S.quick.items)||{}));
   requestAnimationFrame(plWhlBind);
   const card=(x,act,on,art,sub)=>`<button type="button" class="dl${on?" on":""}" data-pa="${act}" data-id="${esc(x.id)}" aria-pressed="${on}">${art}${mine.has(x.id)?`<i class="dl-in" title="En tu mochila"></i>`:""}<b>${esc(x.short||x.name)}</b><small>${esc(sub)}</small></button>`;
   let h=`<div class="sec">Equipo</div>`;
-  if(cams.length) h+=`<div class="pn-gl">Cámara</div><div class="dof-lens pn-car" role="group" aria-label="Cámara">${cams.map(x=>card(x,"dbody",d.gear.body===x.id,`<span class="pn-cam">${svg(iconKey(x))}</span>`,[(x.name.split(/\s/)[0]||""),x.fmt||""].filter(Boolean).join(" · "))).join("")}</div>`;
-  if(lenses.length) h+=`<div class="pn-gl">Objetivo</div><div class="dof-lens pn-car" role="group" aria-label="Objetivo">${lenses.map((x,i)=>`${i&&lensGroup(x)!==lensGroup(lenses[i-1])?`<span class="dl-sep">${["","Fijos","Creativos"][lensGroup(x)]}</span>`:i===0?`<span class="dl-sep first">${["Zoom","Fijos","Creativos"][lensGroup(x)]}</span>`:""}${card(x,"dlens",d.gear.lens===x.id,lensArt(x),(x.name.split(/\s/)[0]||"")+" · f/"+String(x.ap||"").replace(".",","))}`).join("")}</div>
+  if(cams.length) h+=`<div class="pn-gl">Cámara</div><div class="dof-lens pn-car" role="group" aria-label="Cámara">${cams.map(x=>card(x,"dbody",d.gear.body===x.id,`<span class="pn-cam">${svg(iconKey(x))}</span>`,[(x.name.split(/\s/)[0]||""),x.mount||"",x.fmt||""].filter(Boolean).join(" · "))).join("")}</div>`;
+  if(lenses.length) h+=`<div class="pn-gl">Objetivo${bMt&&multiMt?` · primero montura ${esc(bMt)}`:""}</div><div class="dof-lens pn-car" role="group" aria-label="Objetivo">${lenses.map((x,i)=>`${i&&lensGroup(x)!==lensGroup(lenses[i-1])?`<span class="dl-sep">${["","Fijos","Creativos"][lensGroup(x)]}</span>`:i===0?`<span class="dl-sep first">${["Zoom","Fijos","Creativos"][lensGroup(x)]}</span>`:""}${card(x,"dlens",d.gear.lens===x.id,lensArt(x),[multiMt&&x.mount?x.mount:(x.name.split(/\s/)[0]||""),"f/"+String(x.ap||"").replace(".",",")].filter(Boolean).join(" · "))}`).join("")}</div>
     <div class="dof-name pn-dn">${L?esc(L.name.replace(/\s*\|\s*/g," · ")):"Sin objetivo: toca uno para elegirlo, o déjalo libre"}</div>`;
   h+=`<div class="field" style="margin-top:12px">Formato<div class="chips" style="margin-top:6px">${PL_ORI.map(o=>`<button class="chip${d.gear.orient===o?" on":""}" data-pa="dset" data-f2="gear.orient" data-v="${o}">${o}</button>`).join("")}</div></div>`;
   h+=`<div class="sec">Ajustes</div><div class="card pn-wcard">`;
@@ -6439,7 +6551,7 @@ function plNightHtml(p,date){ if(!plHasPt(p.spot)) return `<p class="meta">Neces
   const gc=p.night.gc?(N.gcA?`${f(N.gcA)}–${f(N.gcB)}<small>hasta ${Math.round(N.gcBest.alt)}° al ${AZN(N.gcBest.az)} (${Math.round(N.gcBest.az)}°)</small>`:`No se ve<small>no sube de 10° en horas oscuras</small>`):"";
   const nx=plNightNext(p,3), gcf=p.night.gc&&!nx.length?plGcFirst(p):null, nx2=p.night.gc&&!nx.length?plNightNext({...p,night:{...p.night,gc:false}},3):[];
   return `<p class="meta" style="margin:0 0 8px">${esc(plDateTxt(date))}</p><dl class="pn-kv"><dt>Noche</dt><dd>${f(N.n0.t)}–${f(N.n1.t)}<small>sol a 18° bajo el horizonte</small></dd><dt>Luna</dt><dd>${lu}</dd><dt>Oscuras</dt><dd>${dk}</dd>${gc?`<dt>Centro galáctico</dt><dd>${gc}</dd>`:""}${p.night.bortle?`<dt>Sitio</dt><dd>Bortle ${p.night.bortle}<small>${esc(PL_BORT[p.night.bortle])}</small></dd>`:""}</dl>${nx.length?`<p class="pn-p"><b>Próximas noches buenas:</b> ${nx.map(d=>esc(plDateTxt(d))).join(" · ")}</p>`:(p.night.gc?`<p class="pn-p">El centro galáctico no se ve en horas oscuras estas semanas${gcf?`: vuelve hacia el ${esc(plDateTxt(gcf,false))}`:""}.${nx2.length?` <b>Noches oscuras:</b> ${nx2.map(d=>esc(plDateTxt(d))).join(" · ")}`:""}</p>`:`<p class="meta pn-p">No hay noches con 4 h oscuras en las próximas seis semanas.</p>`)}`; }
-function plGcFirst(p){ const td=todayIn(p.spot.tz); for(let i=0;i<330;i+=2){ const d=addDays(td,i), N=plNight(p,d); if(N&&N.gcA&&N.dark>=2*36e5) return d; } return null; }
+function plGcFirst(p){ const td=todayIn(p.spot.tz); for(let i=0;i<330;i++){ const d=addDays(td,i), N=plNight(p,d); if(N&&N.gcA&&N.dark>=2*36e5) return d; } return null; }
 /* --- Mareas y oleaje --- */
 const plSeaM={};
 function plSea(p){ const pl=p.spot; if(!plHasPt(pl)) return {st:"nopt"}; const k=`${(+pl.lat).toFixed(2)},${(+pl.lon).toFixed(2)}`, c=plSeaM[k]; if(c&&(c.st==="loading"||Date.now()-c.t<3*36e5)) return c;
@@ -6661,7 +6773,7 @@ function plAlProfSvg(p,G,x,nav){ if(!G||!G.d||!x) return ""; const pl=p.spot, tz
   if(y0>padT&&y0<H-padB) g+=`<line x1="50" y1="${f(y0)}" x2="${W-8}" y2="${f(y0)}" class="pf-hor"/><text x="${W-8}" y="${f(y0-4)}" text-anchor="end">0°</text>`;
   if(obs&&obs.blocks){ const yo=Math.max(padT+6,Math.min(H-padB,Y(obs.ang)));
     g+=`<path d="M0,${f(yo+5)} Q68,${f(yo-2)} 136,${f(yo+1)} T240,${f(yo-1.5)} T320,${f(yo+3)} L320,${H-padB} L0,${H-padB} Z" class="pf-obs"/><text x="${W-8}" y="${f(yo-4)}" text-anchor="end">Relieve ${plDeg(obs.ang)}</text>`; }
-  const fv=typeof plFovOf==="function"?(plFovOf(p)||(p.gear&&p.gear.f?{f:+p.gear.f,vert:/vert/i.test(p.gear.orient||""),deg:2*Math.atan(((/vert/i.test(p.gear.orient||"")?24:36)/1.6)/(2*+p.gear.f))/PL_D2R}:null)):null;
+  const fv=typeof plFovOf==="function"?(plFovOf(p)||(p.gear&&p.gear.f?(()=>{ const b=inv(p.gear&&p.gear.body), ff=b?(b.fmt==="FF"||b.crop===1):false, cr=b&&b.crop?b.crop:ff?1:1.6, v=/vert/i.test(p.gear.orient||""); return {f:+p.gear.f,vert:v,deg:2*Math.atan(((v?24:36)/cr)/(2*+p.gear.f))/PL_D2R}; })():null)):null;
   if(fv){ const body=inv(p.gear&&p.gear.body), ff=body?(body.fmt==="FF"||body.crop===1):false, crop=body&&body.crop?body.crop:ff?1:1.6, vh=fv.vert?(ff?36:36/crop):(ff?24:24/crop), vDeg=2*Math.atan(vh/(2*fv.f))/PL_D2R, hDeg=fv.deg;
     const fw=hDeg*sc, fh=vDeg*sc, cy=(yLo+yHi)/2, x0=sx-fw/2, x1=sx+fw/2, yt=cy-fh/2, yb=cy+fh/2, c=9;
     if(fh>=22&&fh<=H*1.45){
@@ -7287,9 +7399,10 @@ function plAct4route(a,d,p,s){ if(!s||!s.draft) return false; const dr=s.draft;
   return false; }
 /* ===== Fase 4: calculadoras (timelapse, estelas y NPF, sombras) ===== */
 Object.assign(PL_ICO,{tlapse:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/><path d="M4.5 6.5 6 8M19.5 6.5 18 8"/>',trails:'<circle cx="12" cy="12" r="1.3" fill="currentColor"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5M12 2.5A9.5 9.5 0 0 1 21.5 12M12 18.5A6.5 6.5 0 0 1 5.5 12M12 21.5A9.5 9.5 0 0 1 2.5 12"/>',shadow:'<circle cx="17" cy="6" r="2.6"/><path d="M7 20V9.5M5 20h14"/><path d="M7 20l8.5-3" stroke-dasharray="1.5 2"/>'});
-const PL_CAMPX=[[/\bR7\b|90D|M6 ?(II|Mark II)/i,6960],[/\bR5\b|R5 ?II/i,8192],[/\bR6\b|R6 ?II|\bR8\b|R10|R50|R100|\bR3\b|A7 ?III|A6[0-9]00|Z ?6|Zf|X-?H2S/i,6000],[/\bRP\b|6D/i,6240],[/\bR\b|5D/i,6720],[/A7 ?IV/i,7008],[/A7R/i,9504],[/Z ?7|Z ?8|Z ?9/i,8256],[/Z ?5/i,6016],[/X-?T5|X-?H2\b/i,7728],[/X-?T4|X-?S10|X-?S20/i,6240]];
+const PL_CAMPX=[[/\bR7\b|90D|M6 ?(II|Mark II)/i,6960],[/\bR5\b|R5 ?II/i,8192],[/\bR6\b|R6 ?II|\bR8\b|R10|R50|R100|\bR3\b|A7 ?III|A6[0-9]00|Z ?6|Zf|X-?H2S/i,6000],[/\bRP\b|6D/i,6240],[/\bR\b|5D/i,6720],[/A7 ?IV/i,7008],[/A7R/i,9504],[/Z ?7|Z ?8|Z ?9/i,8256],[/Z ?5/i,6016],[/X-?T5\b|X-?T6\b|X-?T50|X-?H2\b|X-?E5|X100VI/i,7728],[/X-?T4|X-?T30|X-?S10|X-?S20|X-?E4|X-?M5|X-?Pro3/i,6240]];
 function plCamInfo(p){ const b=inv(p.gear&&p.gear.body)||(S.inv||[]).find(x=>x.cat==="Cámara"&&!x.radar), ff=b?(b.fmt==="FF"||b.crop===1):false, crop=b&&b.crop?b.crop:ff?1:1.6, nm=b?`${b.name} ${b.short||""}`:"";
-  let px=6000; for(const [re,v] of PL_CAMPX) if(re.test(nm)){ px=v; break; } const w=36/crop, mp=px*px*2/3/1e6; return {b,ff,crop,px,w,pitch:w/px*1000,mp,raw:mp*1.2}; }
+  let px=6000; if(b&&b.mp>0) px=Math.round(Math.sqrt(b.mp*1e6*1.5)); else for(const [re,v] of PL_CAMPX) if(re.test(nm)){ px=v; break; }
+  const w=36/crop, mp=(b&&b.mp>0)?b.mp:(px*px*2/3/1e6), raw=(b&&b.rawMb>0)?b.rawMb:mp*1.2; return {b,ff,crop,px,w,pitch:w/px*1000,mp,raw}; }
 const PL_TLINT=[0.5,1,2,3,4,5,6,8,10,15,20,30,45,60,90,120], PL_TLDUR=[5,10,15,20,30,45,60,90,120,150,180,240,300,360,480,600], PL_FPS=[24,25,30,50,60];
 const PL_STDUR=[15,30,45,60,90,120,150,180,240,300,360,480], PL_SHH=[0.3,0.5,1,1.5,1.8,2,3,5,8,10,15,20,30,50,80,100,150,200,300];
 function plCalcFix(p){ p.tl={int:5,dur:60,fps:25,...(p.tl||{})}; p.st={dur:90,...(p.st||{})}; p.sh={h:1.8,...(p.sh||{})}; }
